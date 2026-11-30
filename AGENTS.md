@@ -22,6 +22,12 @@ Correlate by `factory-issue-key`, never by title or GitHub issue number.
 
 Continue to place normative semantics at the narrowest CUE authority. Repository procedures, agents, generated projections, execution environments, external tools, GitHub state, and model conclusions remain downstream unless a contract explicitly admits them.
 
+## Scheduled monitoring notifications
+
+For scheduled monitoring, apply the registered task’s `scheduledNotification.onNoChange` setting at delivery, including when a hosted watch invokes the task directly. Suppress the user notification when comparison against the task’s baseline finds no new reportable data. An unchanged status, repeated observation, new check timestamp or routine artifact write does not warrant an alert.
+
+Use the task’s existing rules for first baselines, reportable changes, failures and coverage gaps. Incomplete acquisition cannot establish an unchanged state. Continue required reports, comparison state and ledger writes on quiet runs. Respond normally to an explicit manual request for results.
+
 ## Git task isolation
 
 Keep the primary `main` checkout clean and synchronized with `origin/main`. Do not
