@@ -1,0 +1,380 @@
+{
+  "$defs": {
+    "#AssertionBasis": {
+      "enum": [
+        "source-documented",
+        "clinician-assessment",
+        "retrospective-clinician-history",
+        "patient-reported",
+        "derived-longitudinal-inference"
+      ]
+    },
+    "#ID": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "#ReviewCausalEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "alternatives": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minLength": 1,
+          "prefixItems": [
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "contraryIDs": {
+          "items": {
+            "$ref": "#/$defs/%23ID"
+          },
+          "type": "array"
+        },
+        "from": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "gaps": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minLength": 1,
+          "prefixItems": [
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "observableTest": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "observationIDs": {
+          "items": {
+            "$ref": "#/$defs/%23ID"
+          },
+          "minLength": 1,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/%23ID"
+            }
+          ],
+          "type": "array"
+        },
+        "polarity": {
+          "enum": [
+            "increases",
+            "decreases",
+            "unknown"
+          ]
+        },
+        "reviewQuestion": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "status": {
+          "const": "candidate"
+        },
+        "to": {
+          "$ref": "#/$defs/%23ID"
+        }
+      },
+      "required": [
+        "alternatives",
+        "from",
+        "gaps",
+        "observationIDs",
+        "polarity",
+        "to"
+      ],
+      "type": "object"
+    },
+    "#ReviewClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "contraryIDs": {
+          "items": {
+            "$ref": "#/$defs/%23ID"
+          },
+          "type": "array"
+        },
+        "gaps": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "$ref": "#/$defs/%23ReviewClaimKind"
+        },
+        "statement": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "supportIDs": {
+          "items": {
+            "$ref": "#/$defs/%23ID"
+          },
+          "minLength": 1,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/%23ID"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "statement",
+        "supportIDs"
+      ],
+      "type": "object"
+    },
+    "#ReviewClaimKind": {
+      "enum": [
+        "developmental-history",
+        "functional-impact",
+        "support-need",
+        "decision-reason",
+        "clinical-hypothesis",
+        "comparator",
+        "legal-criterion"
+      ]
+    },
+    "#ReviewFeedbackLoop": {
+      "additionalProperties": false,
+      "properties": {
+        "challenge": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "edgeIDs": {
+          "items": {
+            "$ref": "#/$defs/%23ID"
+          },
+          "minLength": 2,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/%23ID"
+            },
+            {
+              "$ref": "#/$defs/%23ID"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "challenge",
+        "edgeIDs"
+      ],
+      "type": "object"
+    },
+    "#ReviewObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "attribution": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/%23AssertionBasis"
+            },
+            {
+              "const": "published-group-evidence"
+            },
+            {
+              "const": "legal-text"
+            }
+          ]
+        },
+        "limits": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "period": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "snapshotRecordIDs": {
+          "items": {
+            "$ref": "#/$defs/%23ID"
+          },
+          "type": "array"
+        },
+        "sourceDate": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sourceID": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "statement": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "anchor",
+        "basis",
+        "period",
+        "sourceID",
+        "statement"
+      ],
+      "type": "object"
+    },
+    "#ReviewProfileTransport": {
+      "additionalProperties": false,
+      "properties": {
+        "adjudication": {
+          "const": "not-determined"
+        },
+        "apiVersion": {
+          "const": "ivac.review-evidence-profile/v1"
+        },
+        "claims": {
+          "additionalProperties": {
+            "$ref": "#/$defs/%23ReviewClaim"
+          },
+          "type": "object"
+        },
+        "edges": {
+          "additionalProperties": {
+            "$ref": "#/$defs/%23ReviewCausalEdge"
+          },
+          "type": "object"
+        },
+        "gaps": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "loops": {
+          "additionalProperties": {
+            "$ref": "#/$defs/%23ReviewFeedbackLoop"
+          },
+          "type": "object"
+        },
+        "observations": {
+          "additionalProperties": {
+            "$ref": "#/$defs/%23ReviewObservation"
+          },
+          "type": "object"
+        },
+        "snapshot": {
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "repositoryCommit": {
+              "pattern": "^[0-9a-f]{40}$",
+              "type": "string"
+            },
+            "sha256": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "label",
+            "repositoryCommit",
+            "sha256"
+          ],
+          "type": "object"
+        },
+        "sources": {
+          "additionalProperties": {
+            "$ref": "#/$defs/%23ReviewSource"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "snapshot"
+      ],
+      "type": "object"
+    },
+    "#ReviewSource": {
+      "additionalProperties": false,
+      "properties": {
+        "availability": {
+          "enum": [
+            "available",
+            "index-only",
+            "unavailable"
+          ]
+        },
+        "availabilityReason": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "date": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "locator": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "originID": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "role": {
+          "$ref": "#/$defs/%23ReviewSourceRole"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "locator",
+        "role",
+        "title"
+      ],
+      "type": "object"
+    },
+    "#ReviewSourceRole": {
+      "enum": [
+        "lapvic-law",
+        "primary-assessment",
+        "supporting-archive",
+        "cnesst-apipp",
+        "scientific-literature",
+        "daily-support-literature",
+        "ivac-decision-record"
+      ]
+    }
+  },
+  "$ref": "#/$defs/%23ReviewProfileTransport",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
