@@ -19,6 +19,8 @@ validate_registry() {
   trap 'rm -f "$registry_json"' RETURN
   cue export ./registry.cue --out json >"$registry_json"
 
+  jq -e 'all(.tasks[]; .scheduledNotification.onNoChange == "suppress")' "$registry_json" >/dev/null
+
   while IFS= read -r path; do
     [[ -e "$path" ]] || { echo "registry authority path missing: $path" >&2; exit 1; }
   done < <(jq -r '.tasks[] | .authority // empty' "$registry_json")
