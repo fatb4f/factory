@@ -43,6 +43,19 @@
     "#MatrixLink": {
       "additionalProperties": false,
       "properties": {
+        "contextualRoles": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/%23MatrixRole"
+              },
+              {
+                "const": "source-record"
+              }
+            ]
+          },
+          "type": "object"
+        },
         "refs": {
           "items": {
             "$ref": "#/$defs/%23ID"

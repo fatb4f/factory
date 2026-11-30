@@ -58,6 +58,7 @@ class MatrixLink(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
+    contextualRoles: dict[str, Field23MatrixRole | str] | None = None
     refs: list[Field23ID]
     role: Field23MatrixRole
     stance: Stance
@@ -68,6 +69,7 @@ class Field23MatrixLink(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
     )
+    contextualRoles: dict[str, Field23MatrixRole | str] | None = None
     refs: list[Field23ID]
     role: Field23MatrixRole
     stance: Stance

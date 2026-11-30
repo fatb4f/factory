@@ -11,6 +11,8 @@ import (
 	role: #MatrixRole
 	text: string & !=""
 	refs!: [...ivac.#ID]
+	// refs preserves citation order. Overrides type individual contextual sources.
+	contextualRoles?: [string]: #MatrixRole | "source-record"
 	stance: "documented" | "contrary" | "unresolved" | "population-context"
 })
 
@@ -46,6 +48,15 @@ import (
 			}
 			_links: [for link in r.links {
 				_distinctRefs: true & list.UniqueItems(link.refs)
+				if link.contextualRoles != _|_ {
+					_roles: [for id, role in link.contextualRoles {
+						_present: [id] & [for ref in link.refs if ref == id {ref}]
+						_alternate: role & !=link.role
+					}]
+					if link.stance != "unresolved" && link.role != "review-question" {
+						_primary: [ivac.#ID, ...ivac.#ID] & [for ref in link.refs if link.contextualRoles[ref] == _|_ {ref}]
+					}
+				}
 				if link.stance != "unresolved" && link.role != "review-question" {
 					_refs: [ivac.#ID, ...ivac.#ID] & link.refs
 				}

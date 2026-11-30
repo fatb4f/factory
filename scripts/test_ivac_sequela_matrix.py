@@ -34,7 +34,7 @@ class ReviewMatrixTests(unittest.TestCase):
 
     def test_round_trip_and_ordered_projection(self):
         model = MatrixTransport.model_validate(self.matrix)
-        self.assertEqual(MatrixTransport.model_validate_json(model.model_dump_json()).model_dump(mode="json"),
+        self.assertEqual(MatrixTransport.model_validate_json(model.model_dump_json(exclude_unset=True)).model_dump(mode="json", exclude_unset=True),
                          self.matrix)
         rows = project(self.matrix, **self.scope)
         self.assertEqual([row["id"] for row in rows], ["item-z", "item-a", "proposal"])
@@ -46,6 +46,21 @@ class ReviewMatrixTests(unittest.TestCase):
         self.assertIn("population", first["research"][0]["text"].lower())
         self.assertEqual(rows[-1]["matrix"]["columns"]["review"][0]["refs"], [])
         self.assertEqual(project({**self.matrix, "rows": []}, **self.scope), [])
+
+    def test_context_sources_keep_their_roles_and_positions(self):
+        links = self.matrix["rows"][1]["links"]
+        decision = links[2]
+        decision.update(refs=["opinion", "decision", "paper"],
+                        contextualRoles={"opinion": "internal-opinion", "paper": "research"})
+        links.append({**link("daily-function", "Source gap", ["archive"], "unresolved"),
+                      "contextualRoles": {"archive": "source-record"}})
+        self.scope["authorized_records"]["archive"] = {"source-record"}
+        result = project(self.matrix, **self.scope)[0]["matrix"]["columns"]
+        self.assertEqual(result["ivac"][1]["refs"], decision["refs"])
+        self.assertEqual(result["daily"][-1]["refs"], ["archive"])
+        decision["contextualRoles"]["opinion"] = "clinical-assessment"
+        with self.assertRaises(PermissionError):
+            project(self.matrix, **self.scope)
 
     def test_reject_missing_scope_or_mislabelled_reference(self):
         for overrides in [{"case_id": "other-case"}, {"snapshot_id": "other-snapshot"},
@@ -64,6 +79,9 @@ class ReviewMatrixTests(unittest.TestCase):
             lambda rows: rows[1]["links"][1].update(refs=["opinion", "opinion"]),
             lambda rows: rows[1]["links"][-1].update(stance="documented"),
             lambda rows: rows[1]["links"][1].update(stance="population-context"),
+            lambda rows: rows[1]["links"][2].update(contextualRoles={"absent": "internal-opinion"}),
+            lambda rows: rows[1]["links"][2].update(contextualRoles={"decision": "formal-decision"}),
+            lambda rows: rows[1]["links"][2].update(contextualRoles={"decision": "internal-opinion"}),
         ]
         for index, mutate in enumerate(mutations):
             matrix = copy.deepcopy(self.matrix)

@@ -133,8 +133,10 @@ def project(matrix, *, case_id: str, snapshot_id: str, authorized_records: Mappi
         if not isinstance(authorized_records.get(row["id"]), Set):
             raise PermissionError("matrix row outside authorized scope")
         for link in row["links"]:
+            contextual_roles = link.get("contextualRoles", {})
             for ref in link["refs"]:
+                expected_role = contextual_roles.get(ref, link["role"])
                 roles = authorized_records.get(ref)
-                if not isinstance(roles, Set) or link["role"] not in roles:
+                if not isinstance(roles, Set) or expected_role not in roles:
                     raise PermissionError("matrix reference outside authorized role or scope")
     return [_record(matrix["rows"][position]) for position in _ordered_positions(matrix)]
