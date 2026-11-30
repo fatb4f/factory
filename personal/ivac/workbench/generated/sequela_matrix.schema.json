@@ -1,0 +1,123 @@
+{
+  "$defs": {
+    "#ID": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "#MatrixItem": {
+      "additionalProperties": false,
+      "properties": {
+        "anchor": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "label": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/$defs/%23MatrixLink"
+          },
+          "type": "array"
+        },
+        "origin": {
+          "enum": [
+            "report-item",
+            "additional-hypothesis"
+          ]
+        }
+      },
+      "required": [
+        "anchor",
+        "id",
+        "label",
+        "links",
+        "origin"
+      ],
+      "type": "object"
+    },
+    "#MatrixLink": {
+      "additionalProperties": false,
+      "properties": {
+        "refs": {
+          "items": {
+            "$ref": "#/$defs/%23ID"
+          },
+          "type": "array"
+        },
+        "role": {
+          "$ref": "#/$defs/%23MatrixRole"
+        },
+        "stance": {
+          "enum": [
+            "documented",
+            "contrary",
+            "unresolved",
+            "population-context"
+          ]
+        },
+        "text": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "refs",
+        "role",
+        "stance",
+        "text"
+      ],
+      "type": "object"
+    },
+    "#MatrixRole": {
+      "enum": [
+        "report-item",
+        "legal-criterion",
+        "treating-assessment",
+        "internal-opinion",
+        "formal-decision",
+        "clinical-assessment",
+        "research",
+        "daily-function",
+        "review-question"
+      ]
+    },
+    "#MatrixTransport": {
+      "additionalProperties": false,
+      "properties": {
+        "caseID": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/%23MatrixItem"
+          },
+          "type": "array"
+        },
+        "snapshotID": {
+          "$ref": "#/$defs/%23ID"
+        }
+      },
+      "required": [
+        "caseID",
+        "rows",
+        "snapshotID"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "matrix": {
+      "$ref": "#/$defs/%23MatrixTransport"
+    }
+  },
+  "required": [
+    "matrix"
+  ],
+  "type": "object"
+}
