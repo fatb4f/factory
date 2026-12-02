@@ -18,11 +18,13 @@ COLUMNS = {
     "clinical-assessment": "assessments",
     "research": "research",
     "daily-function": "daily",
+    "claimant-account": "daily",
     "review-question": "review",
 }
 
 ROLE_LABELS = {
     "report-item": "Report entry",
+    "claimant-account": "Claimant account",
     "treating-assessment": "Treating assessment",
     "internal-opinion": "Internal medical opinion",
     "formal-decision": "Formal decision",
@@ -103,16 +105,25 @@ def _record(row):
         role = link["role"]
         labels = (ROLE_LABELS.get(role), STANCE_LABELS.get(link["stance"]))
         text = " · ".join(part for part in (*labels, link["text"]) if part)
-        columns[COLUMNS[role]].append({"text": text, "refs": list(link["refs"])})
+        cell = {"text": text, "refs": list(link["refs"])}
+        if "reintegration" in row:
+            cell.update(role=role, stance=link["stance"])
+            for key in ("facets", "contextualRoles"):
+                if key in link:
+                    cell[key] = link[key]
+        columns[COLUMNS[role]].append(cell)
+    matrix = {
+        "origin": "report" if row["origin"] == "report-item" else "proposed",
+        "anchor": row["anchor"],
+        "columns": columns,
+    }
+    if "reintegration" in row:
+        matrix["reintegration"] = row["reintegration"]
     return {
         "id": row["id"],
         "title": row["label"],
         "collection": "Sequela matrix",
-        "matrix": {
-            "origin": "report" if row["origin"] == "report-item" else "proposed",
-            "anchor": row["anchor"],
-            "columns": columns,
-        },
+        "matrix": matrix,
     }
 
 

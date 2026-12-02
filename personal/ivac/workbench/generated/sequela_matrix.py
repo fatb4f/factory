@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from enum import Enum
 from decimal import Decimal
-from typing import Annotated
+from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, RootModel
 
@@ -35,7 +35,33 @@ class MatrixRole(Enum):
     clinical_assessment = 'clinical-assessment'
     research = 'research'
     daily_function = 'daily-function'
+    claimant_account = 'claimant-account'
     review_question = 'review-question'
+
+
+class ReintegrationFacet(Enum):
+    education = 'education'
+    occupation = 'occupation'
+    social = 'social'
+    emotional_regulation = 'emotional-regulation'
+    adaptive_function = 'adaptive-function'
+    autonomy = 'autonomy'
+    reported_alternatives = 'reported-alternatives'
+    physical_recovery = 'physical-recovery'
+    substance_use = 'substance-use'
+
+
+class ReintegrationReview(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    causation: Literal['unresolved'] = 'unresolved'
+    gaps: dict[str, Any] | None = None
+    hypothesis: Annotated[str, Field(min_length=1)]
+    kind: Literal['sustainable-reintegration'] = 'sustainable-reintegration'
+    legalApplicability: Literal['not-determined'] = 'not-determined'
+    permanence: Literal['unresolved'] = 'unresolved'
+    status: Literal['clinical-hypothesis'] = 'clinical-hypothesis'
 
 
 class Field23ID(RootModel[str]):
@@ -51,7 +77,33 @@ class Field23MatrixRole(Enum):
     clinical_assessment = 'clinical-assessment'
     research = 'research'
     daily_function = 'daily-function'
+    claimant_account = 'claimant-account'
     review_question = 'review-question'
+
+
+class Field23ReintegrationFacet(Enum):
+    education = 'education'
+    occupation = 'occupation'
+    social = 'social'
+    emotional_regulation = 'emotional-regulation'
+    adaptive_function = 'adaptive-function'
+    autonomy = 'autonomy'
+    reported_alternatives = 'reported-alternatives'
+    physical_recovery = 'physical-recovery'
+    substance_use = 'substance-use'
+
+
+class Field23ReintegrationReview(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    causation: Literal['unresolved'] = 'unresolved'
+    gaps: dict[str, Any] | None = None
+    hypothesis: Annotated[str, Field(min_length=1)]
+    kind: Literal['sustainable-reintegration'] = 'sustainable-reintegration'
+    legalApplicability: Literal['not-determined'] = 'not-determined'
+    permanence: Literal['unresolved'] = 'unresolved'
+    status: Literal['clinical-hypothesis'] = 'clinical-hypothesis'
 
 
 class MatrixLink(BaseModel):
@@ -59,6 +111,9 @@ class MatrixLink(BaseModel):
         extra='forbid',
     )
     contextualRoles: dict[str, Field23MatrixRole | str] | None = None
+    facets: Annotated[list[Field23ReintegrationFacet] | None, Field(min_length=1)] = (
+        None
+    )
     refs: list[Field23ID]
     role: Field23MatrixRole
     stance: Stance
@@ -70,6 +125,9 @@ class Field23MatrixLink(BaseModel):
         extra='forbid',
     )
     contextualRoles: dict[str, Field23MatrixRole | str] | None = None
+    facets: Annotated[list[Field23ReintegrationFacet] | None, Field(min_length=1)] = (
+        None
+    )
     refs: list[Field23ID]
     role: Field23MatrixRole
     stance: Stance
@@ -85,6 +143,7 @@ class MatrixItem(BaseModel):
     label: Annotated[str, Field(min_length=1)]
     links: list[Field23MatrixLink]
     origin: Origin
+    reintegration: Field23ReintegrationReview | None = None
 
 
 class Field23MatrixItem(BaseModel):
@@ -96,6 +155,7 @@ class Field23MatrixItem(BaseModel):
     label: Annotated[str, Field(min_length=1)]
     links: list[Field23MatrixLink]
     origin: Origin
+    reintegration: Field23ReintegrationReview | None = None
 
 
 class Field23MatrixTransport(BaseModel):

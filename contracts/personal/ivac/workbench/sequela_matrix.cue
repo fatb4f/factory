@@ -6,13 +6,30 @@ import (
 )
 
 #MatrixRole: "report-item" | "legal-criterion" | "treating-assessment" | "internal-opinion" |
-	"formal-decision" | "clinical-assessment" | "research" | "daily-function" | "review-question"
+	"formal-decision" | "clinical-assessment" | "research" | "daily-function" | "claimant-account" | "review-question"
+
+// Cross-domain review dimension, not a schedule unit, rating or finding.
+#ReintegrationFacet: "education" | "occupation" | "social" | "emotional-regulation" |
+	"adaptive-function" | "autonomy" | "reported-alternatives" | "physical-recovery" |
+	"substance-use"
+#ReintegrationReview: close({
+	kind:               "sustainable-reintegration"
+	status:             "clinical-hypothesis"
+	hypothesis:         string & !=""
+	causation:          "unresolved"
+	permanence:         "unresolved"
+	legalApplicability: "not-determined"
+	// Unknowns are dimension-specific and never encoded as zero capacity.
+	gaps: [#ReintegrationFacet]: string & !=""
+})
+
 #MatrixLink: close({
 	role: #MatrixRole
 	text: string & !=""
 	refs!: [...ivac.#ID]
 	// refs preserves citation order. Overrides type individual contextual sources.
 	contextualRoles?: [string]: #MatrixRole | "source-record"
+	facets?: [#ReintegrationFacet, ...#ReintegrationFacet]
 	stance: "documented" | "contrary" | "unresolved" | "population-context"
 })
 
@@ -21,7 +38,8 @@ import (
 	origin: "report-item" | "additional-hypothesis"
 	label:  string & !=""
 	// Report locator for original items; explicit assessment gap for proposals.
-	anchor: string & !=""
+	anchor:         string & !=""
+	reintegration?: #ReintegrationReview
 	links!: [...#MatrixLink]
 })
 
@@ -46,7 +64,18 @@ import (
 			if r.origin == "additional-hypothesis" {
 				_source: [] & sourceItems
 			}
+			if r.reintegration != _|_ {
+				_origin: r.origin & "additional-hypothesis"
+				// Require gap/readiness coverage for all three participation settings.
+				_gaps: [for facet in ["education", "occupation", "social"] {
+					true & list.Contains([for key, _ in r.reintegration.gaps {key}], facet)
+				}]
+			}
 			_links: [for link in r.links {
+				if link.facets != _|_ {
+					_review: true & list.Contains([for key, _ in r {key}], "reintegration")
+					_distinctFacets: true & list.UniqueItems(link.facets)
+				}
 				_distinctRefs: true & list.UniqueItems(link.refs)
 				if link.contextualRoles != _|_ {
 					_roles: [for id, role in link.contextualRoles {
