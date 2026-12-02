@@ -90,5 +90,70 @@ class ReviewMatrixTests(unittest.TestCase):
                 workbench.cue_validate(matrix, "#ReportReviewMatrix")
 
 
+    def _add_reintegration(self):
+        row = self.matrix["rows"][0]
+        row["reintegration"] = {
+            "kind": "sustainable-reintegration",
+            "status": "clinical-hypothesis",
+            "hypothesis": "Does intermittent capacity differ from sustained participation?",
+            "causation": "unresolved",
+            "permanence": "unresolved",
+            "legalApplicability": "not-determined",
+            "gaps": {"education": "Attendance missing", "occupation": "Duration unknown",
+                     "social": "Support unknown"},
+        }
+        row["links"].extend([
+            {**link("daily-function", "Some tasks completed", ["daily"], "contrary"),
+             "facets": ["education", "adaptive-function"]},
+            {**link("claimant-account", "Reported barriers", ["account", "daily"]),
+             "contextualRoles": {"daily": "daily-function"}, "facets": ["social"]},
+        ])
+        self.scope["authorized_records"]["account"] = {"claimant-account"}
+        return row
+
+    def test_reintegration_round_trip_preserves_uncertainty_and_contrary_evidence(self):
+        row = self._add_reintegration()
+        typed = MatrixTransport.model_validate(self.matrix)
+        self.assertEqual(MatrixTransport.model_validate_json(typed.model_dump_json(exclude_unset=True))
+                         .model_dump(mode="json", exclude_unset=True), self.matrix)
+        records = project(self.matrix, **self.scope)
+        self.assertNotIn("reintegration", records[0]["matrix"])
+        proposal = records[-1]["matrix"]
+        self.assertEqual(proposal["origin"], "proposed")
+        self.assertEqual(proposal["reintegration"], row["reintegration"])
+        contrary, claimant = proposal["columns"]["daily"]
+        self.assertEqual(contrary["stance"], "contrary")
+        self.assertEqual(contrary["facets"], ["education", "adaptive-function"])
+        self.assertEqual(claimant["role"], "claimant-account")
+        self.assertEqual(claimant["contextualRoles"], {"daily": "daily-function"})
+        self.assertEqual(claimant["refs"], ["account", "daily"])
+
+    def test_reintegration_rejects_missing_coverage_and_authority_promotion(self):
+        self._add_reintegration()
+        mutations = [
+            lambda row: row["reintegration"]["gaps"].pop("occupation"),
+            lambda row: row["reintegration"].update(status="clinical-finding"),
+            lambda row: row["reintegration"].update(causation="established"),
+            lambda row: row["reintegration"].update(permanence="permanent"),
+            lambda row: row["reintegration"].update(legalApplicability="qualified"),
+            lambda row: row["reintegration"].update(rating=35),
+            lambda row: row["links"][1].update(facets=["education", "education"]),
+            lambda row: row["links"][1].update(facets=["unspecified"]),
+            lambda row: row.pop("reintegration"),
+            lambda row: row.update(origin="report-item", links=self.matrix["rows"][1]["links"]),
+        ]
+        for index, mutate in enumerate(mutations):
+            matrix = copy.deepcopy(self.matrix)
+            mutate(matrix["rows"][0])
+            with self.subTest(index=index), self.assertRaises(subprocess.CalledProcessError):
+                workbench.cue_validate(matrix, "#ReportReviewMatrix")
+
+    def test_reintegration_claimant_account_cannot_be_authorized_as_clinical_evidence(self):
+        self._add_reintegration()
+        self.scope["authorized_records"]["account"] = {"clinical-assessment"}
+        with self.assertRaises(PermissionError):
+            project(self.matrix, **self.scope)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
