@@ -35,7 +35,12 @@ Root `registry.cue` records unit/task identity, optional semantic-authority path
 
 ### Enabled Monday tasks
 
+The complete, generated [Monitoring index](../../monitoring/README.md) joins the
+current registry. Repository enabled state does not establish hosted schedule
+state or a recent completed run.
+
 ```text
+projects.biochemical-wearables.upstream-monitor
 projects.ctrl.upstream-monitor
 projects.epistemic-plant-bootstrap.upstream-monitor
 academic.uqam.events
@@ -145,4 +150,8 @@ Task-owned evidence, graph snapshots, hypotheses, qualification state, immutable
 
 The dispatcher does not provision containers, archives, analytical engines or source credentials. Those remain task/domain realization concerns. A task that cannot obtain evidence required by its selected execution phase must preserve the task-native coverage gap rather than fabricate validation.
 
-The active scheduler topology remains one Monday-morning dispatcher over all enabled registered tasks. Legacy task-specific recurring automations should remain disabled once their function is represented by the dispatcher.
+The intended scheduler topology is one Monday-morning dispatcher over enabled
+weekly tasks, plus the directly invoked hourly Cyber Incident Watch. Actual
+hosted schedule state must be observed separately. Legacy task-specific
+recurring automations should remain disabled once their function is represented
+by the dispatcher.

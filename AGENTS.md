@@ -22,6 +22,15 @@ Correlate by `factory-issue-key`, never by title or GitHub issue number.
 
 Continue to place normative semantics at the narrowest CUE authority. Repository procedures, agents, generated projections, execution environments, external tools, GitHub state, and model conclusions remain downstream unless a contract explicitly admits them.
 
+## Monitoring navigation and account consolidation
+
+For the Factory → Monitoring catalog, start with `monitoring/AGENTS.md` and
+`contracts/architecture/monitoring-catalog.cue`. OSS Landscapes is a Monitoring
+leaf; its research authority remains in `oss-landscapes/contracts/landscape.cue`.
+The catalog references existing tasks and authorities without changing their
+execution. Keep private account inventories and native operation receipts out
+of this public repository.
+
 ## Scheduled monitoring notifications
 
 For scheduled monitoring, apply the registered task’s `scheduledNotification.onNoChange` setting at delivery, including when a hosted watch invokes the task directly. Suppress the user notification when comparison against the task’s baseline finds no new reportable data. An unchanged status, repeated observation, new check timestamp or routine artifact write does not warrant an alert.

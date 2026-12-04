@@ -179,6 +179,12 @@ validate_gym_public() {
 # contract regressions visible rather than masking them behind unrelated state.
 validate_registry
 
+section "Monitoring catalog and OSS research"
+cue vet -c=false ./contracts/architecture ./oss-landscapes/contracts
+cue export . -e monitoringCatalog --out json >/dev/null
+python3 scripts/project_monitoring_catalog.py --check
+python3 monitoring/tests/check_catalog.py
+
 section "ChatGPT Spaces"
 cue vet -c ./contracts/projects/chatgpt-spaces:chatgptspaces
 cue vet -c projects/chatgpt-spaces/fixtures/projection.json contracts/projects/chatgpt-spaces/contract.cue -d '#Projection'
