@@ -245,6 +245,7 @@ cue vet -c=false ./contracts/projects/engineering-pocs:engineeringpocs
 section "shared state"
 cue vet -c=false ./contracts/state:state
 cue vet -c=false ./state/fixtures:statefixtures
+python3 scripts/test_tracker_contract.py
 bash state/fixtures/negative/run.sh
 bash scripts/validate-python-native-bindings.sh
 

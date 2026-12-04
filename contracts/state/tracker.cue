@@ -48,14 +48,16 @@ import unit "github.com/fatb4f/factory/contracts:unit"
 	relation: "depends-on" | "blocks" | "blocked-by" | "projects-to" | "implements" | "consumes"
 })
 
-#AcceptanceCriterion: close({
+// Definition closure preserves the conditional until a concrete criterion
+// resolves its state. An explicit close() here blocks export on pinned CUE.
+#AcceptanceCriterion: {
 	id:        #Slug
 	statement: #NonEmptyString
 	state:     "pending" | "satisfied" | "waived"
 	if state == "waived" {
 		reason: #NonEmptyString
 	}
-})
+}
 
 #TrackerReference: close({
 	kind: "run" | "evidence" | "document" | "commit" | "issue" | "url"
