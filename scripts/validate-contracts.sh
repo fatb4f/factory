@@ -179,6 +179,11 @@ validate_gym_public() {
 # contract regressions visible rather than masking them behind unrelated state.
 validate_registry
 
+section "ChatGPT Spaces"
+cue vet -c ./contracts/projects/chatgpt-spaces:chatgptspaces
+cue vet -c projects/chatgpt-spaces/fixtures/projection.json contracts/projects/chatgpt-spaces/contract.cue -d '#Projection'
+cue vet -c projects/chatgpt-spaces/fixtures/probe.json contracts/projects/chatgpt-spaces/contract.cue -d '#CapabilityProbe'
+
 section "biochemical wearables"
 cue vet -c=false ./contracts/workers/upstream-monitor/profiles_biochemical_wearables:biowear
 python3 contracts/workers/upstream-monitor/profiles_biochemical_wearables/testdata/check.py

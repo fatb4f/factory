@@ -3,6 +3,11 @@ package factory
 import unit "github.com/fatb4f/factory/contracts:unit"
 
 units: close({
+	"projects.chatgpt-spaces": unit.#Unit & {
+		id:     "projects.chatgpt-spaces"
+		kind:   "project"
+		agents: "projects/chatgpt-spaces/.agents"
+	}
 	"projects.biochemical-wearables": unit.#Unit & {
 		id:     "projects.biochemical-wearables"
 		kind:   "project"
@@ -241,5 +246,5 @@ _registryIdentity: [for id, registered in units {
 
 _taskIdentity: [for id, task in tasks {
 	_value: task & {id: id, id: "\(task.unit).\(task.name)"}
-	_unit:  units[task.unit]
+	_unit: units[task.unit]
 }]
