@@ -73,7 +73,7 @@ private data into catalog strings, test fixtures or generated outputs.
 Catalog lifecycle records concern logical repository leaves and use public
 repository evidence. Private native-resource moves need their own private
 records. There is no lifecycle executor in this catalog. The existing
-[Spaces R0 adapter](../projects/chatgpt-spaces/README.md) still produces reviewed
+[Spaces R0 adapter](../spaces/README.md) still produces reviewed
 offline previews/plans only; native supervised organization is a separate
 authorized workflow.
 

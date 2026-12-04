@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 root = Path(__file__).resolve().parent.parent
-domain = root / "projects" / "chatgpt-spaces"
+domain = root / "spaces"
 args = $ARGS[1:]
 if args[:1] == ["generate"]:
     command = [str(domain / "generate_types.py"), *args[1:]]

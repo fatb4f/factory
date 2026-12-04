@@ -6,7 +6,7 @@ units: close({
 	"projects.chatgpt-spaces": unit.#Unit & {
 		id:     "projects.chatgpt-spaces"
 		kind:   "project"
-		agents: "projects/chatgpt-spaces/.agents"
+		agents: "spaces/.agents"
 	}
 	"projects.biochemical-wearables": unit.#Unit & {
 		id:     "projects.biochemical-wearables"

@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
-domain = root / "projects" / "chatgpt-spaces"
+domain = root / "spaces"
 commands = [
     [str(domain / "generate_types.py"), "--check"],
     [str(domain / "spaces.py"), "validate", str(domain / "fixtures" / "projection.json")],
