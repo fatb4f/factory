@@ -52,7 +52,7 @@ def reject_value(name, source, path, value, definition):
 
 
 def folder(project, value):
-    project["rootFolder"] = value
+    project["projectPath"] = value
     project["agentsPath"] = f"{value}/AGENTS.md"
     project["contractPath"] = f"{value}/contract.cue"
     project["current"].update({
@@ -65,9 +65,38 @@ layout = adapter.acquire()
 accept("current public layout", layout, "#ProjectLayout")
 adapter.project_public(layout, check=True)
 assert adapter.public_json(layout) == adapter.public_json(deepcopy(layout))
+assert layout["projects"]["mobile"]["projectPath"] == "security/mobile"
+assert layout["projects"]["opsec"]["projectPath"] == "security/opsec"
+assert layout["projects"]["oss-landscapes"]["logicalParent"] == "monitoring"
+assert layout["projects"]["oss-landscapes"]["projectPath"] == "oss-landscapes"
+accept("organizational group", layout["groups"]["security"], "#OrganizationalGroup")
+
+ungrouped = deepcopy(layout)
+ungrouped["groups"] = {}
+for project_id in ["mobile", "opsec"]:
+    project = ungrouped["projects"][project_id]
+    project.update(logicalParent="factory", depth=1)
+    folder(project, project_id)
+accept("layout without organizational groups", ungrouped, "#ProjectLayout")
+
+separate_groups = deepcopy(layout)
+other_group = deepcopy(separate_groups["groups"]["security"])
+other_group.update(id="lab", title="Lab", groupFolder="lab-homes",
+                   agentsPath="lab-homes/AGENTS.md", contractPath="lab-homes/contract.cue")
+other_group["current"].update(roots=["lab-homes"], contracts=["lab-homes/contract.cue"],
+                              procedures=["lab-homes/AGENTS.md"])
+separate_groups["groups"]["lab"] = other_group
+separate_groups["projects"]["compute"].update(logicalParent="lab", depth=2)
+folder(separate_groups["projects"]["compute"], "lab-homes/compute")
+accept("distinct groups and group folder independent of ID", separate_groups, "#ProjectLayout")
+cross_group = deepcopy(separate_groups)
+folder(cross_group["projects"]["mobile"], "lab-homes/mobile")
+reject("path beneath a different admitted group", lambda: adapter.vet(cross_group, "#ProjectLayout"))
 
 for name, path, value in [
+    ("legacy layout version", ["apiVersion"], "factory.project-layout/v1"),
     ("unknown public field", ["bindings"], []),
+    ("legacy rootFolder cannot coexist", ["projects", "mobile", "rootFolder"], "mobile"),
     ("public identity mismatch", ["projects", "spaces", "id"], "other"),
     ("missing parent", ["projects", "spaces", "logicalParent"], "missing"),
     ("self parent", ["projects", "spaces", "logicalParent"], "spaces"),
@@ -80,6 +109,19 @@ for name, path, value in [
     ("native identity in public path", ["projects", "operations", "current", "contracts"], ["private/page_space_fixture.cue"]),
     ("public coverage unknown field", ["coverage", "chatgptSpaces", "invented"], True),
     ("false repository total", ["coverage", "repositoryUnits", "total"], len(layout["registryUnits"]) + 1),
+    ("group identity mismatch", ["groups", "security", "id"], "other"),
+    ("group cannot become project", ["groups", "security", "kind"], "project"),
+    ("group cannot own units", ["groups", "security", "unitRefs"], ["projects.chatgpt-spaces"]),
+    ("group cannot own native binding", ["groups", "security", "spaceId"], "fixture"),
+    ("group membership is derived", ["groups", "security", "members"], ["mobile"]),
+    ("group parent must be Factory", ["groups", "security", "logicalParent"], "monitoring"),
+    ("group cannot parent itself", ["groups", "security", "logicalParent"], "security"),
+    ("group depth is fixed", ["groups", "security", "depth"], 2),
+    ("group folder cannot nest", ["groups", "security", "groupFolder"], "nested/security"),
+    ("group private text rejected", ["groups", "security", "title"], "page_space_fixture"),
+    ("group missing realized procedure", ["groups", "security", "current", "procedures"], []),
+    ("group false physical realization", ["groups", "security", "current", "roots"], ["elsewhere"]),
+    ("undeclared group", ["groups"], {}),
 ]:
     reject_value(name, layout, path, value, "#ProjectLayout")
 
@@ -97,10 +139,37 @@ cycle["projects"]["spaces"].update(logicalParent="python-stack", depth=2)
 cycle["projects"]["python-stack"].update(logicalParent="spaces", depth=2)
 reject("parent cycle", lambda: adapter.vet(cycle, "#ProjectLayout"))
 
+duplicate_group = deepcopy(layout)
+duplicate_group["groups"]["other"] = deepcopy(duplicate_group["groups"]["security"])
+duplicate_group["groups"]["other"]["id"] = "other"
+reject("duplicate group folder", lambda: adapter.vet(duplicate_group, "#ProjectLayout"))
+
+overlap = deepcopy(layout)
+overlap["groups"]["mobile"] = overlap["groups"].pop("security")
+overlap["groups"]["mobile"]["id"] = "mobile"
+for project_id in ["mobile", "opsec"]:
+    overlap["projects"][project_id]["logicalParent"] = "mobile"
+reject("group and project IDs overlap", lambda: adapter.vet(overlap, "#ProjectLayout"))
+
+overlap = deepcopy(layout)
+folder(overlap["projects"]["operations"], "security")
+reject("project occupies group folder", lambda: adapter.vet(overlap, "#ProjectLayout"))
+
+for path in ["mobile", "security/opsec", "elsewhere/mobile", "security/mobile/child",
+             "security/../mobile", "security//mobile"]:
+    invalid = deepcopy(layout)
+    folder(invalid["projects"]["mobile"], path)
+    reject("grouped path violates exact group and member identity", lambda: adapter.vet(invalid, "#ProjectLayout"))
+
+for parent, depth in [("factory", 1), ("monitoring", 2)]:
+    invalid = deepcopy(layout)
+    invalid["projects"]["mobile"].update(logicalParent=parent, depth=depth)
+    reject("nested project requires group parent", lambda: adapter.vet(invalid, "#ProjectLayout"))
+
 # These homes are organizational entrypoints, not inferred domain implementations.
 # Their constrained instances must preserve the shared qualification boundary.
 for project_id in ["compute", "mobile", "term"]:
-    qualification = adapter.decode(adapter.cue("export", f"./{project_id}", "-e", "qualification"))
+    qualification = adapter.decode(adapter.cue("export", f"./{layout['projects'][project_id]['projectPath']}", "-e", "qualification"))
     accept(f"{project_id} qualification home", qualification, "#QualificationHome")
     assert qualification["projectId"] == project_id
 
@@ -144,7 +213,7 @@ accept("unresolved candidates", {"layout": layout, "private": candidate}, "#Priv
 # can establish filesystem realization of the actual repository at execution.
 realized = deepcopy(layout)
 for project in realized["projects"].values():
-    folder(project, project["rootFolder"])
+    folder(project, project["projectPath"])
 complete = deepcopy(partial)
 complete["reconciliation"] = "complete"
 complete["coverage"] = {
@@ -197,6 +266,7 @@ private_cases = [
     ("unknown private field", ["private", "publicOutput"], "forbidden"),
     ("unknown binding field", ["private", "bindings", 0, "invented"], True),
     ("unknown project reference", ["private", "bindings", 0, "projectId"], "unknown"),
+    ("group cannot receive Space binding", ["private", "bindings", 0, "projectId"], "security"),
     ("duplicate public owner", ["private", "bindings", 1, "projectId"], complete["bindings"][0]["projectId"]),
     ("duplicate Space owner", ["private", "bindings", 1, "spaceId"], complete["bindings"][0]["spaceId"]),
     ("legacy native Project field on Space binding", ["private", "bindings", 0, "chatgptProjectId"], "g-p-fixture"),
@@ -205,6 +275,7 @@ private_cases = [
     ("duplicate native Project identity", ["private", "nativeProjects", 1, "chatgptProjectId"], complete["nativeProjects"][0]["chatgptProjectId"]),
     ("duplicate mapped Factory owner", ["private", "nativeProjects", 1, "projectId"], complete["nativeProjects"][0]["projectId"]),
     ("native mapping to unadmitted project", ["private", "nativeProjects", 0, "projectId"], "unadmitted"),
+    ("group cannot receive native Project mapping", ["private", "nativeProjects", 0, "projectId"], "security"),
     ("unknown census field", ["private", "nativeProjects", 0, "invented"], True),
     ("missing native read receipt", ["private", "nativeProjects", 0, "evidence"], {"mappingRead": "synthetic-mapping-read"}),
     ("missing mapping evidence", ["private", "nativeProjects", 0, "evidence"], {"projectRead": "synthetic-project-read"}),
@@ -214,6 +285,7 @@ private_cases = [
     ("missing authenticated-read declaration", ["private", "bindings", 0, "evidence"], {}),
     ("missing admitted binding", ["private", "bindings"], complete["bindings"][1:]),
     ("pending physical migration", ["layout", "projects", "spaces", "current", "entrypoints"], "pending"),
+    ("pending group blocks reconciliation", ["layout", "groups", "security", "current", "entrypoints"], "pending"),
     ("bounded search claimed complete", ["private", "coverage", "chatgptProjects", "method"], "bounded-search"),
     ("pagination still open", ["private", "coverage", "chatgptSpaces", "paginationExhausted"], False),
     ("unresolved acquisition", ["private", "coverage", "chatgptSpaces", "unresolved"], 1),
@@ -236,6 +308,35 @@ assert result["observedNativeProjects"] == 0 and result["mappedNativeProjects"] 
 assert not adapter.PRIVATE_MARKER.search(json.dumps(result))
 assert all(path.read_bytes() == data for path, data in before.items())
 counts["positive"] += 1
+
+with tempfile.TemporaryDirectory(prefix="layout-realization-test-") as tmp:
+    root = Path(tmp)
+    homes = {
+        "groups": {"security": deepcopy(layout["groups"]["security"])},
+        "projects": {"mobile": deepcopy(layout["projects"]["mobile"])},
+        "candidates": [],
+    }
+    for home in [homes["groups"]["security"], homes["projects"]["mobile"]]:
+        for path in home["current"]["roots"]:
+            (root / path).mkdir(parents=True, exist_ok=True)
+        for path in home["current"]["contracts"] + home["current"]["procedures"]:
+            target = root / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text("synthetic descriptor\n")
+    adapter.check_layout_paths(homes, root=root)
+    counts["positive"] += 1
+    group_contract = root / "security/contract.cue"
+    group_contract.unlink()
+    reject("declared group realization missing contract", lambda: adapter.check_layout_paths(homes, root=root))
+    group_contract.write_text("synthetic descriptor\n")
+    (root / "security/mobile").rename(root / "saved-mobile")
+    (root / "security/mobile").symlink_to(root / "saved-mobile", target_is_directory=True)
+    reject("nested member path is a symlink", lambda: adapter.check_layout_paths(homes, root=root))
+    (root / "security/mobile").unlink()
+    (root / "saved-mobile").rename(root / "security/mobile")
+    (root / "security").rename(root / "saved-security")
+    (root / "security").symlink_to(root / "saved-security", target_is_directory=True)
+    reject("group ancestor is a symlink", lambda: adapter.check_layout_paths(homes, root=root))
 
 with tempfile.TemporaryDirectory(prefix="layout-boundary-test-") as tmp:
     root = Path(tmp) / "repo"

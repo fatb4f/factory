@@ -20,14 +20,23 @@ Do not hand-edit generated `README.md` or `project-layout.json`.
 
 ## Admission and physical state
 
-An admitted project requires one unique top-level folder with `AGENTS.md` and
-`contract.cue`, and one canonical ChatGPT Space. Logical parents do not imply
-nested repository folders. Registered units are candidates until explicitly
-admitted; registry names do not establish native Project or Space identities.
+An admitted project requires one unique canonical directory with `AGENTS.md` and
+`contract.cue`, and one canonical ChatGPT Space. Layout v2 separates organizational
+groups from projects. A group has a top-level folder and direct Factory parent;
+its member projects use exactly `<group-folder>/<project-id>`. Membership comes
+from project parent references, without a second editable list. Other projects
+keep top-level homes even when their logical parent is a project. Group and
+project identities and canonical locations must not conflict.
+
+Groups have their own `AGENTS.md` and `contract.cue`, but do not own registry
+units, tasks, native Project mappings or canonical Spaces. Security has a Factory
+navigation Page and distinct Mobile and Opsec homes. Registered units are
+candidates until explicitly admitted; registry names do not establish native
+Project or Space identities.
 
 Record current paths and pending migrations honestly. Mark entrypoints realized
 only when the adapter verifies every listed descriptor exists without symlinks
-or path escape. Top-level instructions dispatch to narrower task procedures;
+or path escape. Canonical home instructions dispatch to narrower task procedures;
 they do not replace local `.agents` files. A facade contract may delegate to a
 narrower authority without relocating its semantics.
 
@@ -46,8 +55,9 @@ native inventories outside Git. Validate a local private instance with
 This operation emits aggregate status only and performs no native writes.
 
 Complete reconciliation requires complete native Project and Space enumeration,
-verified unique Space bindings for every admitted Factory project, and an explicit
-mapping for every observed native Project. A Factory home need not have a native
+realized group entrypoints, verified unique Space bindings for every admitted
+Factory project, and an explicit mapping for every observed native Project.
+A Factory home need not have a native
 ChatGPT Project; never fabricate one to satisfy its Space binding. Keep observed
 native Projects in the separate private census and leave unresolved scope unmapped.
 Enumeration completeness is separate from mapping completion and does not establish

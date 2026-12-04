@@ -32,20 +32,40 @@ accounted for as candidates. Candidate rows are derived by subtracting admitted
 ownership from the registry; every unit must appear exactly once. Neither a unit
 nor a public home establishes a native ChatGPT Project identity.
 
-Each admitted project has one public ID, one unique top-level folder, and fixed
-`AGENTS.md` and `contract.cue` paths within that folder. Its logical parent must
-be Factory or another admitted project. A positive depth equal to parent depth
-plus one rejects self-parenting and longer cycles. The logical relationship
-Factory → Monitoring → OSS Landscapes coexists with flat `monitoring/` and
-`oss-landscapes/` storage. The root instance derives those two parent links from
-the existing Monitoring catalog, so its narrow navigation authority stays intact.
+`factory.project-layout/v2` gives each admitted project one public ID, one unique
+canonical `projectPath`, and fixed `AGENTS.md` and `contract.cue` paths within
+that directory. It replaces v1's slash-free `rootFolder`; old v1 values require
+an explicit migration and are rejected by the v2 schema.
+
+The separate closed `groups` map contains organizational records. A group has a
+top-level `groupFolder`, colocated entrypoints, a direct Factory parent and depth
+one. Group and project IDs are disjoint, group folders are unique, and a project
+cannot occupy a group folder. Groups cannot declare registry ownership, native
+bindings or a membership list. Member projects are derived from project parent
+references in the root instance.
+
+A project's logical parent is Factory, an admitted project, or an admitted group.
+A direct group member must use exactly `<group-folder>/<project-id>`. All other
+projects use one top-level directory component. Positive depth equal to parent
+depth plus one rejects self-parenting and longer cycles. Project hierarchy does
+not itself permit physical nesting: Factory → Monitoring → OSS Landscapes still
+coexists with `monitoring/` and `oss-landscapes/` homes. The root instance derives
+those parent links from the existing Monitoring catalog, preserving its narrow
+navigation authority.
+
+Security is the first organizational group. `security/contract.cue` constrains
+the Operations group schema and the root instance injects that value. Mobile and
+Opsec move to `security/mobile/` and `security/opsec/` while retaining their public
+IDs and distinct canonical Spaces. Security gets a navigation Page in Factory,
+without an additional native Project or Space. This grouping does not admit a
+security program, merge domain semantics or qualify Mobile's unresolved scope.
 
 Current physical roots and descriptor paths are explicit. `pending` records
 work still needed; `realized` requires the canonical folder and colocated
 entrypoints. The adapter rejects missing paths, traversal, and symlink ancestors.
 It also checks all listed current descriptor files, including delegating
-authorities. These are filesystem checks, not claims that every implementation
-file has moved.
+authorities for both groups and projects. These are filesystem checks, not claims
+that every implementation file has moved.
 
 Monitoring and OSS Landscapes expose thin top-level contract entrypoints that
 delegate to existing narrower CUE authorities. Their semantics, profile
@@ -55,16 +75,19 @@ pointers remain explicit rather than becoming a second implementation authority.
 
 Cyber Incidents, IVAC, Gym and Opsec use the same facade pattern. Their retained
 domain paths and procedures remain explicit in the layout. Cyber Incidents is
-logically under Monitoring and keeps both existing stream views. The other homes
-are direct Factory children. Compute, Mobile and term constrain the shared
-`#QualificationHome` schema: scope, authority and implementation stay unresolved,
-each requires evidence, and domain work is not admitted. Their local contracts
-own this organizational boundary without inventing a domain model.
+logically under Monitoring and keeps both existing stream views. Opsec's manual
+domain authority remains in `projects/opsec/`; its independent UAV research
+remains distinct inside the moved canonical home. Compute, Mobile and term
+constrain the shared `#QualificationHome` schema: scope, authority and
+implementation stay unresolved, each requires evidence, and domain work is not
+admitted. Their local contracts own this organizational boundary without
+inventing a domain model.
 
 ## Private identities and cardinality
 
-Native ChatGPT Project, Space and root Page IDs have distinct types. Public
-project IDs are independent stable slugs. Each private binding is `unbound`,
+The private format remains `factory.project-bindings/v1`: its rows bind projects,
+never organizational groups. Native ChatGPT Project, Space and root Page IDs have
+distinct types. Public project IDs are independent stable slugs. Each private binding is `unbound`,
 `candidate`, `blocked` or `verified`; candidate possibilities are not canonical
 bindings. Verified Space rows require Space/root identities, an observation
 timestamp, and authenticated Space/root-association read references. They do not
@@ -86,8 +109,9 @@ current access state of the service.
 
 `complete` reconciliation has the explicit scope
 `admitted-factory-and-observed-native-projects`. It requires every admitted project
-to have realized entrypoints and a verified Space binding, and every observed
-native Project to be mapped to an admitted Factory project. Both native enumeration
+to have realized entrypoints and a verified Space binding, every group to have
+realized entrypoints, and every observed native Project to be mapped to an
+admitted Factory project. Both native enumeration
 surfaces must report exhaustive acquisition, exhausted pagination, known totals and
 zero acquisition gaps. Complete native Project enumeration additionally requires
 its total to equal the census row count. A known Space total cannot be smaller than
