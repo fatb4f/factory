@@ -18,7 +18,7 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			kind:         "leaf"
 			registration: "research-only"
 			taskRefs: []
-			authorities: ["oss-landscapes/contracts/landscape.cue", "contracts/architecture/python-stack.cue"]
+			authorities: ["oss-landscapes/contracts/landscape.cue", "python-stack/contract.cue"]
 			procedures: ["oss-landscapes/AGENTS.md"]
 			content: ["oss-landscapes"]
 			tracking: ["https://github.com/fatb4f/factory/issues/152", "https://github.com/fatb4f/factory/issues/235", "https://github.com/fatb4f/factory/issues/239", "https://github.com/fatb4f/factory/issues/312"]

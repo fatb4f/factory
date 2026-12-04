@@ -58,6 +58,13 @@ For IVAC regulatory, evidence, case-snapshot or analytical work, start with
 existing CUE authorities, verified adapters and documentation. Private case facts
 remain in source-anchored private snapshots, outside this repository.
 
+## Shared Python stack
+
+For the shared Python-centric compatibility profile, start with
+[`python-stack/AGENTS.md`](python-stack/AGENTS.md) and
+`python-stack/contract.cue`. Domain-specific adapters remain under their
+narrow project, profile or substrate authority.
+
 ## OSS Landscapes dispatch
 
 For OSS ecosystem overviews, pending/emerging technologies, trajectories, convergence, AI integration or Python-stack compatibility, read [`oss-landscapes/AGENTS.md`](oss-landscapes/AGENTS.md) and its referenced CUE contracts. For recurring coverage, reuse Factory's registered upstream-monitor workflow; do not create parallel monitoring infrastructure.
