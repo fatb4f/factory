@@ -179,6 +179,12 @@ validate_gym_public() {
 # contract regressions visible rather than masking them behind unrelated state.
 validate_registry
 
+section "Project layout and private reconciliation"
+cue vet -c=false ./operations ./monitoring ./oss-landscapes
+cue export . -e projectLayout --out json >/dev/null
+python3 operations/project_layout.py project --check
+python3 operations/tests/check_layout.py
+
 section "Monitoring catalog and OSS research"
 cue vet -c=false ./contracts/architecture ./oss-landscapes/contracts
 cue vet -c ./python-stack:pythonstack

@@ -1,10 +1,13 @@
 # Monitoring navigation and inventory procedure
 
-Read root `AGENTS.md`, `contracts/architecture/monitoring-catalog.cue`,
+Read root `AGENTS.md`, `monitoring/contract.cue`, `contracts/architecture/monitoring-catalog.cue`,
 `monitoring.cue`, `registry.cue`, and `monitoring/consolidation.md` first.
 The catalog owns navigation and reconciliation constraints. Read the selected
 task's narrow semantic authority and procedure before acquiring or interpreting
 monitor evidence; this directory does not replace those authorities.
+The colocated `contract.cue` is a delegating project entrypoint; the narrower
+architecture schema remains the catalog authority. Project placement and private
+binding constraints belong to `operations/contract.cue`.
 
 Edit CUE instances, then run `python3 scripts/project_monitoring_catalog.py`.
 Do not edit generated `README.md` or `catalog.json` by hand. Validate with
