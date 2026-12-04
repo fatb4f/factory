@@ -1,0 +1,213 @@
+package factory
+
+import architecture "github.com/fatb4f/factory/contracts/architecture:architecture"
+
+// The navigation tree is not a new unit registry, scheduler, or domain graph.
+let currentTasks = tasks
+
+monitoringCatalog: architecture.#MonitoringCatalog & {
+	apiVersion: "factory.monitoring-catalog/v1"
+	root: {id: "factory", title: "Factory"}
+	branch: {id: "monitoring", title: "Monitoring", parent: "factory"}
+	registeredTasks: currentTasks
+	leaves: [
+		{
+			id:           "oss-landscapes"
+			title:        "OSS Landscapes"
+			parent:       "monitoring"
+			kind:         "leaf"
+			registration: "research-only"
+			taskRefs: []
+			authorities: ["oss-landscapes/contracts/landscape.cue", "contracts/architecture/python-stack.cue"]
+			procedures: ["oss-landscapes/AGENTS.md"]
+			content: ["oss-landscapes"]
+			tracking: ["https://github.com/fatb4f/factory/issues/152", "https://github.com/fatb4f/factory/issues/235", "https://github.com/fatb4f/factory/issues/239", "https://github.com/fatb4f/factory/issues/312"]
+			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
+		},
+		{
+			id:           "ctrl-upstreams"
+			title:        "ctrl upstream intelligence"
+			parent:       "monitoring"
+			kind:         "leaf"
+			registration: "registered"
+			taskRefs: ["projects.ctrl.upstream-monitor"]
+			authorities: ["contracts/workers/upstream-monitor/profiles_ctrl/contract.cue"]
+			procedures: ["projects/ctrl/.agents/AGENTS.md"]
+			content: ["projects/ctrl/upstream-monitor"]
+			tracking: []
+			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
+		},
+		{
+			id:           "epistemic-plant"
+			title:        "Epistemic Plant upstream intelligence"
+			parent:       "monitoring"
+			kind:         "leaf"
+			registration: "registered"
+			taskRefs: ["projects.epistemic-plant-bootstrap.upstream-monitor"]
+			authorities: ["contracts/workers/upstream-monitor/profiles_epistemic_plant_bootstrap/contract.cue"]
+			procedures: ["projects/epistemic-plant-bootstrap/.agents/AGENTS.md"]
+			content: ["projects/epistemic-plant-bootstrap/upstream-monitor"]
+			tracking: []
+			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
+		},
+		{
+			id:           "global-cyber-incidents"
+			title:        "Global major cyber incidents"
+			parent:       "monitoring"
+			kind:         "leaf"
+			registration: "registered"
+			taskRefs: ["projects.cyber-incidents.upstream-monitor"]
+			authorities: ["contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue"]
+			procedures: ["projects/cyber-incidents/.agents/AGENTS.md"]
+			content: ["projects/cyber-incidents/global-major-cyber"]
+			tracking: []
+			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
+		},
+		{
+			id:           "canadian-surveillance"
+			title:        "Canadian surveillance and privacy"
+			parent:       "monitoring"
+			kind:         "leaf"
+			registration: "registered"
+			taskRefs: ["projects.cyber-incidents.upstream-monitor"]
+			authorities: ["contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue"]
+			procedures: ["projects/cyber-incidents/.agents/AGENTS.md"]
+			content: ["projects/cyber-incidents/canadian-surveillance"]
+			tracking: []
+			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
+		},
+		{
+			id:           "biochemical-wearables"
+			title:        "Biochemical wearables"
+			parent:       "monitoring"
+			kind:         "leaf"
+			registration: "registered"
+			taskRefs: ["projects.biochemical-wearables.upstream-monitor"]
+			authorities: ["contracts/workers/upstream-monitor/profiles_biochemical_wearables/contract.cue"]
+			procedures: ["projects/biochemical-wearables/.agents/AGENTS.md"]
+			content: ["projects/biochemical-wearables"]
+			tracking: []
+			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
+		},
+		{
+			id:           "uqam-events"
+			title:        "UQAM events"
+			parent:       "monitoring"
+			kind:         "leaf"
+			registration: "registered"
+			taskRefs: ["academic.uqam.events"]
+			authorities: ["contracts/academic/uqam/events/contract.cue"]
+			procedures: ["academic/uqam/.agents/events/AGENTS.md"]
+			content: ["academic/uqam/events"]
+			tracking: []
+			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
+		},
+		{
+			id:           "uqam-catalog"
+			title:        "UQAM catalog"
+			parent:       "monitoring"
+			kind:         "leaf"
+			registration: "registered"
+			taskRefs: ["academic.uqam.catalog"]
+			authorities: ["contracts/academic/uqam/catalog/contract.cue"]
+			procedures: ["academic/uqam/.agents/catalog/AGENTS.md"]
+			content: ["academic/uqam/catalog"]
+			tracking: []
+			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
+		},
+		{
+			id:           "engineering-signals"
+			title:        "Engineering signals"
+			parent:       "monitoring"
+			kind:         "leaf"
+			registration: "registered"
+			taskRefs: ["world.engineering-signals.monitor"]
+			authorities: ["contracts/world/engineering-signals/contract.cue"]
+			procedures: ["world/engineering-signals/.agents/AGENTS.md"]
+			content: ["world/engineering-signals"]
+			tracking: []
+			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
+		},
+		{
+			id:           "industrial-signals"
+			title:        "Industrial signals"
+			parent:       "monitoring"
+			kind:         "leaf"
+			registration: "registered"
+			taskRefs: ["world.industrial-signals.monitor"]
+			authorities: ["contracts/world/industrial-signals/contract.cue"]
+			procedures: ["world/industrial-signals/.agents/AGENTS.md"]
+			content: ["world/industrial-signals"]
+			tracking: []
+			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
+		},
+		{
+			id:           "industrial-constraints"
+			title:        "Industrial constraints"
+			parent:       "monitoring"
+			kind:         "leaf"
+			registration: "registered"
+			taskRefs: ["world.industrial-constraints.monitor"]
+			authorities: ["contracts/world/industrial-constraints/contract.cue"]
+			procedures: ["world/industrial-constraints/.agents/AGENTS.md"]
+			content: ["world/industrial-constraints"]
+			tracking: []
+			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
+		},
+		{
+			id:           "canada-clean-energy"
+			title:        "Canada clean energy"
+			parent:       "monitoring"
+			kind:         "leaf"
+			registration: "registered"
+			taskRefs: ["world.canada-clean-energy.monitor"]
+			authorities: ["contracts/world/canada-clean-energy/contract.cue"]
+			procedures: ["world/canada-clean-energy/.agents/AGENTS.md"]
+			content: ["world/canada-clean-energy"]
+			tracking: []
+			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
+		},
+		{
+			id:           "canada-climate-readiness"
+			title:        "Canada climate readiness"
+			parent:       "monitoring"
+			kind:         "leaf"
+			registration: "registered"
+			taskRefs: ["world.canada-climate-readiness.monitor"]
+			authorities: ["contracts/world/canada-climate-readiness/contract.cue"]
+			procedures: ["world/canada-climate-readiness/.agents/AGENTS.md"]
+			content: ["world/canada-climate-readiness"]
+			tracking: []
+			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
+		},
+		{
+			id:           "financial-signals"
+			title:        "Financial signals"
+			parent:       "monitoring"
+			kind:         "leaf"
+			registration: "registered"
+			taskRefs: ["world.financial-signals.monitor"]
+			authorities: ["contracts/world/financial-signals/contract.cue"]
+			procedures: ["world/financial-signals/.agents/AGENTS.md"]
+			content: ["world/financial-signals"]
+			tracking: []
+			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
+		},
+	]
+	excludedTasks: [
+		{task: "world.resource-allocation.correlate", reason: "Downstream graph/snapshot correlation; not an acquisition monitor."},
+		{task: "world.financial-opportunities.qualify", reason: "Downstream investment qualification; not an acquisition monitor."},
+		{task: "projects.engineering-pocs.qualify", reason: "Factory decision/POC qualification; not an acquisition monitor."},
+	]
+	coverage: {
+		repositoryTasks: {status: "complete", method: "exhaustive", paginationExhausted: true, unresolved: 0}
+		externalSurfaces: {
+			status:              "not-observed"
+			method:              "none"
+			paginationExhausted: false
+			unresolved:          0
+			reason:              "Private ChatGPT Project, Space, conversation and automation inventories are maintained outside this public projection."
+		}
+	}
+	dispositions: []
+}

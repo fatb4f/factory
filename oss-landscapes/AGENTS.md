@@ -23,6 +23,10 @@ Initial compatibility weights (proposal, until separately contracted): Python AP
 Deliver ecosystem overview; significant projects; established, pending and emerging; direction and forecasts; convergence; AI integration; comparative evaluation; Python-stack compatibility; risks and recommendations; source provenance; temporal changes when prior snapshots are available; monitoring registration status. Produce versioned machine-readable snapshots conforming to the scoped CUE contract when pipeline execution is available.
 
 ## Monitoring integration
+OSS Landscapes is a leaf of Factory's [Monitoring catalog](../monitoring/README.md).
+Read `contracts/architecture/monitoring-catalog.cue` and `monitoring.cue` for its
+navigation and current registration state. The catalog does not enable a task.
+
 Every new landscape overview triggers an attempt to register or reconcile its distinct coverage in Factory's existing Monitoring system. Consult `registry.cue`, `contracts/workers/upstream-monitor/AGENTS.md`, and the appropriate selected profile and unit procedure. Reuse their existing registration, cadence, immutable runs, notification and publication rules. Do not invent a new scheduler or treat a proposed monitoring section as an active registered task. Report blocked or incomplete registration explicitly.
 
 ## Engineering changes

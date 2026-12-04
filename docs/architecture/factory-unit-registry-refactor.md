@@ -59,13 +59,21 @@ No generic `graph` or `multigraph` contract is introduced. Engineering, industri
 - optional semantic-authority path;
 - task-local agent path;
 - enabled state;
-- weekly weekday cadence.
+- hourly or weekly weekday cadence.
 
 It does not define graph semantics, task dependencies, correlation, publication or qualification.
 
 Current upstream/academic registrations include:
 
 ```text
+projects.biochemical-wearables.upstream-monitor
+    authority -> contracts/workers/upstream-monitor/profiles_biochemical_wearables/contract.cue
+    enabled   -> true (weekly / Monday)
+
+projects.cyber-incidents.upstream-monitor
+    authority -> contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue
+    enabled   -> true (hourly)
+
 projects.ctrl.upstream-monitor
     authority -> contracts/workers/upstream-monitor/profiles_ctrl/contract.cue
     enabled   -> true
@@ -98,7 +106,12 @@ world.financial-opportunities.qualify       disabled
 projects.engineering-pocs.qualify           disabled
 ```
 
-All declared cadences are weekly / Monday. The shared dispatcher runs only enabled tasks.
+Cadences are weekly / Monday except for the hourly Cyber Incident Watch. The
+shared weekly dispatcher selects enabled weekly tasks; the Cyber watch invokes
+its registered entry directly. The generated [Monitoring catalog](../../monitoring/README.md)
+lists every registered monitoring task and distinguishes repository enablement
+from observed execution. ChatGPT Spaces is a registered unit with no task;
+OSS Landscapes has scoped research authority and no registered task.
 
 ## Why industrial signals is a separate unit
 

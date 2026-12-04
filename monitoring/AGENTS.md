@@ -1,0 +1,17 @@
+# Monitoring navigation and inventory procedure
+
+Read root `AGENTS.md`, `contracts/architecture/monitoring-catalog.cue`,
+`monitoring.cue`, `registry.cue`, and `monitoring/consolidation.md` first.
+The catalog owns navigation and reconciliation constraints. Read the selected
+task's narrow semantic authority and procedure before acquiring or interpreting
+monitor evidence; this directory does not replace those authorities.
+
+Edit CUE instances, then run `python3 scripts/project_monitoring_catalog.py`.
+Do not edit generated `README.md` or `catalog.json` by hand. Validate with
+`python3 scripts/project_monitoring_catalog.py --check` and
+`python3 monitoring/tests/check_catalog.py` using the repository CUE version.
+
+Keep private account inventories and native operation receipts outside Git.
+Coverage, execution observations and lifecycle proposals must retain their
+explicit status. No catalog operation executes a task, writes a Space, changes
+access, enables an automation or deletes source history.
