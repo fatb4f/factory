@@ -14,6 +14,23 @@ import (
 #PublicPath:     unit.#RepositoryPath & #PublicText
 #PublicEvidence: string & =~"^https://github\\.com/fatb4f/factory/(issues|pull|blob|tree|commit)/[^[:space:]]+$" & #PublicText
 
+// A home may be organizationally admitted before its domain is qualified.
+// Closed records keep unknown scope and adjacent material from becoming domain
+// authority or implementation through an instance edit.
+#UnresolvedQualification: {
+	status: "unresolved"
+	requiredEvidence: [#PublicText, ...#PublicText]
+}
+
+#QualificationHome: {
+	projectId:      #ProjectID
+	kind:           "qualification-only"
+	scope:          #UnresolvedQualification
+	authority:      #UnresolvedQualification
+	implementation: #UnresolvedQualification
+	domainWork:     "not-admitted"
+}
+
 #Coverage: {
 	status:              "complete" | "partial" | "blocked" | "not-observed"
 	method:              "exhaustive" | "bounded-search" | "none"

@@ -8,12 +8,6 @@
       "unitId": "projects.biochemical-wearables"
     },
     {
-      "currentRoot": "projects/cyber-incidents",
-      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
-      "status": "candidate",
-      "unitId": "projects.cyber-incidents"
-    },
-    {
       "currentRoot": "projects/ctrl",
       "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
       "status": "candidate",
@@ -84,18 +78,6 @@
       "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
       "status": "candidate",
       "unitId": "world.financial-opportunities"
-    },
-    {
-      "currentRoot": "personal/gym",
-      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
-      "status": "candidate",
-      "unitId": "personal.gym"
-    },
-    {
-      "currentRoot": "personal/ivac",
-      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
-      "status": "candidate",
-      "unitId": "personal.ivac"
     }
   ],
   "coverage": {
@@ -126,6 +108,168 @@
   "nativeBindingPolicy": "one-canonical-space-per-admitted-project",
   "nativeBindings": "private-input-only",
   "projects": {
+    "compute": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/323"
+        ]
+      },
+      "agentsPath": "compute/AGENTS.md",
+      "contractPath": "compute/contract.cue",
+      "current": {
+        "contracts": [
+          "compute/contract.cue",
+          "operations/contract.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "compute/AGENTS.md"
+        ],
+        "reason": "Qualification entrypoints exist; domain scope, semantic authority and implementation remain unresolved. Shared tooling and infrastructure monitoring are not inferred to belong to Compute.",
+        "roots": [
+          "compute"
+        ]
+      },
+      "depth": 1,
+      "id": "compute",
+      "logicalParent": "factory",
+      "rootFolder": "compute",
+      "title": "Compute",
+      "unitRefs": []
+    },
+    "cyber-incidents": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/323"
+        ]
+      },
+      "agentsPath": "cyber-incidents/AGENTS.md",
+      "contractPath": "cyber-incidents/contract.cue",
+      "current": {
+        "contracts": [
+          "cyber-incidents/contract.cue",
+          "contracts/projects/cyber-incidents/acquisition.cue",
+          "contracts/projects/cyber-incidents/incident.cue",
+          "contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "cyber-incidents/AGENTS.md",
+          "projects/cyber-incidents/.agents/AGENTS.md"
+        ],
+        "reason": "Canonical entrypoints delegate to existing incident and watch authorities; implementation, registry paths and immutable runs remain under projects/cyber-incidents.",
+        "roots": [
+          "cyber-incidents"
+        ]
+      },
+      "depth": 2,
+      "id": "cyber-incidents",
+      "logicalParent": "monitoring",
+      "rootFolder": "cyber-incidents",
+      "title": "Cyber Incidents",
+      "unitRefs": [
+        "projects.cyber-incidents"
+      ]
+    },
+    "gym": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/323"
+        ]
+      },
+      "agentsPath": "gym/AGENTS.md",
+      "contractPath": "gym/contract.cue",
+      "current": {
+        "contracts": [
+          "gym/contract.cue",
+          "contracts/personal/gym/contract.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "gym/AGENTS.md",
+          "personal/gym/.agents/AGENTS.md"
+        ],
+        "reason": "Canonical entrypoints delegate to existing Gym semantics and the active local workflow; programming, implementation and capture paths remain under their current owners.",
+        "roots": [
+          "gym"
+        ]
+      },
+      "depth": 1,
+      "id": "gym",
+      "logicalParent": "factory",
+      "rootFolder": "gym",
+      "title": "Gym",
+      "unitRefs": [
+        "personal.gym"
+      ]
+    },
+    "ivac": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/323"
+        ]
+      },
+      "agentsPath": "ivac/AGENTS.md",
+      "contractPath": "ivac/contract.cue",
+      "current": {
+        "contracts": [
+          "ivac/contract.cue",
+          "contracts/personal/ivac/contract.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "ivac/AGENTS.md",
+          "personal/ivac/AGENTS.md",
+          "personal/ivac/.agents/AGENTS.md"
+        ],
+        "reason": "Canonical entrypoints delegate to the existing IVAC package and task router; domain implementation and evidence paths remain unchanged.",
+        "roots": [
+          "ivac"
+        ]
+      },
+      "depth": 1,
+      "id": "ivac",
+      "logicalParent": "factory",
+      "rootFolder": "ivac",
+      "title": "IVAC",
+      "unitRefs": [
+        "personal.ivac"
+      ]
+    },
+    "mobile": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/323"
+        ]
+      },
+      "agentsPath": "mobile/AGENTS.md",
+      "contractPath": "mobile/contract.cue",
+      "current": {
+        "contracts": [
+          "mobile/contract.cue",
+          "operations/contract.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "mobile/AGENTS.md"
+        ],
+        "reason": "Qualification entrypoints exist; domain scope, semantic authority and implementation remain unresolved. Existing device integration notes are evidence to qualify, not an assumed project implementation.",
+        "roots": [
+          "mobile"
+        ]
+      },
+      "depth": 1,
+      "id": "mobile",
+      "logicalParent": "factory",
+      "rootFolder": "mobile",
+      "title": "Mobile",
+      "unitRefs": []
+    },
     "monitoring": {
       "admission": {
         "basis": "explicit-user-request",
@@ -184,6 +328,37 @@
       "logicalParent": "factory",
       "rootFolder": "operations",
       "title": "Factory operations",
+      "unitRefs": []
+    },
+    "opsec": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/323"
+        ]
+      },
+      "agentsPath": "opsec/AGENTS.md",
+      "contractPath": "opsec/contract.cue",
+      "current": {
+        "contracts": [
+          "opsec/contract.cue",
+          "projects/opsec/opsec_operational_root.cue",
+          "projects/opsec/phase_02_observe.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "opsec/AGENTS.md"
+        ],
+        "reason": "The existing top-level research root gains a dispatcher to the manual operational contract in projects/opsec; independent research and draft qualification boundaries remain separate.",
+        "roots": [
+          "opsec"
+        ]
+      },
+      "depth": 1,
+      "id": "opsec",
+      "logicalParent": "factory",
+      "rootFolder": "opsec",
+      "title": "Opsec",
       "unitRefs": []
     },
     "oss-landscapes": {
@@ -276,6 +451,36 @@
       "unitRefs": [
         "projects.chatgpt-spaces"
       ]
+    },
+    "term": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/323"
+        ]
+      },
+      "agentsPath": "term/AGENTS.md",
+      "contractPath": "term/contract.cue",
+      "current": {
+        "contracts": [
+          "term/contract.cue",
+          "operations/contract.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "term/AGENTS.md"
+        ],
+        "reason": "Qualification entrypoints exist; scope, domain authority and implementation remain unresolved, consistent with the existing workstream location gap.",
+        "roots": [
+          "term"
+        ]
+      },
+      "depth": 1,
+      "id": "term",
+      "logicalParent": "factory",
+      "rootFolder": "term",
+      "title": "term",
+      "unitRefs": []
     }
   },
   "registryTasks": {

@@ -10,19 +10,33 @@ Logical hierarchy is independent of flat repository storage. `realized` means th
 
 | Project | Logical parent | Canonical folder | Entrypoints | Current CUE authority / entrypoints |
 | --- | --- | --- | --- | --- |
+| compute | factory | `compute/` | realized | `compute/contract.cue`, `operations/contract.cue` |
+| cyber-incidents | monitoring | `cyber-incidents/` | realized | `cyber-incidents/contract.cue`, `contracts/projects/cyber-incidents/acquisition.cue`, `contracts/projects/cyber-incidents/incident.cue`, `contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue` |
+| gym | factory | `gym/` | realized | `gym/contract.cue`, `contracts/personal/gym/contract.cue` |
+| ivac | factory | `ivac/` | realized | `ivac/contract.cue`, `contracts/personal/ivac/contract.cue` |
+| mobile | factory | `mobile/` | realized | `mobile/contract.cue`, `operations/contract.cue` |
 | monitoring | factory | `monitoring/` | realized | `monitoring/contract.cue`, `contracts/architecture/monitoring-catalog.cue` |
 | operations | factory | `operations/` | realized | `operations/contract.cue`, `operations/private-bindings.cue` |
+| opsec | factory | `opsec/` | realized | `opsec/contract.cue`, `projects/opsec/opsec_operational_root.cue`, `projects/opsec/phase_02_observe.cue` |
 | oss-landscapes | monitoring | `oss-landscapes/` | realized | `oss-landscapes/contract.cue`, `oss-landscapes/contracts/landscape.cue` |
 | python-stack | factory | `python-stack/` | realized | `python-stack/contract.cue` |
 | spaces | factory | `spaces/` | realized | `spaces/contract.cue` |
+| term | factory | `term/` | realized | `term/contract.cue`, `operations/contract.cue` |
 
 ### Physical state and authority
 
+- **compute:** Qualification entrypoints exist; domain scope, semantic authority and implementation remain unresolved. Shared tooling and infrastructure monitoring are not inferred to belong to Compute.
+- **cyber-incidents:** Canonical entrypoints delegate to existing incident and watch authorities; implementation, registry paths and immutable runs remain under projects/cyber-incidents.
+- **gym:** Canonical entrypoints delegate to existing Gym semantics and the active local workflow; programming, implementation and capture paths remain under their current owners.
+- **ivac:** Canonical entrypoints delegate to the existing IVAC package and task router; domain implementation and evidence paths remain unchanged.
+- **mobile:** Qualification entrypoints exist; domain scope, semantic authority and implementation remain unresolved. Existing device integration notes are evidence to qualify, not an assumed project implementation.
 - **monitoring:** The colocated entrypoint delegates to the narrower architecture catalog; domain authority was not relocated.
 - **operations:** Cross-Factory layout and reconciliation only; schedules and task-native outcomes remain with the registry and task owners.
+- **opsec:** The existing top-level research root gains a dispatcher to the manual operational contract in projects/opsec; independent research and draft qualification boundaries remain separate.
 - **oss-landscapes:** The colocated entrypoint delegates to the existing landscape contract; selected monitor profiles keep their authority.
 - **python-stack:** The shared compatibility profile has its own top-level home; domain semantics and runtime dependency pins retain their narrower owners.
 - **spaces:** The canonical top-level home contains the existing contract, adapter, generated types and task dispatcher; registry identity and plan-only qualification remain unchanged.
+- **term:** Qualification entrypoints exist; scope, domain authority and implementation remain unresolved, consistent with the existing workstream location gap.
 
 ## Registry candidates
 
@@ -31,11 +45,8 @@ These registered units are accounted for without automatically admitting them as
 | Registered unit | Current physical root | Admission |
 | --- | --- | --- |
 | `academic.uqam` | `academic/uqam` | candidate |
-| `personal.gym` | `personal/gym` | candidate |
-| `personal.ivac` | `personal/ivac` | candidate |
 | `projects.biochemical-wearables` | `projects/biochemical-wearables` | candidate |
 | `projects.ctrl` | `projects/ctrl` | candidate |
-| `projects.cyber-incidents` | `projects/cyber-incidents` | candidate |
 | `projects.engineering-pocs` | `projects/engineering-pocs` | candidate |
 | `projects.epistemic-plant-bootstrap` | `projects/epistemic-plant-bootstrap` | candidate |
 | `world.canada-clean-energy` | `world/canada-clean-energy` | candidate |
@@ -55,7 +66,7 @@ These registered units are accounted for without automatically admitting them as
 | chatgptSpaces | not-observed | unknown |
 | repositoryUnits | complete | 17 |
 
-The projection contains 5 admitted projects, 16 candidates, 17 registered units, and 15 registered tasks. These are repository counts, not a native Project or Space census.
+The projection contains 12 admitted projects, 13 candidates, 17 registered units, and 15 registered tasks. These are repository counts, not a native Project or Space census.
 
 ## Private reconciliation
 

@@ -20,11 +20,17 @@ operations, Monitoring, Python-stack and other project instances.
 
 ## Admission, hierarchy and physical placement
 
-The initial explicitly requested projects are Spaces, Python stack, Monitoring,
-OSS Landscapes and Factory operations. Spaces owns the existing
-`projects.chatgpt-spaces` registry unit. The other sixteen registered units are
-accounted for as candidates; none is silently promoted into a native Project.
-Every registry unit must appear exactly once across ownership and candidates.
+The admitted homes include Spaces, Python stack, Monitoring, OSS Landscapes and
+Factory operations; Cyber Incidents, IVAC, Gym and Opsec provide entrypoints to
+their existing domain authorities. Compute, Mobile and term have qualification
+entrypoints with unresolved scope, authority and implementation. Organizational
+admission is distinct from admitting domain semantics or execution.
+
+Spaces, Cyber Incidents, IVAC and Gym own their existing registry units without
+changing the registered paths or identities. The remaining registered units are
+accounted for as candidates. Candidate rows are derived by subtracting admitted
+ownership from the registry; every unit must appear exactly once. Neither a unit
+nor a public home establishes a native ChatGPT Project identity.
 
 Each admitted project has one public ID, one unique top-level folder, and fixed
 `AGENTS.md` and `contract.cue` paths within that folder. Its logical parent must
@@ -46,6 +52,14 @@ delegate to existing narrower CUE authorities. Their semantics, profile
 ownership and sealed research artifacts do not move. The separately merged Spaces
 and Python migrations provide their actual canonical paths. Legacy compatibility
 pointers remain explicit rather than becoming a second implementation authority.
+
+Cyber Incidents, IVAC, Gym and Opsec use the same facade pattern. Their retained
+domain paths and procedures remain explicit in the layout. Cyber Incidents is
+logically under Monitoring and keeps both existing stream views. The other homes
+are direct Factory children. Compute, Mobile and term constrain the shared
+`#QualificationHome` schema: scope, authority and implementation stay unresolved,
+each requires evidence, and domain work is not admitted. Their local contracts
+own this organizational boundary without inventing a domain model.
 
 ## Private identities and cardinality
 

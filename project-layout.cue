@@ -1,6 +1,7 @@
 package factory
 
 import (
+	"list"
 	"strings"
 	operations "github.com/fatb4f/factory/operations:operations"
 )
@@ -8,6 +9,7 @@ import (
 let currentUnits = units
 let currentTasks = tasks
 let admissionEvidence = "https://github.com/fatb4f/factory/issues/318"
+let homeAdmissionEvidence = "https://github.com/fatb4f/factory/issues/323"
 
 projectLayout: operations.#ProjectLayout & {
 	apiVersion: "factory.project-layout/v1"
@@ -97,8 +99,121 @@ projectLayout: operations.#ProjectLayout & {
 				reason: "Cross-Factory layout and reconciliation only; schedules and task-native outcomes remain with the registry and task owners."
 			}
 		}
+		"cyber-incidents": {
+			id:            "cyber-incidents"
+			title:         "Cyber Incidents"
+			logicalParent: monitoringCatalog.branch.id
+			depth:         2
+			rootFolder:    "cyber-incidents"
+			admission: {basis: "explicit-user-request", evidence: [homeAdmissionEvidence]}
+			unitRefs: ["projects.cyber-incidents"]
+			current: {
+				entrypoints: "realized"
+				roots: ["cyber-incidents"]
+				contracts: ["cyber-incidents/contract.cue", "contracts/projects/cyber-incidents/acquisition.cue", "contracts/projects/cyber-incidents/incident.cue", "contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue"]
+				procedures: ["cyber-incidents/AGENTS.md", "projects/cyber-incidents/.agents/AGENTS.md"]
+				reason: "Canonical entrypoints delegate to existing incident and watch authorities; implementation, registry paths and immutable runs remain under projects/cyber-incidents."
+			}
+		}
+		ivac: {
+			id:            "ivac"
+			title:         "IVAC"
+			logicalParent: "factory"
+			depth:         1
+			rootFolder:    "ivac"
+			admission: {basis: "explicit-user-request", evidence: [homeAdmissionEvidence]}
+			unitRefs: ["personal.ivac"]
+			current: {
+				entrypoints: "realized"
+				roots: ["ivac"]
+				contracts: ["ivac/contract.cue", "contracts/personal/ivac/contract.cue"]
+				procedures: ["ivac/AGENTS.md", "personal/ivac/AGENTS.md", "personal/ivac/.agents/AGENTS.md"]
+				reason: "Canonical entrypoints delegate to the existing IVAC package and task router; domain implementation and evidence paths remain unchanged."
+			}
+		}
+		gym: {
+			id:            "gym"
+			title:         "Gym"
+			logicalParent: "factory"
+			depth:         1
+			rootFolder:    "gym"
+			admission: {basis: "explicit-user-request", evidence: [homeAdmissionEvidence]}
+			unitRefs: ["personal.gym"]
+			current: {
+				entrypoints: "realized"
+				roots: ["gym"]
+				contracts: ["gym/contract.cue", "contracts/personal/gym/contract.cue"]
+				procedures: ["gym/AGENTS.md", "personal/gym/.agents/AGENTS.md"]
+				reason: "Canonical entrypoints delegate to existing Gym semantics and the active local workflow; programming, implementation and capture paths remain under their current owners."
+			}
+		}
+		opsec: {
+			id:            "opsec"
+			title:         "Opsec"
+			logicalParent: "factory"
+			depth:         1
+			rootFolder:    "opsec"
+			admission: {basis: "explicit-user-request", evidence: [homeAdmissionEvidence]}
+			unitRefs: []
+			current: {
+				entrypoints: "realized"
+				roots: ["opsec"]
+				contracts: ["opsec/contract.cue", "projects/opsec/opsec_operational_root.cue", "projects/opsec/phase_02_observe.cue"]
+				procedures: ["opsec/AGENTS.md"]
+				reason: "The existing top-level research root gains a dispatcher to the manual operational contract in projects/opsec; independent research and draft qualification boundaries remain separate."
+			}
+		}
+		compute: {
+			id:            "compute"
+			title:         "Compute"
+			logicalParent: "factory"
+			depth:         1
+			rootFolder:    "compute"
+			admission: {basis: "explicit-user-request", evidence: [homeAdmissionEvidence]}
+			unitRefs: []
+			current: {
+				entrypoints: "realized"
+				roots: ["compute"]
+				contracts: ["compute/contract.cue", "operations/contract.cue"]
+				procedures: ["compute/AGENTS.md"]
+				reason: "Qualification entrypoints exist; domain scope, semantic authority and implementation remain unresolved. Shared tooling and infrastructure monitoring are not inferred to belong to Compute."
+			}
+		}
+		mobile: {
+			id:            "mobile"
+			title:         "Mobile"
+			logicalParent: "factory"
+			depth:         1
+			rootFolder:    "mobile"
+			admission: {basis: "explicit-user-request", evidence: [homeAdmissionEvidence]}
+			unitRefs: []
+			current: {
+				entrypoints: "realized"
+				roots: ["mobile"]
+				contracts: ["mobile/contract.cue", "operations/contract.cue"]
+				procedures: ["mobile/AGENTS.md"]
+				reason: "Qualification entrypoints exist; domain scope, semantic authority and implementation remain unresolved. Existing device integration notes are evidence to qualify, not an assumed project implementation."
+			}
+		}
+		term: {
+			id:            "term"
+			title:         "term"
+			logicalParent: "factory"
+			depth:         1
+			rootFolder:    "term"
+			admission: {basis: "explicit-user-request", evidence: [homeAdmissionEvidence]}
+			unitRefs: []
+			current: {
+				entrypoints: "realized"
+				roots: ["term"]
+				contracts: ["term/contract.cue", "operations/contract.cue"]
+				procedures: ["term/AGENTS.md"]
+				reason: "Qualification entrypoints exist; scope, domain authority and implementation remain unresolved, consistent with the existing workstream location gap."
+			}
+		}
 	}
-	candidates: [for id, u in currentUnits if id != "projects.chatgpt-spaces" {
+	let admittedUnits = [for _, project in projects for id in project.unitRefs {id}]
+	candidates: [for id, u in currentUnits if !list.Contains(admittedUnits, id) {
 		unitId:      id
 		currentRoot: strings.TrimSuffix(u.agents, "/.agents")
 		status:      "candidate"

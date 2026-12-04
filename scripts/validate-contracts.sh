@@ -180,7 +180,8 @@ validate_gym_public() {
 validate_registry
 
 section "Project layout and private reconciliation"
-cue vet -c=false ./operations ./monitoring ./oss-landscapes
+cue vet -c=false ./operations ./monitoring ./oss-landscapes \
+  ./cyber-incidents ./ivac ./gym ./opsec ./compute ./mobile ./term
 cue export . -e projectLayout --out json >/dev/null
 python3 operations/project_layout.py project --check
 python3 operations/tests/check_layout.py

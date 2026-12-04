@@ -97,6 +97,24 @@ cycle["projects"]["spaces"].update(logicalParent="python-stack", depth=2)
 cycle["projects"]["python-stack"].update(logicalParent="spaces", depth=2)
 reject("parent cycle", lambda: adapter.vet(cycle, "#ProjectLayout"))
 
+# These homes are organizational entrypoints, not inferred domain implementations.
+# Their constrained instances must preserve the shared qualification boundary.
+for project_id in ["compute", "mobile", "term"]:
+    qualification = adapter.decode(adapter.cue("export", f"./{project_id}", "-e", "qualification"))
+    accept(f"{project_id} qualification home", qualification, "#QualificationHome")
+    assert qualification["projectId"] == project_id
+
+for name, path, value in [
+    ("unreviewed scope promoted", ["scope", "status"], "resolved"),
+    ("adjacent material promoted to authority", ["authority", "status"], "resolved"),
+    ("unverified implementation promoted", ["implementation", "status"], "implemented"),
+    ("domain execution admitted by instance", ["domainWork"], "admitted"),
+    ("unknown authority binding", ["authority", "path"], "python-stack/contract.cue"),
+    ("missing qualification evidence requirements", ["scope", "requiredEvidence"], []),
+    ("private identity in qualification evidence", ["scope", "requiredEvidence"], ["g-p-fixture-private"]),
+]:
+    reject_value(name, qualification, path, value, "#QualificationHome")
+
 partial = {
     "apiVersion": "factory.project-bindings/v1",
     "scope": "admitted-factory-and-observed-native-projects",
