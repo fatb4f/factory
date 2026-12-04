@@ -4,6 +4,7 @@ import (
 	"list"
 	"strings"
 	operations "github.com/fatb4f/factory/operations:operations"
+	securityHome "github.com/fatb4f/factory/security:security"
 )
 
 let currentUnits = units
@@ -12,19 +13,20 @@ let admissionEvidence = "https://github.com/fatb4f/factory/issues/318"
 let homeAdmissionEvidence = "https://github.com/fatb4f/factory/issues/323"
 
 projectLayout: operations.#ProjectLayout & {
-	apiVersion: "factory.project-layout/v1"
+	apiVersion: "factory.project-layout/v2"
 	root: {id: "factory", title: "Factory"}
 	registryUnits:       currentUnits
 	registryTasks:       currentTasks
 	nativeBindingPolicy: "one-canonical-space-per-admitted-project"
 	nativeBindings:      "private-input-only"
+	groups: security: securityHome.group
 	projects: {
 		spaces: {
 			id:            "spaces"
 			title:         "ChatGPT Spaces integration"
 			logicalParent: "factory"
 			depth:         1
-			rootFolder:    "spaces"
+			projectPath:   "spaces"
 			admission: {basis: "explicit-user-request", evidence: [admissionEvidence]}
 			unitRefs: ["projects.chatgpt-spaces"]
 			current: {
@@ -40,7 +42,7 @@ projectLayout: operations.#ProjectLayout & {
 			title:         "Python stack"
 			logicalParent: "factory"
 			depth:         1
-			rootFolder:    "python-stack"
+			projectPath:   "python-stack"
 			admission: {basis: "explicit-user-request", evidence: [admissionEvidence]}
 			unitRefs: []
 			current: {
@@ -56,7 +58,7 @@ projectLayout: operations.#ProjectLayout & {
 			title:         "Monitoring"
 			logicalParent: monitoringCatalog.branch.parent
 			depth:         1
-			rootFolder:    "monitoring"
+			projectPath:   "monitoring"
 			admission: {basis: "explicit-user-request", evidence: [admissionEvidence]}
 			unitRefs: []
 			current: {
@@ -72,7 +74,7 @@ projectLayout: operations.#ProjectLayout & {
 			title:         "OSS Landscapes"
 			logicalParent: monitoringCatalog.leaves[0].parent
 			depth:         2
-			rootFolder:    "oss-landscapes"
+			projectPath:   "oss-landscapes"
 			admission: {basis: "explicit-user-request", evidence: [admissionEvidence]}
 			unitRefs: []
 			current: {
@@ -88,7 +90,7 @@ projectLayout: operations.#ProjectLayout & {
 			title:         "Factory operations"
 			logicalParent: "factory"
 			depth:         1
-			rootFolder:    "operations"
+			projectPath:   "operations"
 			admission: {basis: "explicit-user-request", evidence: [admissionEvidence]}
 			unitRefs: []
 			current: {
@@ -104,7 +106,7 @@ projectLayout: operations.#ProjectLayout & {
 			title:         "Cyber Incidents"
 			logicalParent: monitoringCatalog.branch.id
 			depth:         2
-			rootFolder:    "cyber-incidents"
+			projectPath:   "cyber-incidents"
 			admission: {basis: "explicit-user-request", evidence: [homeAdmissionEvidence]}
 			unitRefs: ["projects.cyber-incidents"]
 			current: {
@@ -120,7 +122,7 @@ projectLayout: operations.#ProjectLayout & {
 			title:         "IVAC"
 			logicalParent: "factory"
 			depth:         1
-			rootFolder:    "ivac"
+			projectPath:   "ivac"
 			admission: {basis: "explicit-user-request", evidence: [homeAdmissionEvidence]}
 			unitRefs: ["personal.ivac"]
 			current: {
@@ -136,7 +138,7 @@ projectLayout: operations.#ProjectLayout & {
 			title:         "Gym"
 			logicalParent: "factory"
 			depth:         1
-			rootFolder:    "gym"
+			projectPath:   "gym"
 			admission: {basis: "explicit-user-request", evidence: [homeAdmissionEvidence]}
 			unitRefs: ["personal.gym"]
 			current: {
@@ -150,17 +152,17 @@ projectLayout: operations.#ProjectLayout & {
 		opsec: {
 			id:            "opsec"
 			title:         "Opsec"
-			logicalParent: "factory"
-			depth:         1
-			rootFolder:    "opsec"
+			logicalParent: "security"
+			depth:         2
+			projectPath:   "security/opsec"
 			admission: {basis: "explicit-user-request", evidence: [homeAdmissionEvidence]}
 			unitRefs: []
 			current: {
 				entrypoints: "realized"
-				roots: ["opsec"]
-				contracts: ["opsec/contract.cue", "projects/opsec/opsec_operational_root.cue", "projects/opsec/phase_02_observe.cue"]
-				procedures: ["opsec/AGENTS.md"]
-				reason: "The existing top-level research root gains a dispatcher to the manual operational contract in projects/opsec; independent research and draft qualification boundaries remain separate."
+				roots: ["security/opsec"]
+				contracts: ["security/opsec/contract.cue", "projects/opsec/opsec_operational_root.cue", "projects/opsec/phase_02_observe.cue"]
+				procedures: ["security/opsec/AGENTS.md"]
+				reason: "The canonical home is grouped under Security and delegates to the manual operational contract in projects/opsec; independent UAV research and draft qualification boundaries remain separate."
 			}
 		}
 		compute: {
@@ -168,7 +170,7 @@ projectLayout: operations.#ProjectLayout & {
 			title:         "Compute"
 			logicalParent: "factory"
 			depth:         1
-			rootFolder:    "compute"
+			projectPath:   "compute"
 			admission: {basis: "explicit-user-request", evidence: [homeAdmissionEvidence]}
 			unitRefs: []
 			current: {
@@ -182,17 +184,17 @@ projectLayout: operations.#ProjectLayout & {
 		mobile: {
 			id:            "mobile"
 			title:         "Mobile"
-			logicalParent: "factory"
-			depth:         1
-			rootFolder:    "mobile"
+			logicalParent: "security"
+			depth:         2
+			projectPath:   "security/mobile"
 			admission: {basis: "explicit-user-request", evidence: [homeAdmissionEvidence]}
 			unitRefs: []
 			current: {
 				entrypoints: "realized"
-				roots: ["mobile"]
-				contracts: ["mobile/contract.cue", "operations/contract.cue"]
-				procedures: ["mobile/AGENTS.md"]
-				reason: "Qualification entrypoints exist; domain scope, semantic authority and implementation remain unresolved. Existing device integration notes are evidence to qualify, not an assumed project implementation."
+				roots: ["security/mobile"]
+				contracts: ["security/mobile/contract.cue", "operations/contract.cue"]
+				procedures: ["security/mobile/AGENTS.md"]
+				reason: "Qualification entrypoints are grouped under Security; domain scope, semantic authority and implementation remain unresolved. Existing device integration notes remain evidence to qualify."
 			}
 		}
 		term: {
@@ -200,7 +202,7 @@ projectLayout: operations.#ProjectLayout & {
 			title:         "term"
 			logicalParent: "factory"
 			depth:         1
-			rootFolder:    "term"
+			projectPath:   "term"
 			admission: {basis: "explicit-user-request", evidence: [homeAdmissionEvidence]}
 			unitRefs: []
 			current: {

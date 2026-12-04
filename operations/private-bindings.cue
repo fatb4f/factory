@@ -97,6 +97,9 @@ import (
 		_spaceCount: true & (private.coverage.chatgptSpaces.total >= len(verified))
 	}
 	if private.reconciliation == "complete" {
+		_completeGroups: [for _, group in layout.groups {
+			realized: group.current.entrypoints & "realized"
+		}]
 		_completeProjects: [for id in projectIDs {
 			bound:    true & list.Contains(bindingIDs, id)
 			realized: layout.projects[id].current.entrypoints & "realized"

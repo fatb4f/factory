@@ -1,8 +1,8 @@
 # Mobile qualification home
 
-Read root `AGENTS.md`, `operations/AGENTS.md`, and `mobile/contract.cue` before
-work. This is an organizational qualification boundary; domain scope, authority
-and implementation remain unresolved.
+Read root `AGENTS.md`, `security/AGENTS.md`, `operations/AGENTS.md`, and
+`security/mobile/contract.cue` before work. This is an organizational qualification
+boundary; domain scope, authority and implementation remain unresolved.
 
 Use source evidence to establish the project's outcomes and owning repository.
 `docs/development/pixel-chromebook/` contains existing integration notes, but

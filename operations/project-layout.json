@@ -1,5 +1,5 @@
 {
-  "apiVersion": "factory.project-layout/v1",
+  "apiVersion": "factory.project-layout/v2",
   "candidates": [
     {
       "currentRoot": "projects/biochemical-wearables",
@@ -105,6 +105,38 @@
       "unresolved": 0
     }
   },
+  "groups": {
+    "security": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/332"
+        ]
+      },
+      "agentsPath": "security/AGENTS.md",
+      "contractPath": "security/contract.cue",
+      "current": {
+        "contracts": [
+          "security/contract.cue",
+          "operations/contract.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "security/AGENTS.md"
+        ],
+        "reason": "Security groups project homes and Factory navigation without owning a project identity, native Space, registry unit or domain authority.",
+        "roots": [
+          "security"
+        ]
+      },
+      "depth": 1,
+      "groupFolder": "security",
+      "id": "security",
+      "kind": "organizational-group",
+      "logicalParent": "factory",
+      "title": "Security"
+    }
+  },
   "nativeBindingPolicy": "one-canonical-space-per-admitted-project",
   "nativeBindings": "private-input-only",
   "projects": {
@@ -134,7 +166,7 @@
       "depth": 1,
       "id": "compute",
       "logicalParent": "factory",
-      "rootFolder": "compute",
+      "projectPath": "compute",
       "title": "Compute",
       "unitRefs": []
     },
@@ -167,7 +199,7 @@
       "depth": 2,
       "id": "cyber-incidents",
       "logicalParent": "monitoring",
-      "rootFolder": "cyber-incidents",
+      "projectPath": "cyber-incidents",
       "title": "Cyber Incidents",
       "unitRefs": [
         "projects.cyber-incidents"
@@ -200,7 +232,7 @@
       "depth": 1,
       "id": "gym",
       "logicalParent": "factory",
-      "rootFolder": "gym",
+      "projectPath": "gym",
       "title": "Gym",
       "unitRefs": [
         "personal.gym"
@@ -234,7 +266,7 @@
       "depth": 1,
       "id": "ivac",
       "logicalParent": "factory",
-      "rootFolder": "ivac",
+      "projectPath": "ivac",
       "title": "IVAC",
       "unitRefs": [
         "personal.ivac"
@@ -247,26 +279,26 @@
           "https://github.com/fatb4f/factory/issues/323"
         ]
       },
-      "agentsPath": "mobile/AGENTS.md",
-      "contractPath": "mobile/contract.cue",
+      "agentsPath": "security/mobile/AGENTS.md",
+      "contractPath": "security/mobile/contract.cue",
       "current": {
         "contracts": [
-          "mobile/contract.cue",
+          "security/mobile/contract.cue",
           "operations/contract.cue"
         ],
         "entrypoints": "realized",
         "procedures": [
-          "mobile/AGENTS.md"
+          "security/mobile/AGENTS.md"
         ],
-        "reason": "Qualification entrypoints exist; domain scope, semantic authority and implementation remain unresolved. Existing device integration notes are evidence to qualify, not an assumed project implementation.",
+        "reason": "Qualification entrypoints are grouped under Security; domain scope, semantic authority and implementation remain unresolved. Existing device integration notes remain evidence to qualify.",
         "roots": [
-          "mobile"
+          "security/mobile"
         ]
       },
-      "depth": 1,
+      "depth": 2,
       "id": "mobile",
-      "logicalParent": "factory",
-      "rootFolder": "mobile",
+      "logicalParent": "security",
+      "projectPath": "security/mobile",
       "title": "Mobile",
       "unitRefs": []
     },
@@ -296,7 +328,7 @@
       "depth": 1,
       "id": "monitoring",
       "logicalParent": "factory",
-      "rootFolder": "monitoring",
+      "projectPath": "monitoring",
       "title": "Monitoring",
       "unitRefs": []
     },
@@ -326,7 +358,7 @@
       "depth": 1,
       "id": "operations",
       "logicalParent": "factory",
-      "rootFolder": "operations",
+      "projectPath": "operations",
       "title": "Factory operations",
       "unitRefs": []
     },
@@ -337,27 +369,27 @@
           "https://github.com/fatb4f/factory/issues/323"
         ]
       },
-      "agentsPath": "opsec/AGENTS.md",
-      "contractPath": "opsec/contract.cue",
+      "agentsPath": "security/opsec/AGENTS.md",
+      "contractPath": "security/opsec/contract.cue",
       "current": {
         "contracts": [
-          "opsec/contract.cue",
+          "security/opsec/contract.cue",
           "projects/opsec/opsec_operational_root.cue",
           "projects/opsec/phase_02_observe.cue"
         ],
         "entrypoints": "realized",
         "procedures": [
-          "opsec/AGENTS.md"
+          "security/opsec/AGENTS.md"
         ],
-        "reason": "The existing top-level research root gains a dispatcher to the manual operational contract in projects/opsec; independent research and draft qualification boundaries remain separate.",
+        "reason": "The canonical home is grouped under Security and delegates to the manual operational contract in projects/opsec; independent UAV research and draft qualification boundaries remain separate.",
         "roots": [
-          "opsec"
+          "security/opsec"
         ]
       },
-      "depth": 1,
+      "depth": 2,
       "id": "opsec",
-      "logicalParent": "factory",
-      "rootFolder": "opsec",
+      "logicalParent": "security",
+      "projectPath": "security/opsec",
       "title": "Opsec",
       "unitRefs": []
     },
@@ -387,7 +419,7 @@
       "depth": 2,
       "id": "oss-landscapes",
       "logicalParent": "monitoring",
-      "rootFolder": "oss-landscapes",
+      "projectPath": "oss-landscapes",
       "title": "OSS Landscapes",
       "unitRefs": []
     },
@@ -416,7 +448,7 @@
       "depth": 1,
       "id": "python-stack",
       "logicalParent": "factory",
-      "rootFolder": "python-stack",
+      "projectPath": "python-stack",
       "title": "Python stack",
       "unitRefs": []
     },
@@ -446,7 +478,7 @@
       "depth": 1,
       "id": "spaces",
       "logicalParent": "factory",
-      "rootFolder": "spaces",
+      "projectPath": "spaces",
       "title": "ChatGPT Spaces integration",
       "unitRefs": [
         "projects.chatgpt-spaces"
@@ -478,7 +510,7 @@
       "depth": 1,
       "id": "term",
       "logicalParent": "factory",
-      "rootFolder": "term",
+      "projectPath": "term",
       "title": "term",
       "unitRefs": []
     }

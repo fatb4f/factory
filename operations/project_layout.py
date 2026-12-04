@@ -94,21 +94,28 @@ def public_json(layout: dict) -> str:
     return encoded
 
 
+def check_layout_paths(layout: dict, *, root: Path = ROOT) -> None:
+    """Verify group and project realization against the actual repository."""
+    homes = [(group, "groupFolder") for group in layout["groups"].values()]
+    homes += [(project, "projectPath") for project in layout["projects"].values()]
+    for home, path_field in homes:
+        current = home["current"]
+        for path in current["roots"]:
+            checked_path(path, "dir", root=root)
+        for path in current["contracts"] + current["procedures"]:
+            checked_path(path, "file", root=root)
+        if current["entrypoints"] == "realized":
+            checked_path(home[path_field], "dir", root=root)
+            checked_path(home["agentsPath"], "file", root=root)
+            checked_path(home["contractPath"], "file", root=root)
+    for candidate in layout["candidates"]:
+        checked_path(candidate["currentRoot"], "dir", root=root)
+
+
 def acquire() -> dict:
     layout = decode(cue("export", ".", "-e", "projectLayout", "--out", "json"))
     public_json(layout)
-    for project in layout["projects"].values():
-        current = project["current"]
-        for path in current["roots"]:
-            checked_path(path, "dir")
-        for path in current["contracts"] + current["procedures"]:
-            checked_path(path, "file")
-        if current["entrypoints"] == "realized":
-            checked_path(project["rootFolder"], "dir")
-            checked_path(project["agentsPath"], "file")
-            checked_path(project["contractPath"], "file")
-    for candidate in layout["candidates"]:
-        checked_path(candidate["currentRoot"], "dir")
+    check_layout_paths(layout)
     return layout
 
 
@@ -120,11 +127,26 @@ def markdown(layout: dict) -> str:
         "# Factory project layout", "",
         "Generated from `project-layout.cue` by `operations/project_layout.py`. "
         "Edit the constrained instance and regenerate.", "",
-        "Each admitted project has one canonical top-level folder and requires one "
+        "Each admitted project has one canonical directory and requires one "
         "canonical ChatGPT Space. Native identity and verification remain in a "
         "separate private input; this public projection does not establish a binding.", "",
+        "## Organizational groups", "",
+        "Groups organize canonical project homes and Factory navigation. They are "
+        "not projects and receive no canonical Space or native Project binding. "
+        "Membership is derived from each project's logical parent.", "",
+        "| Group | Canonical folder | Member projects | Entrypoints |",
+        "| --- | --- | --- | --- |",
+    ]
+    for key, group in sorted(layout["groups"].items()):
+        members = ", ".join(sorted(project_id for project_id, project in layout["projects"].items()
+                                   if project["logicalParent"] == key)) or "none"
+        lines.append(f"| {cell(key)} | `{group['groupFolder']}/` | {cell(members)} | "
+                     f"{group['current']['entrypoints']} |")
+    lines += [
+        "",
         "## Admitted projects", "",
-        "Logical hierarchy is independent of flat repository storage. `realized` "
+        "An admitted group's direct member projects live under its folder. "
+        "Project-to-project hierarchy remains logical, with top-level homes. `realized` "
         "means the listed entrypoints exist; it does not relocate delegated semantic "
         "authority or imply a verified native binding.", "",
         "| Project | Logical parent | Canonical folder | Entrypoints | Current CUE authority / entrypoints |",
@@ -134,7 +156,7 @@ def markdown(layout: dict) -> str:
         current = project["current"]
         paths = ", ".join(f"`{path}`" for path in current["contracts"])
         lines.append(f"| {cell(key)} | {cell(project['logicalParent'])} | "
-                     f"`{project['rootFolder']}/` | {current['entrypoints']} | {paths} |")
+                     f"`{project['projectPath']}/` | {current['entrypoints']} | {paths} |")
     lines += ["", "### Physical state and authority", ""]
     for key, project in sorted(layout["projects"].items()):
         lines.append(f"- **{key}:** {project['current']['reason']}")
@@ -155,14 +177,16 @@ def markdown(layout: dict) -> str:
         total = "unknown" if coverage["total"] is None else str(coverage["total"])
         lines.append(f"| {name} | {coverage['status']} | {total} |")
     lines += [
-        "", f"The projection contains {len(layout['projects'])} admitted projects, "
+        "", f"The projection contains {len(layout['groups'])} organizational groups, "
+        f"{len(layout['projects'])} admitted projects, "
         f"{len(layout['candidates'])} candidates, {len(layout['registryUnits'])} registered "
         f"units, and {len(layout['registryTasks'])} registered tasks. These are repository "
         "counts, not a native Project or Space census.", "",
         "## Private reconciliation", "",
         "`private-bindings.cue` validates a private account-scoped input. Every admitted "
         "Factory project requires realized entrypoints and one verified, unique Space "
-        "binding for complete reconciliation. A native ChatGPT Project association is "
+        "binding for complete reconciliation; group entrypoints must also be realized. "
+        "Groups cannot be binding owners. A native ChatGPT Project association is "
         "optional for a Factory home; observed native Projects are enumerated separately "
         "and must each map to one admitted Factory project before reconciliation can "
         "be complete. Both enumeration surfaces must be complete, with exhausted "

@@ -24,12 +24,14 @@ Continue to place normative semantics at the narrowest CUE authority. Repository
 
 ## Project layout and daily operations
 
-For cross-Factory project admission, top-level folder placement, and private
+For cross-Factory project admission, canonical directory placement, and private
 Project/Space reconciliation, start with `operations/AGENTS.md`,
 `operations/contract.cue`, and the root `project-layout.cue` instance. Each
-admitted project requires one canonical top-level folder with `AGENTS.md` and
-`contract.cue`, and one canonical ChatGPT Space. Keep logical hierarchy separate
-from flat repository storage. Registered units awaiting admission are candidates,
+admitted project requires one unique canonical directory with `AGENTS.md` and
+`contract.cue`, and one canonical ChatGPT Space. An admitted organizational group
+may contain project homes; the group itself has no project identity or canonical
+Space. Project-to-project hierarchy remains logical and does not create nested
+folders. Registered units awaiting admission are candidates,
 not an inferred native Project census. Private bindings and acquisition receipts
 remain outside Git; incomplete enumeration cannot establish complete reconciliation.
 
@@ -72,12 +74,16 @@ remain in source-anchored private snapshots, outside this repository.
 ## Additional project homes
 
 Start Cyber Incidents, Gym and Opsec work at [`cyber-incidents/AGENTS.md`](cyber-incidents/AGENTS.md),
-[`gym/AGENTS.md`](gym/AGENTS.md) and [`opsec/AGENTS.md`](opsec/AGENTS.md). These homes
+[`gym/AGENTS.md`](gym/AGENTS.md) and [`security/opsec/AGENTS.md`](security/opsec/AGENTS.md). These homes
 route to existing domain contracts and task procedures.
 
-[`compute/AGENTS.md`](compute/AGENTS.md), [`mobile/AGENTS.md`](mobile/AGENTS.md) and
+[`compute/AGENTS.md`](compute/AGENTS.md), [`security/mobile/AGENTS.md`](security/mobile/AGENTS.md) and
 [`term/AGENTS.md`](term/AGENTS.md) are qualification entrypoints. Their CUE contracts
 keep domain scope, authority and implementation unresolved until separately admitted.
+
+[`security/AGENTS.md`](security/AGENTS.md) owns the organizational group entrypoint
+for Mobile and Opsec. It adds navigation and directory placement without merging
+their domain authorities, native Projects or canonical Spaces.
 
 ## Shared Python stack
 
