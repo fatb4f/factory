@@ -48,3 +48,7 @@ For IVAC regulatory, evidence, case-snapshot or analytical work, start with
 [`personal/ivac/AGENTS.md`](personal/ivac/AGENTS.md). That dispatcher routes to the
 existing CUE authorities, verified adapters and documentation. Private case facts
 remain in source-anchored private snapshots, outside this repository.
+
+## OSS Landscapes dispatch
+
+For OSS ecosystem overviews, pending/emerging technologies, trajectories, convergence, AI integration or Python-stack compatibility, read [`oss-landscapes/AGENTS.md`](oss-landscapes/AGENTS.md) and its referenced CUE contracts. For recurring coverage, reuse Factory's registered upstream-monitor workflow; do not create parallel monitoring infrastructure.
