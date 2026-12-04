@@ -41,7 +41,7 @@ they do not replace local `.agents` files. A facade contract may delegate to a
 narrower authority without relocating its semantics.
 
 An organizational home may be admitted while domain qualification remains
-unresolved. Compute, Mobile and term use `#QualificationHome` constrained
+unresolved. Compute and Mobile use `#QualificationHome` constrained
 instances: their entrypoints exist, but their scope, domain authority and
 implementation need the evidence declared locally. A name or adjacent document
 does not admit domain work. Establish any new domain contract through a separate

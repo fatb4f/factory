@@ -22,7 +22,7 @@ operations, Monitoring, Python-stack and other project instances.
 
 The admitted homes include Spaces, Python stack, Monitoring, OSS Landscapes and
 Factory operations; Cyber Incidents, IVAC, Gym and Opsec provide entrypoints to
-their existing domain authorities. Compute, Mobile and term have qualification
+their existing domain authorities. Compute and Mobile have qualification
 entrypoints with unresolved scope, authority and implementation. Organizational
 admission is distinct from admitting domain semantics or execution.
 
@@ -77,11 +77,18 @@ Cyber Incidents, IVAC, Gym and Opsec use the same facade pattern. Their retained
 domain paths and procedures remain explicit in the layout. Cyber Incidents is
 logically under Monitoring and keeps both existing stream views. Opsec's manual
 domain authority remains in `projects/opsec/`; its independent UAV research
-remains distinct inside the moved canonical home. Compute, Mobile and term
+remains distinct inside the moved canonical home. Compute and Mobile
 constrain the shared `#QualificationHome` schema: scope, authority and
 implementation stay unresolved, each requires evidence, and domain work is not
 admitted. Their local contracts own this organizational boundary without
 inventing a domain model.
+
+The independent term home was withdrawn under the owner's explicit retirement
+decision. Its searchable workstream alias remains in `docs/workstreams/index.cue`
+with a typed organizational retirement record. The routing note at
+`operations/retirements/term.md` preserves the distinction between retained
+material and an admitted project. Native content and container dispositions are
+separate private records; this repository change cannot establish their completion.
 
 ## Private identities and cardinality
 

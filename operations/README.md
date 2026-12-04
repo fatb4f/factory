@@ -29,7 +29,6 @@ An admitted group's direct member projects live under its folder. Project-to-pro
 | oss-landscapes | monitoring | `oss-landscapes/` | realized | `oss-landscapes/contract.cue`, `oss-landscapes/contracts/landscape.cue` |
 | python-stack | factory | `python-stack/` | realized | `python-stack/contract.cue` |
 | spaces | factory | `spaces/` | realized | `spaces/contract.cue` |
-| term | factory | `term/` | realized | `term/contract.cue`, `operations/contract.cue` |
 
 ### Physical state and authority
 
@@ -44,7 +43,6 @@ An admitted group's direct member projects live under its folder. Project-to-pro
 - **oss-landscapes:** The colocated entrypoint delegates to the existing landscape contract; selected monitor profiles keep their authority.
 - **python-stack:** The shared compatibility profile has its own top-level home; domain semantics and runtime dependency pins retain their narrower owners.
 - **spaces:** The canonical top-level home contains the existing contract, adapter, generated types and task dispatcher; registry identity and plan-only qualification remain unchanged.
-- **term:** Qualification entrypoints exist; scope, domain authority and implementation remain unresolved, consistent with the existing workstream location gap.
 
 ## Registry candidates
 
@@ -74,7 +72,7 @@ These registered units are accounted for without automatically admitting them as
 | chatgptSpaces | not-observed | unknown |
 | repositoryUnits | complete | 17 |
 
-The projection contains 1 organizational groups, 12 admitted projects, 13 candidates, 17 registered units, and 15 registered tasks. These are repository counts, not a native Project or Space census.
+The projection contains 1 organizational groups, 11 admitted projects, 13 candidates, 17 registered units, and 15 registered tasks. These are repository counts, not a native Project or Space census.
 
 ## Private reconciliation
 
