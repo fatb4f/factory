@@ -26,5 +26,8 @@ jobs:
       - name: Validate shared state contracts
         run: cue vet -c=false ./contracts/state:state
 
+      - name: Validate concrete tracker issues and projections
+        run: python3 scripts/test_tracker_contract.py
+
       - name: Validate task worktree procedure
         run: bash scripts/test-create-task-worktree.sh
