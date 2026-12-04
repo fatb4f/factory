@@ -1,0 +1,104 @@
+# Project layout and private reconciliation
+
+## Contract and data flow
+
+`operations/contract.cue` is the narrow authority for public project layout.
+The root `project-layout.cue` instance injects the existing registry and declares
+which projects are admitted. `operations/project_layout.py` exports that CUE
+value, checks actual descriptor paths, and projects deterministic JSON and
+Markdown. No handwritten Python model competes with the schema.
+
+`operations/private-bindings.cue` is a separate schema for private instances.
+The adapter combines a freshly exported public layout with one private input
+only for validation. Private inputs cannot supply or replace the public layout,
+and no private object is passed to a public projection command.
+
+The operations package imports only standard CUE packages and the low-level
+registry unit contract. It must not import the root package or concrete project
+packages. This keeps the dependency direction acyclic when the root joins
+operations, Monitoring, Python-stack and other project instances.
+
+## Admission, hierarchy and physical placement
+
+The initial explicitly requested projects are Spaces, Python stack, Monitoring,
+OSS Landscapes and Factory operations. Spaces owns the existing
+`projects.chatgpt-spaces` registry unit. The other sixteen registered units are
+accounted for as candidates; none is silently promoted into a native Project.
+Every registry unit must appear exactly once across ownership and candidates.
+
+Each admitted project has one public ID, one unique top-level folder, and fixed
+`AGENTS.md` and `contract.cue` paths within that folder. Its logical parent must
+be Factory or another admitted project. A positive depth equal to parent depth
+plus one rejects self-parenting and longer cycles. The logical relationship
+Factory → Monitoring → OSS Landscapes coexists with flat `monitoring/` and
+`oss-landscapes/` storage. The root instance derives those two parent links from
+the existing Monitoring catalog, so its narrow navigation authority stays intact.
+
+Current physical roots and descriptor paths are explicit. `pending` records
+work still needed; `realized` requires the canonical folder and colocated
+entrypoints. The adapter rejects missing paths, traversal, and symlink ancestors.
+It also checks all listed current descriptor files, including delegating
+authorities. These are filesystem checks, not claims that every implementation
+file has moved.
+
+Monitoring and OSS Landscapes expose thin top-level contract entrypoints that
+delegate to existing narrower CUE authorities. Their semantics, profile
+ownership and sealed research artifacts do not move. The separately merged Spaces
+and Python migrations provide their actual canonical paths. Legacy compatibility
+pointers remain explicit rather than becoming a second implementation authority.
+
+## Private identities and cardinality
+
+Native ChatGPT Project, Space and root Page IDs have distinct types. Public
+project IDs are independent stable slugs. Each private binding is `unbound`,
+`candidate`, `blocked` or `verified`; candidate possibilities are not canonical
+bindings. Verified Space rows require Space/root identities, an observation
+timestamp, and authenticated Space/root-association read references. They do not
+require a native ChatGPT Project: a Factory operations home may exist without one.
+
+The separate private `nativeProjects` census records every observed native Project
+with its identity, timestamp and read receipt. A row is either `unmapped` with a
+reason, or `mapped` to one admitted Factory project with mapping evidence. Native
+Project association is therefore optional for a Factory home, while every observed
+native Project remains explicitly accounted for. No native identity is invented
+from a repository folder, registry unit, title or Space.
+
+Within one account/workspace-scoped input, public project IDs are unique.
+Verified Space IDs and root Page IDs each have one owner. Census native Project
+IDs are unique, and a mapped Factory owner cannot be reused by another native
+Project. Private rows can reference only admitted public projects. CUE validates these
+declarations and their evidence shape, not the authenticity of a receipt or the
+current access state of the service.
+
+`complete` reconciliation has the explicit scope
+`admitted-factory-and-observed-native-projects`. It requires every admitted project
+to have realized entrypoints and a verified Space binding, and every observed
+native Project to be mapped to an admitted Factory project. Both native enumeration
+surfaces must report exhaustive acquisition, exhausted pagination, known totals and
+zero acquisition gaps. Complete native Project enumeration additionally requires
+its total to equal the census row count. A known Space total cannot be smaller than
+the verified Space set. Missing bindings, pending migrations, unmapped native
+Projects and incomplete acquisition prevent complete reconciliation.
+
+Enumeration completeness and reconciliation completion are distinct. An exhaustive
+Project census can be complete while some observed Projects remain unmapped and
+reconciliation stays partial. Registry candidates alone do not block reconciliation
+because they have not been admitted as Projects. Observed native Projects awaiting
+admission do block it; there is no implicit exclusion or automatic admission.
+These container-level constraints do not establish complete archived-chat inventory
+or conversation-body review, and cannot authorize content pruning.
+
+## Operational boundaries
+
+The adapter is a local projection and validation boundary. It has no native
+transport, credential handling, permission changes, scheduler or publication
+operation. Validation outputs only aggregate status; private input and CUE errors
+are not copied into generated public artifacts. Public projections reject native
+identity markers as an additional egress check.
+
+An executor must inspect authenticated observations and preserve the previous
+canonical binding until cutover is verified. Repository placement does not
+authorize a destructive move. Native hierarchy, logical project hierarchy, and
+physical repository paths are related by explicit contracts and receipts rather
+than name matching. Placeholder containers remain candidates until their files,
+threads, identity and scope are reconciled.

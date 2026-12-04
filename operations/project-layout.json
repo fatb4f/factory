@@ -1,0 +1,598 @@
+{
+  "apiVersion": "factory.project-layout/v1",
+  "candidates": [
+    {
+      "currentRoot": "projects/biochemical-wearables",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "projects.biochemical-wearables"
+    },
+    {
+      "currentRoot": "projects/cyber-incidents",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "projects.cyber-incidents"
+    },
+    {
+      "currentRoot": "projects/ctrl",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "projects.ctrl"
+    },
+    {
+      "currentRoot": "projects/epistemic-plant-bootstrap",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "projects.epistemic-plant-bootstrap"
+    },
+    {
+      "currentRoot": "projects/engineering-pocs",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "projects.engineering-pocs"
+    },
+    {
+      "currentRoot": "academic/uqam",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "academic.uqam"
+    },
+    {
+      "currentRoot": "world/engineering-signals",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "world.engineering-signals"
+    },
+    {
+      "currentRoot": "world/industrial-signals",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "world.industrial-signals"
+    },
+    {
+      "currentRoot": "world/industrial-constraints",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "world.industrial-constraints"
+    },
+    {
+      "currentRoot": "world/canada-clean-energy",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "world.canada-clean-energy"
+    },
+    {
+      "currentRoot": "world/canada-climate-readiness",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "world.canada-climate-readiness"
+    },
+    {
+      "currentRoot": "world/financial-signals",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "world.financial-signals"
+    },
+    {
+      "currentRoot": "world/resource-allocation",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "world.resource-allocation"
+    },
+    {
+      "currentRoot": "world/financial-opportunities",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "world.financial-opportunities"
+    },
+    {
+      "currentRoot": "personal/gym",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "personal.gym"
+    },
+    {
+      "currentRoot": "personal/ivac",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "personal.ivac"
+    }
+  ],
+  "coverage": {
+    "chatgptProjects": {
+      "method": "none",
+      "paginationExhausted": false,
+      "reason": "Native Project census is not part of the public repository projection.",
+      "status": "not-observed",
+      "total": null,
+      "unresolved": 0
+    },
+    "chatgptSpaces": {
+      "method": "none",
+      "paginationExhausted": false,
+      "reason": "Private Space observations and binding receipts remain outside Git.",
+      "status": "not-observed",
+      "total": null,
+      "unresolved": 0
+    },
+    "repositoryUnits": {
+      "method": "exhaustive",
+      "paginationExhausted": true,
+      "status": "complete",
+      "total": 17,
+      "unresolved": 0
+    }
+  },
+  "nativeBindingPolicy": "one-canonical-space-per-admitted-project",
+  "nativeBindings": "private-input-only",
+  "projects": {
+    "monitoring": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/318"
+        ]
+      },
+      "agentsPath": "monitoring/AGENTS.md",
+      "contractPath": "monitoring/contract.cue",
+      "current": {
+        "contracts": [
+          "monitoring/contract.cue",
+          "contracts/architecture/monitoring-catalog.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "monitoring/AGENTS.md"
+        ],
+        "reason": "The colocated entrypoint delegates to the narrower architecture catalog; domain authority was not relocated.",
+        "roots": [
+          "monitoring"
+        ]
+      },
+      "depth": 1,
+      "id": "monitoring",
+      "logicalParent": "factory",
+      "rootFolder": "monitoring",
+      "title": "Monitoring",
+      "unitRefs": []
+    },
+    "operations": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/318"
+        ]
+      },
+      "agentsPath": "operations/AGENTS.md",
+      "contractPath": "operations/contract.cue",
+      "current": {
+        "contracts": [
+          "operations/contract.cue",
+          "operations/private-bindings.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "operations/AGENTS.md"
+        ],
+        "reason": "Cross-Factory layout and reconciliation only; schedules and task-native outcomes remain with the registry and task owners.",
+        "roots": [
+          "operations"
+        ]
+      },
+      "depth": 1,
+      "id": "operations",
+      "logicalParent": "factory",
+      "rootFolder": "operations",
+      "title": "Factory operations",
+      "unitRefs": []
+    },
+    "oss-landscapes": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/318"
+        ]
+      },
+      "agentsPath": "oss-landscapes/AGENTS.md",
+      "contractPath": "oss-landscapes/contract.cue",
+      "current": {
+        "contracts": [
+          "oss-landscapes/contract.cue",
+          "oss-landscapes/contracts/landscape.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "oss-landscapes/AGENTS.md"
+        ],
+        "reason": "The colocated entrypoint delegates to the existing landscape contract; selected monitor profiles keep their authority.",
+        "roots": [
+          "oss-landscapes"
+        ]
+      },
+      "depth": 2,
+      "id": "oss-landscapes",
+      "logicalParent": "monitoring",
+      "rootFolder": "oss-landscapes",
+      "title": "OSS Landscapes",
+      "unitRefs": []
+    },
+    "python-stack": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/318"
+        ]
+      },
+      "agentsPath": "python-stack/AGENTS.md",
+      "contractPath": "python-stack/contract.cue",
+      "current": {
+        "contracts": [
+          "python-stack/contract.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "python-stack/AGENTS.md"
+        ],
+        "reason": "The shared compatibility profile has its own top-level home; domain semantics and runtime dependency pins retain their narrower owners.",
+        "roots": [
+          "python-stack"
+        ]
+      },
+      "depth": 1,
+      "id": "python-stack",
+      "logicalParent": "factory",
+      "rootFolder": "python-stack",
+      "title": "Python stack",
+      "unitRefs": []
+    },
+    "spaces": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/318"
+        ]
+      },
+      "agentsPath": "spaces/AGENTS.md",
+      "contractPath": "spaces/contract.cue",
+      "current": {
+        "contracts": [
+          "spaces/contract.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "spaces/AGENTS.md",
+          "spaces/.agents/AGENTS.md"
+        ],
+        "reason": "The canonical top-level home contains the existing contract, adapter, generated types and task dispatcher; registry identity and plan-only qualification remain unchanged.",
+        "roots": [
+          "spaces"
+        ]
+      },
+      "depth": 1,
+      "id": "spaces",
+      "logicalParent": "factory",
+      "rootFolder": "spaces",
+      "title": "ChatGPT Spaces integration",
+      "unitRefs": [
+        "projects.chatgpt-spaces"
+      ]
+    }
+  },
+  "registryTasks": {
+    "academic.uqam.catalog": {
+      "agent": "academic/uqam/.agents/catalog/AGENTS.md",
+      "authority": "contracts/academic/uqam/catalog/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "academic.uqam.catalog",
+      "name": "catalog",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "academic.uqam"
+    },
+    "academic.uqam.events": {
+      "agent": "academic/uqam/.agents/events/AGENTS.md",
+      "authority": "contracts/academic/uqam/events/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "academic.uqam.events",
+      "name": "events",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "academic.uqam"
+    },
+    "projects.biochemical-wearables.upstream-monitor": {
+      "agent": "projects/biochemical-wearables/.agents/AGENTS.md",
+      "authority": "contracts/workers/upstream-monitor/profiles_biochemical_wearables/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "projects.biochemical-wearables.upstream-monitor",
+      "name": "upstream-monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "projects.biochemical-wearables"
+    },
+    "projects.ctrl.upstream-monitor": {
+      "agent": "projects/ctrl/.agents/AGENTS.md",
+      "authority": "contracts/workers/upstream-monitor/profiles_ctrl/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "projects.ctrl.upstream-monitor",
+      "name": "upstream-monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "projects.ctrl"
+    },
+    "projects.cyber-incidents.upstream-monitor": {
+      "agent": "projects/cyber-incidents/.agents/AGENTS.md",
+      "authority": "contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue",
+      "cadence": {
+        "frequency": "hourly"
+      },
+      "enabled": true,
+      "id": "projects.cyber-incidents.upstream-monitor",
+      "name": "upstream-monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "projects.cyber-incidents"
+    },
+    "projects.engineering-pocs.qualify": {
+      "agent": "projects/engineering-pocs/.agents/AGENTS.md",
+      "authority": "contracts/projects/engineering-pocs/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": false,
+      "id": "projects.engineering-pocs.qualify",
+      "name": "qualify",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "projects.engineering-pocs"
+    },
+    "projects.epistemic-plant-bootstrap.upstream-monitor": {
+      "agent": "projects/epistemic-plant-bootstrap/.agents/AGENTS.md",
+      "authority": "contracts/workers/upstream-monitor/profiles_epistemic_plant_bootstrap/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "projects.epistemic-plant-bootstrap.upstream-monitor",
+      "name": "upstream-monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "projects.epistemic-plant-bootstrap"
+    },
+    "world.canada-clean-energy.monitor": {
+      "agent": "world/canada-clean-energy/.agents/AGENTS.md",
+      "authority": "contracts/world/canada-clean-energy/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "world.canada-clean-energy.monitor",
+      "name": "monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "world.canada-clean-energy"
+    },
+    "world.canada-climate-readiness.monitor": {
+      "agent": "world/canada-climate-readiness/.agents/AGENTS.md",
+      "authority": "contracts/world/canada-climate-readiness/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "world.canada-climate-readiness.monitor",
+      "name": "monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "world.canada-climate-readiness"
+    },
+    "world.engineering-signals.monitor": {
+      "agent": "world/engineering-signals/.agents/AGENTS.md",
+      "authority": "contracts/world/engineering-signals/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "world.engineering-signals.monitor",
+      "name": "monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "world.engineering-signals"
+    },
+    "world.financial-opportunities.qualify": {
+      "agent": "world/financial-opportunities/.agents/AGENTS.md",
+      "authority": "contracts/world/financial-opportunities/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": false,
+      "id": "world.financial-opportunities.qualify",
+      "name": "qualify",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "world.financial-opportunities"
+    },
+    "world.financial-signals.monitor": {
+      "agent": "world/financial-signals/.agents/AGENTS.md",
+      "authority": "contracts/world/financial-signals/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": false,
+      "id": "world.financial-signals.monitor",
+      "name": "monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "world.financial-signals"
+    },
+    "world.industrial-constraints.monitor": {
+      "agent": "world/industrial-constraints/.agents/AGENTS.md",
+      "authority": "contracts/world/industrial-constraints/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "world.industrial-constraints.monitor",
+      "name": "monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "world.industrial-constraints"
+    },
+    "world.industrial-signals.monitor": {
+      "agent": "world/industrial-signals/.agents/AGENTS.md",
+      "authority": "contracts/world/industrial-signals/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "world.industrial-signals.monitor",
+      "name": "monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "world.industrial-signals"
+    },
+    "world.resource-allocation.correlate": {
+      "agent": "world/resource-allocation/.agents/AGENTS.md",
+      "authority": "contracts/world/resource-allocation/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": false,
+      "id": "world.resource-allocation.correlate",
+      "name": "correlate",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "world.resource-allocation"
+    }
+  },
+  "registryUnits": {
+    "academic.uqam": {
+      "agents": "academic/uqam/.agents",
+      "id": "academic.uqam",
+      "kind": "academic"
+    },
+    "personal.gym": {
+      "agents": "personal/gym/.agents",
+      "id": "personal.gym",
+      "kind": "personal"
+    },
+    "personal.ivac": {
+      "agents": "personal/ivac/.agents",
+      "id": "personal.ivac",
+      "kind": "personal"
+    },
+    "projects.biochemical-wearables": {
+      "agents": "projects/biochemical-wearables/.agents",
+      "id": "projects.biochemical-wearables",
+      "kind": "project"
+    },
+    "projects.chatgpt-spaces": {
+      "agents": "spaces/.agents",
+      "id": "projects.chatgpt-spaces",
+      "kind": "project"
+    },
+    "projects.ctrl": {
+      "agents": "projects/ctrl/.agents",
+      "id": "projects.ctrl",
+      "kind": "project"
+    },
+    "projects.cyber-incidents": {
+      "agents": "projects/cyber-incidents/.agents",
+      "id": "projects.cyber-incidents",
+      "kind": "project"
+    },
+    "projects.engineering-pocs": {
+      "agents": "projects/engineering-pocs/.agents",
+      "id": "projects.engineering-pocs",
+      "kind": "project"
+    },
+    "projects.epistemic-plant-bootstrap": {
+      "agents": "projects/epistemic-plant-bootstrap/.agents",
+      "id": "projects.epistemic-plant-bootstrap",
+      "kind": "project"
+    },
+    "world.canada-clean-energy": {
+      "agents": "world/canada-clean-energy/.agents",
+      "id": "world.canada-clean-energy",
+      "kind": "world"
+    },
+    "world.canada-climate-readiness": {
+      "agents": "world/canada-climate-readiness/.agents",
+      "id": "world.canada-climate-readiness",
+      "kind": "world"
+    },
+    "world.engineering-signals": {
+      "agents": "world/engineering-signals/.agents",
+      "id": "world.engineering-signals",
+      "kind": "world"
+    },
+    "world.financial-opportunities": {
+      "agents": "world/financial-opportunities/.agents",
+      "id": "world.financial-opportunities",
+      "kind": "world"
+    },
+    "world.financial-signals": {
+      "agents": "world/financial-signals/.agents",
+      "id": "world.financial-signals",
+      "kind": "world"
+    },
+    "world.industrial-constraints": {
+      "agents": "world/industrial-constraints/.agents",
+      "id": "world.industrial-constraints",
+      "kind": "world"
+    },
+    "world.industrial-signals": {
+      "agents": "world/industrial-signals/.agents",
+      "id": "world.industrial-signals",
+      "kind": "world"
+    },
+    "world.resource-allocation": {
+      "agents": "world/resource-allocation/.agents",
+      "id": "world.resource-allocation",
+      "kind": "world"
+    }
+  },
+  "root": {
+    "id": "factory",
+    "title": "Factory"
+  }
+}

@@ -22,6 +22,17 @@ Correlate by `factory-issue-key`, never by title or GitHub issue number.
 
 Continue to place normative semantics at the narrowest CUE authority. Repository procedures, agents, generated projections, execution environments, external tools, GitHub state, and model conclusions remain downstream unless a contract explicitly admits them.
 
+## Project layout and daily operations
+
+For cross-Factory project admission, top-level folder placement, and private
+Project/Space reconciliation, start with `operations/AGENTS.md`,
+`operations/contract.cue`, and the root `project-layout.cue` instance. Each
+admitted project requires one canonical top-level folder with `AGENTS.md` and
+`contract.cue`, and one canonical ChatGPT Space. Keep logical hierarchy separate
+from flat repository storage. Registered units awaiting admission are candidates,
+not an inferred native Project census. Private bindings and acquisition receipts
+remain outside Git; incomplete enumeration cannot establish complete reconciliation.
+
 ## Monitoring navigation and account consolidation
 
 For the Factory → Monitoring catalog, start with `monitoring/AGENTS.md` and
