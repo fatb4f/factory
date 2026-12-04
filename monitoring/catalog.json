@@ -39,7 +39,7 @@
     {
       "authorities": [
         "oss-landscapes/contracts/landscape.cue",
-        "contracts/architecture/python-stack.cue"
+        "python-stack/contract.cue"
       ],
       "content": [
         "oss-landscapes"

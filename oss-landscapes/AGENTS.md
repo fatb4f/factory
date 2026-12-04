@@ -1,6 +1,6 @@
 # OSS Landscapes — scoped agent instructions
 
-Factory root `AGENTS.md` and narrow CUE authorities govern this work. This file is the research procedure, not a competing schema. Read `contracts/architecture/python-stack.cue`, `oss-landscapes/contracts/landscape.cue`, and `contracts/workers/upstream-monitor/AGENTS.md` when applicable.
+Factory root `AGENTS.md` and narrow CUE authorities govern this work. This file is the research procedure, not a competing schema. Read `python-stack/AGENTS.md`, `python-stack/contract.cue`, `oss-landscapes/contracts/landscape.cue`, and `contracts/workers/upstream-monitor/AGENTS.md` when applicable.
 
 ## Research
 For each requested OSS landscape, identify scope, major and adjacent projects, repositories, standards and governance. Research primary sources (releases, issues, PRs, RFCs, roadmaps, documentation and advisories) before making current claims. Record source URL, observation date, evidence status and confidence. Never infer inactivity from missing evidence.

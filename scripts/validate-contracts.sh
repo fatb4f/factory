@@ -181,6 +181,7 @@ validate_registry
 
 section "Monitoring catalog and OSS research"
 cue vet -c=false ./contracts/architecture ./oss-landscapes/contracts
+cue vet -c ./python-stack:pythonstack
 cue export . -e monitoringCatalog --out json >/dev/null
 python3 scripts/project_monitoring_catalog.py --check
 python3 monitoring/tests/check_catalog.py
