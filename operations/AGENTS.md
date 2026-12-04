@@ -31,6 +31,13 @@ or path escape. Top-level instructions dispatch to narrower task procedures;
 they do not replace local `.agents` files. A facade contract may delegate to a
 narrower authority without relocating its semantics.
 
+An organizational home may be admitted while domain qualification remains
+unresolved. Compute, Mobile and term use `#QualificationHome` constrained
+instances: their entrypoints exist, but their scope, domain authority and
+implementation need the evidence declared locally. A name or adjacent document
+does not admit domain work. Establish any new domain contract through a separate
+bounded engineering issue before replacing that qualification boundary.
+
 ## Private reconciliation
 
 Keep private binding instances, account identifiers, acquisition receipts, and

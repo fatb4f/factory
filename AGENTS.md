@@ -65,9 +65,19 @@ other worktree away from the branch. See
 ## IVAC project dispatch
 
 For IVAC regulatory, evidence, case-snapshot or analytical work, start with
-[`personal/ivac/AGENTS.md`](personal/ivac/AGENTS.md). That dispatcher routes to the
-existing CUE authorities, verified adapters and documentation. Private case facts
+[`ivac/AGENTS.md`](ivac/AGENTS.md). That home delegates to the existing dispatcher,
+CUE authorities, verified adapters and documentation. Private case facts
 remain in source-anchored private snapshots, outside this repository.
+
+## Additional project homes
+
+Start Cyber Incidents, Gym and Opsec work at [`cyber-incidents/AGENTS.md`](cyber-incidents/AGENTS.md),
+[`gym/AGENTS.md`](gym/AGENTS.md) and [`opsec/AGENTS.md`](opsec/AGENTS.md). These homes
+route to existing domain contracts and task procedures.
+
+[`compute/AGENTS.md`](compute/AGENTS.md), [`mobile/AGENTS.md`](mobile/AGENTS.md) and
+[`term/AGENTS.md`](term/AGENTS.md) are qualification entrypoints. Their CUE contracts
+keep domain scope, authority and implementation unresolved until separately admitted.
 
 ## Shared Python stack
 
