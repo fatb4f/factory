@@ -10,20 +10,23 @@ automatic template registration, or scheduled job.
 
 | Path | Responsibility |
 | --- | --- |
-| [CUE contract](../../contracts/projects/chatgpt-spaces/contract.cue) | Source, template, destination, copy policy, evidence and wire schemas |
-| [Factory registry](../../registry.cue) | Discovers the project and its agent instructions. No task is registered |
+| [CUE contract](contract.cue) | Source, template, destination, copy policy, evidence and wire schemas |
+| [Factory registry](../registry.cue) | Discovers the project and its agent instructions. No task is registered |
 | [Generated types](generated/) | JSON Schema and Pydantic models, derived from CUE |
 | [Python adapters](adapters.py) | Pinned local Git reads, literal Markdown projection, three-way plan |
-| [Xonsh commands](../../scripts/spaces.xsh) | Generate, validate, discover, preview, reconcile and test |
-| [Agent procedure](.agents/AGENTS.md) | Read-only probes, content admission and reviewed handoff |
+| [Xonsh commands](../scripts/spaces.xsh) | Generate, validate, discover, preview, reconcile and test |
+| [Agent procedure](AGENTS.md) | Read-only probes, content admission and reviewed handoff |
 | [Capability evidence](docs/capabilities.md) | What was observed, documented, exposed, or remains unverified |
 | [Roadmap](docs/roadmap.md) | R0 checks and qualification gates for remote work |
 
-This follows the repository's `contracts/projects/` and `projects/` split,
-`registry.cue` discovery, `.agents/` procedures, and generated-type checks.
-[Engineering POCs](../engineering-pocs/) and the
-[semantic runtime generator](../../scripts/generate_semantic_runtime_types.py)
-are examples of those conventions.
+Spaces has one top-level home containing its canonical CUE contract, root agent
+procedure, implementation, generated types and qualification fixtures.
+`registry.cue` retains the stable `projects.chatgpt-spaces` identity and discovers
+a thin [.agents dispatcher](.agents/AGENTS.md) that points to the root procedure.
+The shared Xonsh scripts remain command entrypoints. Existing
+[Engineering POCs](../projects/engineering-pocs/) and the
+[semantic runtime generator](../scripts/generate_semantic_runtime_types.py)
+retain their own current locations and authority.
 
 ## Run it
 
@@ -35,11 +38,11 @@ python3 -m venv .venv-spaces
 python3 -m pip install -r scripts/requirements-chatgpt-spaces.txt
 
 xonsh --no-rc -D SHELL_TYPE=none scripts/spaces.xsh discover \
-  --probe projects/chatgpt-spaces/fixtures/probe.json
+  --probe spaces/fixtures/probe.json
 xonsh --no-rc -D SHELL_TYPE=none scripts/spaces.xsh validate \
-  projects/chatgpt-spaces/fixtures/projection.json
+  spaces/fixtures/projection.json
 xonsh --no-rc -D SHELL_TYPE=none scripts/spaces.xsh project \
-  projects/chatgpt-spaces/fixtures/projection.json --checkout .
+  spaces/fixtures/projection.json --checkout .
 xonsh --no-rc -D SHELL_TYPE=none scripts/validate-chatgpt-spaces.xsh
 ```
 

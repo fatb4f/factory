@@ -273,7 +273,7 @@ class SpacesTests(unittest.TestCase):
         registry = json.loads(cue("export", "./registry.cue"))
         self.assertEqual(
             registry["units"]["projects.chatgpt-spaces"]["agents"],
-            "projects/chatgpt-spaces/.agents",
+            "spaces/.agents",
         )
         self.assertFalse(
             any(

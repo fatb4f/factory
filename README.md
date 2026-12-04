@@ -7,4 +7,4 @@ Start here to find work across Factory, Semagrams, and Oracle.
 - **[Architecture](docs/architecture/factory-tracker-runtime.md)** — see how Factory tracks work and connects project runtimes.
 - **[Python stack](python-stack/README.md)** — shared contract, generation and adapter compatibility profile.
 - **[Monitoring](monitoring/README.md)** — browse the registered monitoring leaves, OSS Landscapes, current coverage and consolidation boundaries.
-- **[ChatGPT Spaces integration](projects/chatgpt-spaces/README.md)** — validate and preview one-way, GitHub-backed Page projections.
+- **[ChatGPT Spaces integration](spaces/README.md)** — validate and preview one-way, GitHub-backed Page projections.

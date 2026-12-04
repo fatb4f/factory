@@ -9,8 +9,8 @@ from pathlib import Path
 from urllib.parse import unquote
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-CONTRACT = "./contracts/projects/chatgpt-spaces"
+ROOT = HERE.parent
+CONTRACT = "./spaces"
 SCHEMA_FILENAME = "spaces.schema.json"
 
 
@@ -70,7 +70,7 @@ def main():
             text=True,
         )
     models = (
-        "# Generated from contracts/projects/chatgpt-spaces/contract.cue. Do not edit.\n"
+        "# Generated from spaces/contract.cue. Do not edit.\n"
         + models
     )
     drift = []

@@ -15,8 +15,8 @@ from adapters import SpacesPlanAdapter, project
 from generated.models import CapabilityProbe, PageState, Projection
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-CONTRACT = "contracts/projects/chatgpt-spaces/contract.cue"
+ROOT = HERE.parent
+CONTRACT = "spaces/contract.cue"
 
 
 def cue(*args: str) -> str:
