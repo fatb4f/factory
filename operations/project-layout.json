@@ -483,36 +483,6 @@
       "unitRefs": [
         "projects.chatgpt-spaces"
       ]
-    },
-    "term": {
-      "admission": {
-        "basis": "explicit-user-request",
-        "evidence": [
-          "https://github.com/fatb4f/factory/issues/323"
-        ]
-      },
-      "agentsPath": "term/AGENTS.md",
-      "contractPath": "term/contract.cue",
-      "current": {
-        "contracts": [
-          "term/contract.cue",
-          "operations/contract.cue"
-        ],
-        "entrypoints": "realized",
-        "procedures": [
-          "term/AGENTS.md"
-        ],
-        "reason": "Qualification entrypoints exist; scope, domain authority and implementation remain unresolved, consistent with the existing workstream location gap.",
-        "roots": [
-          "term"
-        ]
-      },
-      "depth": 1,
-      "id": "term",
-      "logicalParent": "factory",
-      "projectPath": "term",
-      "title": "term",
-      "unitRefs": []
     }
   },
   "registryTasks": {

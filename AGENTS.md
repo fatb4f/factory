@@ -77,8 +77,8 @@ Start Cyber Incidents, Gym and Opsec work at [`cyber-incidents/AGENTS.md`](cyber
 [`gym/AGENTS.md`](gym/AGENTS.md) and [`security/opsec/AGENTS.md`](security/opsec/AGENTS.md). These homes
 route to existing domain contracts and task procedures.
 
-[`compute/AGENTS.md`](compute/AGENTS.md), [`security/mobile/AGENTS.md`](security/mobile/AGENTS.md) and
-[`term/AGENTS.md`](term/AGENTS.md) are qualification entrypoints. Their CUE contracts
+[`compute/AGENTS.md`](compute/AGENTS.md) and [`security/mobile/AGENTS.md`](security/mobile/AGENTS.md)
+are qualification entrypoints. Their CUE contracts
 keep domain scope, authority and implementation unresolved until separately admitted.
 
 [`security/AGENTS.md`](security/AGENTS.md) owns the organizational group entrypoint

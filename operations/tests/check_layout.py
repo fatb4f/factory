@@ -168,7 +168,7 @@ for parent, depth in [("factory", 1), ("monitoring", 2)]:
 
 # These homes are organizational entrypoints, not inferred domain implementations.
 # Their constrained instances must preserve the shared qualification boundary.
-for project_id in ["compute", "mobile", "term"]:
+for project_id in ["compute", "mobile"]:
     qualification = adapter.decode(adapter.cue("export", f"./{layout['projects'][project_id]['projectPath']}", "-e", "qualification"))
     accept(f"{project_id} qualification home", qualification, "#QualificationHome")
     assert qualification["projectId"] == project_id

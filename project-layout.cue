@@ -197,22 +197,6 @@ projectLayout: operations.#ProjectLayout & {
 				reason: "Qualification entrypoints are grouped under Security; domain scope, semantic authority and implementation remain unresolved. Existing device integration notes remain evidence to qualify."
 			}
 		}
-		term: {
-			id:            "term"
-			title:         "term"
-			logicalParent: "factory"
-			depth:         1
-			projectPath:   "term"
-			admission: {basis: "explicit-user-request", evidence: [homeAdmissionEvidence]}
-			unitRefs: []
-			current: {
-				entrypoints: "realized"
-				roots: ["term"]
-				contracts: ["term/contract.cue", "operations/contract.cue"]
-				procedures: ["term/AGENTS.md"]
-				reason: "Qualification entrypoints exist; scope, domain authority and implementation remain unresolved, consistent with the existing workstream location gap."
-			}
-		}
 	}
 	let admittedUnits = [for _, project in projects for id in project.unitRefs {id}]
 	candidates: [for id, u in currentUnits if !list.Contains(admittedUnits, id) {
