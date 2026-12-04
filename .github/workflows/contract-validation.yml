@@ -43,3 +43,22 @@ jobs:
 
       - name: Validate IVAC acquisition and analytical projections
         run: bash scripts/validate-ivac-regulatory-integration.sh
+
+  validate-chatgpt-spaces:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: cue-lang/setup-cue@v1.0.0
+        with:
+          version: v0.16.1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Spaces validation dependencies
+        run: python3 -m pip install -r scripts/requirements-chatgpt-spaces.txt
+
+      - name: Check generated types and test offline projection
+        run: xonsh --no-rc -D SHELL_TYPE=none scripts/validate-chatgpt-spaces.xsh
