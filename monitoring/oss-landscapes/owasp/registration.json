@@ -1,0 +1,10 @@
+{
+  "id": "owasp",
+  "title": "OWASP ASVS",
+  "requests": [
+    "security-standards-owasp"
+  ],
+  "sources": [
+    "https://github.com/OWASP/ASVS"
+  ]
+}

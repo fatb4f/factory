@@ -1,9 +1,19 @@
 package factory
 
-import architecture "github.com/fatb4f/factory/contracts/architecture:architecture"
+import (
+	architecture "github.com/fatb4f/factory/contracts/architecture:architecture"
+	standards "github.com/fatb4f/factory/monitoring/security-standards:standards"
+)
 
 // The navigation tree is not a new unit registry, scheduler, or domain graph.
 let currentTasks = tasks
+
+// Reuse the registered scopes, including their original source and request history.
+securityStandards: standards.#Scopes & {
+	for key in standards.ids {
+		(key): landscapeSchedule.landscapes[key]
+	}
+}
 
 monitoringCatalog: architecture.#MonitoringCatalog & {
 	apiVersion: "factory.monitoring-catalog/v1"
@@ -23,6 +33,19 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			content: ["oss-landscapes", for id, _ in landscapeSchedule.landscapes {"monitoring/oss-landscapes/\(id)"}]
 			tracking: ["https://github.com/fatb4f/factory/issues/152", "https://github.com/fatb4f/factory/issues/235", "https://github.com/fatb4f/factory/issues/239", "https://github.com/fatb4f/factory/issues/312", "https://github.com/fatb4f/factory/issues/349"]
 			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
+		},
+		{
+			id:           "security-standards"
+			title:        "Security standards"
+			parent:       "monitoring"
+			kind:         "leaf"
+			registration: "registered"
+			taskRefs: [landscapeSchedule.task.id]
+			authorities: ["monitoring/security-standards/contract.cue", "oss-landscapes/contracts/landscape.cue", "python-stack/contract.cue", landscapeSchedule.task.authority]
+			procedures: [landscapeSchedule.task.agent, "monitoring/security-standards/AGENTS.md", "monitoring/security-standards/README.md"]
+			content: ["monitoring/security-standards", for _, scope in securityStandards {"monitoring/security-standards/\(scope.id)"}]
+			tracking: ["https://github.com/fatb4f/factory/issues/353"]
+			execution: {status: "not-observed", reason: "Weekly registration does not establish hosted execution."}
 		},
 		{
 			id:           "ctrl-upstreams"
