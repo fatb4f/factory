@@ -40,6 +40,8 @@ profile: {
 
 #Fact: {
 	statement:  #Text
+	// Only a primary passage explicitly documenting behavior is eligible.
+	evidenceKind?: "documented-behavior" | "policy" | "procurement" | "other"
 	eventAt?:   time.Time
 	eventDate?: string & =~"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
 	basis:      "primary" | "attributed"
@@ -106,4 +108,58 @@ profile: {
 	run_id:        #RunID
 	bundle_path:   "\(profile.publication)/runs/\(run_id)"
 	manifest_path: "\(bundle_path)/manifest.json"
+}
+
+// Weekly review is a separate consumer. Sealed daily v1 evidence stays unchanged.
+weeklyTask: "projects.cyber-incidents.ttp-review"
+weeklySources: {
+	misp: {repo: "MISP/misp-galaxy", path: "clusters/mitre-attack-pattern.json"}
+	stix: {repo: "mitre-attack/attack-stix-data", path: "enterprise-attack/enterprise-attack.json"}
+}
+#CatalogRead: {
+	status: "read" | "gap"
+	if status == "gap" {reason: #Text}
+	if status == "read" {
+		revision: core.#CommitSHA
+		sha256: string & =~"^[0-9a-f]{64}$"
+		records: int & >0
+	}
+}
+#Assessment: {
+	stream: #Stream
+	run: #RunID
+	item: #ID
+	fact: int & >=0
+	use: "documented" | "reported" | "disputed"
+	basis: "observed-behavior" | "attributed-report"
+	if use == "documented" {basis: "observed-behavior"}
+	tactic: #Text
+	technique: #Text
+	behavior: #Text
+	confidence: "low" | "medium" | "high"
+	rationale: #Text
+	contradictions: [...#Citation]
+	if use == "disputed" {contradictions: [#Citation, ...#Citation]}
+	attackID?: string & =~"^T[0-9]{4}([.][0-9]{3})?$"
+	context: [...{
+		standard: "NIST CSF" | "NIST SP 800-53" | "OASIS STIX" | "OASIS TAXII"
+		id: #Text
+		version: #Text
+		url: #URL
+		if standard == "OASIS STIX" || standard == "OASIS TAXII" {version: "2.1"}
+	}]
+}
+#WeeklyReview: {
+	task: weeklyTask
+	monday: string & =~"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+	sources: {misp: #CatalogRead, stix: #CatalogRead}
+	gaps: [...#Text]
+	runs: [...#RunID]
+	assessments: [...#Assessment]
+	for a in assessments {
+		_selected: true & list.Contains(runs, a.run)
+	}
+	if sources.misp.status == "gap" || sources.stix.status == "gap" || len(runs) == 0 {
+		gaps: [#Text, ...#Text]
+	}
 }

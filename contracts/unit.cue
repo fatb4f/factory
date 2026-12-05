@@ -17,7 +17,7 @@ package unit
 	agents: #AgentRootPath
 })
 
-#Cadence: close({frequency: "hourly"}) | close({
+#Cadence: close({frequency: "hourly" | "daily"}) | close({
 	frequency: "weekly"
 	weekday:   #Weekday
 })
