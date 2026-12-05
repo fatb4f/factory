@@ -1,6 +1,6 @@
 # Python Stack toolchain qualification
 
-This slice evaluates CPython and CUE on GNU/Linux x86-64 against Factory's contract-validation workflow. It emits a selection for review. Changing an active CI or Compute environment is a separate operation.
+This slice evaluates CPython, CUE and their consumer dependency graphs on GNU/Linux x86-64. The [full modernization assessment](assessment/modern/README.md) contains the candidate lock, compatibility graph, migration trials and promotion decision. It emits a selection for review. Changing an active CI or Compute environment is a separate operation.
 
 ## Authority and dependency inventory
 
@@ -49,7 +49,7 @@ To replay the recorded release selection, copy [the discovery record](assessment
 
 The baseline uses CPython 3.12.13 and CUE v0.16.1. The Python and CUE cells change one archive each. The combined cell changes both. An official runner can supply `--runner-inventory <reviewed-json>` with the image version, resolved action commit IDs, uv version and converter version. Action commit IDs require independent review against the hosted job record. The adapter checks the image, uv and Poppler observations. Local results report a blocked runner-provenance check.
 
-The separate `resolve.py --development <output.json>` command resolves the latest published numeric stable releases of the development-only Python packages. On 2026-12-05 these were uv 0.13.13, Ruff 0.17.6, ty 1.2.0 and Xonsh 0.25.0. The [source distribution identities](assessment/development.json) can support a later compatibility trial. This matrix qualifies only CPython and CUE as upgrade axes.
+The separate `resolve.py --development <output.json>` command resolves the latest published numeric stable releases of the development-only Python packages. On 2026-12-05 these were uv 0.13.13, Ruff 0.17.6, ty 1.2.0 and Xonsh 0.25.0. The [source distribution identities](assessment/development.json) can support a later compatibility trial. The historical matrix below isolates changes to CPython and CUE with the original consumer pins. The modernization matrix repeats each combination with a common freshly resolved dependency graph.
 
 Each completed cell writes a manifest and a receipt. Per-check wall time includes environment preparation where applicable. Peak RSS is the maximum Linux wait4 child high-water mark in KiB, so parallel process memory and host-wide usage are outside that measurement. A skipped runner probe records zero. A setup failure before checks begin leaves an incomplete directory and requires a fresh output directory for retry.
 

@@ -1,0 +1,200 @@
+{
+  "observedAt": "2026-12-05T18:07:51.559959+00:00",
+  "upstreams": {
+    "actions/checkout": {
+      "source": "https://api.github.com/repos/actions/checkout/releases/latest",
+      "consumer": "all validation workflows",
+      "version": "v7.0.1",
+      "revision": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "published": "2026-07-20T15:10:05Z",
+      "dependencyLocks": {
+        "baseline": {
+          "url": "https://raw.githubusercontent.com/actions/checkout/11d5960a326750d5838078e36cf38b85af677262/package-lock.json",
+          "digest": "sha256:678275cbeb52fecbacc620aed081473053f86b787f1b469e157016376a26cc70",
+          "packageLocations": 551
+        },
+        "candidate": {
+          "url": "https://raw.githubusercontent.com/actions/checkout/3d3c42e5aac5ba805825da76410c181273ba90b1/package-lock.json",
+          "digest": "sha256:4f8c64aa3807a20365c0b9c1ef4c4639549146a1ebd9ebe379e8fde1dff7938e",
+          "packageLocations": 586
+        }
+      },
+      "status": "observed"
+    },
+    "actions/setup-java": {
+      "source": "https://api.github.com/repos/actions/setup-java/releases/latest",
+      "consumer": "Observatory",
+      "version": "v6.3.0",
+      "revision": "d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+      "published": "2026-11-14T04:53:09Z",
+      "dependencyLocks": {
+        "baseline": {
+          "url": "https://raw.githubusercontent.com/actions/setup-java/cf277c60eb25467037889841efdb72551f06f6c3/package-lock.json",
+          "digest": "sha256:cb01d93e0f6db49236b55892a2e81c6c474903a5adae0f720a55bb7f98e53590",
+          "packageLocations": 472
+        },
+        "candidate": {
+          "url": "https://raw.githubusercontent.com/actions/setup-java/d1374f8ac74474200d16ef8ecee22c7ae7a51880/package-lock.json",
+          "digest": "sha256:8ea9a84642daad81b59521369b28298fee4013c5c3c1eb3f4ee8403d577bace4",
+          "packageLocations": 448
+        }
+      },
+      "status": "observed"
+    },
+    "actions/setup-python": {
+      "source": "https://api.github.com/repos/actions/setup-python/releases/latest",
+      "consumer": "contract validation and Observatory",
+      "version": "v7.1.0",
+      "revision": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+      "published": "2026-10-22T02:56:04Z",
+      "dependencyLocks": {
+        "baseline": {
+          "url": "https://raw.githubusercontent.com/actions/setup-python/a26af69be951a213d495a4c3e4e4022e16d87065/package-lock.json",
+          "digest": "sha256:83b28a0659f4cd0b63f5bc8c2ed7a076343ba8d71852d30f562dcbb027c2720d",
+          "packageLocations": 443
+        },
+        "candidate": {
+          "url": "https://raw.githubusercontent.com/actions/setup-python/6d4fd22b20465ccc0f7354476588e8df7c9ca0e0/package-lock.json",
+          "digest": "sha256:75ff9899550d072e1b6c82d2ab23786f9b3c91b0a045271809bd05955bbb7471",
+          "packageLocations": 460
+        }
+      },
+      "status": "observed"
+    },
+    "actions/upload-artifact": {
+      "source": "https://api.github.com/repos/actions/upload-artifact/releases/latest",
+      "consumer": "Cyber Incident Watch",
+      "version": "v7.0.2",
+      "revision": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "published": "2026-10-07T10:08:14Z",
+      "dependencyLocks": {
+        "baseline": {
+          "url": "https://raw.githubusercontent.com/actions/upload-artifact/ea165f8d65b6e75b540449e92b4886f43607fa02/package-lock.json",
+          "digest": "sha256:fddf66cd1d48dde834ddf318b0b0d6107174bc82298aef3e1f8e6e34b1adfe31",
+          "packageLocations": 650
+        },
+        "candidate": {
+          "url": "https://raw.githubusercontent.com/actions/upload-artifact/cf430e030ddbb5b0abf93d22962f4752f3646cd9/package-lock.json",
+          "digest": "sha256:1d91c8ae4f454eb20c364e8c6498258c467daf11d48b703d007a7010b3c85415",
+          "packageLocations": 696
+        }
+      },
+      "status": "observed"
+    },
+    "adoptium/temurin21-binaries": {
+      "source": "https://api.github.com/repos/adoptium/temurin21-binaries/releases/latest",
+      "consumer": "Observatory Java 21",
+      "version": "jdk-21.0.13.1+2",
+      "revision": "a056bdb4513e0acd462e16c6f2dd3520306f730e",
+      "published": "2026-11-18T15:41:19Z",
+      "status": "observed"
+    },
+    "bash": {
+      "source": "https://ftp.gnu.org/gnu/bash/",
+      "consumer": "validation scripts",
+      "version": "5.3",
+      "status": "observed"
+    },
+    "coreutils": {
+      "source": "https://ftp.gnu.org/gnu/coreutils/",
+      "consumer": "validation scripts",
+      "version": "9.12",
+      "status": "observed"
+    },
+    "cue-lang/setup-cue": {
+      "source": "https://api.github.com/repos/cue-lang/setup-cue/releases/latest",
+      "consumer": "CUE workflows",
+      "version": "v2.0.0",
+      "revision": "b0e30e540a2dae47304ebf16586a5b2db023b61c",
+      "published": "2026-09-18T13:05:21Z",
+      "dependencyLocks": {
+        "baseline": {
+          "url": "https://raw.githubusercontent.com/cue-lang/setup-cue/1713281ae501e533ff06108005dffeab9e2e5203/package-lock.json",
+          "digest": "sha256:acbaed43c85a1b4f1f44803e58332e1fe6520630f7f664db9ac3f435543231fc",
+          "packageLocations": 351
+        },
+        "candidate": {
+          "url": "https://raw.githubusercontent.com/cue-lang/setup-cue/b0e30e540a2dae47304ebf16586a5b2db023b61c/package-lock.json",
+          "digest": "sha256:3bb291d3d6d743d2c018a809b77aed99fec2a2c9beb1868c6c4ec834458fb775",
+          "packageLocations": 357
+        }
+      },
+      "status": "observed"
+    },
+    "git": {
+      "source": "https://www.kernel.org/pub/software/scm/git/",
+      "consumer": "all validation workflows",
+      "version": "2.56.1",
+      "status": "observed"
+    },
+    "jqlang/jq": {
+      "source": "https://api.github.com/repos/jqlang/jq/releases/latest",
+      "consumer": "contract validation",
+      "version": "jq-1.8.2",
+      "revision": "34f7186b86743a083a589741b6cea95293524108",
+      "published": "2026-06-20T14:11:27Z",
+      "status": "observed"
+    },
+    "open-telemetry/opentelemetry-collector": {
+      "source": "https://api.github.com/repos/open-telemetry/opentelemetry-collector/releases/latest",
+      "consumer": "observability",
+      "version": "v0.166.0",
+      "revision": "4b5ae43f8998fedf783b52917ff0ffb7cad1ed48",
+      "published": "2026-11-23T22:26:33Z",
+      "status": "observed"
+    },
+    "open-telemetry/weaver": {
+      "source": "https://api.github.com/repos/open-telemetry/weaver/releases/latest",
+      "consumer": "observability",
+      "version": "v0.29.0",
+      "revision": "b53b64a67a6e6f452046471ccfc117d8f6db416b",
+      "published": "2026-12-03T16:30:03Z",
+      "status": "observed"
+    },
+    "poppler": {
+      "source": "https://poppler.freedesktop.org/",
+      "consumer": "IVAC extraction",
+      "version": "26.12.0",
+      "status": "observed"
+    },
+    "s6": {
+      "source": "https://skarnet.org/software/s6/",
+      "consumer": "proposed Compute",
+      "version": "2.15.1.1",
+      "status": "observed"
+    },
+    "s6-rc": {
+      "source": "https://skarnet.org/software/s6-rc/",
+      "consumer": "proposed Compute",
+      "version": "0.8.0.2",
+      "status": "observed"
+    },
+    "structurizr/structurizr": {
+      "source": "https://api.github.com/repos/structurizr/structurizr/releases/latest",
+      "consumer": "Observatory",
+      "version": "v2026.10.26",
+      "revision": "92571b877c52899594351c46189519f1ef256cfd",
+      "published": "2026-10-26T12:06:35Z",
+      "status": "observed"
+    },
+    "systemd/systemd": {
+      "source": "https://api.github.com/repos/systemd/systemd/releases/latest",
+      "consumer": "proposed Compute host",
+      "version": "v262.2",
+      "revision": "63511d7283d7d0e2a2fc28075481afaf1a7be8f5",
+      "published": "2026-11-05T16:12:36Z",
+      "status": "observed"
+    },
+    "actions/runner-images": {
+      "source": "https://github.com/actions/runner-images/releases/tag/ubuntu24/20261129.29",
+      "version": "ubuntu24/20261129.29",
+      "published": "2026-11-30T16:48:56Z",
+      "status": "observed",
+      "consumer": "ubuntu-24.04 validation",
+      "sbom": {
+        "url": "https://github.com/actions/runner-images/releases/download/ubuntu24/20261129.29/sbom.ubuntu-24.04.json.zip",
+        "digest": "sha256:8ea3c6b94ba56cb80b6180080ed2995e384458db47020f0accfa5489e4041e7f"
+      }
+    }
+  }
+}
