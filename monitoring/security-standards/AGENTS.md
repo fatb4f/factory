@@ -13,4 +13,5 @@ channel, exact revision, UTC observation time and evidence locators. Distinguish
 specification revisions from format, schema and implementation versions.
 Follow the [reporting rules](README.md). Missing acquisition is a gap.
 No probing, personal data collection, target identification or upstream writes.
-The hourly Cyber publisher owns both streams and all sealed evidence.
+The daily Cyber publisher owns both streams and all sealed evidence. The separate
+Monday TTP review owns behavioral assessments. Do not duplicate its acquisition.

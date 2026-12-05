@@ -55,6 +55,18 @@ profile: {
 	monitoring: {status: "registered", reference: "\(profile.root)/\(id)/registration.json"}
 }
 
+// Manual receipts and successful weekly results share the same scope checks.
+#ReviewData: {
+	#Sources: [...#Source]
+	snapshot: #RegisteredSnapshot
+	if snapshot.id == research.#TrainingID {
+		research.#TrainingReview
+		_assessed: [for src in #Sources {
+			found: true & list.Contains([for p in snapshot.projects {p.repository}], src)
+		}]
+	}
+}
+
 // Bind each successful research snapshot to its actual coverage reference.
 // Missing evidence stays explicit and cannot manufacture an unchanged result.
 #Result: {
@@ -65,7 +77,9 @@ profile: {
 		reason: core.#NonEmptyString
 	}
 	if status != "coverage_gap" {
-		snapshot: #RegisteredSnapshot & {id: scope.id, name: scope.title}
+		#ReviewData
+		snapshot: {id: scope.id, name: scope.title}
+		#Sources: scope.sources
 		if status == "changed" || status == "unchanged" {
 			baselineRun: string & =~"^[0-9]{8}T[0-9]{6}Z$"
 		}

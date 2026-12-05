@@ -36,7 +36,7 @@ carries its own version, revision and evidence. A null version means unknown.
 Compare by scope and source against the indicated successful baseline.
 
 The Cyber section covers publication times in the preceding completed
-America/Toronto week, Monday inclusive to Monday exclusive, expressed in UTC. Both streams retain their hourly
+America/Toronto week, Monday inclusive to Monday exclusive, expressed in UTC. Both streams retain their daily
 watch. Verification walks its latest pointer and predecessor chain, reusing
 the publisher's CUE, time, blob and stream-view checks. A broken chain stops
 the projection. Each run ID and evidence blob resolves to the original

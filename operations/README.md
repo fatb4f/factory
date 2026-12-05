@@ -72,7 +72,7 @@ These registered units are accounted for without automatically admitting them as
 | chatgptSpaces | not-observed | unknown |
 | repositoryUnits | complete | 18 |
 
-The projection contains 1 organizational groups, 11 admitted projects, 13 candidates, 18 registered units, and 7 registered tasks. These are repository counts, not a native Project or Space census.
+The projection contains 1 organizational groups, 11 admitted projects, 13 candidates, 18 registered units, and 8 registered tasks. These are repository counts, not a native Project or Space census.
 
 ## Private reconciliation
 

@@ -489,11 +489,26 @@
     }
   },
   "registryTasks": {
+    "projects.cyber-incidents.ttp-review": {
+      "agent": "projects/cyber-incidents/.agents/ttp-review/AGENTS.md",
+      "authority": "contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "projects.cyber-incidents.ttp-review",
+      "name": "ttp-review",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "projects.cyber-incidents"
+    },
     "projects.cyber-incidents.upstream-monitor": {
       "agent": "projects/cyber-incidents/.agents/AGENTS.md",
       "authority": "contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue",
       "cadence": {
-        "frequency": "hourly"
+        "frequency": "daily"
       },
       "enabled": true,
       "id": "projects.cyber-incidents.upstream-monitor",

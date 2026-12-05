@@ -42,7 +42,7 @@ def candidate():
 
 class WeeklyTests(unittest.TestCase):
     def test_dst_window(self):
-        self.assertEqual(weekly.previous_week("20260309T120000Z"),
+        self.assertEqual(weekly.previous_week("20260309T120000Z")[1],
                          ("20260302T050000Z", "20260309T040000Z"))
 
     def test_projection(self):
@@ -91,18 +91,21 @@ class WeeklyTests(unittest.TestCase):
                 path = Path(name)
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.symlink_to(weekly.ROOT / path, target_is_directory=True)
-            first, end = "20261123T000000Z", "20261130T000000Z"
+            first, end = "20261123T050000Z", "20261130T050000Z"
             for previous, run in ((None, first), (first, end)):
                 evidence = publish.read_json(weekly.ROOT / publish.WATCH / "runs/20261127T153805Z/evidence.json")
                 evidence.update(previous_run=previous, run_id=run,
-                                checkedAt=f"2026-11-{run[6:8]}T00:00:00Z")
+                                checkedAt=f"2026-11-{run[6:8]}T05:00:00Z")
                 path = Path("input.json")
                 path.write_bytes(publish.encode(evidence))
                 publish.execute(path, False)
-            self.assertEqual([r["run_id"] for r in weekly.sealed_runs(first, end)], [first])
+            self.assertEqual([r["run_id"] for r in weekly.ttp.sealed_runs("2026-11-30")], [first])
+            items, gaps = weekly.ttp.observations("2026-11-30")
+            self.assertEqual(list(items), [first])
+            self.assertTrue(gaps)
             (publish.WATCH / "runs" / first / "summary.md").write_text("altered")
             with self.assertRaisesRegex(ValueError, "sealed"):
-                list(weekly.sealed_runs(first, end))
+                list(weekly.ttp.sealed_runs("2026-11-30"))
 
 
 if __name__ == "__main__":

@@ -81,10 +81,111 @@ def main(tmp):
                              {"id": "example", "name": "Example", "developments": []}],
                          "monitoring": {"status": "registered", "reference": f"{COVERAGE}/{i}/registration.json"}},
         }
+    # Synthetic declarations exercise the scope boundary, never live findings.
+    scope = json.loads(run("cue", "export", "./oss-landscapes/contracts", "-e", "trainingScope"))
+    training_id = scope["id"]
+    review = data["results"][training_id]
+    sources = review["registration"]["sources"]
+    assert "specialized-security-training-trends" in review["registration"]["requests"]
+    evidence = {"url": "https://example.org/fixture", "kind": "specification",
+                "observedAt": "2026-12-04T00:00:00Z", "confidence": "medium"}
+    unknown = {"status": "unknown", "reason": "No implementation evidence"}
+    project = {"id": "fixture", "name": "Fixture", "developments": [],
+               "compatibility": {"classification": "unknown", "rationale": "No adapter test",
+                                 "evidence": [], "confidence": "low"}}
+    review["snapshot"]["projects"] = [
+        {**project, "id": f"project-{i}", "repository": source} for i, source in enumerate(sources)]
+    assessment = {
+        "domains": ["mobile"], "benchmarks": ["mastg"], "stage": "unknown", "maturity": "emerging",
+        "findings": [{"basis": "verified-observation", "claim": "Fixture guide", "evidence": [evidence]},
+                     {"basis": "declared-roadmap", "claim": "Future guide", "evidence": [evidence]},
+                     {"basis": "inference", "claim": "Possible overlap", "assumptions": "Stable APIs",
+                      "confidence": "low", "evidence": [evidence]}],
+        "momentum": {"direction": "unknown", "reason": "First observation"},
+        "functionalQuality": "Unmeasured",
+        "ai": {k: unknown for k in ("native", "plugin", "development", "infrastructure")},
+        "forecasts": [],
+        "competencies": [{"domain": "mobile", "status": "curriculum-only", "evidence": [evidence]}],
+    }
+    review["training"] = {
+        "version": "1.0.0",
+        "benchmarkGaps": {k: "Unverified fixture" for k in scope["benchmarks"] if k != "iot-essentials"},
+        "offers": [{"benchmark": "iot-essentials", "issuer": "Fixture", "credential": "badge",
+                    "name": "Example", "evidence": [evidence], "costs": [
+                        {"component": "tuition", "amount": 1, "status": "quoted", "currency": "USD",
+                         "delivery": "online", "region": "US", "tax": "unknown", "evidence": [evidence]}]}],
+        "projects": {p["id"]: deepcopy(assessment) for p in review["snapshot"]["projects"]},
+    }
+    # Exercise every domain without implying any real project coverage.
+    other = review["training"]["projects"]["project-1"]
+    other["domains"] = [d for d in scope["criteria"] if d != "mobile"]
+    other["competencies"] = [{"domain": d, "status": "gap", "evidence": [evidence]}
+                             for d in other["domains"]]
     data["terminal_state"] = "terminal_success"
     vet(data, True, "#LandscapeRun")
+    manual = {"request": "specialized-security-training-trends",
+              "snapshot": review["snapshot"], "training": review["training"]}
+    vet(manual, True, "#LandscapeReview")
+    vet({**manual, "training": {}}, False, "#LandscapeReview")
+    bad = deepcopy(data)
+    del bad["results"][training_id]["training"]
+    vet(bad, False, "#LandscapeRun")
+    bad = deepcopy(data)
+    bad["results"][training_id]["snapshot"]["projects"][0]["repository"] = evidence["url"]
+    vet(bad, False, "#LandscapeRun")
+    vet({**manual, "snapshot": bad["results"][training_id]["snapshot"]}, False, "#LandscapeReview")
+
+    def check_training(change, valid=False):
+        case = deepcopy(manual)
+        t = case["training"]
+        change(t, t["projects"]["project-0"])
+        vet(case, valid, "#LandscapeReview")
+
+    trend = {"direction": "rising", "metric": "fixture count", "previousValue": 1, "currentValue": 2,
+             "previous": {**evidence, "observedAt": "2026-11-01T00:00:00Z"}, "current": evidence}
+    lab = {"status": "demonstrated", "lab": scope["lab"], "authorizationBasis": "owned",
+           "authorizationEvidence": evidence, "artifact": {**evidence, "kind": "benchmark"},
+           "reproduction": "Offline fixture comparison", "result": "Matched expected output"}
+    forecast = {"horizonMonths": 6, "claim": "Fixture extension", "confidence": 0.5,
+                "basis": "inferred", "scenario": "baseline", "assumptions": "Stable API",
+                "revisitAt": "2027-06-04T00:00:00Z", "evidence": [evidence]}
+    ai = {"status": "deployed", "mechanism": "Fixture API", "execution": "local",
+          "benefit": "Unmeasured", "cost": "Unknown", "privacy": "Offline",
+          "license": "Unknown", "security": "Review required",
+          "evidence": [{**evidence, "kind": "repository"}], "release": {**evidence, "kind": "release"}}
+    check_training(lambda t, a: a.update(forecasts=[forecast]), True)
+    check_training(lambda t, a: a["ai"].update(native=ai), True)
+    check_training(lambda t, a: a.update(momentum=trend), True)
+    check_training(lambda t, a: a["competencies"][0].update(lab), True)
+    for change in (
+        lambda t, a: t["projects"].pop("project-0"),
+        lambda t, a: t["projects"]["project-1"]["competencies"].pop(),
+        lambda t, a: t["benchmarkGaps"].pop("sec617"),
+        lambda t, a: t["benchmarkGaps"].update({"iot-essentials": "Duplicate"}),
+        lambda t, a: t["offers"][0].update(credential="certification"),
+        lambda t, a: t["offers"][0]["costs"][0].update(amount=-1),
+        lambda t, a: t["offers"][0]["costs"][0].pop("currency"),
+        lambda t, a: a["findings"][0].update(evidence=[]),
+        lambda t, a: a["findings"][0].update(evidence=[{**evidence, "kind": "proposal"}]),
+        lambda t, a: a["findings"][2].pop("assumptions"),
+        lambda t, a: a.update(stage="production-ready"),
+        lambda t, a: a.update(momentum={**trend, "previous": evidence}),
+        lambda t, a: a.update(momentum={**trend, "direction": "declining"}),
+        lambda t, a: a.update(forecasts=[{**forecast, "horizonMonths": 18}]),
+        lambda t, a: a.update(forecasts=[{**forecast, "basis": "observed"}]),
+        lambda t, a: a.update(forecasts=[{**forecast, "revisitAt": evidence["observedAt"]}]),
+        lambda t, a: a["ai"].update(native={**ai, "evidence": [evidence]}),
+        lambda t, a: a["ai"].update(native={"status": "deployed"}),
+        lambda t, a: a["competencies"][0].update(domain="uav"),
+        lambda t, a: a["competencies"][0].update(status="demonstrated"),
+        lambda t, a: a["competencies"][0].update(lab, lab={**scope["lab"], "transmit": True}),
+        lambda t, a: a["competencies"][0].update(lab, lab={**scope["lab"], "liveTargets": True}),
+    ):
+        check_training(change)
+
     receipt = {"request": entry["requests"][0], "snapshot": data["results"][key]["snapshot"]}
     vet(receipt, True, "#LandscapeReview")
+    vet({**receipt, "training": review["training"]}, False, "#LandscapeReview")
     vet({**receipt, "request": "unregistered-review"}, False, "#LandscapeReview")
     vet({**receipt, "snapshot": {**receipt["snapshot"], "id": "unregistered-scope"}},
         False, "#LandscapeReview")

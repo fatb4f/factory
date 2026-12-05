@@ -1,9 +1,10 @@
 # Shared defensive observations
 
-The Monday OSS procedure reads its candidate and both hourly Cyber streams
+The Monday OSS procedure reads its candidate and both daily Cyber streams
 through [watch.py](watch.py). It delegates schedule acquisition to the
 [registration adapter](../../scripts/landscape_registration.py) and seal
-verification to the [Cyber publisher](../../projects/cyber-incidents/upstream-monitor/publish.py).
+verification to the same [daily bundle reader](../../projects/cyber-incidents/upstream-monitor/ttp.py)
+as the independent Monday TTP review. Both use the [Cyber publisher](../../projects/cyber-incidents/upstream-monitor/publish.py).
 The [contract](contract.cue) constrains the shared metadata rows. Domain
 admission, publication, baselines and notification stay with the owning tasks.
 

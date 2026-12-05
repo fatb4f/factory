@@ -1,6 +1,6 @@
 # Cyber Incident Watch
 
-The hourly watch publishes dated changes in two streams.
+The daily watch publishes dated changes in two streams.
 
 | Stream | Records |
 | --- | --- |

@@ -7,7 +7,6 @@ import json
 from pathlib import Path
 import subprocess
 import sys
-from zoneinfo import ZoneInfo
 
 from pydantic import ConfigDict, create_model
 
@@ -16,6 +15,7 @@ from .observations import digest, export, normalize, validated
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "projects/cyber-incidents/upstream-monitor"))
 import publish
+import ttp
 sys.path.insert(0, str(ROOT / "scripts"))
 from landscape_registration import acquire_schedule
 
@@ -27,25 +27,6 @@ def citation_type():
     fields = export("./" + str(publish.PROFILE), "[for k, _ in #Citation {k}]")
     return create_model("Citation", __config__=ConfigDict(strict=True, frozen=True),
                         **{name: (str, ...) for name in fields})
-
-
-def sealed_runs(start, end):
-    """Follow the pointer, never a directory listing or a caller-supplied path."""
-    pointer = publish.read_json(publish.POINTER)
-    publish.vet(pointer, "#Pointer")
-    run = pointer["run_id"]
-    while run and run >= start:
-        directory = publish.WATCH / "runs" / run
-        evidence = publish.read_json(directory / "evidence.json")
-        files, expected = publish.checked_run(evidence)
-        if expected["run_id"] != run or (pointer and pointer != expected):
-            raise ValueError("watch pointer or predecessor identity mismatch")
-        if any(path.read_bytes() != data for path, data in files.items()):
-            raise ValueError("watch publication differs from its sealed projection")
-        if run < end:
-            yield evidence
-        pointer = None
-        run = evidence["previous_run"]  # checked_run enforces strict descent
 
 
 def aggregate(runs):
@@ -101,9 +82,12 @@ def previous_week(run_id):
     """Toronto Monday boundaries expressed as sortable UTC watch run IDs."""
     stamp = "%Y%m%dT%H%M%SZ"
     observed = datetime.strptime(run_id, stamp).replace(tzinfo=timezone.utc)
-    local = observed.astimezone(ZoneInfo("America/Toronto"))
+    local = observed.astimezone(ttp.TORONTO)
     end = local.replace(hour=0, minute=0, second=0) - timedelta(days=local.weekday())
-    return tuple(t.astimezone(timezone.utc).strftime(stamp) for t in (end - timedelta(days=7), end))
+    return end.date().isoformat(), tuple(
+        datetime.combine(day, datetime.min.time(), ttp.TORONTO).astimezone(timezone.utc).strftime(stamp)
+        for day in ttp.window(end.date().isoformat())
+    )
 
 
 def project(path):
@@ -117,9 +101,9 @@ def project(path):
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     if run["authority_revision"] != revision:
         raise ValueError("check out the candidate's pinned authority revision")
-    start, end = previous_week(run["run_id"])
+    monday, (start, end) = previous_week(run["run_id"])
     stack = export("./python-stack:pythonstack", "pythonStack")
-    runs = list(sealed_runs(start, end))
+    runs = list(ttp.sealed_runs(monday))
     result = {
         "schema": "factory.security-standards.weekly/v1",
         "stack": {"id": stack["id"], "version": stack["version"]},

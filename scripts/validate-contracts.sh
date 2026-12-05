@@ -29,9 +29,10 @@ validate_registry() {
     [[ -e "$path" ]] || { echo "registry agent path missing: $path" >&2; exit 1; }
   done < <(jq -r '.tasks[] | .agent' "$registry_json")
 
-  # Check the effective dispatcher selection and preserve the independent hourly watch.
+  # Check the effective dispatcher selection and preserve the independent daily watch.
   jq -e '
     ([.tasks[] | select(.cadence.frequency == "weekly") | .id] | sort) == [
+      "projects.cyber-incidents.ttp-review",
       "projects.oss-landscapes.upstream-monitor",
       "world.canada-clean-energy.monitor",
       "world.canada-climate-readiness.monitor",
@@ -39,7 +40,7 @@ validate_registry() {
       "world.industrial-constraints.monitor",
       "world.industrial-signals.monitor"
     ] and all(.tasks[] | select(.cadence.frequency == "weekly"); .enabled and .cadence.weekday == "monday")
-    and (.tasks["projects.cyber-incidents.upstream-monitor"] | .enabled and .cadence.frequency == "hourly")
+    and (.tasks["projects.cyber-incidents.upstream-monitor"] | .enabled and .cadence.frequency == "daily")
   ' "$registry_json" >/dev/null
   grep -Fq 'contracts/workers/upstream-monitor/AGENTS.md' docs/architecture/factory-unit-registry-refactor.md
 }
@@ -221,6 +222,7 @@ cue vet -c=false ./contracts/projects/cyber-incidents:cyberincidents
 python3 contracts/projects/cyber-incidents/testdata/check.py
 python3 projects/cyber-incidents/test_replay.py
 python3 projects/cyber-incidents/upstream-monitor/test_weekly.py
+python3 projects/cyber-incidents/upstream-monitor/test_ttp.py
 
 section "engineering signals"
 cue vet -c=false ./contracts/world/engineering-signals:engineeringsignals

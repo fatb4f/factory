@@ -58,7 +58,10 @@ or credentials. Scheduled refreshes do not register themselves.
 
 For a machine-readable completion receipt, validate the public request slug
 and research snapshot together with `cue vet -c . receipt.json -d '#LandscapeReview'`.
-The receipt has fields `request` and `snapshot`. The scoped check binds identity,
+The receipt has fields `request` and `snapshot`. For specialized security training,
+also include the [training assessment](contracts/specialized-security-training.cue)
+as described in the [weekly procedure](.agents/AGENTS.md#specialized-security-training).
+The scoped check binds identity,
 title and registration reference to current coverage. The historical research
 schema alone cannot establish enrollment.
 
