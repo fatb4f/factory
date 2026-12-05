@@ -1,0 +1,302 @@
+{
+  "dependencies": {
+    "artifacts": {
+      "cpython": {
+        "digest": "sha256:7eea0959fa425c8aff3ea0a1352ee7d01d794b51439ed8f5fcfa017dbc0ec661",
+        "distributor": "astral-sh/python-build-standalone",
+        "platform": "linux-x86_64-gnu",
+        "source": "https://github.com/astral-sh/python-build-standalone/releases/download/20260718/cpython-3.12.13%2B20260718-x86_64-unknown-linux-gnu-install_only.tar.gz",
+        "tool": "cpython",
+        "version": "3.12.13"
+      },
+      "cue": {
+        "digest": "sha256:5d644c1305a2b86504c8dcd2ec829cf5b4999efc2cf51ee375624e0455f774ae",
+        "distributor": "cue-lang/cue",
+        "platform": "linux-x86_64-gnu",
+        "source": "https://github.com/cue-lang/cue/releases/download/v0.16.1/cue_v0.16.1_linux_amd64.tar.gz",
+        "tool": "cue",
+        "version": "v0.16.1"
+      }
+    },
+    "cell": "dependencies",
+    "checks": {
+      "analytics": {
+        "durationNs": 3114515852,
+        "evidence": "sha256:bbf688515ad895af0ea85e7856430e2b907418727c5e56bebf16a63736303b5d",
+        "peakRssKiB": 213876,
+        "status": "failed"
+      },
+      "contracts": {
+        "durationNs": 88070978755,
+        "evidence": "sha256:b50640c8d90e6cf5f199b1db53096555306d1622eb9eccfe6dd3d24561cd3ee9",
+        "peakRssKiB": 237208,
+        "status": "passed"
+      },
+      "ibis": {
+        "durationNs": 329191906,
+        "evidence": "sha256:ea805d3c1e8a2b18ae1c51446b1063926d33a2a1d9265cdb4b11f9b53712c880",
+        "peakRssKiB": 126672,
+        "status": "passed"
+      },
+      "ivac": {
+        "durationNs": 6377663333,
+        "evidence": "sha256:2696d79f81c90465e4d3718ba97a00834285bc00f819041fc2d9b95c68f4f715",
+        "peakRssKiB": 208376,
+        "status": "failed"
+      },
+      "native": {
+        "durationNs": 2338770413,
+        "evidence": "sha256:8e2daf8a3810191fb8b831acb6ad8c50b06d7c25ebf112338b87a9ea1a8b9693",
+        "peakRssKiB": 126672,
+        "status": "passed"
+      },
+      "prepare": {
+        "durationNs": 1361546663,
+        "evidence": "sha256:3cdef1d2de6a4a90753fa3c921323ab0ebd86f22c34e22dc173d20f06a8424f9",
+        "peakRssKiB": 126672,
+        "status": "passed"
+      },
+      "spaces": {
+        "durationNs": 4886510897,
+        "evidence": "sha256:e426f76d0fc269a9ad8a9bce1cc1e3afad3f0b7bb99e20b8cdc6a54878a1746b",
+        "peakRssKiB": 273780,
+        "status": "failed"
+      }
+    },
+    "converter": "pdftotext version 24.02.0",
+    "discovery": "sha256:aeb87d681eaca28ecd33cb2839beebd6161a325bdc9013478d2fa8959acd3893",
+    "lock": "sha256:b4a1aef80f971f3d1d23d946dba41c65c8113b68c27946420fbb66cbeb407789",
+    "resolver": {
+      "digest": "sha256:fda5e412160c585c039bea2c455e43e7d1897f9894a2a76e5f6530fd8be7f313",
+      "version": "uv 0.13.13 (x86_64-unknown-linux-gnu)"
+    },
+    "revision": "1682dfdcfb002b390dd56ce5a0559ed25560af0c",
+    "roots": "sha256:e3e2061433f008831c9796bd41b6a12bdd640b666dd2396e9c690fdcb077e05b",
+    "substrate": "local-linux"
+  },
+  "full": {
+    "artifacts": {
+      "cpython": {
+        "digest": "sha256:cf892429024476896c5493734be893cef607b0e71b76dde28a84dbad83b1d574",
+        "distributor": "astral-sh/python-build-standalone",
+        "platform": "linux-x86_64-gnu",
+        "source": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2%2B20261201-x86_64-unknown-linux-gnu-install_only.tar.gz",
+        "tool": "cpython",
+        "version": "3.15.2"
+      },
+      "cue": {
+        "digest": "sha256:6f763cc20c42174344fbead70737714d63a50c3fa7ec71179e67974c4f9c5f81",
+        "distributor": "cue-lang/cue",
+        "platform": "linux-x86_64-gnu",
+        "source": "https://github.com/cue-lang/cue/releases/download/v0.18.0/cue_v0.18.0_linux_amd64.tar.gz",
+        "tool": "cue",
+        "version": "v0.18.0"
+      }
+    },
+    "cell": "full",
+    "checks": {
+      "analytics": {
+        "durationNs": 5730173757,
+        "evidence": "sha256:151d0000f0cb3ddc922dd5a7c3cc1e9547754ed1dc317c6e85dfc368890592f7",
+        "peakRssKiB": 219988,
+        "status": "failed"
+      },
+      "contracts": {
+        "durationNs": 8664983807,
+        "evidence": "sha256:af866ec8c98b8f0f0019bc892367497af9e4074aac1a0cb83a5da59ebcffeebe",
+        "peakRssKiB": 98560,
+        "status": "failed"
+      },
+      "ibis": {
+        "durationNs": 492723841,
+        "evidence": "sha256:ea805d3c1e8a2b18ae1c51446b1063926d33a2a1d9265cdb4b11f9b53712c880",
+        "peakRssKiB": 98560,
+        "status": "passed"
+      },
+      "ivac": {
+        "durationNs": 5270056003,
+        "evidence": "sha256:8449a7223f2ce38322b17839aa129ce1a42b0bb5474c52c0f8026bc95b22c0a2",
+        "peakRssKiB": 98560,
+        "status": "failed"
+      },
+      "native": {
+        "durationNs": 776094220,
+        "evidence": "sha256:0a09c584eaa9467fa2a792345dc3ad9c4ea7f2055594fa31118c10dcd0b051b8",
+        "peakRssKiB": 98560,
+        "status": "failed"
+      },
+      "prepare": {
+        "durationNs": 1357092897,
+        "evidence": "sha256:18941b1a3e08d444014a8f38dddb82e9ca01836d810d84275ba46c923e4ec9d3",
+        "peakRssKiB": 98560,
+        "status": "passed"
+      },
+      "spaces": {
+        "durationNs": 3880812962,
+        "evidence": "sha256:39366b6a9e92eae01dadf42debc9c71c11170b7ae136da253990d778dc98d45f",
+        "peakRssKiB": 305084,
+        "status": "failed"
+      }
+    },
+    "converter": "pdftotext version 24.02.0",
+    "discovery": "sha256:aeb87d681eaca28ecd33cb2839beebd6161a325bdc9013478d2fa8959acd3893",
+    "lock": "sha256:b4a1aef80f971f3d1d23d946dba41c65c8113b68c27946420fbb66cbeb407789",
+    "resolver": {
+      "digest": "sha256:fda5e412160c585c039bea2c455e43e7d1897f9894a2a76e5f6530fd8be7f313",
+      "version": "uv 0.13.13 (x86_64-unknown-linux-gnu)"
+    },
+    "revision": "1682dfdcfb002b390dd56ce5a0559ed25560af0c",
+    "roots": "sha256:e3e2061433f008831c9796bd41b6a12bdd640b666dd2396e9c690fdcb077e05b",
+    "substrate": "local-linux"
+  },
+  "modernCue": {
+    "artifacts": {
+      "cpython": {
+        "digest": "sha256:7eea0959fa425c8aff3ea0a1352ee7d01d794b51439ed8f5fcfa017dbc0ec661",
+        "distributor": "astral-sh/python-build-standalone",
+        "platform": "linux-x86_64-gnu",
+        "source": "https://github.com/astral-sh/python-build-standalone/releases/download/20260718/cpython-3.12.13%2B20260718-x86_64-unknown-linux-gnu-install_only.tar.gz",
+        "tool": "cpython",
+        "version": "3.12.13"
+      },
+      "cue": {
+        "digest": "sha256:6f763cc20c42174344fbead70737714d63a50c3fa7ec71179e67974c4f9c5f81",
+        "distributor": "cue-lang/cue",
+        "platform": "linux-x86_64-gnu",
+        "source": "https://github.com/cue-lang/cue/releases/download/v0.18.0/cue_v0.18.0_linux_amd64.tar.gz",
+        "tool": "cue",
+        "version": "v0.18.0"
+      }
+    },
+    "cell": "modernCue",
+    "checks": {
+      "analytics": {
+        "durationNs": 4781200963,
+        "evidence": "sha256:592616fdc8cbe5361d008488a8a80013e6984f165470e349022ffbbac02fbdfe",
+        "peakRssKiB": 210092,
+        "status": "failed"
+      },
+      "contracts": {
+        "durationNs": 8702128175,
+        "evidence": "sha256:af866ec8c98b8f0f0019bc892367497af9e4074aac1a0cb83a5da59ebcffeebe",
+        "peakRssKiB": 126368,
+        "status": "failed"
+      },
+      "ibis": {
+        "durationNs": 508885967,
+        "evidence": "sha256:ea805d3c1e8a2b18ae1c51446b1063926d33a2a1d9265cdb4b11f9b53712c880",
+        "peakRssKiB": 126368,
+        "status": "passed"
+      },
+      "ivac": {
+        "durationNs": 4518719154,
+        "evidence": "sha256:c0857cc79fcf8b401096fefc17d9d9ee3431f6a1e6aeed20b587fab4dcb6f27b",
+        "peakRssKiB": 126368,
+        "status": "failed"
+      },
+      "native": {
+        "durationNs": 2144788236,
+        "evidence": "sha256:bed86b1d9259df835fba7d8f6d5594e5a0690ca6cdd879ef7ada7f62bf712426",
+        "peakRssKiB": 126368,
+        "status": "passed"
+      },
+      "prepare": {
+        "durationNs": 1115392780,
+        "evidence": "sha256:31651aa6d87e87a58eec3af06d0187d696a9480d92db45c89fbad757e7550ffa",
+        "peakRssKiB": 126368,
+        "status": "passed"
+      },
+      "spaces": {
+        "durationNs": 3716078556,
+        "evidence": "sha256:be836352db248ad24a6f7c540ef14793043539f039e4d8a89163e955029836ed",
+        "peakRssKiB": 272992,
+        "status": "failed"
+      }
+    },
+    "converter": "pdftotext version 24.02.0",
+    "discovery": "sha256:aeb87d681eaca28ecd33cb2839beebd6161a325bdc9013478d2fa8959acd3893",
+    "lock": "sha256:b4a1aef80f971f3d1d23d946dba41c65c8113b68c27946420fbb66cbeb407789",
+    "resolver": {
+      "digest": "sha256:fda5e412160c585c039bea2c455e43e7d1897f9894a2a76e5f6530fd8be7f313",
+      "version": "uv 0.13.13 (x86_64-unknown-linux-gnu)"
+    },
+    "revision": "1682dfdcfb002b390dd56ce5a0559ed25560af0c",
+    "roots": "sha256:e3e2061433f008831c9796bd41b6a12bdd640b666dd2396e9c690fdcb077e05b",
+    "substrate": "local-linux"
+  },
+  "modernPython": {
+    "artifacts": {
+      "cpython": {
+        "digest": "sha256:cf892429024476896c5493734be893cef607b0e71b76dde28a84dbad83b1d574",
+        "distributor": "astral-sh/python-build-standalone",
+        "platform": "linux-x86_64-gnu",
+        "source": "https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2%2B20261201-x86_64-unknown-linux-gnu-install_only.tar.gz",
+        "tool": "cpython",
+        "version": "3.15.2"
+      },
+      "cue": {
+        "digest": "sha256:5d644c1305a2b86504c8dcd2ec829cf5b4999efc2cf51ee375624e0455f774ae",
+        "distributor": "cue-lang/cue",
+        "platform": "linux-x86_64-gnu",
+        "source": "https://github.com/cue-lang/cue/releases/download/v0.16.1/cue_v0.16.1_linux_amd64.tar.gz",
+        "tool": "cue",
+        "version": "v0.16.1"
+      }
+    },
+    "cell": "modernPython",
+    "checks": {
+      "analytics": {
+        "durationNs": 4099433205,
+        "evidence": "sha256:f58e0e3787b6db6e2bff8a588eea52fe59e89cd37b9ec2043835d74e8927570d",
+        "peakRssKiB": 225664,
+        "status": "failed"
+      },
+      "contracts": {
+        "durationNs": 14107763767,
+        "evidence": "sha256:4512e9c2e909a2eb7d6375baa25c37a78f577c8ebce47a61d5d7bb1754603f89",
+        "peakRssKiB": 99016,
+        "status": "failed"
+      },
+      "ibis": {
+        "durationNs": 435391411,
+        "evidence": "sha256:ea805d3c1e8a2b18ae1c51446b1063926d33a2a1d9265cdb4b11f9b53712c880",
+        "peakRssKiB": 99016,
+        "status": "passed"
+      },
+      "ivac": {
+        "durationNs": 8307263580,
+        "evidence": "sha256:33e50ec1a763f006a2376e6916bdaf9d1d4837eb7f539952de7fc30b5eb6c724",
+        "peakRssKiB": 213392,
+        "status": "failed"
+      },
+      "native": {
+        "durationNs": 889525980,
+        "evidence": "sha256:17e02b1c74ef419a0614e4fb83f0f842aea1c7670867a56b046cfd43b1da23ff",
+        "peakRssKiB": 99016,
+        "status": "failed"
+      },
+      "prepare": {
+        "durationNs": 1395634830,
+        "evidence": "sha256:b4343a79cf12c33a4d9a8c58b4db9f7405e27ecbff858803ede5bd3863343608",
+        "peakRssKiB": 99016,
+        "status": "passed"
+      },
+      "spaces": {
+        "durationNs": 4935126350,
+        "evidence": "sha256:b4ea56d09dfd8735969c53d292892c3462edd83656134dce400156721c332d98",
+        "peakRssKiB": 311380,
+        "status": "failed"
+      }
+    },
+    "converter": "pdftotext version 24.02.0",
+    "discovery": "sha256:aeb87d681eaca28ecd33cb2839beebd6161a325bdc9013478d2fa8959acd3893",
+    "lock": "sha256:b4a1aef80f971f3d1d23d946dba41c65c8113b68c27946420fbb66cbeb407789",
+    "resolver": {
+      "digest": "sha256:fda5e412160c585c039bea2c455e43e7d1897f9894a2a76e5f6530fd8be7f313",
+      "version": "uv 0.13.13 (x86_64-unknown-linux-gnu)"
+    },
+    "revision": "1682dfdcfb002b390dd56ce5a0559ed25560af0c",
+    "roots": "sha256:e3e2061433f008831c9796bd41b6a12bdd640b666dd2396e9c690fdcb077e05b",
+    "substrate": "local-linux"
+  }
+}
