@@ -1,13 +1,16 @@
 package factory
 
-import architecture "github.com/fatb4f/factory/contracts/architecture:architecture"
+import (
+	architecture "github.com/fatb4f/factory/contracts/architecture:architecture"
+	standards "github.com/fatb4f/factory/monitoring/security-standards:standards"
+)
 
 // The navigation tree is not a new unit registry, scheduler, or domain graph.
 let currentTasks = tasks
 
 // Reuse the registered scopes, including their original source and request history.
-securityStandards: {
-	for key in ["mitre", "nist", "owasp", "oasis-open", "misp"] {
+securityStandards: standards.#Scopes & {
+	for key in standards.ids {
 		(key): landscapeSchedule.landscapes[key]
 	}
 }
@@ -38,8 +41,8 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			kind:         "leaf"
 			registration: "registered"
 			taskRefs: [landscapeSchedule.task.id]
-			authorities: ["oss-landscapes/contracts/landscape.cue", "python-stack/contract.cue", landscapeSchedule.task.authority]
-			procedures: [landscapeSchedule.task.agent, "monitoring/security-standards/README.md"]
+			authorities: ["monitoring/security-standards/contract.cue", "oss-landscapes/contracts/landscape.cue", "python-stack/contract.cue", landscapeSchedule.task.authority]
+			procedures: [landscapeSchedule.task.agent, "monitoring/security-standards/AGENTS.md", "monitoring/security-standards/README.md"]
 			content: ["monitoring/security-standards", for _, scope in securityStandards {"monitoring/security-standards/\(scope.id)"}]
 			tracking: ["https://github.com/fatb4f/factory/issues/353"]
 			execution: {status: "not-observed", reason: "Weekly registration does not establish hosted execution."}
