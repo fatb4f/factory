@@ -36,7 +36,8 @@
         "monitoring/oss-landscapes/python-opentelemetry",
         "monitoring/oss-landscapes/python-supervision-authorization-accounting",
         "monitoring/oss-landscapes/python-terminal",
-        "monitoring/oss-landscapes/software-defined-radio"
+        "monitoring/oss-landscapes/software-defined-radio",
+        "monitoring/oss-landscapes/specialized-security-training"
       ],
       "execution": {
         "reason": "Registry configuration does not establish current hosted execution.",

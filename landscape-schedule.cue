@@ -15,9 +15,10 @@ landscapeSchedule: oss.#Schedule & {
 
 // Manual completion binds the request to the selected scope on this revision.
 #LandscapeReview: {
-	request:  oss.#ID
-	snapshot: oss.#RegisteredSnapshot
+	request: oss.#ID
+	oss.#ReviewData
 	let selected = landscapeSchedule.landscapes[snapshot.id]
+	#Sources: selected.sources
 	snapshot: name: selected.title
 	_registered: true & list.Contains(selected.requests, request)
 }
