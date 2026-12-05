@@ -29,8 +29,18 @@ validate_registry() {
     [[ -e "$path" ]] || { echo "registry agent path missing: $path" >&2; exit 1; }
   done < <(jq -r '.tasks[] | .agent' "$registry_json")
 
-  grep -Fq 'authority -> contracts/academic/uqam/events/contract.cue' docs/architecture/factory-unit-registry-refactor.md
-  grep -Fq 'contracts/academic/uqam/catalog/contract.cue' registry.cue
+  # Check the effective dispatcher selection and preserve the independent hourly watch.
+  jq -e '
+    ([.tasks[] | select(.cadence.frequency == "weekly") | .id] | sort) == [
+      "projects.oss-landscapes.upstream-monitor",
+      "world.canada-clean-energy.monitor",
+      "world.canada-climate-readiness.monitor",
+      "world.engineering-signals.monitor",
+      "world.industrial-constraints.monitor",
+      "world.industrial-signals.monitor"
+    ] and all(.tasks[] | select(.cadence.frequency == "weekly"); .enabled and .cadence.weekday == "monday")
+    and (.tasks["projects.cyber-incidents.upstream-monitor"] | .enabled and .cadence.frequency == "hourly")
+  ' "$registry_json" >/dev/null
   grep -Fq 'contracts/workers/upstream-monitor/AGENTS.md' docs/architecture/factory-unit-registry-refactor.md
 }
 
@@ -194,6 +204,8 @@ cue vet -c ./python-stack:pythonstack
 cue export . -e monitoringCatalog --out json >/dev/null
 python3 scripts/project_monitoring_catalog.py --check
 python3 monitoring/tests/check_catalog.py
+cue vet -c=false ./contracts/workers/upstream-monitor/profiles_oss_landscapes
+python3 monitoring/tests/check_landscapes.py
 
 section "ChatGPT Spaces"
 cue vet -c ./spaces:chatgptspaces

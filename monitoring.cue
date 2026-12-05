@@ -16,12 +16,12 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			title:        "OSS Landscapes"
 			parent:       "monitoring"
 			kind:         "leaf"
-			registration: "research-only"
-			taskRefs: []
-			authorities: ["oss-landscapes/contracts/landscape.cue", "python-stack/contract.cue"]
-			procedures: ["oss-landscapes/AGENTS.md"]
-			content: ["oss-landscapes"]
-			tracking: ["https://github.com/fatb4f/factory/issues/152", "https://github.com/fatb4f/factory/issues/235", "https://github.com/fatb4f/factory/issues/239", "https://github.com/fatb4f/factory/issues/312"]
+			registration: "registered"
+			taskRefs: [landscapeSchedule.task.id]
+			authorities: ["oss-landscapes/contracts/landscape.cue", "python-stack/contract.cue", landscapeSchedule.task.authority]
+			procedures: ["oss-landscapes/AGENTS.md", landscapeSchedule.task.agent]
+			content: ["oss-landscapes", for id, _ in landscapeSchedule.landscapes {"monitoring/oss-landscapes/\(id)"}]
+			tracking: ["https://github.com/fatb4f/factory/issues/152", "https://github.com/fatb4f/factory/issues/235", "https://github.com/fatb4f/factory/issues/239", "https://github.com/fatb4f/factory/issues/312", "https://github.com/fatb4f/factory/issues/349"]
 			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
 		},
 		{
@@ -29,8 +29,8 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			title:        "ctrl upstream intelligence"
 			parent:       "monitoring"
 			kind:         "leaf"
-			registration: "registered"
-			taskRefs: ["projects.ctrl.upstream-monitor"]
+			registration: "research-only"
+			taskRefs: []
 			authorities: ["contracts/workers/upstream-monitor/profiles_ctrl/contract.cue"]
 			procedures: ["projects/ctrl/.agents/AGENTS.md"]
 			content: ["projects/ctrl/upstream-monitor"]
@@ -42,8 +42,8 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			title:        "Epistemic Plant upstream intelligence"
 			parent:       "monitoring"
 			kind:         "leaf"
-			registration: "registered"
-			taskRefs: ["projects.epistemic-plant-bootstrap.upstream-monitor"]
+			registration: "research-only"
+			taskRefs: []
 			authorities: ["contracts/workers/upstream-monitor/profiles_epistemic_plant_bootstrap/contract.cue"]
 			procedures: ["projects/epistemic-plant-bootstrap/.agents/AGENTS.md"]
 			content: ["projects/epistemic-plant-bootstrap/upstream-monitor"]
@@ -81,8 +81,8 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			title:        "Biochemical wearables"
 			parent:       "monitoring"
 			kind:         "leaf"
-			registration: "registered"
-			taskRefs: ["projects.biochemical-wearables.upstream-monitor"]
+			registration: "research-only"
+			taskRefs: []
 			authorities: ["contracts/workers/upstream-monitor/profiles_biochemical_wearables/contract.cue"]
 			procedures: ["projects/biochemical-wearables/.agents/AGENTS.md"]
 			content: ["projects/biochemical-wearables"]
@@ -94,8 +94,8 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			title:        "UQAM events"
 			parent:       "monitoring"
 			kind:         "leaf"
-			registration: "registered"
-			taskRefs: ["academic.uqam.events"]
+			registration: "research-only"
+			taskRefs: []
 			authorities: ["contracts/academic/uqam/events/contract.cue"]
 			procedures: ["academic/uqam/.agents/events/AGENTS.md"]
 			content: ["academic/uqam/events"]
@@ -107,8 +107,8 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			title:        "UQAM catalog"
 			parent:       "monitoring"
 			kind:         "leaf"
-			registration: "registered"
-			taskRefs: ["academic.uqam.catalog"]
+			registration: "research-only"
+			taskRefs: []
 			authorities: ["contracts/academic/uqam/catalog/contract.cue"]
 			procedures: ["academic/uqam/.agents/catalog/AGENTS.md"]
 			content: ["academic/uqam/catalog"]
@@ -185,8 +185,8 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			title:        "Financial signals"
 			parent:       "monitoring"
 			kind:         "leaf"
-			registration: "registered"
-			taskRefs: ["world.financial-signals.monitor"]
+			registration: "research-only"
+			taskRefs: []
 			authorities: ["contracts/world/financial-signals/contract.cue"]
 			procedures: ["world/financial-signals/.agents/AGENTS.md"]
 			content: ["world/financial-signals"]
@@ -194,11 +194,7 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
 		},
 	]
-	excludedTasks: [
-		{task: "world.resource-allocation.correlate", reason: "Downstream graph/snapshot correlation; not an acquisition monitor."},
-		{task: "world.financial-opportunities.qualify", reason: "Downstream investment qualification; not an acquisition monitor."},
-		{task: "projects.engineering-pocs.qualify", reason: "Factory decision/POC qualification; not an acquisition monitor."},
-	]
+	excludedTasks: []
 	coverage: {
 		repositoryTasks: {status: "complete", method: "exhaustive", paginationExhausted: true, unresolved: 0}
 		externalSurfaces: {

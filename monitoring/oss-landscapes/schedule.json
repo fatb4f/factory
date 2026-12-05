@@ -1,0 +1,80 @@
+{
+  "landscapes": {
+    "docs-as-code": {
+      "id": "docs-as-code",
+      "requests": [
+        "docs-as-code-ecosystem"
+      ],
+      "sources": [
+        "https://github.com/sphinx-doc/sphinx",
+        "https://github.com/mkdocs/mkdocs",
+        "https://github.com/structurizr/structurizr"
+      ],
+      "title": "Docs as code"
+    },
+    "python-opentelemetry": {
+      "id": "python-opentelemetry",
+      "requests": [
+        "python-otel-ecosystem"
+      ],
+      "sources": [
+        "https://github.com/open-telemetry/opentelemetry-python",
+        "https://github.com/open-telemetry/opentelemetry-python-contrib",
+        "https://github.com/open-telemetry/semantic-conventions",
+        "https://github.com/open-telemetry/weaver"
+      ],
+      "title": "Python OpenTelemetry"
+    },
+    "python-supervision-authorization-accounting": {
+      "id": "python-supervision-authorization-accounting",
+      "requests": [
+        "python-s6-authz-otel"
+      ],
+      "sources": [
+        "https://github.com/skarnet/s6",
+        "https://github.com/casbin/pycasbin",
+        "https://github.com/open-telemetry/opentelemetry-python",
+        "https://github.com/open-telemetry/weaver"
+      ],
+      "title": "Python supervision, policy authorization and OpenTelemetry accounting"
+    },
+    "python-terminal": {
+      "id": "python-terminal",
+      "requests": [
+        "python-terminal-ecosystem"
+      ],
+      "sources": [
+        "https://github.com/xonsh/xonsh",
+        "https://github.com/Textualize/textual",
+        "https://github.com/prompt-toolkit/python-prompt-toolkit"
+      ],
+      "title": "Python terminal environments"
+    },
+    "software-defined-radio": {
+      "id": "software-defined-radio",
+      "requests": [
+        "sdr-projects"
+      ],
+      "sources": [
+        "https://github.com/gnuradio/gnuradio",
+        "https://github.com/pothosware/SoapySDR"
+      ],
+      "title": "Software-defined radio"
+    }
+  },
+  "task": {
+    "agent": "oss-landscapes/.agents/AGENTS.md",
+    "authority": "contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue",
+    "cadence": {
+      "frequency": "weekly",
+      "weekday": "monday"
+    },
+    "enabled": true,
+    "id": "projects.oss-landscapes.upstream-monitor",
+    "name": "upstream-monitor",
+    "scheduledNotification": {
+      "onNoChange": "suppress"
+    },
+    "unit": "projects.oss-landscapes"
+  }
+}

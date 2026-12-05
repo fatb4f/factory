@@ -21,28 +21,21 @@
     }
   },
   "dispositions": [],
-  "excludedTasks": [
-    {
-      "reason": "Downstream graph/snapshot correlation; not an acquisition monitor.",
-      "task": "world.resource-allocation.correlate"
-    },
-    {
-      "reason": "Downstream investment qualification; not an acquisition monitor.",
-      "task": "world.financial-opportunities.qualify"
-    },
-    {
-      "reason": "Factory decision/POC qualification; not an acquisition monitor.",
-      "task": "projects.engineering-pocs.qualify"
-    }
-  ],
+  "excludedTasks": [],
   "leaves": [
     {
       "authorities": [
         "oss-landscapes/contracts/landscape.cue",
-        "python-stack/contract.cue"
+        "python-stack/contract.cue",
+        "contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue"
       ],
       "content": [
-        "oss-landscapes"
+        "oss-landscapes",
+        "monitoring/oss-landscapes/docs-as-code",
+        "monitoring/oss-landscapes/python-opentelemetry",
+        "monitoring/oss-landscapes/python-supervision-authorization-accounting",
+        "monitoring/oss-landscapes/python-terminal",
+        "monitoring/oss-landscapes/software-defined-radio"
       ],
       "execution": {
         "reason": "Registry configuration does not establish current hosted execution.",
@@ -52,16 +45,20 @@
       "kind": "leaf",
       "parent": "monitoring",
       "procedures": [
-        "oss-landscapes/AGENTS.md"
+        "oss-landscapes/AGENTS.md",
+        "oss-landscapes/.agents/AGENTS.md"
       ],
-      "registration": "research-only",
-      "taskRefs": [],
+      "registration": "registered",
+      "taskRefs": [
+        "projects.oss-landscapes.upstream-monitor"
+      ],
       "title": "OSS Landscapes",
       "tracking": [
         "https://github.com/fatb4f/factory/issues/152",
         "https://github.com/fatb4f/factory/issues/235",
         "https://github.com/fatb4f/factory/issues/239",
-        "https://github.com/fatb4f/factory/issues/312"
+        "https://github.com/fatb4f/factory/issues/312",
+        "https://github.com/fatb4f/factory/issues/349"
       ]
     },
     {
@@ -81,10 +78,8 @@
       "procedures": [
         "projects/ctrl/.agents/AGENTS.md"
       ],
-      "registration": "registered",
-      "taskRefs": [
-        "projects.ctrl.upstream-monitor"
-      ],
+      "registration": "research-only",
+      "taskRefs": [],
       "title": "ctrl upstream intelligence",
       "tracking": []
     },
@@ -105,10 +100,8 @@
       "procedures": [
         "projects/epistemic-plant-bootstrap/.agents/AGENTS.md"
       ],
-      "registration": "registered",
-      "taskRefs": [
-        "projects.epistemic-plant-bootstrap.upstream-monitor"
-      ],
+      "registration": "research-only",
+      "taskRefs": [],
       "title": "Epistemic Plant upstream intelligence",
       "tracking": []
     },
@@ -177,10 +170,8 @@
       "procedures": [
         "projects/biochemical-wearables/.agents/AGENTS.md"
       ],
-      "registration": "registered",
-      "taskRefs": [
-        "projects.biochemical-wearables.upstream-monitor"
-      ],
+      "registration": "research-only",
+      "taskRefs": [],
       "title": "Biochemical wearables",
       "tracking": []
     },
@@ -201,10 +192,8 @@
       "procedures": [
         "academic/uqam/.agents/events/AGENTS.md"
       ],
-      "registration": "registered",
-      "taskRefs": [
-        "academic.uqam.events"
-      ],
+      "registration": "research-only",
+      "taskRefs": [],
       "title": "UQAM events",
       "tracking": []
     },
@@ -225,10 +214,8 @@
       "procedures": [
         "academic/uqam/.agents/catalog/AGENTS.md"
       ],
-      "registration": "registered",
-      "taskRefs": [
-        "academic.uqam.catalog"
-      ],
+      "registration": "research-only",
+      "taskRefs": [],
       "title": "UQAM catalog",
       "tracking": []
     },
@@ -369,75 +356,13 @@
       "procedures": [
         "world/financial-signals/.agents/AGENTS.md"
       ],
-      "registration": "registered",
-      "taskRefs": [
-        "world.financial-signals.monitor"
-      ],
+      "registration": "research-only",
+      "taskRefs": [],
       "title": "Financial signals",
       "tracking": []
     }
   ],
   "registeredTasks": {
-    "academic.uqam.catalog": {
-      "agent": "academic/uqam/.agents/catalog/AGENTS.md",
-      "authority": "contracts/academic/uqam/catalog/contract.cue",
-      "cadence": {
-        "frequency": "weekly",
-        "weekday": "monday"
-      },
-      "enabled": true,
-      "id": "academic.uqam.catalog",
-      "name": "catalog",
-      "scheduledNotification": {
-        "onNoChange": "suppress"
-      },
-      "unit": "academic.uqam"
-    },
-    "academic.uqam.events": {
-      "agent": "academic/uqam/.agents/events/AGENTS.md",
-      "authority": "contracts/academic/uqam/events/contract.cue",
-      "cadence": {
-        "frequency": "weekly",
-        "weekday": "monday"
-      },
-      "enabled": true,
-      "id": "academic.uqam.events",
-      "name": "events",
-      "scheduledNotification": {
-        "onNoChange": "suppress"
-      },
-      "unit": "academic.uqam"
-    },
-    "projects.biochemical-wearables.upstream-monitor": {
-      "agent": "projects/biochemical-wearables/.agents/AGENTS.md",
-      "authority": "contracts/workers/upstream-monitor/profiles_biochemical_wearables/contract.cue",
-      "cadence": {
-        "frequency": "weekly",
-        "weekday": "monday"
-      },
-      "enabled": true,
-      "id": "projects.biochemical-wearables.upstream-monitor",
-      "name": "upstream-monitor",
-      "scheduledNotification": {
-        "onNoChange": "suppress"
-      },
-      "unit": "projects.biochemical-wearables"
-    },
-    "projects.ctrl.upstream-monitor": {
-      "agent": "projects/ctrl/.agents/AGENTS.md",
-      "authority": "contracts/workers/upstream-monitor/profiles_ctrl/contract.cue",
-      "cadence": {
-        "frequency": "weekly",
-        "weekday": "monday"
-      },
-      "enabled": true,
-      "id": "projects.ctrl.upstream-monitor",
-      "name": "upstream-monitor",
-      "scheduledNotification": {
-        "onNoChange": "suppress"
-      },
-      "unit": "projects.ctrl"
-    },
     "projects.cyber-incidents.upstream-monitor": {
       "agent": "projects/cyber-incidents/.agents/AGENTS.md",
       "authority": "contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue",
@@ -452,35 +377,20 @@
       },
       "unit": "projects.cyber-incidents"
     },
-    "projects.engineering-pocs.qualify": {
-      "agent": "projects/engineering-pocs/.agents/AGENTS.md",
-      "authority": "contracts/projects/engineering-pocs/contract.cue",
-      "cadence": {
-        "frequency": "weekly",
-        "weekday": "monday"
-      },
-      "enabled": false,
-      "id": "projects.engineering-pocs.qualify",
-      "name": "qualify",
-      "scheduledNotification": {
-        "onNoChange": "suppress"
-      },
-      "unit": "projects.engineering-pocs"
-    },
-    "projects.epistemic-plant-bootstrap.upstream-monitor": {
-      "agent": "projects/epistemic-plant-bootstrap/.agents/AGENTS.md",
-      "authority": "contracts/workers/upstream-monitor/profiles_epistemic_plant_bootstrap/contract.cue",
+    "projects.oss-landscapes.upstream-monitor": {
+      "agent": "oss-landscapes/.agents/AGENTS.md",
+      "authority": "contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue",
       "cadence": {
         "frequency": "weekly",
         "weekday": "monday"
       },
       "enabled": true,
-      "id": "projects.epistemic-plant-bootstrap.upstream-monitor",
+      "id": "projects.oss-landscapes.upstream-monitor",
       "name": "upstream-monitor",
       "scheduledNotification": {
         "onNoChange": "suppress"
       },
-      "unit": "projects.epistemic-plant-bootstrap"
+      "unit": "projects.oss-landscapes"
     },
     "world.canada-clean-energy.monitor": {
       "agent": "world/canada-clean-energy/.agents/AGENTS.md",
@@ -527,36 +437,6 @@
       },
       "unit": "world.engineering-signals"
     },
-    "world.financial-opportunities.qualify": {
-      "agent": "world/financial-opportunities/.agents/AGENTS.md",
-      "authority": "contracts/world/financial-opportunities/contract.cue",
-      "cadence": {
-        "frequency": "weekly",
-        "weekday": "monday"
-      },
-      "enabled": false,
-      "id": "world.financial-opportunities.qualify",
-      "name": "qualify",
-      "scheduledNotification": {
-        "onNoChange": "suppress"
-      },
-      "unit": "world.financial-opportunities"
-    },
-    "world.financial-signals.monitor": {
-      "agent": "world/financial-signals/.agents/AGENTS.md",
-      "authority": "contracts/world/financial-signals/contract.cue",
-      "cadence": {
-        "frequency": "weekly",
-        "weekday": "monday"
-      },
-      "enabled": false,
-      "id": "world.financial-signals.monitor",
-      "name": "monitor",
-      "scheduledNotification": {
-        "onNoChange": "suppress"
-      },
-      "unit": "world.financial-signals"
-    },
     "world.industrial-constraints.monitor": {
       "agent": "world/industrial-constraints/.agents/AGENTS.md",
       "authority": "contracts/world/industrial-constraints/contract.cue",
@@ -586,21 +466,6 @@
         "onNoChange": "suppress"
       },
       "unit": "world.industrial-signals"
-    },
-    "world.resource-allocation.correlate": {
-      "agent": "world/resource-allocation/.agents/AGENTS.md",
-      "authority": "contracts/world/resource-allocation/contract.cue",
-      "cadence": {
-        "frequency": "weekly",
-        "weekday": "monday"
-      },
-      "enabled": false,
-      "id": "world.resource-allocation.correlate",
-      "name": "correlate",
-      "scheduledNotification": {
-        "onNoChange": "suppress"
-      },
-      "unit": "world.resource-allocation"
     }
   },
   "root": {

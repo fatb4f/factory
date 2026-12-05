@@ -18,8 +18,12 @@ the registry each time. An enabled registry entry, a hosted automation's enabled
 state, a completed run and a synchronized Page are four different observations.
 Current hosted execution is deliberately unobserved in the public projection.
 
-The two Cyber leaves share one registered task. Broad OSS research is currently
-research-only. The Python OSS profile, analytics taxonomy and compendium have
+The two Cyber leaves share one registered task. OSS Landscapes uses one weekly upstream-monitor
+task. Each [scope registration](oss-landscapes/schedule.json) contributes to
+the task through the [CUE instance](../landscape-schedule.cue). The public
+registration folders are task inputs. The project home stays at the repository
+root. Follow the [intake procedure](../oss-landscapes/AGENTS.md#monitoring-integration)
+for new reviews. The Python OSS profile, analytics taxonomy and compendium have
 separate tracker acceptance criteria; the research instructions do not complete
 those implementations.
 
