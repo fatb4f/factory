@@ -32,7 +32,12 @@
       "content": [
         "oss-landscapes",
         "monitoring/oss-landscapes/docs-as-code",
+        "monitoring/oss-landscapes/misp",
+        "monitoring/oss-landscapes/mitre",
+        "monitoring/oss-landscapes/nist",
+        "monitoring/oss-landscapes/oasis-open",
         "monitoring/oss-landscapes/oss-code-forges",
+        "monitoring/oss-landscapes/owasp",
         "monitoring/oss-landscapes/python-opentelemetry",
         "monitoring/oss-landscapes/python-supervision-authorization-accounting",
         "monitoring/oss-landscapes/python-terminal",
@@ -60,6 +65,40 @@
         "https://github.com/fatb4f/factory/issues/239",
         "https://github.com/fatb4f/factory/issues/312",
         "https://github.com/fatb4f/factory/issues/349"
+      ]
+    },
+    {
+      "authorities": [
+        "oss-landscapes/contracts/landscape.cue",
+        "python-stack/contract.cue",
+        "contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue"
+      ],
+      "content": [
+        "monitoring/security-standards",
+        "monitoring/security-standards/mitre",
+        "monitoring/security-standards/nist",
+        "monitoring/security-standards/owasp",
+        "monitoring/security-standards/oasis-open",
+        "monitoring/security-standards/misp"
+      ],
+      "execution": {
+        "reason": "Weekly registration does not establish hosted execution.",
+        "status": "not-observed"
+      },
+      "id": "security-standards",
+      "kind": "leaf",
+      "parent": "monitoring",
+      "procedures": [
+        "oss-landscapes/.agents/AGENTS.md",
+        "monitoring/security-standards/README.md"
+      ],
+      "registration": "registered",
+      "taskRefs": [
+        "projects.oss-landscapes.upstream-monitor"
+      ],
+      "title": "Security standards",
+      "tracking": [
+        "https://github.com/fatb4f/factory/issues/353"
       ]
     },
     {

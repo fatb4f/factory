@@ -10,6 +10,7 @@ The catalog joins current registry configuration; domain contracts and task proc
 | Leaf | Registration and repository configuration | Authority | Procedure |
 | --- | --- | --- | --- |
 | [OSS Landscapes](../oss-landscapes) | `projects.oss-landscapes.upstream-monitor`: enabled, weekly / monday | [oss-landscapes/contracts/landscape.cue](../oss-landscapes/contracts/landscape.cue); [python-stack/contract.cue](../python-stack/contract.cue); [contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue](../contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue) | [oss-landscapes/AGENTS.md](../oss-landscapes/AGENTS.md); [oss-landscapes/.agents/AGENTS.md](../oss-landscapes/.agents/AGENTS.md) |
+| [Security standards](../monitoring/security-standards) | `projects.oss-landscapes.upstream-monitor`: enabled, weekly / monday | [oss-landscapes/contracts/landscape.cue](../oss-landscapes/contracts/landscape.cue); [python-stack/contract.cue](../python-stack/contract.cue); [contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue](../contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue) | [oss-landscapes/.agents/AGENTS.md](../oss-landscapes/.agents/AGENTS.md); [monitoring/security-standards/README.md](../monitoring/security-standards/README.md) |
 | [ctrl upstream intelligence](../projects/ctrl/upstream-monitor) | research-only; no registered task | [contracts/workers/upstream-monitor/profiles_ctrl/contract.cue](../contracts/workers/upstream-monitor/profiles_ctrl/contract.cue) | [projects/ctrl/.agents/AGENTS.md](../projects/ctrl/.agents/AGENTS.md) |
 | [Epistemic Plant upstream intelligence](../projects/epistemic-plant-bootstrap/upstream-monitor) | research-only; no registered task | [contracts/workers/upstream-monitor/profiles_epistemic_plant_bootstrap/contract.cue](../contracts/workers/upstream-monitor/profiles_epistemic_plant_bootstrap/contract.cue) | [projects/epistemic-plant-bootstrap/.agents/AGENTS.md](../projects/epistemic-plant-bootstrap/.agents/AGENTS.md) |
 | [Global major cyber incidents](../projects/cyber-incidents/global-major-cyber) | `projects.cyber-incidents.upstream-monitor`: enabled, hourly | [contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue](../contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue) | [projects/cyber-incidents/.agents/AGENTS.md](../projects/cyber-incidents/.agents/AGENTS.md) |
@@ -33,7 +34,12 @@ The [weekly task](oss-landscapes/schedule.json) reads these registrations on eac
 | Landscape | Review requests | Primary sources |
 | --- | --- | --- |
 | [Docs as code](oss-landscapes/docs-as-code/registration.json) | 1 | 3 |
+| [MISP standards](oss-landscapes/misp/registration.json) | 1 | 1 |
+| [MITRE ATT&CK](oss-landscapes/mitre/registration.json) | 1 | 1 |
+| [NIST OSCAL](oss-landscapes/nist/registration.json) | 1 | 1 |
+| [OASIS Open STIX](oss-landscapes/oasis-open/registration.json) | 1 | 1 |
 | [OSS code forges](oss-landscapes/oss-code-forges/registration.json) | 1 | 10 |
+| [OWASP ASVS](oss-landscapes/owasp/registration.json) | 1 | 1 |
 | [Python OpenTelemetry](oss-landscapes/python-opentelemetry/registration.json) | 1 | 4 |
 | [Python supervision, policy authorization and OpenTelemetry accounting](oss-landscapes/python-supervision-authorization-accounting/registration.json) | 1 | 4 |
 | [Python terminal environments](oss-landscapes/python-terminal/registration.json) | 1 | 3 |
@@ -46,6 +52,7 @@ Python OSS registration and the data/analytics taxonomy/compendium retain their 
 | Leaf | Current observation in this projection |
 | --- | --- |
 | OSS Landscapes | not-observed: Registry configuration does not establish current hosted execution. |
+| Security standards | not-observed: Weekly registration does not establish hosted execution. |
 | ctrl upstream intelligence | not-observed: Registry configuration does not establish current hosted execution. |
 | Epistemic Plant upstream intelligence | not-observed: Registry configuration does not establish current hosted execution. |
 | Global major cyber incidents | not-observed: Registry configuration does not establish current hosted execution. |

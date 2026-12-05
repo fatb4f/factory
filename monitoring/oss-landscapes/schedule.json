@@ -12,6 +12,46 @@
       ],
       "title": "Docs as code"
     },
+    "misp": {
+      "id": "misp",
+      "requests": [
+        "security-standards-misp"
+      ],
+      "sources": [
+        "https://github.com/MISP/misp-rfc"
+      ],
+      "title": "MISP standards"
+    },
+    "mitre": {
+      "id": "mitre",
+      "requests": [
+        "security-standards-mitre"
+      ],
+      "sources": [
+        "https://github.com/mitre-attack/attack-stix-data"
+      ],
+      "title": "MITRE ATT&CK"
+    },
+    "nist": {
+      "id": "nist",
+      "requests": [
+        "security-standards-nist"
+      ],
+      "sources": [
+        "https://github.com/usnistgov/OSCAL"
+      ],
+      "title": "NIST OSCAL"
+    },
+    "oasis-open": {
+      "id": "oasis-open",
+      "requests": [
+        "security-standards-oasis-open"
+      ],
+      "sources": [
+        "https://github.com/oasis-open/cti-stix2-json-schemas"
+      ],
+      "title": "OASIS Open STIX"
+    },
     "oss-code-forges": {
       "id": "oss-code-forges",
       "requests": [
@@ -30,6 +70,16 @@
         "https://gerrit.googlesource.com/gerrit"
       ],
       "title": "OSS code forges"
+    },
+    "owasp": {
+      "id": "owasp",
+      "requests": [
+        "security-standards-owasp"
+      ],
+      "sources": [
+        "https://github.com/OWASP/ASVS"
+      ],
+      "title": "OWASP ASVS"
     },
     "python-opentelemetry": {
       "id": "python-opentelemetry",

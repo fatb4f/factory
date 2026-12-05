@@ -26,6 +26,16 @@ def main(tmp):
     profile = json.loads(run("cue", "export", PROFILE, "-e", "profile"))
     assert (ROOT / profile["reportTemplate"]).is_file()
     assert plan["task"]["id"] == profile["task"]
+    standards = json.loads(run("cue", "export", ".", "-e", "securityStandards"))
+    catalog = json.loads(run("cue", "export", ".", "-e", "monitoringCatalog"))
+    leaf, = [row for row in catalog["leaves"] if row["id"] == "security-standards"]
+    assert leaf["taskRefs"] == [plan["task"]["id"]]
+    assert set(standards) == {"mitre", "nist", "owasp", "oasis-open", "misp"}
+    for scope, record in standards.items():
+        assert record == plan["landscapes"][scope]
+        assert f"security-standards-{scope}" in record["requests"]
+        folder = f"monitoring/security-standards/{scope}"
+        assert folder in leaf["content"] and (ROOT / folder / "README.md").is_file()
     key, entry = next(iter(plan["landscapes"].items()))
 
     def vet(data, valid=False, definition="#Schedule"):
