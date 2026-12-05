@@ -33,6 +33,7 @@ The [weekly task](oss-landscapes/schedule.json) reads these registrations on eac
 | Landscape | Review requests | Primary sources |
 | --- | --- | --- |
 | [Docs as code](oss-landscapes/docs-as-code/registration.json) | 1 | 3 |
+| [OSS code forges](oss-landscapes/oss-code-forges/registration.json) | 1 | 10 |
 | [Python OpenTelemetry](oss-landscapes/python-opentelemetry/registration.json) | 1 | 4 |
 | [Python supervision, policy authorization and OpenTelemetry accounting](oss-landscapes/python-supervision-authorization-accounting/registration.json) | 1 | 4 |
 | [Python terminal environments](oss-landscapes/python-terminal/registration.json) | 1 | 3 |

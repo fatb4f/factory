@@ -12,6 +12,25 @@
       ],
       "title": "Docs as code"
     },
+    "oss-code-forges": {
+      "id": "oss-code-forges",
+      "requests": [
+        "oss-code-forges-chatgpt-desktop"
+      ],
+      "sources": [
+        "https://github.com/openai/codex",
+        "https://gitlab.com/gitlab-org/gitlab",
+        "https://github.com/go-gitea/gitea",
+        "https://gitea.com/gitea/gitea-mcp",
+        "https://codeberg.org/forgejo/forgejo",
+        "https://codeberg.org/brechanbech/forgejo-mcp-rs",
+        "https://tangled.org/tangled.org/core",
+        "https://files.radicle.dev/releases",
+        "https://sourcehut.org/blog",
+        "https://gerrit.googlesource.com/gerrit"
+      ],
+      "title": "OSS code forges"
+    },
     "python-opentelemetry": {
       "id": "python-opentelemetry",
       "requests": [

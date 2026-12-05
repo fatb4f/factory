@@ -32,6 +32,7 @@
       "content": [
         "oss-landscapes",
         "monitoring/oss-landscapes/docs-as-code",
+        "monitoring/oss-landscapes/oss-code-forges",
         "monitoring/oss-landscapes/python-opentelemetry",
         "monitoring/oss-landscapes/python-supervision-authorization-accounting",
         "monitoring/oss-landscapes/python-terminal",
