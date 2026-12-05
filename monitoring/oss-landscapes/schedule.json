@@ -129,6 +129,21 @@
         "https://github.com/pothosware/SoapySDR"
       ],
       "title": "Software-defined radio"
+    },
+    "specialized-security-training": {
+      "id": "specialized-security-training",
+      "requests": [
+        "specialized-security-training-trends"
+      ],
+      "sources": [
+        "https://github.com/OWASP/mastg",
+        "https://github.com/gnuradio/gnuradio",
+        "https://github.com/ReFirmLabs/binwalk",
+        "https://github.com/hardbyte/python-can",
+        "https://github.com/ArduPilot/pymavlink",
+        "https://github.com/secdev/scapy"
+      ],
+      "title": "Specialized security training"
     }
   },
   "task": {

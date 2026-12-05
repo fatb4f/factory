@@ -32,3 +32,32 @@ This invocation refreshes existing coverage. It never creates new review request
    and advance latest only after sealing. Preserve prior bundles and complete
    baselines on partial runs. Return the task outcome and run ID to the existing
    dispatcher. It owns the scheduler ledger.
+
+## Specialized security training
+
+For `specialized-security-training`, read
+[`#TrainingReview`](../contracts/specialized-security-training.cue) at the
+same revision. Include `training` beside the v1 `snapshot` for successful
+weekly results and manual receipts. Match assessments by project ID and cover
+each registered repository. Use UTC seconds for evidence. Missing acquisition
+is a coverage gap. An unknown trend or AI status needs a reason.
+
+* Use the audit as discovery leads. Check provider syllabi and issuer catalogs
+  separately, including delivery, taxes, kit and exam terms. Cite dated official
+  pages as specifications. For each lead record offers or a reason in
+  `benchmarkGaps`. Cover every domain, including explicit competency gaps.
+  Keep credentials optional. Exclude illustrative rankings from measurements.
+* Compare equivalent windows and units for releases, maintainer activity,
+  curriculum coverage or adoption. Explain why a signal matters. Distinguish
+  emerging work from growth, roadmap from delivery and strategic inference
+  from both. Keep scenario forecasts and AI assessments in the training record.
+  Separate course marketing from implemented OSS features and local evaluation.
+* Compare functional quality with Python-stack fit independently. Identify
+  candidate versus tested interchange (CUE, projected types, Python/Xonsh,
+  Pydantic, JSON/Arrow and Parquet). Record risks and changes in convergence,
+  evidenced competency, credential terms or like-for-like costs in the existing
+  report. Apply the shared baseline, gap and quiet-delivery rules.
+* Review public, redacted evidence only. Verify authorization independently
+  before accepting a demonstration. Keep private permissions and raw captures
+  outside Git. No device access, transmission, interference, live vehicle or
+  flight interaction, purchase, enrollment or lab execution by the monitor.

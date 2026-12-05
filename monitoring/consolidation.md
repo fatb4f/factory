@@ -18,7 +18,7 @@ the registry each time. An enabled registry entry, a hosted automation's enabled
 state, a completed run and a synchronized Page are four different observations.
 Current hosted execution is deliberately unobserved in the public projection.
 
-The two Cyber leaves share one registered task. OSS Landscapes uses one weekly upstream-monitor
+Both Cyber leaves share daily observation and a Monday TTP evidence review. OSS Landscapes uses one weekly upstream-monitor
 task. Each [scope registration](oss-landscapes/schedule.json) contributes to
 the task through the [CUE instance](../landscape-schedule.cue). The public
 registration folders are task inputs. The project home stays at the repository

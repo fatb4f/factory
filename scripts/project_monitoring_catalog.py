@@ -64,7 +64,7 @@ def render(catalog, schedule):
         lines.append(f"| {leaf_link} | {'; '.join(states)} | {authorities} | {procedures} |")
     lines += [
         "",
-        "The two cyber leaves share one task and one immutable evidence stream bundle. Their separate subject views do not create two schedules.",
+        "Both Cyber streams share one daily watch and one Monday TTP review. The weekly review reads sealed daily evidence without repeating acquisition.",
         "",
         "## OSS landscape coverage",
         "",

@@ -112,7 +112,16 @@ tasks: close({
 		authority: "contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue"
 		agent:     "projects/cyber-incidents/.agents/AGENTS.md"
 		enabled:   true
-		cadence: frequency: "hourly"
+		cadence: frequency: "daily"
+	}
+	"projects.cyber-incidents.ttp-review": unit.#Task & {
+		id:        "projects.cyber-incidents.ttp-review"
+		name:      "ttp-review"
+		unit:      "projects.cyber-incidents"
+		authority: "contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue"
+		agent:     "projects/cyber-incidents/.agents/ttp-review/AGENTS.md"
+		enabled:   true
+		cadence: {frequency: "weekly", weekday: "monday"}
 	}
 	"world.engineering-signals.monitor": unit.#Task & {
 		id:        "world.engineering-signals.monitor"

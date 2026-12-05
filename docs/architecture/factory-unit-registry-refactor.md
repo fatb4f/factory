@@ -59,13 +59,13 @@ No generic `graph` or `multigraph` contract is introduced. Engineering, industri
 - optional semantic-authority path;
 - task-local agent path;
 - enabled state;
-- hourly or weekly weekday cadence.
+- hourly, daily or weekly weekday cadence.
 
 It does not define graph semantics, task dependencies, correlation, publication or qualification.
 
 The Monday dispatcher covers OSS Landscapes, Engineering Signals, Industrial
 Signals, Industrial Constraints, Canada Clean Energy and Canada Climate Readiness.
-Cyber Incident Watch keeps its independent hourly registration.
+It also runs the weekly TTP review for both Cyber streams. The Cyber Incident Watch runs independently each day.
 
 Biochemical Wearables, ctrl, Epistemic Plant, UQAM Events and UQAM Catalog
 retain their contracts, procedures and prior evidence for reference. They have
