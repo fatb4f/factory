@@ -44,6 +44,13 @@ def main(tmp):
         run("cue", "vet", "-c", "." if definition.startswith("#Landscape") else PROFILE, str(path),
             "-d", definition, valid=valid)
 
+    scopes_file = tmp / "scopes.json"
+    for change in ({"requests": ["unrelated"]}, {"id": "nist"}):
+        broken = deepcopy(standards)
+        broken["mitre"].update(change)
+        scopes_file.write_text(json.dumps(broken))
+        run("cue", "vet", "-c", "./monitoring/security-standards", str(scopes_file),
+            "-d", "#Scopes", valid=False)
     vet(plan, True)
     for change in ({"enabled": False}, {"cadence": {"frequency": "hourly"}},
                    {"agent": "other/.agents/AGENTS.md"}, {"authority": "other/contract.cue"}):
@@ -99,6 +106,7 @@ def main(tmp):
                  *ROOT.glob("contracts/workers/upstream-monitor/*.cue"), ROOT / PROFILE,
                  *ROOT.glob("oss-landscapes/contracts/*.cue"), *ROOT.glob("operations/*.cue"),
                  *ROOT.glob("security/*.cue"), ROOT / COVERAGE / "coverage.cue",
+                 ROOT / "monitoring/security-standards/contract.cue",
                  *(ROOT / COVERAGE).glob("*/registration.json")]:
         dest = repo / path.relative_to(ROOT)
         dest.parent.mkdir(parents=True, exist_ok=True)

@@ -69,6 +69,7 @@
     },
     {
       "authorities": [
+        "monitoring/security-standards/contract.cue",
         "oss-landscapes/contracts/landscape.cue",
         "python-stack/contract.cue",
         "contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue"
@@ -90,6 +91,7 @@
       "parent": "monitoring",
       "procedures": [
         "oss-landscapes/.agents/AGENTS.md",
+        "monitoring/security-standards/AGENTS.md",
         "monitoring/security-standards/README.md"
       ],
       "registration": "registered",
