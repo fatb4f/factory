@@ -106,6 +106,8 @@ def render(catalog, schedule):
         "| Task | Rationale |",
         "| --- | --- |",
     ]
+    if not catalog["excludedTasks"]:
+        lines.append("| None | All registered tasks appear above. |")
     for item in catalog["excludedTasks"]:
         lines.append(f"| `{item['task']}` | {item['reason']} |")
     lines += [
