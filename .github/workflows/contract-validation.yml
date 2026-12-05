@@ -62,3 +62,20 @@ jobs:
 
       - name: Check generated types and test offline projection
         run: xonsh --no-rc -D SHELL_TYPE=none scripts/validate-chatgpt-spaces.xsh
+
+  validate-monitoring-interop:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cue-lang/setup-cue@v1.0.0
+        with:
+          version: v0.16.1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install defensive monitoring adapters
+        run: python3 -m pip install -r monitoring/defensive/requirements.txt
+      - name: Qualify public reference adapters offline
+        run: |
+          python3 -m monitoring.defensive.test_interop
+          python3 projects/cyber-incidents/upstream-monitor/test_weekly.py

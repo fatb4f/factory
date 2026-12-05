@@ -9,7 +9,9 @@ import tempfile
 import unittest
 
 import publish
-import weekly
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from monitoring.defensive import watch as weekly
 
 
 def candidate():

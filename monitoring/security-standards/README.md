@@ -49,3 +49,8 @@ establish that either stream was checked or that nothing happened. Keep the
 two streams separate. Do not infer that a standard applies to a particular
 incident, entity or person. Never include names, item text or individual
 Cyber citations in the aggregate.
+
+The [shared defensive adapter](../defensive/README.md) owns the normalized
+observation model for these scopes and both Cyber streams. Its optional
+reference inputs, local analytical snapshots and telemetry reuse this command.
+Keep optional acquisition and storage disabled unless explicitly selected.
