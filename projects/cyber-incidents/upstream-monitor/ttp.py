@@ -22,12 +22,12 @@ def window(monday):
     return end - timedelta(days=7), end
 
 
-def observations(monday):
+def sealed_runs(monday):
+    """One verified daily publication stream for both Monday consumers."""
     start, end = window(monday)
     pointer = publish.read_json(publish.POINTER)
     publish.vet(pointer, "#Pointer")
     run = pointer["run_id"]
-    runs, gaps = {}, []
     while run:
         evidence = publish.read_json(publish.WATCH / "runs" / run / "evidence.json")
         if evidence["run_id"] != run:
@@ -41,9 +41,16 @@ def observations(monday):
         if day < start:
             break
         if day < end:
-            runs[run] = evidence["items"]
-            gaps.extend(f"{run} {g['source']}/{g['channel']} {g['reason']}" for g in evidence["coverageGaps"])
+            yield evidence
         run = evidence["previous_run"]
+
+
+def observations(monday):
+    runs, gaps = {}, []
+    for evidence in sealed_runs(monday):
+        run = evidence["run_id"]
+        runs[run] = evidence["items"]
+        gaps.extend(f"{run} {g['source']}/{g['channel']} {g['reason']}" for g in evidence["coverageGaps"])
     if not runs:
         gaps.append("No sealed publication in this week. Daily coverage is unknown.")
     return runs, gaps

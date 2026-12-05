@@ -23,7 +23,15 @@ This invocation refreshes existing coverage. It never creates new review request
    and wording alone. Missing channels, invalid lineage or incomplete acquisition
    mean `coverage_gap`, never unchanged. Report first baselines, substantive
    changes and gaps. Suppress unchanged scheduled delivery.
-4. Render report and summary and validate evidence against root `#LandscapeRun`
+4. Follow the [security standards procedure](../../monitoring/security-standards/README.md)
+   for the five registered scopes. Before sealing, run the read-only weekly
+   projection there on the final candidate evidence. Include version changes,
+   release evidence, window, both stream aggregates, run/blob references and
+   gaps in the report. A missing dependency, invalid seal or missing publication
+   coverage is a reporting gap. State it explicitly and preserve independent
+   OSS results. Never infer unchanged Cyber coverage or change the daily watch.
+   Do not send a separate alert or treat a rolling count as a new OSS finding.
+5. Render report and summary and validate evidence against root `#LandscapeRun`
    at that revision. Include one result per scope. When executable validation
    is unavailable record a gap and defer publication. Never claim successful
    qualification from a manual inspection. Use the shared v3 manifest and v2
