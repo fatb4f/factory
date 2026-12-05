@@ -38,6 +38,7 @@ The [weekly task](oss-landscapes/schedule.json) reads these registrations on eac
 | [Python supervision, policy authorization and OpenTelemetry accounting](oss-landscapes/python-supervision-authorization-accounting/registration.json) | 1 | 4 |
 | [Python terminal environments](oss-landscapes/python-terminal/registration.json) | 1 | 3 |
 | [Software-defined radio](oss-landscapes/software-defined-radio/registration.json) | 1 | 2 |
+| [Specialized security training](oss-landscapes/specialized-security-training/registration.json) | 1 | 6 |
 
 Python OSS registration and the data/analytics taxonomy/compendium retain their own acceptance criteria.
 
