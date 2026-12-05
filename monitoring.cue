@@ -56,9 +56,9 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			parent:       "monitoring"
 			kind:         "leaf"
 			registration: "registered"
-			taskRefs: ["projects.cyber-incidents.upstream-monitor"]
+			taskRefs: ["projects.cyber-incidents.upstream-monitor", "projects.cyber-incidents.ttp-review"]
 			authorities: ["contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue"]
-			procedures: ["projects/cyber-incidents/.agents/AGENTS.md"]
+			procedures: ["projects/cyber-incidents/.agents/AGENTS.md", "projects/cyber-incidents/.agents/ttp-review/AGENTS.md"]
 			content: ["projects/cyber-incidents/global-major-cyber"]
 			tracking: []
 			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
@@ -69,9 +69,9 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			parent:       "monitoring"
 			kind:         "leaf"
 			registration: "registered"
-			taskRefs: ["projects.cyber-incidents.upstream-monitor"]
+			taskRefs: ["projects.cyber-incidents.upstream-monitor", "projects.cyber-incidents.ttp-review"]
 			authorities: ["contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue"]
-			procedures: ["projects/cyber-incidents/.agents/AGENTS.md"]
+			procedures: ["projects/cyber-incidents/.agents/AGENTS.md", "projects/cyber-incidents/.agents/ttp-review/AGENTS.md"]
 			content: ["projects/cyber-incidents/canadian-surveillance"]
 			tracking: []
 			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
