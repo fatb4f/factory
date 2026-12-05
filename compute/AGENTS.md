@@ -17,5 +17,7 @@ can qualify one manual profile and deterministic instruction projection.
 Runtime effects require separate qualification. Keep native bindings, account
 inventories, observations and source conversations outside Git.
 
-Run `python -m pytest -q compute/tests` with the repository CUE version and
-the pinned baseline commit available locally.
+Qualify admission with CUE v0.18 and the latest stable CPython 3 release.
+Record the exact versions from `cue version` and `python -VV` for each run.
+With the pinned baseline commit available locally, run `cue vet -c ./compute`
+and `python -m pytest -q compute/tests`.

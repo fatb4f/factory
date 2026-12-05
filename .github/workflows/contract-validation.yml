@@ -47,6 +47,31 @@ jobs:
       - name: Validate IVAC acquisition and analytical projections
         run: bash scripts/validate-ivac-regulatory-integration.sh
 
+  validate-compute-admission:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: cue-lang/setup-cue@v1.0.0
+        with:
+          version: v0.18.0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+          check-latest: true
+          allow-prereleases: false
+
+      - name: Qualify Compute admission on latest stable CPython
+        run: |
+          python -VV
+          cue version
+          python -m pip install pytest==8.4.2
+          cue vet -c ./compute
+          python -m pytest -q compute/tests
+
   validate-chatgpt-spaces:
     runs-on: ubuntu-24.04
     steps:

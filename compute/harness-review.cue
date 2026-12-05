@@ -44,7 +44,8 @@ admission: {
 	}
 }
 
-harnessReview: close({
+harnessReview: {
+	[!="architecture"]: error("only architecture belongs in harnessReview")
 	architecture: {
 		baseline:             admission.baseline
 		status:               "proposed"
@@ -144,7 +145,7 @@ harnessReview: close({
 			}
 		}
 	}
-})
+}
 
 #TechnologyReview: {
 	decision:     "adopt" | "conditional" | "defer" | "reject"

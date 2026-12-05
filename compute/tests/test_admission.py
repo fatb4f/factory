@@ -118,4 +118,5 @@ def test_review_rejects_parallel_admission_claims(field):
         ["cue", "export", "./compute", "-e", f'harnessReview & {{{field}: "accepted"}}'],
         cwd=ROOT, capture_output=True, text=True, check=False,
     )
-    assert result.returncode != 0 and "field not allowed" in result.stderr, result.stderr
+    assert result.returncode != 0, result.stdout
+    assert f"{field}: only architecture belongs in harnessReview" in result.stderr, result.stderr
