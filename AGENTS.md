@@ -94,7 +94,7 @@ narrow project, profile or substrate authority.
 
 ## OSS Landscapes dispatch
 
-For OSS ecosystem overviews, pending/emerging technologies, trajectories, convergence, AI integration or Python-stack compatibility, read [`oss-landscapes/AGENTS.md`](oss-landscapes/AGENTS.md) and its referenced CUE contracts. For recurring coverage, reuse Factory's registered upstream-monitor workflow; do not create parallel monitoring infrastructure.
+For OSS ecosystem overviews, pending/emerging technologies, trajectories, convergence, AI integration or Python-stack compatibility, read [`oss-landscapes/AGENTS.md`](oss-landscapes/AGENTS.md) and its referenced CUE contracts. Register every manual review through the scoped intake procedure and verify its folder and shared upstream-monitor coverage. Report incomplete registration explicitly.
 
 ## ChatGPT Spaces dispatch
 

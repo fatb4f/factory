@@ -18,3 +18,9 @@ Keep private account inventories and native operation receipts outside Git.
 Coverage, execution observations and lifecycle proposals must retain their
 explicit status. No catalog operation executes a task, writes a Space, changes
 access, enables an automation or deletes source history.
+
+For every OSS review, follow [the intake procedure](../oss-landscapes/AGENTS.md#monitoring-integration).
+The selected profile consumes one registration per scope under `oss-landscapes/`
+in this directory. Its generated `schedule.json` is checked by the catalog
+projector. Run `python3 monitoring/tests/check_landscapes.py` for intake,
+dispatcher binding, projection drift and run coverage tests.

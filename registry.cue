@@ -3,6 +3,11 @@ package factory
 import unit "github.com/fatb4f/factory/contracts:unit"
 
 units: close({
+	"projects.oss-landscapes": unit.#Unit & {
+		id:     "projects.oss-landscapes"
+		kind:   "project"
+		agents: "oss-landscapes/.agents"
+	}
 	"projects.chatgpt-spaces": unit.#Unit & {
 		id:     "projects.chatgpt-spaces"
 		kind:   "project"
@@ -91,6 +96,15 @@ units: close({
 })
 
 tasks: close({
+	"projects.oss-landscapes.upstream-monitor": unit.#Task & {
+		id:        "projects.oss-landscapes.upstream-monitor"
+		name:      "upstream-monitor"
+		unit:      "projects.oss-landscapes"
+		authority: "contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue"
+		agent:     "oss-landscapes/.agents/AGENTS.md"
+		enabled:   true
+		cadence: {frequency: "weekly", weekday: "monday"}
+	}
 	"projects.biochemical-wearables.upstream-monitor": unit.#Task & {
 		id:        "projects.biochemical-wearables.upstream-monitor"
 		name:      "upstream-monitor"

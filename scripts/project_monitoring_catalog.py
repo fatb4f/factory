@@ -4,7 +4,11 @@
 import argparse
 import json
 import subprocess
+import sys
 from pathlib import Path
+
+sys.dont_write_bytecode = True
+from landscape_registration import acquire_schedule
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "monitoring"
@@ -30,7 +34,7 @@ def link(path, label=None):
     return f"[{label or path}](../{path})"
 
 
-def render(catalog):
+def render(catalog, schedule):
     lines = [
         "# Factory / Monitoring",
         "",
@@ -61,7 +65,19 @@ def render(catalog):
     lines += [
         "",
         "The two cyber leaves share one task and one immutable evidence stream bundle. Their separate subject views do not create two schedules.",
-        "OSS research instructions and a landscape schema exist; a broad OSS scheduled monitor remains unregistered.",
+        "",
+        "## OSS landscape coverage",
+        "",
+        "The [weekly task](oss-landscapes/schedule.json) reads these registrations on each run.",
+        "",
+        "| Landscape | Review requests | Primary sources |",
+        "| --- | --- | --- |",
+    ]
+    for key, entry in sorted(schedule["landscapes"].items()):
+        record = f"oss-landscapes/{key}/registration.json"
+        lines.append(f"| [{entry['title']}]({record}) | {len(entry['requests'])} | {len(entry['sources'])} |")
+    lines += [
+        "",
         "Python OSS registration and the data/analytics taxonomy/compendium retain their own acceptance criteria.",
         "",
         "## Execution evidence",
@@ -128,14 +144,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="fail on projection drift")
     args = parser.parse_args()
+    schedule = acquire_schedule()
     catalog = acquire()
+    leaf = catalog["leaves"][0]
+    folders = {f"monitoring/oss-landscapes/{key}" for key in schedule["landscapes"]}
+    if (leaf["taskRefs"] != [schedule["task"]["id"]]
+            or set(leaf["content"]) != {"oss-landscapes", *folders}):
+        raise ValueError("OSS catalog differs from scheduled coverage")
     products = {
         "catalog.json": json.dumps(catalog, indent=2, sort_keys=True) + "\n",
-        "README.md": render(catalog),
+        "README.md": render(catalog, schedule),
+        "oss-landscapes/schedule.json": json.dumps(schedule, indent=2, sort_keys=True) + "\n",
     }
     drift = []
     for filename, content in products.items():
         path = OUTPUT / filename
+        if path.is_symlink():
+            parser.exit(1, f"Refusing symlink: {filename}\n")
         if args.check:
             if not path.exists() or path.read_text(encoding="utf-8") != content:
                 drift.append(filename)

@@ -9,7 +9,7 @@ The catalog joins current registry configuration; domain contracts and task proc
 
 | Leaf | Registration and repository configuration | Authority | Procedure |
 | --- | --- | --- | --- |
-| [OSS Landscapes](../oss-landscapes) | research-only; no registered task | [oss-landscapes/contracts/landscape.cue](../oss-landscapes/contracts/landscape.cue); [python-stack/contract.cue](../python-stack/contract.cue) | [oss-landscapes/AGENTS.md](../oss-landscapes/AGENTS.md) |
+| [OSS Landscapes](../oss-landscapes) | `projects.oss-landscapes.upstream-monitor`: enabled, weekly / monday | [oss-landscapes/contracts/landscape.cue](../oss-landscapes/contracts/landscape.cue); [python-stack/contract.cue](../python-stack/contract.cue); [contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue](../contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue) | [oss-landscapes/AGENTS.md](../oss-landscapes/AGENTS.md); [oss-landscapes/.agents/AGENTS.md](../oss-landscapes/.agents/AGENTS.md) |
 | [ctrl upstream intelligence](../projects/ctrl/upstream-monitor) | `projects.ctrl.upstream-monitor`: enabled, weekly / monday | [contracts/workers/upstream-monitor/profiles_ctrl/contract.cue](../contracts/workers/upstream-monitor/profiles_ctrl/contract.cue) | [projects/ctrl/.agents/AGENTS.md](../projects/ctrl/.agents/AGENTS.md) |
 | [Epistemic Plant upstream intelligence](../projects/epistemic-plant-bootstrap/upstream-monitor) | `projects.epistemic-plant-bootstrap.upstream-monitor`: enabled, weekly / monday | [contracts/workers/upstream-monitor/profiles_epistemic_plant_bootstrap/contract.cue](../contracts/workers/upstream-monitor/profiles_epistemic_plant_bootstrap/contract.cue) | [projects/epistemic-plant-bootstrap/.agents/AGENTS.md](../projects/epistemic-plant-bootstrap/.agents/AGENTS.md) |
 | [Global major cyber incidents](../projects/cyber-incidents/global-major-cyber) | `projects.cyber-incidents.upstream-monitor`: enabled, hourly | [contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue](../contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue) | [projects/cyber-incidents/.agents/AGENTS.md](../projects/cyber-incidents/.agents/AGENTS.md) |
@@ -25,7 +25,19 @@ The catalog joins current registry configuration; domain contracts and task proc
 | [Financial signals](../world/financial-signals) | `world.financial-signals.monitor`: disabled, weekly / monday | [contracts/world/financial-signals/contract.cue](../contracts/world/financial-signals/contract.cue) | [world/financial-signals/.agents/AGENTS.md](../world/financial-signals/.agents/AGENTS.md) |
 
 The two cyber leaves share one task and one immutable evidence stream bundle. Their separate subject views do not create two schedules.
-OSS research instructions and a landscape schema exist; a broad OSS scheduled monitor remains unregistered.
+
+## OSS landscape coverage
+
+The [weekly task](oss-landscapes/schedule.json) reads these registrations on each run.
+
+| Landscape | Review requests | Primary sources |
+| --- | --- | --- |
+| [Docs as code](oss-landscapes/docs-as-code/registration.json) | 1 | 3 |
+| [Python OpenTelemetry](oss-landscapes/python-opentelemetry/registration.json) | 1 | 4 |
+| [Python supervision, policy authorization and OpenTelemetry accounting](oss-landscapes/python-supervision-authorization-accounting/registration.json) | 1 | 4 |
+| [Python terminal environments](oss-landscapes/python-terminal/registration.json) | 1 | 3 |
+| [Software-defined radio](oss-landscapes/software-defined-radio/registration.json) | 1 | 2 |
+
 Python OSS registration and the data/analytics taxonomy/compendium retain their own acceptance criteria.
 
 ## Execution evidence
@@ -56,6 +68,7 @@ Historical run manifests and scheduler ledgers stay with their owning units; thi
 - [Issue #235](https://github.com/fatb4f/factory/issues/235)
 - [Issue #239](https://github.com/fatb4f/factory/issues/239)
 - [Issue #312](https://github.com/fatb4f/factory/issues/312)
+- [Issue #349](https://github.com/fatb4f/factory/issues/349)
 
 ## Registered tasks outside this branch
 

@@ -39,10 +39,16 @@
     {
       "authorities": [
         "oss-landscapes/contracts/landscape.cue",
-        "python-stack/contract.cue"
+        "python-stack/contract.cue",
+        "contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue"
       ],
       "content": [
-        "oss-landscapes"
+        "oss-landscapes",
+        "monitoring/oss-landscapes/docs-as-code",
+        "monitoring/oss-landscapes/python-opentelemetry",
+        "monitoring/oss-landscapes/python-supervision-authorization-accounting",
+        "monitoring/oss-landscapes/python-terminal",
+        "monitoring/oss-landscapes/software-defined-radio"
       ],
       "execution": {
         "reason": "Registry configuration does not establish current hosted execution.",
@@ -52,16 +58,20 @@
       "kind": "leaf",
       "parent": "monitoring",
       "procedures": [
-        "oss-landscapes/AGENTS.md"
+        "oss-landscapes/AGENTS.md",
+        "oss-landscapes/.agents/AGENTS.md"
       ],
-      "registration": "research-only",
-      "taskRefs": [],
+      "registration": "registered",
+      "taskRefs": [
+        "projects.oss-landscapes.upstream-monitor"
+      ],
       "title": "OSS Landscapes",
       "tracking": [
         "https://github.com/fatb4f/factory/issues/152",
         "https://github.com/fatb4f/factory/issues/235",
         "https://github.com/fatb4f/factory/issues/239",
-        "https://github.com/fatb4f/factory/issues/312"
+        "https://github.com/fatb4f/factory/issues/312",
+        "https://github.com/fatb4f/factory/issues/349"
       ]
     },
     {
@@ -481,6 +491,21 @@
         "onNoChange": "suppress"
       },
       "unit": "projects.epistemic-plant-bootstrap"
+    },
+    "projects.oss-landscapes.upstream-monitor": {
+      "agent": "oss-landscapes/.agents/AGENTS.md",
+      "authority": "contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "projects.oss-landscapes.upstream-monitor",
+      "name": "upstream-monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "projects.oss-landscapes"
     },
     "world.canada-clean-energy.monitor": {
       "agent": "world/canada-clean-energy/.agents/AGENTS.md",

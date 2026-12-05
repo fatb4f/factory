@@ -16,12 +16,12 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			title:        "OSS Landscapes"
 			parent:       "monitoring"
 			kind:         "leaf"
-			registration: "research-only"
-			taskRefs: []
-			authorities: ["oss-landscapes/contracts/landscape.cue", "python-stack/contract.cue"]
-			procedures: ["oss-landscapes/AGENTS.md"]
-			content: ["oss-landscapes"]
-			tracking: ["https://github.com/fatb4f/factory/issues/152", "https://github.com/fatb4f/factory/issues/235", "https://github.com/fatb4f/factory/issues/239", "https://github.com/fatb4f/factory/issues/312"]
+			registration: "registered"
+			taskRefs: [landscapeSchedule.task.id]
+			authorities: ["oss-landscapes/contracts/landscape.cue", "python-stack/contract.cue", landscapeSchedule.task.authority]
+			procedures: ["oss-landscapes/AGENTS.md", landscapeSchedule.task.agent]
+			content: ["oss-landscapes", for id, _ in landscapeSchedule.landscapes {"monitoring/oss-landscapes/\(id)"}]
+			tracking: ["https://github.com/fatb4f/factory/issues/152", "https://github.com/fatb4f/factory/issues/235", "https://github.com/fatb4f/factory/issues/239", "https://github.com/fatb4f/factory/issues/312", "https://github.com/fatb4f/factory/issues/349"]
 			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
 		},
 		{

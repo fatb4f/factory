@@ -66,6 +66,10 @@ It does not define graph semantics, task dependencies, correlation, publication 
 Current upstream/academic registrations include:
 
 ```text
+projects.oss-landscapes.upstream-monitor
+    authority -> contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue
+    enabled   -> true (weekly / Monday)
+
 projects.biochemical-wearables.upstream-monitor
     authority -> contracts/workers/upstream-monitor/profiles_biochemical_wearables/contract.cue
     enabled   -> true (weekly / Monday)
@@ -111,7 +115,8 @@ shared weekly dispatcher selects enabled weekly tasks; the Cyber watch invokes
 its registered entry directly. The generated [Monitoring catalog](../../monitoring/README.md)
 lists every registered monitoring task and distinguishes repository enablement
 from observed execution. ChatGPT Spaces is a registered unit with no task;
-OSS Landscapes has scoped research authority and no registered task.
+OSS Landscapes has one registered task whose scope is projected from
+`monitoring/oss-landscapes/*/registration.json` by `landscape-schedule.cue`.
 
 ## Why industrial signals is a separate unit
 

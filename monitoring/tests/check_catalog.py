@@ -77,7 +77,7 @@ def main():
     case("false complete pagination", lambda x: x["coverage"]["repositoryTasks"].update(paginationExhausted=False))
     case("unsupported coverage extension", lambda x: x["coverage"]["repositoryTasks"].update(claimedComplete=True))
     case("unsupported execution extension", lambda x: x["leaves"][0]["execution"].update(inferredRunning=True))
-    case("unregistered leaf claims task", lambda x: x["leaves"][0].update(taskRefs=["projects.ctrl.upstream-monitor"]))
+    case("unregistered leaf claims task", lambda x: x["leaves"][0].update(registration="research-only"))
     case("observed run without evidence", lambda x: x["leaves"][0].update(execution={
         "status": "observed", "observedAt": "2026-12-04T00:00:00Z",
     }))

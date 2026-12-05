@@ -101,7 +101,7 @@
       "method": "exhaustive",
       "paginationExhausted": true,
       "status": "complete",
-      "total": 17,
+      "total": 18,
       "unresolved": 0
     }
   },
@@ -409,7 +409,8 @@
         ],
         "entrypoints": "realized",
         "procedures": [
-          "oss-landscapes/AGENTS.md"
+          "oss-landscapes/AGENTS.md",
+          "oss-landscapes/.agents/AGENTS.md"
         ],
         "reason": "The colocated entrypoint delegates to the existing landscape contract; selected monitor profiles keep their authority.",
         "roots": [
@@ -421,7 +422,9 @@
       "logicalParent": "monitoring",
       "projectPath": "oss-landscapes",
       "title": "OSS Landscapes",
-      "unitRefs": []
+      "unitRefs": [
+        "projects.oss-landscapes"
+      ]
     },
     "python-stack": {
       "admission": {
@@ -590,6 +593,21 @@
       },
       "unit": "projects.epistemic-plant-bootstrap"
     },
+    "projects.oss-landscapes.upstream-monitor": {
+      "agent": "oss-landscapes/.agents/AGENTS.md",
+      "authority": "contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "projects.oss-landscapes.upstream-monitor",
+      "name": "upstream-monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "projects.oss-landscapes"
+    },
     "world.canada-clean-energy.monitor": {
       "agent": "world/canada-clean-energy/.agents/AGENTS.md",
       "authority": "contracts/world/canada-clean-energy/contract.cue",
@@ -755,6 +773,11 @@
     "projects.epistemic-plant-bootstrap": {
       "agents": "projects/epistemic-plant-bootstrap/.agents",
       "id": "projects.epistemic-plant-bootstrap",
+      "kind": "project"
+    },
+    "projects.oss-landscapes": {
+      "agents": "oss-landscapes/.agents",
+      "id": "projects.oss-landscapes",
       "kind": "project"
     },
     "world.canada-clean-energy": {
