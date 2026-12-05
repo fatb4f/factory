@@ -185,6 +185,8 @@ cue vet -c=false ./operations ./monitoring ./oss-landscapes \
 cue export . -e projectLayout --out json >/dev/null
 python3 operations/project_layout.py project --check
 python3 operations/tests/check_layout.py
+cue vet -c ./compute
+python3 -m pytest -q compute/tests
 cue vet -c ./docs/workstreams
 python3 scripts/test_workstreams.py
 

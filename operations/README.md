@@ -18,7 +18,7 @@ An admitted group's direct member projects live under its folder. Project-to-pro
 
 | Project | Logical parent | Canonical folder | Entrypoints | Current CUE authority / entrypoints |
 | --- | --- | --- | --- | --- |
-| compute | factory | `compute/` | realized | `compute/contract.cue`, `operations/contract.cue` |
+| compute | factory | `compute/` | realized | `compute/contract.cue`, `compute/harness-review.cue`, `operations/contract.cue` |
 | cyber-incidents | monitoring | `cyber-incidents/` | realized | `cyber-incidents/contract.cue`, `contracts/projects/cyber-incidents/acquisition.cue`, `contracts/projects/cyber-incidents/incident.cue`, `contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue` |
 | gym | factory | `gym/` | realized | `gym/contract.cue`, `contracts/personal/gym/contract.cue` |
 | ivac | factory | `ivac/` | realized | `ivac/contract.cue`, `contracts/personal/ivac/contract.cue` |
@@ -32,7 +32,7 @@ An admitted group's direct member projects live under its folder. Project-to-pro
 
 ### Physical state and authority
 
-- **compute:** Qualification entrypoints exist; domain scope, semantic authority and implementation remain unresolved. Shared tooling and infrastructure monitoring are not inferred to belong to Compute.
+- **compute:** Compute records its active domain boundary and the disposition of its bounded harness proposal. Operations owns organizational placement.
 - **cyber-incidents:** Canonical entrypoints delegate to existing incident and watch authorities; implementation, registry paths and immutable runs remain under projects/cyber-incidents.
 - **gym:** Canonical entrypoints delegate to existing Gym semantics and the active local workflow; programming, implementation and capture paths remain under their current owners.
 - **ivac:** Canonical entrypoints delegate to the existing IVAC package and task router; domain implementation and evidence paths remain unchanged.
