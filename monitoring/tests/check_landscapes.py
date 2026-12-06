@@ -26,6 +26,16 @@ def main(tmp):
     profile = json.loads(run("cue", "export", PROFILE, "-e", "profile"))
     assert (ROOT / profile["reportTemplate"]).is_file()
     assert plan["task"]["id"] == profile["task"]
+    standards = json.loads(run("cue", "export", ".", "-e", "securityStandards"))
+    catalog = json.loads(run("cue", "export", ".", "-e", "monitoringCatalog"))
+    leaf, = [row for row in catalog["leaves"] if row["id"] == "security-standards"]
+    assert leaf["taskRefs"] == [plan["task"]["id"]]
+    assert set(standards) == {"mitre", "nist", "owasp", "oasis-open", "misp"}
+    for scope, record in standards.items():
+        assert record == plan["landscapes"][scope]
+        assert f"security-standards-{scope}" in record["requests"]
+        folder = f"monitoring/security-standards/{scope}"
+        assert folder in leaf["content"] and (ROOT / folder / "README.md").is_file()
     key, entry = next(iter(plan["landscapes"].items()))
 
     def vet(data, valid=False, definition="#Schedule"):
@@ -34,6 +44,13 @@ def main(tmp):
         run("cue", "vet", "-c", "." if definition.startswith("#Landscape") else PROFILE, str(path),
             "-d", definition, valid=valid)
 
+    scopes_file = tmp / "scopes.json"
+    for change in ({"requests": ["unrelated"]}, {"id": "nist"}):
+        broken = deepcopy(standards)
+        broken["mitre"].update(change)
+        scopes_file.write_text(json.dumps(broken))
+        run("cue", "vet", "-c", "./monitoring/security-standards", str(scopes_file),
+            "-d", "#Scopes", valid=False)
     vet(plan, True)
     for change in ({"enabled": False}, {"cadence": {"frequency": "hourly"}},
                    {"agent": "other/.agents/AGENTS.md"}, {"authority": "other/contract.cue"}):
@@ -190,6 +207,7 @@ def main(tmp):
                  *ROOT.glob("contracts/workers/upstream-monitor/*.cue"), ROOT / PROFILE,
                  *ROOT.glob("oss-landscapes/contracts/*.cue"), *ROOT.glob("operations/*.cue"),
                  *ROOT.glob("security/*.cue"), ROOT / COVERAGE / "coverage.cue",
+                 ROOT / "monitoring/security-standards/contract.cue",
                  *(ROOT / COVERAGE).glob("*/registration.json")]:
         dest = repo / path.relative_to(ROOT)
         dest.parent.mkdir(parents=True, exist_ok=True)
