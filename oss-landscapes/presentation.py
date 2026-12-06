@@ -215,6 +215,30 @@ class Repository:
     def history(self, expected):
         pointer_path = PUBLICATION + "/latest.json"
         runs_path = PUBLICATION + "/runs"
+        if self.git("rev-parse", "--is-shallow-repository").strip() == b"true":
+            roots = self.git("rev-list", "--max-parents=0", self.revision).splitlines()
+            for root in roots:
+                header = self.git("cat-file", "commit", root.decode()).split(
+                    b"\n\n", 1
+                )[0]
+                if any(line.startswith(b"parent ") for line in header.splitlines()):
+                    raise ValueError(
+                        "incomplete publication history at shallow boundary"
+                    )
+        deleted = self.git(
+            "log",
+            "--full-history",
+            "--diff-merges=separate",
+            "--no-renames",
+            "--diff-filter=D",
+            "--format=%H",
+            "-1",
+            self.revision,
+            "--",
+            f":(glob){runs_path}/*/manifest.json",
+        )
+        if deleted.strip():
+            raise ValueError("sealed bundle deleted from publication history")
         if not self.git("ls-tree", self.revision, "--", pointer_path):
             if self.git("ls-tree", self.revision, "--", runs_path):
                 raise ValueError("run directory without latest pointer")
@@ -243,6 +267,15 @@ class Repository:
                 if result["status"] == "coverage_gap":
                     continue
                 sources = set(result["registration"]["sources"])
+                observations = {
+                    (item["source"], item["channel"]): (
+                        item["status"],
+                        item.get("version"),
+                        item.get("head_commit"),
+                        frozenset(item["evidence"]),
+                    )
+                    for item in result["observations"]
+                }
                 previous = good.get(scope)
                 baseline = previous and previous[1] == sources
                 if baseline:
@@ -251,9 +284,14 @@ class Repository:
                         or result.get("baselineRun") != previous[0]
                     ):
                         raise ValueError("invalid per-scope comparison lineage")
+                    changed = observations != previous[2]
+                    if changed != (result["status"] == "changed"):
+                        raise ValueError(
+                            "classification contradicts material observations"
+                        )
                 elif result["status"] != "baseline":
                     raise ValueError("missing initial baseline")
-                good[scope] = (key, sources)
+                good[scope] = (key, sources, observations)
             history.append(run)
         if (
             pointer.get("authority_revision", history[-1]["authority_revision"])

@@ -2,6 +2,7 @@
 
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from copy import deepcopy
@@ -17,13 +18,7 @@ class Fixture(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.temp = Path(temp.name)
         self.root = self.temp / "fixture"
-        p.command(p.ROOT, "git", "clone", "-q", "--shared", str(p.ROOT), str(self.root))
-        self.git("remote", "set-url", "origin", "https://github.com/fatb4f/factory")
-        for file in (
-            "landscape-schedule.cue",
-            "oss-landscapes/contracts/presentation.cue",
-        ):
-            shutil.copyfile(p.ROOT / file, self.root / file)
+        self.initialize(p.ROOT)
         self.authority = self.commit()
         self.schedule = self.repo().schedule(self.authority)
         self.start = "20261207T120000Z"
@@ -43,6 +38,43 @@ class Fixture(unittest.TestCase):
             "projects": [{"id": "project", "name": "Project", "developments": []}],
         }
         self.manual = {"request": self.entry["requests"][0], "snapshot": self.snapshot}
+
+    def initialize(self, source):
+        self.root.mkdir()
+        self.git("init", "-q")
+        self.git("remote", "add", "origin", "https://github.com/fatb4f/factory")
+        patterns = (
+            "*.cue",
+            "cue.mod/module.cue",
+            "contracts/*.cue",
+            "contracts/architecture/*.cue",
+            "contracts/workers/upstream-monitor/*.cue",
+            "contracts/workers/upstream-monitor/profiles_oss_landscapes/*.cue",
+            "contracts/workers/upstream-monitor/profiles_cyber_incidents/*.cue",
+            "contracts/projects/cyber-incidents/*.cue",
+            "operations/*.cue",
+            "security/*.cue",
+            "spaces/*.cue",
+            "python-stack/*.cue",
+            "oss-landscapes/contracts/*.cue",
+            "monitoring/defensive/*.cue",
+            "monitoring/security-standards/*.cue",
+            "monitoring/oss-landscapes/coverage.cue",
+            "monitoring/oss-landscapes/*/registration.json",
+        )
+        files = p.command(
+            source,
+            "git",
+            "ls-files",
+            "-z",
+            "--",
+            *(":(glob)" + pattern for pattern in patterns),
+        )
+        for name in files.decode().split("\0"):
+            if name:
+                target = self.root / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(source / name, target)
 
     def git(self, *args):
         return p.command(self.root, "git", *args).decode().strip()
@@ -64,7 +96,7 @@ class Fixture(unittest.TestCase):
     def repo(self):
         return p.Repository(self.root, self.git("rev-parse", "HEAD"), self.temp)
 
-    def seal(self, stamp, status, baseline=None):
+    def seal(self, stamp, status, baseline=None, version="v1", reverse=False):
         directory = f"{p.PUBLICATION}/runs/{stamp}"
         path = self.root / directory
         path.mkdir(parents=True)
@@ -86,12 +118,18 @@ class Fixture(unittest.TestCase):
                         "source": source,
                         "channel": channel,
                         "status": "resolved",
-                        "evidence": [source],
+                        "version": version,
+                        "evidence": [source, source + "/details"],
                     }
                     for source in self.entry["sources"]
                     for channel in ("pending", "releases", "advisories")
                 ],
             }
+            if reverse:
+                observations = results[self.key]["observations"]
+                observations.reverse()
+                for observation in observations:
+                    observation["evidence"].reverse()
             if baseline:
                 results[self.key]["baselineRun"] = baseline
         evidence = {
@@ -279,6 +317,19 @@ class Fixture(unittest.TestCase):
         )
 
     def test_weekly_and_lineage(self):
+        # The real standards adapter reads a sealed Cyber stream at the authority.
+        project = Path("projects/cyber-incidents")
+        watch = project / "upstream-monitor"
+        template = project / ".agents/report-template.md"
+        (self.root / template.parent).mkdir(parents=True)
+        shutil.copyfile(p.ROOT / template, self.root / template)
+        p.command(
+            self.root,
+            sys.executable,
+            str(p.ROOT / watch / "publish.py"),
+            str(p.ROOT / watch / "runs/20261125T105956Z/evidence.json"),
+        )
+        self.authority = self.commit()
         evidence = self.seal(self.start, "baseline")
         p.vet(
             self.root,
@@ -314,8 +365,8 @@ class Fixture(unittest.TestCase):
 
     def test_membership_and_verified_comparison(self):
         self.seal(self.start, "baseline")
-        self.seal(self.end, "unchanged", self.start)
-        self.seal("20261221T120000Z", "changed", self.end)
+        self.seal(self.end, "unchanged", self.start, reverse=True)
+        self.seal("20261221T120000Z", "changed", self.end, version="v2")
         coverage = self.root / "monitoring/oss-landscapes"
         new = {
             **self.entry,
@@ -340,6 +391,56 @@ class Fixture(unittest.TestCase):
         self.assertNotIn(
             "new-scope", [r["scope"] for r in model["rows"] if r["kind"] == "outcome"]
         )
+
+    def test_false_unchanged(self):
+        self.seal(self.start, "baseline")
+        self.seal(self.end, "unchanged", self.start, version="v2")
+        with self.assertRaisesRegex(ValueError, "classification"):
+            self.repo().history(self.end)
+
+    def test_false_changed(self):
+        self.seal(self.start, "baseline")
+        self.seal(self.end, "changed", self.start, reverse=True)
+        with self.assertRaisesRegex(ValueError, "classification"):
+            self.repo().history(self.end)
+
+    def test_deleted_history(self):
+        self.seal(self.start, "baseline")
+        first = self.repo()
+        self.seal(self.end, "changed", self.start, version="v2")
+        last = "20261221T120000Z"
+        self.seal(last, "unchanged", self.start)
+        with self.assertRaisesRegex(ValueError, "lineage"):
+            self.repo().history(last)
+        shutil.rmtree(self.root / p.PUBLICATION / "runs" / self.end)
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "deleted"):
+            self.repo().history(last)
+        shutil.rmtree(self.root / p.PUBLICATION)
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "deleted"):
+            self.repo().history(last)
+        self.assertEqual(len(first.history(self.start)), 1)
+
+    def test_shallow_history(self):
+        self.seal(self.start, "baseline")
+        shallow = self.temp / "shallow"
+        p.command(
+            self.temp, "git", "clone", "--depth=1", self.root.as_uri(), str(shallow)
+        )
+        self.root = shallow
+        self.git("remote", "set-url", "origin", "https://github.com/fatb4f/factory")
+        with self.assertRaisesRegex(ValueError, "shallow"):
+            self.repo().history(self.start)
+
+    def test_fixture_ignores_source_publications(self):
+        self.seal(self.start, "baseline")
+        source = self.root
+        self.root = self.temp / "independent"
+        self.initialize(source)
+        self.commit()
+        self.assertEqual(self.git("rev-list", "--count", "HEAD"), "1")
+        self.assertEqual(self.repo().history(self.start), [])
 
     def test_incomplete_and_corrupt_seal(self):
         evidence = self.seal(self.start, "baseline")
