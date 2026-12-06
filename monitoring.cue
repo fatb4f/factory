@@ -48,6 +48,19 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			execution: {status: "not-observed", reason: "Weekly registration does not establish hosted execution."}
 		},
 		{
+			id:           "montreal-maker-resources"
+			title:        "Montréal maker resources"
+			parent:       "monitoring"
+			kind:         "leaf"
+			registration: "research-only"
+			taskRefs: []
+			authorities: ["monitoring/montreal-maker-resources/contract.cue"]
+			procedures: ["monitoring/montreal-maker-resources/AGENTS.md"]
+			content: ["monitoring/montreal-maker-resources"]
+			tracking: ["https://github.com/fatb4f/factory/issues/367"]
+			execution: {status: "not-observed", reason: "Contract only. No registered runner or hosted schedule."}
+		},
+		{
 			id:           "ctrl-upstreams"
 			title:        "ctrl upstream intelligence"
 			parent:       "monitoring"

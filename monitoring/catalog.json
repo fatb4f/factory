@@ -106,6 +106,30 @@
     },
     {
       "authorities": [
+        "monitoring/montreal-maker-resources/contract.cue"
+      ],
+      "content": [
+        "monitoring/montreal-maker-resources"
+      ],
+      "execution": {
+        "reason": "Contract only. No registered runner or hosted schedule.",
+        "status": "not-observed"
+      },
+      "id": "montreal-maker-resources",
+      "kind": "leaf",
+      "parent": "monitoring",
+      "procedures": [
+        "monitoring/montreal-maker-resources/AGENTS.md"
+      ],
+      "registration": "research-only",
+      "taskRefs": [],
+      "title": "Montr\u00e9al maker resources",
+      "tracking": [
+        "https://github.com/fatb4f/factory/issues/367"
+      ]
+    },
+    {
+      "authorities": [
         "contracts/workers/upstream-monitor/profiles_ctrl/contract.cue"
       ],
       "content": [
