@@ -4,9 +4,17 @@ import "list"
 
 #DistributionName: =~"^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$"
 
+// PEP 440 version identifiers, without surrounding whitespace, wildcards or operators.
+// https://packaging.python.org/en/latest/specifications/version-specifiers/
+#PinVersion: =~(
+	#"(?i)^v?([0-9]+!)?[0-9]+(\.[0-9]+)*"# +
+		#"([._-]?(alpha|a|beta|b|preview|pre|c|rc)[._-]?[0-9]*)?"# +
+		#"(-[0-9]+|[._-]?(post|rev|r)[._-]?[0-9]*)?"# +
+		#"([._-]?dev[._-]?[0-9]*)?(\+[a-z0-9]+([._-][a-z0-9]+)*)?$"#) & =~"^[A-Za-z0-9.!+_-]+$"
+
 #DirectPin: {
 	name:    #DistributionName
-	version: =~"^[0-9][A-Za-z0-9.!+_-]*$"
+	version: #PinVersion
 	selection: {kind: "latest-qualified"} | {
 		kind:      "exception"
 		rationale: =~"\\S"

@@ -98,6 +98,8 @@ def main():
         source = profile.read_text()
         for before, after, diagnostic in (
             ('version: "3.21"', 'version: "3.*"', "source."),
+            ('version: "3.21"', 'version: "3.21oops"', "source.dependencies.0.version"),
+            ('version: "3.21"', 'version: "3..21"', "source.dependencies.0.version"),
             ('"latest-qualified"', '"exception"', "incomplete value"),
             ('requiresPython: ">=3.14"', 'requiresPython: string', "incomplete value"),
         ):
@@ -105,6 +107,14 @@ def main():
             profile.write_text(source.replace(before, after, 1))
             project(a, "generate", error=diagnostic)
             assert manifest.read_bytes() == original
+        for version in ("v1!2.3RC1.post2.dev3+local.4", "2.3-4"):
+            profile.write_text(source.replace('version: "3.21"', f'version: "{version}"', 1))
+            project(a, "generate")
+            assert f"idna=={version}".encode() in manifest.read_bytes()
+        profile.write_text(source)
+        project(a, "generate")
+        assert manifest.read_bytes() == original
+
         profile.write_text(source + '\ninvalidMember: stack.#UvResolutionProfile & {'
                            'mode: "workspace-member", member: "other", '
                            'workspace: members: ["declared"]}\n')
