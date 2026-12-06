@@ -20,7 +20,7 @@ Conversation synchronization does not copy a repository. A Codex-managed
 worktree remains on its host and may be removed when its task is archived.
 Commit and push work that must survive cleanup.
 
-## Start a task
+## Start a task on the refreshed default
 
 1. Fetch current GitHub state and inspect `main`, open pull requests, registered
    worktrees, and the working tree.
@@ -41,9 +41,84 @@ remote branches, invalid names, and worktree path collisions. Its default root
 is a `factory-worktrees` directory beside the primary checkout. Override it for
 a different local location with `FACTORY_WORKTREE_ROOT`.
 
+## Start an IVAC task from a pinned baseline
+
+Use the refreshed default for repository-wide and shared-contract changes.
+For existing IVAC tasks, reuse the issue worktree rather than provisioning
+another one. When opening a new task, follow the tracker procedure once for
+the issue and choose a commit from locally known canonical history.
+
+From a checkout containing this helper and the [IVAC worktree profile](../../ivac/worktree.cue),
+with CUE 0.16.1 and Python 3 on PATH:
+
+```bash
+baseline=$(git rev-parse refs/remotes/origin/main)
+bash scripts/create-task-worktree.sh --project ivac --baseline "$baseline" feat 123 example
+```
+
+Use the actual issue number. Record the full baseline SHA from the helper output
+with the task so it can be reused. To start from a previously recorded baseline,
+pass that SHA instead of resolving the cached tip again. The helper verifies
+the commit and required paths against cached `origin/main` history, with no
+fetch, live branch lookup, or changes to the primary checkout. A dirty primary
+checkout does not block this mode. A shallow clone that cannot establish
+ancestry, an unknown commit, or a missing project dependency fails before
+branch creation. Fetch or deepen explicitly if needed.
+
+The helper reads the CUE profile at the invoking checkout. The worktree itself
+uses the requested baseline, which may predate the helper. GitHub and the
+integration target remain authoritative for current upstream state. The issue
+worktree may persist across sessions on its host. Keep one worktree per task
+branch and no long-lived project integration branch.
+
+### Checkout and environment
+
+A full checkout is the default. Add `--sparse` before the task type for the
+admitted IVAC paths and shared inputs. This reduces filesystem context only.
+It does not isolate the Git object store or grant access to case evidence.
+Use `git sparse-checkout disable` in that worktree if broader documentation,
+cross-project dependencies or repository-wide validation are needed. The
+switch does not change the pinned commit.
+
+For tests requiring optional analytical dependencies, prepare an independent
+environment in the worktree using the repository workflow's Python version:
+
+```bash
+uv venv --python 3.12 .venv
+uv pip sync --python .venv/bin/python scripts/requirements-ivac-regulatory.txt
+PATH="$PWD/.venv/bin:$PATH" bash scripts/validate-ivac-regulatory-integration.sh
+```
+
+Start with the core `bash scripts/validate-ivac-regulatory.sh` where it covers
+the changed surface. Dependency preparation can need package access. The
+existing requirements list pins direct dependencies and is not a new workspace
+lockfile. Nothing is auto-synced during checkout.
+
 Do not copy private IVAC evidence, credentials, or machine-local state into a
-worktree. If `.worktreeinclude` is introduced later, list only reviewed ignored
-files that are safe and required for local setup.
+worktree. Do not add a private file to `.worktreeinclude`. Keep evidence outside
+every checkout and use the existing authorized IVAC snapshot procedures.
+
+### Publish a pinned task branch
+
+The offline helper checks local branches and cached remote names only. First
+publication must create the remote ref atomically, using the empty expected
+value of the explicit lease:
+
+```bash
+branch=$(git branch --show-current)
+git push --set-upstream --force-with-lease="refs/heads/$branch:" origin "HEAD:refs/heads/$branch"
+```
+
+This lease refuses an update to an existing branch. If the name now exists,
+inspect and reconcile the issue/branch ownership, then choose a distinct
+issue-correlated branch if necessary. Do not retry with force or a weaker
+lease. After the first push, use normal non-forced pushes.
+
+Offline success is not integration approval. Fetch the current target when
+ready to integrate, inspect the task diff for overlapping changes, and qualify
+affected shared-contract consumers. Bring in the target only when needed for
+compatibility or conflict resolution. Use the refreshed workflow if the task
+expands into shared changes.
 
 ## Branch names
 
