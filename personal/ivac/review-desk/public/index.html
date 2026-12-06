@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123e39">
+  <title>IVAC Review Desk</title>
+  <link rel="stylesheet" href="/desk.css">
+  <script defer src="/desk.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true">§</span> IVAC <strong>Review Desk</strong></div>
+  <div class="access">Owner workspace</div>
+</header>
+<main>
+  <div class="toolbar">
+    <label>View<select id="view">
+      <option value="matrix">Sequela Matrix</option>
+      <option value="">Collections Browser</option>
+    </select></label>
+    <div id="snapbox"><label for="snapshot">Snapshot</label><select id="snapshot"><option>Loading…</option></select></div>
+    <label class="import-label" for="import">Import snapshot</label>
+    <input type="file" accept=".json,application/json" id="import">
+    <details class="help"><summary>About imports</summary><p>Each import saves a separate reading copy. Imported results are supplied by the pack and do not establish a finding or award.</p></details>
+  </div>
+  <p id="notice" role="status">Opening your snapshot…</p>
+  <section id="matrix" hidden>
+    <div class="intro"><div><p class="kicker" id="instrument"></p><h1>Sequela Matrix</h1></div><span id="stamp"></span></div>
+    <div id="basis"></div>
+    <div class="schedules" aria-label="Schedules">
+      <button id="first" type="button">Schedule I <span>Permanent impairments</span></button>
+      <button id="second" type="button">Schedule II <span>Bodily injuries</span></button>
+    </div>
+    <div id="units"></div>
+    <div id="calculation"></div>
+  </section>
+  <section id="browser" hidden>
+    <div class="intro"><h1>Collections Browser</h1><label>Collection<select id="collection"></select></label></div>
+    <div class="searchbar"><label for="q">Search evidence</label><input id="q" type="search" placeholder="Words, passages or record IDs" autocomplete="off"><label class="scope"><input type="checkbox" id="global"> All collections</label></div>
+    <div class="results">
+      <div class="heading"><h2 id="heading"></h2><span id="count" role="status"></span></div>
+      <div class="filters"><label>Year<select id="year"><option value="">All years</option></select></label><label>Status<select id="status"><option value="">All statuses</option></select></label><button type="button" id="reset">Reset</button></div>
+      <div id="rows"></div><button hidden id="more">Show more</button>
+    </div>
+  </section>
+</main>
+<dialog id="detail"><article><div class="dialogtop"><span id="detail-collection"></span><button id="close" aria-label="Close record">Close</button></div><h2 id="detail-title"></h2><div id="detail-body"></div></article></dialog>
+</body></html>
