@@ -60,7 +60,8 @@ Use the actual issue number. Record the full baseline SHA from the helper output
 with the task so it can be reused. To start from a previously recorded baseline,
 pass that SHA instead of resolving the cached tip again. The helper verifies
 the commit and required paths against cached `origin/main` history, with no
-fetch, live branch lookup, or changes to the primary checkout. A dirty primary
+fetch, live branch lookup, or changes to the primary checkout. Verification
+and checkout ignore local Git replacements and grafts. A dirty primary
 checkout does not block this mode. A shallow clone that cannot establish
 ancestry, an unknown commit, or a missing project dependency fails before
 branch creation. Fetch or deepen explicitly if needed.
@@ -78,7 +79,15 @@ admitted IVAC paths and shared inputs. This reduces filesystem context only.
 It does not isolate the Git object store or grant access to case evidence.
 Use `git sparse-checkout disable` in that worktree if broader documentation,
 cross-project dependencies or repository-wide validation are needed. The
-switch does not change the pinned commit.
+switch does not change the pinned commit. A pinned full checkout does not
+inherit the invoking worktree's sparse settings.
+
+Relative `FACTORY_WORKTREE_ROOT` overrides are resolved from the caller's
+directory. Locked or otherwise registered destinations are refused even if
+their directories are missing. If Git fails after worktree creation starts,
+inspect the reported path and branch with `git worktree list --porcelain`
+and `git branch --list` before retrying. The helper leaves existing and
+partially created worktrees alone.
 
 For IVAC validation, prepare an independent environment in the worktree
 using the repository workflow's Python version:
@@ -103,18 +112,18 @@ every checkout and use the existing authorized IVAC snapshot procedures.
 
 ### Publish a pinned task branch
 
-The offline helper checks local branches and cached remote names only. First
-publication must create the remote ref atomically, using the empty expected
-value of the explicit lease:
+The offline helper checks local branches and cached remote names only. From
+the task branch, run the publisher from a checkout that contains it:
 
 ```bash
-branch=$(git branch --show-current)
-git push --set-upstream --force-with-lease="refs/heads/$branch:" origin "HEAD:refs/heads/$branch"
+bash /path/to/factory/scripts/publish-pinned-task-branch.sh
 ```
 
-This lease refuses an update to an existing branch. If the name now exists,
-inspect and reconcile the issue/branch ownership, then choose a distinct
-issue-correlated branch if necessary. Do not retry with force or a weaker
+The publisher uses an empty lease to prevent updating an existing ref and
+requires Git to confirm creation of the new ref before setting upstream
+tracking. An up-to-date response is a collision even when both tips match.
+If the name now exists, inspect the issue and branch ownership before
+choosing a different issue-correlated branch. Do not retry with force or a weaker
 lease. After the first push, use normal non-forced pushes.
 
 Offline success is not integration approval. Fetch the current target when

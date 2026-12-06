@@ -45,7 +45,15 @@ repository_root="$(git rev-parse --show-toplevel 2>/dev/null)" || die "run from 
 [[ -f "$repository_root/contracts/state/tracker.cue" ]] || die "run from a Factory checkout"
 git -C "$repository_root" remote get-url origin >/dev/null 2>&1 || die "origin remote is required"
 
-git_in_repo() { git -C "$repository_root" "$@"; }
+task_git() {
+  if [[ -n "$project" ]]; then
+    git -c advice.graftFileDeprecated=false "$@"
+  else
+    git "$@"
+  fi
+}
+
+git_in_repo() { task_git -C "$repository_root" "$@"; }
 
 start=origin/main
 sparse_dirs=()
@@ -58,7 +66,8 @@ if [[ -n "$project" ]]; then
   esac
   [[ "${#baseline}" -eq "$sha_len" && "$baseline" =~ ^[a-f0-9]+$ ]] ||
     die "pinned mode requires the full lowercase commit ID"
-  export GIT_NO_LAZY_FETCH=1
+  # Verify ancestry and materialize the same, original objects.
+  export GIT_NO_REPLACE_OBJECTS=1 GIT_GRAFT_FILE=/dev/null GIT_NO_LAZY_FETCH=1
   [[ "$(git_in_repo cat-file -t "$baseline" 2>/dev/null)" == commit ]] ||
     die "baseline is not an available commit"
   git_in_repo merge-base --is-ancestor "$baseline" refs/remotes/origin/main 2>/dev/null ||
@@ -142,11 +151,8 @@ else
   default_parent="$(dirname "$common_dir")"
 fi
 worktree_root="${FACTORY_WORKTREE_ROOT:-$default_parent/factory-worktrees}"
-worktree_path="$worktree_root/$worktree_name"
 
 git_in_repo show-ref --verify --quiet "refs/heads/$branch_name" && die "local branch already exists: $branch_name"
-git_in_repo show-ref --verify --quiet "refs/remotes/origin/$branch_name" &&
-  die "cached remote branch already exists: $branch_name"
 
 if [[ -z "$project" ]]; then
   set +e
@@ -158,20 +164,49 @@ if [[ -z "$project" ]]; then
     2) ;;
     *) die "could not verify remote branch availability" ;;
   esac
+else
+  git_in_repo show-ref --verify --quiet "refs/remotes/origin/$branch_name" &&
+    die "cached remote branch already exists: $branch_name"
 fi
 
+# Relative overrides are relative to the caller, not to Git's -C directory.
+# Resolve parent symlinks before comparing with Git's worktree registrations.
+mkdir -p -- "$worktree_root" || die "could not create worktree root: $worktree_root"
+worktree_root="$(CDPATH= cd -- "$worktree_root" && pwd -P)" || die "could not resolve worktree root: $worktree_root"
+worktree_path="$worktree_root/$worktree_name"
 [[ ! -e "$worktree_path" && ! -L "$worktree_path" ]] || die "worktree path already exists: $worktree_path"
-mkdir -p "$worktree_root"
 
-if [[ "$sparse" == true ]]; then
-  git_in_repo worktree add --no-checkout --no-track -b "$branch_name" "$worktree_path" "$start"
-  if ! printf '%s
-' "${sparse_dirs[@]}" | git -C "$worktree_path" sparse-checkout set --cone --stdin ||
-     ! git -C "$worktree_path" read-tree -mu HEAD; then
-    die "sparse setup failed; inspect the retained task worktree: $worktree_path"
+# Git can retain registrations whose directories are gone, including locked
+# worktrees. Its branch creation can precede rejection of such destinations.
+while IFS= read -r -d '' record; do
+  case "$record" in
+    "worktree $worktree_path") die "worktree path already registered: $worktree_path" ;;
+    factory-worktree-list-failed) die "could not inspect registered worktree paths" ;;
+  esac
+done < <(git_in_repo worktree list --porcelain -z || printf '%s\0' factory-worktree-list-failed)
+
+creation_failed() {
+  printf 'create-task-worktree: %s for %s at %s\n' "$1" "$branch_name" "$worktree_path" >&2
+  if git_in_repo show-ref --verify --quiet "refs/heads/$branch_name"; then
+    printf 'create-task-worktree: local branch currently exists: %s\n' "$branch_name" >&2
   fi
+  die "no cleanup attempted. Inspect git worktree list --porcelain and local branch ownership before retrying."
+}
+
+if [[ -n "$project" ]]; then
+  git_in_repo worktree add --no-checkout --no-track -b "$branch_name" "$worktree_path" "$start" ||
+    creation_failed "worktree creation failed"
+  if [[ "$sparse" == true ]]; then
+    printf '%s\n' "${sparse_dirs[@]}" | task_git -C "$worktree_path" sparse-checkout set --cone --stdin ||
+      creation_failed "sparse setup failed"
+  else
+    # Git can inherit sparse settings from the invoking linked worktree.
+    task_git -C "$worktree_path" sparse-checkout disable || creation_failed "full checkout setup failed"
+  fi
+  task_git -C "$worktree_path" read-tree -mu HEAD || creation_failed "checkout population failed"
 else
-  git_in_repo worktree add --no-track -b "$branch_name" "$worktree_path" "$start"
+  git_in_repo worktree add --no-track -b "$branch_name" "$worktree_path" "$start" ||
+    creation_failed "worktree creation failed"
 fi
 
 echo "branch: $branch_name"
