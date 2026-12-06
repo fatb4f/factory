@@ -80,17 +80,20 @@ Use `git sparse-checkout disable` in that worktree if broader documentation,
 cross-project dependencies or repository-wide validation are needed. The
 switch does not change the pinned commit.
 
-For tests requiring optional analytical dependencies, prepare an independent
-environment in the worktree using the repository workflow's Python version:
+For IVAC validation, prepare an independent environment in the worktree
+using the repository workflow's Python version:
 
 ```bash
 uv venv --python 3.12 .venv
 uv pip sync --python .venv/bin/python scripts/requirements-ivac-regulatory.txt
-PATH="$PWD/.venv/bin:$PATH" bash scripts/validate-ivac-regulatory-integration.sh
+PATH="$PWD/.venv/bin:$PATH" bash scripts/validate-ivac-regulatory.sh
 ```
 
-Start with the core `bash scripts/validate-ivac-regulatory.sh` where it covers
-the changed surface. Dependency preparation can need package access. The
+The core suite uses `defusedxml`. For exact source reproduction, put
+Poppler `pdftotext` 24.02.0 on PATH, matching the hosted workflow. Run
+`bash scripts/validate-ivac-regulatory-integration.sh` in the prepared
+environment when changing projections or analytical adapters. Dependency
+preparation can need package access. The
 existing requirements list pins direct dependencies and is not a new workspace
 lockfile. Nothing is auto-synced during checkout.
 
