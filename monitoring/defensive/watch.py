@@ -96,7 +96,7 @@ def project(path):
     subprocess.run(["cue", "vet", "-c", ".", "json:", "-", "-d", "#LandscapeRun"],
                    input=data, check=True)
     run = json.loads(data)
-    if run["schedule"] != acquire_schedule():
+    if run["schedule"] != acquire_schedule(Path.cwd()):
         raise ValueError("candidate schedule differs from current registrations")
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     if run["authority_revision"] != revision:

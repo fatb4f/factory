@@ -206,7 +206,7 @@ def main(tmp):
                  *ROOT.glob("contracts/*.cue"), *ROOT.glob("contracts/architecture/*.cue"),
                  *ROOT.glob("contracts/workers/upstream-monitor/*.cue"), ROOT / PROFILE,
                  *ROOT.glob("oss-landscapes/contracts/*.cue"), *ROOT.glob("operations/*.cue"),
-                 *ROOT.glob("security/*.cue"), ROOT / COVERAGE / "coverage.cue",
+                 *ROOT.glob("spaces/*.cue"), *ROOT.glob("security/*.cue"), ROOT / COVERAGE / "coverage.cue",
                  ROOT / "monitoring/security-standards/contract.cue",
                  *(ROOT / COVERAGE).glob("*/registration.json")]:
         dest = repo / path.relative_to(ROOT)

@@ -11,12 +11,12 @@ COVERAGE = ROOT / "monitoring/oss-landscapes"
 PROFILE = "contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue"
 
 
-def inspect_folders():
-    for path in (COVERAGE.parent, COVERAGE):
+def inspect_folders(coverage=COVERAGE):
+    for path in (coverage.parent, coverage):
         if path.is_symlink() or not path.is_dir():
             raise ValueError(f"invalid coverage directory: {path}")
     folders = set()
-    for scope in COVERAGE.iterdir():
+    for scope in coverage.iterdir():
         if scope.is_symlink():
             raise ValueError(f"symlink in coverage: {scope}")
         if scope.is_dir():
@@ -27,15 +27,16 @@ def inspect_folders():
     return folders
 
 
-def acquire_schedule():
-    folders = inspect_folders()
+def acquire_schedule(root=ROOT):
+    coverage = root / "monitoring/oss-landscapes"
+    folders = inspect_folders(coverage)
     plan = json.loads(subprocess.check_output(
-        ["cue", "export", ".", "-e", "landscapeSchedule"], cwd=ROOT,
+        ["cue", "export", ".", "-e", "landscapeSchedule"], cwd=root,
     ))
     if folders != set(plan["landscapes"]):
         raise ValueError("scope directories and task coverage disagree")
     for key, entry in plan["landscapes"].items():
-        record = COVERAGE / key / "registration.json"
+        record = coverage / key / "registration.json"
         if json.loads(record.read_text(encoding="utf-8")) != entry:
             raise ValueError(f"registration differs from task input: {key}")
     return plan
