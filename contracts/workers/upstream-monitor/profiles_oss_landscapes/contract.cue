@@ -78,7 +78,10 @@ profile: {
 	}
 	if status != "coverage_gap" {
 		#ReviewData
-		snapshot: {id: scope.id, name: scope.title}
+		snapshot: {id: scope.id, name: scope.title, projects: [...{forecasts?: [...research.#WeeklyForecast]}]}
+		if scope.id == research.#TrainingID {
+			training: projects: [string]: forecasts: [...research.#WeeklyForecast]
+		}
 		#Sources: scope.sources
 		if status == "changed" || status == "unchanged" {
 			baselineRun: string & =~"^[0-9]{8}T[0-9]{6}Z$"

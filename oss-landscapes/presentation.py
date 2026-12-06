@@ -19,6 +19,7 @@ PACKAGE = "./oss-landscapes/contracts"
 CORE = "./contracts/workers/upstream-monitor"
 PUBLICATION = "oss-landscapes/upstream-monitor"
 OUTCOMES = ("baseline", "changed", "unchanged", "coverage_gap")
+LEGACY_FORECAST_GAP = "Legacy forecast lacks a typed topic or direction"
 STAMP = "%Y%m%dT%H%M%SZ"
 
 
@@ -63,6 +64,33 @@ def vet(root, package, definition, value):
         "-d",
         definition,
         data=canonical(value).encode(),
+    )
+
+
+def material_projection(value, fields):
+    """Apply the CUE field selection, treating nested lists as unordered sets."""
+    if isinstance(value, list):
+        items = [material_projection(item, fields) for item in value]
+        return sorted({canonical(item): item for item in items}.values(), key=canonical)
+    if fields is True:
+        return value
+    if fields is False:
+        return None
+    projected = {}
+    for key, item in value.items():
+        selection = fields.get(key, fields.get("*"))
+        if selection is not None and item != []:
+            projected[key] = material_projection(item, selection)
+    return projected
+
+
+def comparable_research(result):
+    projects = list(result["snapshot"]["projects"])
+    projects.extend(result.get("training", {}).get("projects", {}).values())
+    return all(
+        "topic" in forecast and "direction" in forecast
+        for project in projects
+        for forecast in project.get("forecasts", [])
     )
 
 
@@ -259,6 +287,9 @@ class Repository:
             pointer["manifest_path"],
         ) != ("oss-landscapes", directory, directory + "/manifest.json"):
             raise ValueError("pointer does not identify its bundle")
+        definition = parse(
+            command(ROOT, "cue", "export", PACKAGE, "-e", "materialComparison")
+        )
         history = []
         good = {}
         for key in stamps:
@@ -267,15 +298,11 @@ class Repository:
                 if result["status"] == "coverage_gap":
                     continue
                 sources = set(result["registration"]["sources"])
-                observations = {
-                    (item["source"], item["channel"]): (
-                        item["status"],
-                        item.get("version"),
-                        item.get("head_commit"),
-                        frozenset(item["evidence"]),
-                    )
-                    for item in result["observations"]
-                }
+                material = (
+                    material_projection(result, definition["fields"])
+                    if comparable_research(result)
+                    else None
+                )
                 previous = good.get(scope)
                 baseline = previous and previous[1] == sources
                 if baseline:
@@ -284,14 +311,21 @@ class Repository:
                         or result.get("baselineRun") != previous[0]
                     ):
                         raise ValueError("invalid per-scope comparison lineage")
-                    changed = observations != previous[2]
-                    if changed != (result["status"] == "changed"):
+                    if material is None or previous[2] is None:
+                        # Keep the sealed predecessor for lineage. Only the displayed
+                        # comparison becomes a gap; a typed snapshot can anchor the next run.
+                        run["results"][scope] = {
+                            "registration": result["registration"],
+                            "status": "coverage_gap",
+                            "reason": LEGACY_FORECAST_GAP,
+                        }
+                    elif (material != previous[2]) != (result["status"] == "changed"):
                         raise ValueError(
                             "classification contradicts material observations"
                         )
                 elif result["status"] != "baseline":
                     raise ValueError("missing initial baseline")
-                good[scope] = (key, sources, observations)
+                good[scope] = (key, sources, material)
             history.append(run)
         if (
             pointer.get("authority_revision", history[-1]["authority_revision"])
@@ -435,6 +469,11 @@ def standards(repo, run, source):
             "Pinned standards and Cyber rollup unavailable",
             source,
         )
+    if any(
+        run["results"][scope].get("reason") == LEGACY_FORECAST_GAP
+        for scope in aggregate["standards"]
+    ):
+        return row("standards", "", "gap", "reporting gap", LEGACY_FORECAST_GAP, source)
     return row("standards", "", "standards", "published aggregate", aggregate, source)
 
 

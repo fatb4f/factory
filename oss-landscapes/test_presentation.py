@@ -404,6 +404,115 @@ class Fixture(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "classification"):
             self.repo().history(self.end)
 
+    def test_snapshot_classifications(self):
+        project = self.snapshot["projects"][0]
+        project.update(
+            developments=[
+                {
+                    "id": "release",
+                    "title": "Release",
+                    "summary": "Initial",
+                    "status": "pending",
+                    "evidence": [],
+                }
+            ],
+            compatibility={
+                "classification": "adapter",
+                "rationale": "Initial",
+                "confidence": "low",
+                "evidence": [],
+            },
+            forecasts=[
+                {
+                    "topic": "adoption",
+                    "direction": "rising",
+                    "basis": "inferred",
+                    "horizonMonths": 6,
+                    "claim": "Initial",
+                    "confidence": 0.5,
+                    "evidence": [],
+                }
+            ],
+            ai=[
+                {
+                    "capability": "search",
+                    "scope": "plugin",
+                    "mechanism": "Query",
+                    "maturity": "proposed",
+                    "execution": "local",
+                    "evidence": [],
+                }
+            ],
+        )
+        original = deepcopy(project)
+        self.seal(self.start, "baseline")
+        baseline = self.git("rev-parse", "HEAD")
+        cases = [
+            ("compatibility", "classification", "native", True),
+            ("developments", "status", "resolved", True),
+            ("forecasts", "direction", "declining", True),
+            ("forecasts", "basis", "observed", True),
+            ("ai", "maturity", "experimental", True),
+            ("forecasts", "claim", "Reworded", False),
+            ("snapshot", "observedAt", "2026-12-14T12:00:00Z", False),
+        ]
+        for section, field, value, changed in cases:
+            for status in ("unchanged", "changed"):
+                with self.subTest(section=section, field=field, status=status):
+                    self.git("checkout", "-q", "--detach", baseline)
+                    project = deepcopy(original)
+                    self.snapshot["projects"] = [project]
+                    target = (
+                        self.snapshot if section == "snapshot" else project[section]
+                    )
+                    if isinstance(target, list):
+                        target = target[0]
+                    target[field] = value
+                    self.seal(self.end, status, self.start)
+                    if changed == (status == "changed"):
+                        result = self.repo().history(self.end)[-1]["results"][self.key]
+                        self.assertEqual(result["status"], status)
+                    else:
+                        with self.assertRaisesRegex(ValueError, "classification"):
+                            self.repo().history(self.end)
+
+    def test_legacy_forecast_comparison(self):
+        contract = self.root / "oss-landscapes/contracts/landscape.cue"
+        current = contract.read_text()
+        # Model a pinned weekly authority that admitted untyped forecasts.
+        contract.write_text(
+            "\n".join(
+                "#WeeklyForecast: {...}"
+                if line.startswith("#WeeklyForecast:")
+                else line
+                for line in current.split("\n")
+            )
+        )
+        self.authority = self.commit()
+        forecast = {
+            "basis": "inferred",
+            "horizonMonths": 6,
+            "claim": "Growth",
+            "confidence": 0.5,
+            "evidence": [],
+        }
+        self.snapshot["projects"][0]["forecasts"] = [forecast]
+        evidence = self.seal(self.start, "baseline")
+        contract.write_text(current)
+        self.authority = self.commit()
+        with self.assertRaises(subprocess.CalledProcessError):
+            p.vet(self.root, ".", "#LandscapeRun", evidence)
+        forecast.update(topic="adoption", direction="rising")
+        self.seal(self.end, "unchanged", self.start)
+        gap = self.repo().history(self.end)[-1]["results"][self.key]
+        self.assertEqual(gap["status"], "coverage_gap")
+        self.assertIn("forecast", gap["reason"])
+        last = "20261221T120000Z"
+        self.seal(last, "unchanged", self.end)
+        self.assertEqual(
+            self.repo().history(last)[-1]["results"][self.key]["status"], "unchanged"
+        )
+
     def test_deleted_history(self):
         self.seal(self.start, "baseline")
         first = self.repo()
