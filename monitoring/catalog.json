@@ -38,6 +38,7 @@
         "monitoring/oss-landscapes/oasis-open",
         "monitoring/oss-landscapes/oss-code-forges",
         "monitoring/oss-landscapes/owasp",
+        "monitoring/oss-landscapes/portal-networking",
         "monitoring/oss-landscapes/python-opentelemetry",
         "monitoring/oss-landscapes/python-supervision-authorization-accounting",
         "monitoring/oss-landscapes/python-terminal",
