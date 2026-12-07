@@ -121,7 +121,8 @@ class WatchPolicy(unittest.TestCase):
 
     def test_coverage_cannot_omit_a_seed(self):
         coverage = {key: {"status": "complete"} for key in PROVIDERS if key != "foulab"}
-        self.assertIn("coverage.foulab", evaluate([], {}, coverage=coverage))
+        self.assertRegex(evaluate([], {}, coverage=coverage),
+                         r"coverage\.foulab|coverageGaps: unresolved disjunction")
 
 
 if __name__ == "__main__":

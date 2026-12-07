@@ -41,3 +41,41 @@ The daily cadence and 21-day horizon are contract recommendations. This leaf
 does not register a runner or claim a hosted schedule, Space or completed run.
 
 Project the source roster with `cue export ./monitoring/montreal-maker-resources -e watch`.
+
+## Local development
+
+After the profile lands on main, start a new issue worktree from the full
+Factory checkout. Use the actual issue number and a cached canonical baseline
+that includes the profile and lock. Do not create a second worktree for an
+existing issue.
+
+```bash
+baseline=$(git rev-parse refs/remotes/origin/main)
+bash scripts/create-task-worktree.sh --project monitoring --baseline "$baseline" --sparse feat 123 maker-example
+```
+
+Omit `--sparse` for a full checkout. The helper verifies tracked inputs but
+does not fetch, build or sync. A sparse checkout is a filesystem convenience,
+not an access boundary. Keep repository-wide catalog validation in a full
+checkout. For publication, follow the [pinned task branch
+procedure](../../docs/development/codex-github-workflow.md#publish-a-pinned-task-branch).
+
+From the issue worktree root, with CUE, uv and Python 3.12+ installed:
+
+```bash
+leaf=monitoring/montreal-maker-resources
+python3 python-stack/project_to_toml.py check "$leaf"
+(
+  cd "$leaf"
+  export UV_PROJECT_ENVIRONMENT="$PWD/.venv"
+  uv lock --check --offline --no-python-downloads
+  uv sync --locked --offline --no-python-downloads
+)
+"$leaf/.venv/bin/python" monitoring/tests/check_montreal_maker_resources.py
+```
+
+Edit `profile.cue` to change the Python profile, run the same projector with
+`generate`, then use `uv lock` to update the lock. Commit the generated files
+together. Dependencies are currently empty. The leaf is a standalone tooling
+environment, not an installable distribution or a workspace member. Nothing
+here starts the monitor or changes IVAC's requirements-based environment.

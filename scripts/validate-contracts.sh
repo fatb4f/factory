@@ -206,6 +206,8 @@ cue export . -e monitoringCatalog --out json >/dev/null
 python3 scripts/project_monitoring_catalog.py --check
 python3 monitoring/tests/check_catalog.py
 cue vet -c ./monitoring/montreal-maker-resources
+cue export ./monitoring -e worktreeProfile >/dev/null
+python3 python-stack/project_to_toml.py check monitoring/montreal-maker-resources
 python3 monitoring/tests/check_montreal_maker_resources.py
 cue vet -c=false ./contracts/workers/upstream-monitor/profiles_oss_landscapes
 python3 monitoring/tests/check_landscapes.py

@@ -1,0 +1,16 @@
+[build-system]
+build-backend = 'flit_core.buildapi'
+requires = ['flit-core==4.2.0']
+
+[dependency-groups]
+test = ['idna==3.21']
+
+[project]
+dependencies = ['idna==3.21']
+description = 'Synthetic Factory packaging qualification'
+name = 'factory-packaging-fixture'
+requires-python = '>=3.14'
+version = '0.1.0'
+
+[project.scripts]
+factory-packaging-fixture = 'factory_packaging_fixture:main'
