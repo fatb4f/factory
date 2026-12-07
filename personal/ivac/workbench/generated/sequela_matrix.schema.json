@@ -29,6 +29,9 @@
             "report-item",
             "additional-hypothesis"
           ]
+        },
+        "reintegration": {
+          "$ref": "#/$defs/%23ReintegrationReview"
         }
       },
       "required": [
@@ -55,6 +58,18 @@
             ]
           },
           "type": "object"
+        },
+        "facets": {
+          "items": {
+            "$ref": "#/$defs/%23ReintegrationFacet"
+          },
+          "minLength": 1,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/%23ReintegrationFacet"
+            }
+          ],
+          "type": "array"
         },
         "refs": {
           "items": {
@@ -96,6 +111,7 @@
         "clinical-assessment",
         "research",
         "daily-function",
+        "claimant-account",
         "review-question"
       ]
     },
@@ -119,6 +135,51 @@
         "caseID",
         "rows",
         "snapshotID"
+      ],
+      "type": "object"
+    },
+    "#ReintegrationFacet": {
+      "enum": [
+        "education",
+        "occupation",
+        "social",
+        "emotional-regulation",
+        "adaptive-function",
+        "autonomy",
+        "reported-alternatives",
+        "physical-recovery",
+        "substance-use"
+      ]
+    },
+    "#ReintegrationReview": {
+      "additionalProperties": false,
+      "properties": {
+        "causation": {
+          "const": "unresolved"
+        },
+        "gaps": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "hypothesis": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "const": "sustainable-reintegration"
+        },
+        "legalApplicability": {
+          "const": "not-determined"
+        },
+        "permanence": {
+          "const": "unresolved"
+        },
+        "status": {
+          "const": "clinical-hypothesis"
+        }
+      },
+      "required": [
+        "hypothesis"
       ],
       "type": "object"
     }
