@@ -1,0 +1,21 @@
+{
+  "apiVersion": "factory.chatgpt-spaces/v1",
+  "source": {
+    "repository": "fatb4f/factory",
+    "commit": "9383d09667280d44813bf94ec0164df77202aff8"
+  },
+  "template": {
+    "id": "factory-source-review",
+    "version": "1.0.0",
+    "title": "Factory source review",
+    "sections": [
+      {"id": "readme", "title": "Repository README", "owner": "factory", "path": "README.md"},
+      {"id": "review", "title": "Human review", "owner": "human"}
+    ]
+  },
+  "policy": {
+    "mode": "plan-only",
+    "preserveHuman": true,
+    "admitCopyToTarget": false
+  }
+}

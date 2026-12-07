@@ -1,0 +1,12 @@
+{
+  "id": "docs-as-code",
+  "title": "Docs as code",
+  "requests": [
+    "docs-as-code-ecosystem"
+  ],
+  "sources": [
+    "https://github.com/sphinx-doc/sphinx",
+    "https://github.com/mkdocs/mkdocs",
+    "https://github.com/structurizr/structurizr"
+  ]
+}

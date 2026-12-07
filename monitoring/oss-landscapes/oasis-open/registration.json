@@ -1,0 +1,10 @@
+{
+  "id": "oasis-open",
+  "title": "OASIS Open STIX",
+  "requests": [
+    "security-standards-oasis-open"
+  ],
+  "sources": [
+    "https://github.com/oasis-open/cti-stix2-json-schemas"
+  ]
+}

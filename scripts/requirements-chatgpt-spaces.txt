@@ -1,0 +1,6 @@
+# Runtime, deterministic formatter/code generation, and command entry point.
+pydantic==2.14.4
+datamodel-code-generator==0.35.0
+black==26.10.1
+isort==6.1.0
+xonsh==0.25.0

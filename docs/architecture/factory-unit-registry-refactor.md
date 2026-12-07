@@ -59,46 +59,24 @@ No generic `graph` or `multigraph` contract is introduced. Engineering, industri
 - optional semantic-authority path;
 - task-local agent path;
 - enabled state;
-- weekly weekday cadence.
+- hourly, daily or weekly weekday cadence.
 
 It does not define graph semantics, task dependencies, correlation, publication or qualification.
 
-Current upstream/academic registrations include:
+The Monday dispatcher covers OSS Landscapes, Engineering Signals, Industrial
+Signals, Industrial Constraints, Canada Clean Energy and Canada Climate Readiness.
+It also runs the weekly TTP review for both Cyber streams. The Cyber Incident Watch runs independently each day.
 
-```text
-projects.ctrl.upstream-monitor
-    authority -> contracts/workers/upstream-monitor/profiles_ctrl/contract.cue
-    enabled   -> true
+Biochemical Wearables, ctrl, Epistemic Plant, UQAM Events and UQAM Catalog
+retain their contracts, procedures and prior evidence for reference. They have
+no scheduled task. Financial Signals, Resource Allocation, Financial Opportunities
+and Engineering POCs also have no scheduler entries.
 
-projects.epistemic-plant-bootstrap.upstream-monitor
-    authority -> contracts/workers/upstream-monitor/profiles_epistemic_plant_bootstrap/contract.cue
-    enabled   -> true
-
-academic.uqam.events
-    authority -> contracts/academic/uqam/events/contract.cue
-    enabled   -> true
-
-academic.uqam.catalog
-    authority -> contracts/academic/uqam/catalog/contract.cue
-    enabled   -> true
-```
-
-World intelligence and project-decision registrations are:
-
-```text
-world.engineering-signals.monitor          enabled
-world.industrial-signals.monitor           enabled
-world.industrial-constraints.monitor       enabled
-world.canada-clean-energy.monitor           enabled
-world.canada-climate-readiness.monitor      enabled
-
-world.financial-signals.monitor             disabled
-world.resource-allocation.correlate         disabled
-world.financial-opportunities.qualify       disabled
-projects.engineering-pocs.qualify           disabled
-```
-
-All declared cadences are weekly / Monday. The shared dispatcher runs only enabled tasks.
+The generated [Monitoring catalog](../../monitoring/README.md)
+lists every registered monitoring task and distinguishes repository enablement
+from observed execution. ChatGPT Spaces is a registered unit with no task;
+OSS Landscapes has one registered task whose scope is projected from
+`monitoring/oss-landscapes/*/registration.json` by `landscape-schedule.cue`.
 
 ## Why industrial signals is a separate unit
 
@@ -127,7 +105,7 @@ award != disbursement != expenditure != milestone != outcome
 
 The industrial-signals watch therefore seeks evidence about how subsidized actors use funds and how projects progress, while preserving source-specific evidence and coverage gaps.
 
-## Why downstream tasks are registered but disabled
+## Downstream work outside the schedule
 
 The repository carries semantic authority for the target multi-graph system without asserting execution capability that does not exist.
 
@@ -150,9 +128,10 @@ contracted but not executable yet
 
 The industrial-constraints monitor remains enabled only because its current selected phase is still an independent event watch. Its relational target now requires a snapshot-qualified `world.industrial-signals` input.
 
-Financial monitoring remains disabled until an issuer/hypothesis/source universe is explicitly configured. Resource-allocation remains disabled until immutable graph snapshots and qualified bridges exist. Financial opportunities and POC selection remain disabled until their upstream evidence paths are real.
-
-Registration therefore means "Factory knows this task and its authority," not "all prerequisites have been satisfied."
+Financial monitoring requires an explicit issuer, hypothesis and source universe.
+Resource allocation requires immutable graph snapshots and qualified bridges.
+Financial opportunities and POC selection require evidence from upstream tasks.
+Any future scheduling requires an explicit registry change.
 
 ## Multi-graph topology
 

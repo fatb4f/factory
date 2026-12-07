@@ -1,0 +1,561 @@
+{
+  "apiVersion": "factory.monitoring-catalog/v1",
+  "branch": {
+    "id": "monitoring",
+    "parent": "factory",
+    "title": "Monitoring"
+  },
+  "coverage": {
+    "externalSurfaces": {
+      "method": "none",
+      "paginationExhausted": false,
+      "reason": "Private ChatGPT Project, Space, conversation and automation inventories are maintained outside this public projection.",
+      "status": "not-observed",
+      "unresolved": 0
+    },
+    "repositoryTasks": {
+      "method": "exhaustive",
+      "paginationExhausted": true,
+      "status": "complete",
+      "unresolved": 0
+    }
+  },
+  "dispositions": [],
+  "excludedTasks": [],
+  "leaves": [
+    {
+      "authorities": [
+        "oss-landscapes/contracts/landscape.cue",
+        "python-stack/contract.cue",
+        "contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue"
+      ],
+      "content": [
+        "oss-landscapes",
+        "monitoring/oss-landscapes/docs-as-code",
+        "monitoring/oss-landscapes/misp",
+        "monitoring/oss-landscapes/mitre",
+        "monitoring/oss-landscapes/nist",
+        "monitoring/oss-landscapes/oasis-open",
+        "monitoring/oss-landscapes/oss-code-forges",
+        "monitoring/oss-landscapes/owasp",
+        "monitoring/oss-landscapes/python-opentelemetry",
+        "monitoring/oss-landscapes/python-supervision-authorization-accounting",
+        "monitoring/oss-landscapes/python-terminal",
+        "monitoring/oss-landscapes/software-defined-radio",
+        "monitoring/oss-landscapes/specialized-security-training"
+      ],
+      "execution": {
+        "reason": "Registry configuration does not establish current hosted execution.",
+        "status": "not-observed"
+      },
+      "id": "oss-landscapes",
+      "kind": "leaf",
+      "parent": "monitoring",
+      "procedures": [
+        "oss-landscapes/AGENTS.md",
+        "oss-landscapes/.agents/AGENTS.md"
+      ],
+      "registration": "registered",
+      "taskRefs": [
+        "projects.oss-landscapes.upstream-monitor"
+      ],
+      "title": "OSS Landscapes",
+      "tracking": [
+        "https://github.com/fatb4f/factory/issues/152",
+        "https://github.com/fatb4f/factory/issues/235",
+        "https://github.com/fatb4f/factory/issues/239",
+        "https://github.com/fatb4f/factory/issues/312",
+        "https://github.com/fatb4f/factory/issues/349"
+      ]
+    },
+    {
+      "authorities": [
+        "monitoring/security-standards/contract.cue",
+        "oss-landscapes/contracts/landscape.cue",
+        "python-stack/contract.cue",
+        "contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue"
+      ],
+      "content": [
+        "monitoring/security-standards",
+        "monitoring/security-standards/mitre",
+        "monitoring/security-standards/nist",
+        "monitoring/security-standards/owasp",
+        "monitoring/security-standards/oasis-open",
+        "monitoring/security-standards/misp"
+      ],
+      "execution": {
+        "reason": "Weekly registration does not establish hosted execution.",
+        "status": "not-observed"
+      },
+      "id": "security-standards",
+      "kind": "leaf",
+      "parent": "monitoring",
+      "procedures": [
+        "oss-landscapes/.agents/AGENTS.md",
+        "monitoring/security-standards/AGENTS.md",
+        "monitoring/security-standards/README.md"
+      ],
+      "registration": "registered",
+      "taskRefs": [
+        "projects.oss-landscapes.upstream-monitor"
+      ],
+      "title": "Security standards",
+      "tracking": [
+        "https://github.com/fatb4f/factory/issues/353"
+      ]
+    },
+    {
+      "authorities": [
+        "monitoring/montreal-maker-resources/contract.cue"
+      ],
+      "content": [
+        "monitoring/montreal-maker-resources"
+      ],
+      "execution": {
+        "reason": "Contract only. No registered runner or hosted schedule.",
+        "status": "not-observed"
+      },
+      "id": "montreal-maker-resources",
+      "kind": "leaf",
+      "parent": "monitoring",
+      "procedures": [
+        "monitoring/montreal-maker-resources/AGENTS.md"
+      ],
+      "registration": "research-only",
+      "taskRefs": [],
+      "title": "Montr\u00e9al maker resources",
+      "tracking": [
+        "https://github.com/fatb4f/factory/issues/367"
+      ]
+    },
+    {
+      "authorities": [
+        "contracts/workers/upstream-monitor/profiles_ctrl/contract.cue"
+      ],
+      "content": [
+        "projects/ctrl/upstream-monitor"
+      ],
+      "execution": {
+        "reason": "Registry configuration does not establish current hosted execution.",
+        "status": "not-observed"
+      },
+      "id": "ctrl-upstreams",
+      "kind": "leaf",
+      "parent": "monitoring",
+      "procedures": [
+        "projects/ctrl/.agents/AGENTS.md"
+      ],
+      "registration": "research-only",
+      "taskRefs": [],
+      "title": "ctrl upstream intelligence",
+      "tracking": []
+    },
+    {
+      "authorities": [
+        "contracts/workers/upstream-monitor/profiles_epistemic_plant_bootstrap/contract.cue"
+      ],
+      "content": [
+        "projects/epistemic-plant-bootstrap/upstream-monitor"
+      ],
+      "execution": {
+        "reason": "Registry configuration does not establish current hosted execution.",
+        "status": "not-observed"
+      },
+      "id": "epistemic-plant",
+      "kind": "leaf",
+      "parent": "monitoring",
+      "procedures": [
+        "projects/epistemic-plant-bootstrap/.agents/AGENTS.md"
+      ],
+      "registration": "research-only",
+      "taskRefs": [],
+      "title": "Epistemic Plant upstream intelligence",
+      "tracking": []
+    },
+    {
+      "authorities": [
+        "contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue"
+      ],
+      "content": [
+        "projects/cyber-incidents/global-major-cyber"
+      ],
+      "execution": {
+        "reason": "Registry configuration does not establish current hosted execution.",
+        "status": "not-observed"
+      },
+      "id": "global-cyber-incidents",
+      "kind": "leaf",
+      "parent": "monitoring",
+      "procedures": [
+        "projects/cyber-incidents/.agents/AGENTS.md",
+        "projects/cyber-incidents/.agents/ttp-review/AGENTS.md"
+      ],
+      "registration": "registered",
+      "taskRefs": [
+        "projects.cyber-incidents.upstream-monitor",
+        "projects.cyber-incidents.ttp-review"
+      ],
+      "title": "Global major cyber incidents",
+      "tracking": []
+    },
+    {
+      "authorities": [
+        "contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue"
+      ],
+      "content": [
+        "projects/cyber-incidents/canadian-surveillance"
+      ],
+      "execution": {
+        "reason": "Registry configuration does not establish current hosted execution.",
+        "status": "not-observed"
+      },
+      "id": "canadian-surveillance",
+      "kind": "leaf",
+      "parent": "monitoring",
+      "procedures": [
+        "projects/cyber-incidents/.agents/AGENTS.md",
+        "projects/cyber-incidents/.agents/ttp-review/AGENTS.md"
+      ],
+      "registration": "registered",
+      "taskRefs": [
+        "projects.cyber-incidents.upstream-monitor",
+        "projects.cyber-incidents.ttp-review"
+      ],
+      "title": "Canadian surveillance and privacy",
+      "tracking": []
+    },
+    {
+      "authorities": [
+        "contracts/workers/upstream-monitor/profiles_biochemical_wearables/contract.cue"
+      ],
+      "content": [
+        "projects/biochemical-wearables"
+      ],
+      "execution": {
+        "reason": "Registry configuration does not establish current hosted execution.",
+        "status": "not-observed"
+      },
+      "id": "biochemical-wearables",
+      "kind": "leaf",
+      "parent": "monitoring",
+      "procedures": [
+        "projects/biochemical-wearables/.agents/AGENTS.md"
+      ],
+      "registration": "research-only",
+      "taskRefs": [],
+      "title": "Biochemical wearables",
+      "tracking": []
+    },
+    {
+      "authorities": [
+        "contracts/academic/uqam/events/contract.cue"
+      ],
+      "content": [
+        "academic/uqam/events"
+      ],
+      "execution": {
+        "reason": "Registry configuration does not establish current hosted execution.",
+        "status": "not-observed"
+      },
+      "id": "uqam-events",
+      "kind": "leaf",
+      "parent": "monitoring",
+      "procedures": [
+        "academic/uqam/.agents/events/AGENTS.md"
+      ],
+      "registration": "research-only",
+      "taskRefs": [],
+      "title": "UQAM events",
+      "tracking": []
+    },
+    {
+      "authorities": [
+        "contracts/academic/uqam/catalog/contract.cue"
+      ],
+      "content": [
+        "academic/uqam/catalog"
+      ],
+      "execution": {
+        "reason": "Registry configuration does not establish current hosted execution.",
+        "status": "not-observed"
+      },
+      "id": "uqam-catalog",
+      "kind": "leaf",
+      "parent": "monitoring",
+      "procedures": [
+        "academic/uqam/.agents/catalog/AGENTS.md"
+      ],
+      "registration": "research-only",
+      "taskRefs": [],
+      "title": "UQAM catalog",
+      "tracking": []
+    },
+    {
+      "authorities": [
+        "contracts/world/engineering-signals/contract.cue"
+      ],
+      "content": [
+        "world/engineering-signals"
+      ],
+      "execution": {
+        "reason": "Registry configuration does not establish current hosted execution.",
+        "status": "not-observed"
+      },
+      "id": "engineering-signals",
+      "kind": "leaf",
+      "parent": "monitoring",
+      "procedures": [
+        "world/engineering-signals/.agents/AGENTS.md"
+      ],
+      "registration": "registered",
+      "taskRefs": [
+        "world.engineering-signals.monitor"
+      ],
+      "title": "Engineering signals",
+      "tracking": []
+    },
+    {
+      "authorities": [
+        "contracts/world/industrial-signals/contract.cue"
+      ],
+      "content": [
+        "world/industrial-signals"
+      ],
+      "execution": {
+        "reason": "Registry configuration does not establish current hosted execution.",
+        "status": "not-observed"
+      },
+      "id": "industrial-signals",
+      "kind": "leaf",
+      "parent": "monitoring",
+      "procedures": [
+        "world/industrial-signals/.agents/AGENTS.md"
+      ],
+      "registration": "registered",
+      "taskRefs": [
+        "world.industrial-signals.monitor"
+      ],
+      "title": "Industrial signals",
+      "tracking": []
+    },
+    {
+      "authorities": [
+        "contracts/world/industrial-constraints/contract.cue"
+      ],
+      "content": [
+        "world/industrial-constraints"
+      ],
+      "execution": {
+        "reason": "Registry configuration does not establish current hosted execution.",
+        "status": "not-observed"
+      },
+      "id": "industrial-constraints",
+      "kind": "leaf",
+      "parent": "monitoring",
+      "procedures": [
+        "world/industrial-constraints/.agents/AGENTS.md"
+      ],
+      "registration": "registered",
+      "taskRefs": [
+        "world.industrial-constraints.monitor"
+      ],
+      "title": "Industrial constraints",
+      "tracking": []
+    },
+    {
+      "authorities": [
+        "contracts/world/canada-clean-energy/contract.cue"
+      ],
+      "content": [
+        "world/canada-clean-energy"
+      ],
+      "execution": {
+        "reason": "Registry configuration does not establish current hosted execution.",
+        "status": "not-observed"
+      },
+      "id": "canada-clean-energy",
+      "kind": "leaf",
+      "parent": "monitoring",
+      "procedures": [
+        "world/canada-clean-energy/.agents/AGENTS.md"
+      ],
+      "registration": "registered",
+      "taskRefs": [
+        "world.canada-clean-energy.monitor"
+      ],
+      "title": "Canada clean energy",
+      "tracking": []
+    },
+    {
+      "authorities": [
+        "contracts/world/canada-climate-readiness/contract.cue"
+      ],
+      "content": [
+        "world/canada-climate-readiness"
+      ],
+      "execution": {
+        "reason": "Registry configuration does not establish current hosted execution.",
+        "status": "not-observed"
+      },
+      "id": "canada-climate-readiness",
+      "kind": "leaf",
+      "parent": "monitoring",
+      "procedures": [
+        "world/canada-climate-readiness/.agents/AGENTS.md"
+      ],
+      "registration": "registered",
+      "taskRefs": [
+        "world.canada-climate-readiness.monitor"
+      ],
+      "title": "Canada climate readiness",
+      "tracking": []
+    },
+    {
+      "authorities": [
+        "contracts/world/financial-signals/contract.cue"
+      ],
+      "content": [
+        "world/financial-signals"
+      ],
+      "execution": {
+        "reason": "Registry configuration does not establish current hosted execution.",
+        "status": "not-observed"
+      },
+      "id": "financial-signals",
+      "kind": "leaf",
+      "parent": "monitoring",
+      "procedures": [
+        "world/financial-signals/.agents/AGENTS.md"
+      ],
+      "registration": "research-only",
+      "taskRefs": [],
+      "title": "Financial signals",
+      "tracking": []
+    }
+  ],
+  "registeredTasks": {
+    "projects.cyber-incidents.ttp-review": {
+      "agent": "projects/cyber-incidents/.agents/ttp-review/AGENTS.md",
+      "authority": "contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "projects.cyber-incidents.ttp-review",
+      "name": "ttp-review",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "projects.cyber-incidents"
+    },
+    "projects.cyber-incidents.upstream-monitor": {
+      "agent": "projects/cyber-incidents/.agents/AGENTS.md",
+      "authority": "contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue",
+      "cadence": {
+        "frequency": "daily"
+      },
+      "enabled": true,
+      "id": "projects.cyber-incidents.upstream-monitor",
+      "name": "upstream-monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "projects.cyber-incidents"
+    },
+    "projects.oss-landscapes.upstream-monitor": {
+      "agent": "oss-landscapes/.agents/AGENTS.md",
+      "authority": "contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "projects.oss-landscapes.upstream-monitor",
+      "name": "upstream-monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "projects.oss-landscapes"
+    },
+    "world.canada-clean-energy.monitor": {
+      "agent": "world/canada-clean-energy/.agents/AGENTS.md",
+      "authority": "contracts/world/canada-clean-energy/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "world.canada-clean-energy.monitor",
+      "name": "monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "world.canada-clean-energy"
+    },
+    "world.canada-climate-readiness.monitor": {
+      "agent": "world/canada-climate-readiness/.agents/AGENTS.md",
+      "authority": "contracts/world/canada-climate-readiness/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "world.canada-climate-readiness.monitor",
+      "name": "monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "world.canada-climate-readiness"
+    },
+    "world.engineering-signals.monitor": {
+      "agent": "world/engineering-signals/.agents/AGENTS.md",
+      "authority": "contracts/world/engineering-signals/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "world.engineering-signals.monitor",
+      "name": "monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "world.engineering-signals"
+    },
+    "world.industrial-constraints.monitor": {
+      "agent": "world/industrial-constraints/.agents/AGENTS.md",
+      "authority": "contracts/world/industrial-constraints/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "world.industrial-constraints.monitor",
+      "name": "monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "world.industrial-constraints"
+    },
+    "world.industrial-signals.monitor": {
+      "agent": "world/industrial-signals/.agents/AGENTS.md",
+      "authority": "contracts/world/industrial-signals/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "world.industrial-signals.monitor",
+      "name": "monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "world.industrial-signals"
+    }
+  },
+  "root": {
+    "id": "factory",
+    "title": "Factory"
+  }
+}

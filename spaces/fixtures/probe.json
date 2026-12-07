@@ -1,0 +1,8 @@
+{
+  "apiVersion": "factory.chatgpt-spaces.probe/v1",
+  "checkedOn": "2026-12-04",
+  "surface": "chatgpt-work",
+  "listSpaces": "ok",
+  "searchTemplates": "ok",
+  "readPageMetadata": "ok"
+}
