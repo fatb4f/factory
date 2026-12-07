@@ -11,7 +11,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    for expression, stem in [('timelineProjectionSchemas','timeline_rows'),('timelineExchangeSchemas','timeline_exchange')]:
+    for expression, stem in [
+        ('timelineProjectionSchemas', 'timeline_rows'),
+        ('timelineExchangeSchemas', 'timeline_exchange'),
+        ('transitionSchemas', 'transitions'),
+    ]:
         schema, code = generate(expression, './contracts/personal/ivac/workbench:ivacworkbench')
         code = code.replace(b'(CUE regulatoryRowSchemas)', ('(CUE '+expression+')').encode())
         for extension, data in [('schema.json',schema),('py',code)]:

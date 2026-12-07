@@ -40,7 +40,11 @@ def verify(value, *, evidence_paths, anchor_text_paths, corpus_paths):
     for dependency in value['ruleDependencies'].values():
         for citation in (dependency['from'], dependency['to']):
             regulatory.verify_span(citation, texts[citation['sourceVersion']], citation['sourceVersion'])
-    for key, anchor in value['anchors'].items():
+    verify_anchors(value["anchors"], evidence_paths, anchor_text_paths)
+
+
+def verify_anchors(anchors, evidence_paths, anchor_text_paths):
+    for key, anchor in anchors.items():
         original = Path(evidence_paths[anchor['evidence']['id']]).read_bytes()
         page_bytes = Path(anchor_text_paths[key]).read_bytes()
         if regulatory.digest(original) != anchor['artifactDigest']:

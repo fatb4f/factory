@@ -1,0 +1,255 @@
+{
+  "$defs": {
+    "#EpisodeID": {
+      "$ref": "#/$defs/%23ID"
+    },
+    "#ID": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "#ObservationID": {
+      "$ref": "#/$defs/%23ID"
+    },
+    "#RegulatoryDigest": {
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "#TemporalPosition": {
+      "additionalProperties": false,
+      "properties": {
+        "precision": {
+          "$ref": "#/$defs/%23TemporalPrecision"
+        },
+        "value": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "precision",
+        "value"
+      ],
+      "type": "object"
+    },
+    "#TemporalPrecision": {
+      "enum": [
+        "exact",
+        "minute",
+        "hour",
+        "day",
+        "month",
+        "year",
+        "approximate",
+        "unknown"
+      ]
+    },
+    "#TransitionReport": {
+      "additionalProperties": false,
+      "properties": {
+        "anchorID": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/%23ID"
+            }
+          ]
+        },
+        "attributedTo": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/%23ID"
+            }
+          ]
+        },
+        "conflicts": {
+          "items": {
+            "$ref": "#/$defs/%23ObservationID"
+          },
+          "type": "array"
+        },
+        "description": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "episodeID": {
+          "$ref": "#/$defs/%23EpisodeID"
+        },
+        "eventTime": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/%23TemporalPosition",
+              "properties": {
+                "precision": {
+                  "not": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "required": [
+                "precision"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "explanations": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "$ref": "#/$defs/%23ObservationID"
+        },
+        "instructions": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ]
+        },
+        "kind": {
+          "enum": [
+            "prescription",
+            "dispensing",
+            "administration",
+            "exposure",
+            "symptom",
+            "onset",
+            "functional-impact"
+          ]
+        },
+        "missingSource": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ]
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ]
+        },
+        "reportTime": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/%23TemporalPosition",
+              "properties": {
+                "precision": {
+                  "not": {
+                    "const": "unknown"
+                  }
+                }
+              },
+              "required": [
+                "precision"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "source": {
+          "enum": [
+            "recall",
+            "dispensing-record",
+            "clinician-document",
+            "prescription-record"
+          ]
+        }
+      },
+      "required": [
+        "anchorID",
+        "attributedTo",
+        "description",
+        "episodeID",
+        "eventTime",
+        "id",
+        "instructions",
+        "kind",
+        "missingSource",
+        "quantity",
+        "reportTime",
+        "source"
+      ],
+      "type": "object"
+    },
+    "#TransitionRow": {
+      "additionalProperties": false,
+      "properties": {
+        "episodeID": {
+          "$ref": "#/$defs/%23EpisodeID"
+        },
+        "position": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "reportID": {
+          "$ref": "#/$defs/%23ObservationID"
+        },
+        "reportJSON": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "semanticAdmission": {
+          "const": "none"
+        },
+        "snapshotDigest": {
+          "$ref": "#/$defs/%23RegulatoryDigest"
+        },
+        "snapshotID": {
+          "$ref": "#/$defs/%23ID"
+        }
+      },
+      "required": [
+        "episodeID",
+        "position",
+        "reportID",
+        "reportJSON",
+        "snapshotDigest",
+        "snapshotID"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "report": {
+      "$ref": "#/$defs/%23TransitionReport"
+    },
+    "row": {
+      "$ref": "#/$defs/%23TransitionRow"
+    }
+  },
+  "required": [
+    "report",
+    "row"
+  ],
+  "type": "object"
+}
