@@ -22,6 +22,28 @@ Correlate by `factory-issue-key`, never by title or GitHub issue number.
 
 Continue to place normative semantics at the narrowest CUE authority. Repository procedures, agents, generated projections, execution environments, external tools, GitHub state, and model conclusions remain downstream unless a contract explicitly admits them.
 
+## Project layout and daily operations
+
+For cross-Factory project admission, canonical directory placement, and private
+Project/Space reconciliation, start with `operations/AGENTS.md`,
+`operations/contract.cue`, and the root `project-layout.cue` instance. Each
+admitted project requires one unique canonical directory with `AGENTS.md` and
+`contract.cue`, and one canonical ChatGPT Space. An admitted organizational group
+may contain project homes; the group itself has no project identity or canonical
+Space. Project-to-project hierarchy remains logical and does not create nested
+folders. Registered units awaiting admission are candidates,
+not an inferred native Project census. Private bindings and acquisition receipts
+remain outside Git; incomplete enumeration cannot establish complete reconciliation.
+
+## Monitoring navigation and account consolidation
+
+For the Factory → Monitoring catalog, start with `monitoring/AGENTS.md` and
+`contracts/architecture/monitoring-catalog.cue`. OSS Landscapes is a Monitoring
+leaf; its research authority remains in `oss-landscapes/contracts/landscape.cue`.
+The catalog references existing tasks and authorities without changing their
+execution. Keep private account inventories and native operation receipts out
+of this public repository.
+
 ## Scheduled monitoring notifications
 
 For scheduled monitoring, apply the registered task’s `scheduledNotification.onNoChange` setting at delivery, including when a hosted watch invokes the task directly. Suppress the user notification when comparison against the task’s baseline finds no new reportable data. An unchanged status, repeated observation, new check timestamp or routine artifact write does not warrant an alert.
@@ -30,8 +52,8 @@ Use the task’s existing rules for first baselines, reportable changes, failure
 
 ## Git task isolation
 
-Keep the primary `main` checkout clean and synchronized with `origin/main`. Do not
-implement durable work directly on `main`. Correlate the work to its stable
+Use the primary `main` checkout as the integration mirror of `origin/main`. Do
+not implement durable work directly on `main`. Correlate the work to its stable
 `factory-issue-key`, then create one task branch and one worktree with
 `scripts/create-task-worktree.sh` or the Codex app's Worktree action.
 
@@ -39,12 +61,51 @@ Branch names use `<type>/<issue-number>-<slug>`, where `type` is `feat`, `fix`,
 `docs`, `chore`, `contracts`, or `test`. Integrate through a pull request after
 the relevant CUE and implementation validations pass. Never reset or delete an
 unmerged task to resolve worktree contention; use Codex Handoff or switch the
-other worktree away from the branch. See
+other worktree away from the branch.
+
+An admitted project worktree profile can start project-local tasks from an
+explicit commit verified against cached `origin/main` history. IVAC is the
+pilot. Do not repeatedly refresh, rebase, or inspect unrelated work on `main`
+during pinned execution. Review the current target and affected consumers at
+integration. Use the refreshed default for shared-contract or repository-wide
+work. See
 [`docs/development/codex-github-workflow.md`](docs/development/codex-github-workflow.md).
 
 ## IVAC project dispatch
 
 For IVAC regulatory, evidence, case-snapshot or analytical work, start with
-[`personal/ivac/AGENTS.md`](personal/ivac/AGENTS.md). That dispatcher routes to the
-existing CUE authorities, verified adapters and documentation. Private case facts
+[`ivac/AGENTS.md`](ivac/AGENTS.md). That home delegates to the existing dispatcher,
+CUE authorities, verified adapters and documentation. Private case facts
 remain in source-anchored private snapshots, outside this repository.
+
+## Additional project homes
+
+Start Cyber Incidents, Gym and Opsec work at [`cyber-incidents/AGENTS.md`](cyber-incidents/AGENTS.md),
+[`gym/AGENTS.md`](gym/AGENTS.md) and [`security/opsec/AGENTS.md`](security/opsec/AGENTS.md). These homes
+route to existing domain contracts and task procedures.
+
+[`compute/AGENTS.md`](compute/AGENTS.md) and [`security/mobile/AGENTS.md`](security/mobile/AGENTS.md)
+are qualification entrypoints. Their CUE contracts
+keep domain scope, authority and implementation unresolved until separately admitted.
+
+[`security/AGENTS.md`](security/AGENTS.md) owns the organizational group entrypoint
+for Mobile and Opsec. It adds navigation and directory placement without merging
+their domain authorities, native Projects or canonical Spaces.
+
+## Shared Python stack
+
+For the shared Python-centric compatibility profile, start with
+[`python-stack/AGENTS.md`](python-stack/AGENTS.md) and
+`python-stack/contract.cue`. Domain-specific adapters remain under their
+narrow project, profile or substrate authority.
+
+## OSS Landscapes dispatch
+
+For OSS ecosystem overviews, pending/emerging technologies, trajectories, convergence, AI integration or Python-stack compatibility, read [`oss-landscapes/AGENTS.md`](oss-landscapes/AGENTS.md) and its referenced CUE contracts. Register every manual review through the scoped intake procedure and verify its folder and shared upstream-monitor coverage. Report incomplete registration explicitly.
+
+## ChatGPT Spaces dispatch
+
+For Spaces integration, read [`spaces/AGENTS.md`](spaces/AGENTS.md) and
+[`spaces/contract.cue`](spaces/contract.cue). The top-level project owns its
+adapter and generated types; its registry identity and offline plan-only
+qualification remain unchanged.
