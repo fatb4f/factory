@@ -21,5 +21,6 @@
 ## Integration
 
 - [ ] Branch follows `<type>/<issue-number>-<slug>`.
-- [ ] Work started from current `origin/main` in an isolated worktree.
+- [ ] Isolated worktree started from refreshed `origin/main` or a recorded project pin (SHA and profile).
+- [ ] Current integration target and affected consumers reviewed.
 - [ ] No private evidence, credentials, generated caches, or machine-local files are included.

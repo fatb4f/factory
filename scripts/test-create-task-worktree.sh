@@ -33,12 +33,24 @@ expect_error() {
     fail "expected '$message': $(cat "$test_root/expected-failure.log")"
 }
 
-(cd "$script_dir/.." && CUE_REGISTRY=none cue export ./ivac -e worktreeProfile --out json >/dev/null)
+(
+  cd "$script_dir/.."
+  for profile in ivac monitoring; do
+    CUE_REGISTRY=none cue export "./$profile" -e worktreeProfile --out json |
+      python3 -c '
+import json, sys
+profile = json.load(sys.stdin)
+if profile["project"] != sys.argv[1] or profile["checkout"]["default"] != "sparse":
+    sys.exit("unexpected project or checkout default: " + sys.argv[1])
+' "$profile"
+  done
+)
 
 remote="$test_root/origin.git"
 seed="$test_root/seed"
 canonical="$test_root/factory"
 worktrees="$test_root/worktrees"
+export FACTORY_WORKTREE_ROOT="$worktrees"
 
 git init --bare --initial-branch=main "$remote" >/dev/null
 git init -b main "$seed" >/dev/null
@@ -93,7 +105,7 @@ git clone "$remote" "$canonical" >/dev/null
 
 (
   cd "$canonical"
-  FACTORY_WORKTREE_ROOT="$worktrees" bash "$helper" feat 42 example-task
+  bash "$helper" feat 42 example-task
 ) >/dev/null
 
 first_worktree="$worktrees/feat-42-example-task"
@@ -103,14 +115,14 @@ first_worktree="$worktrees/feat-42-example-task"
 
 (
   cd "$canonical"
-  expect_failure env FACTORY_WORKTREE_ROOT="$worktrees" bash "$helper" feat 42 example-task
-  expect_failure env FACTORY_WORKTREE_ROOT="$worktrees" bash "$helper" feat 43 Not-Kebab-Case
+  expect_failure bash "$helper" feat 42 example-task
+  expect_failure bash "$helper" feat 43 Not-Kebab-Case
 )
 
 printf '%s\n' "dirty" >>"$canonical/README.md"
 (
   cd "$canonical"
-  expect_failure env FACTORY_WORKTREE_ROOT="$worktrees" bash "$helper" fix 44 dirty-main
+  expect_failure bash "$helper" fix 44 dirty-main
 )
 git -C "$canonical" restore README.md
 
@@ -121,7 +133,7 @@ git -C "$seed" push origin main >/dev/null
 
 (
   cd "$canonical"
-  FACTORY_WORKTREE_ROOT="$worktrees" bash "$helper" docs 45 refreshed-main
+  bash "$helper" docs 45 refreshed-main
 ) >/dev/null
 
 second_worktree="$worktrees/docs-45-refreshed-main"
@@ -135,7 +147,7 @@ pin="$(git -C "$first_worktree" rev-parse HEAD)"
 git -C "$canonical" update-ref refs/remotes/origin/docs/56-stale-cache "$pin"
 (
   cd "$canonical"
-  FACTORY_WORKTREE_ROOT="$worktrees" bash "$helper" docs 56 stale-cache
+  bash "$helper" docs 56 stale-cache
 ) >/dev/null
 [[ "$(git -C "$worktrees/docs-56-stale-cache" branch --show-current)" == "docs/56-stale-cache" ]] ||
   fail "refreshed mode rejected a free remote name"
@@ -149,12 +161,27 @@ main_content="$(cat "$canonical/README.md")"
 
 (
   cd "$canonical"
-  export FACTORY_WORKTREE_ROOT="$worktrees"
-  bash "$helper" --project ivac --baseline "$pin" feat 46 pinned-full >/dev/null
+  # A project alone must use cached origin/main even from a stale task checkout.
+  output="$(cd "$first_worktree" && bash "$helper" --project ivac feat 68 project-default)"
+  default_task="$worktrees/feat-68-project-default"
+  grep -Fxq "baseline: $cached_main" <<<"$output" || fail "missing resolved baseline"
+  grep -Fxq "checkout: sparse" <<<"$output" || fail "missing checkout mode"
+  [[ "$(git -C "$default_task" rev-parse HEAD)" == "$cached_main" &&
+     "$(git -C "$default_task" config --bool core.sparseCheckoutCone)" == true &&
+     -f "$default_task/scripts/requirements.txt" && ! -e "$default_task/unrelated" &&
+     -z "$(git -C "$default_task" status --porcelain)" ]] || fail "incorrect project default"
+  expect_error "choose --sparse or --full only once" bash "$helper" --project ivac --full --sparse feat 69 conflict
+  expect_error "require --project" bash "$helper" --full feat 70 no-project
+  expect_error "could not project" bash "$helper" --project unknown feat 71 unknown
+  git update-ref -d refs/remotes/origin/main
+  expect_error "cached origin/main is unavailable" bash "$helper" --project ivac feat 72 missing-cache
+  git update-ref refs/remotes/origin/main "$cached_main"
+
+  bash "$helper" --project ivac --baseline "$pin" --full feat 46 pinned-full >/dev/null
   bash "$helper" --project ivac --baseline "$pin" --sparse feat 47 pinned-sparse >/dev/null
-  bash "$helper" --project monitoring --baseline "$pin" --sparse feat 66 uv-lock-sparse >/dev/null
+  bash "$helper" --project monitoring feat 66 uv-lock-sparse >/dev/null
   locked_project="$worktrees/feat-66-uv-lock-sparse"
-  [[ "$(git -C "$locked_project" rev-parse HEAD)" == "$pin" && -f "$locked_project/monitoring/locked/uv.lock" &&
+  [[ "$(git -C "$locked_project" rev-parse HEAD)" == "$cached_main" && -f "$locked_project/monitoring/locked/uv.lock" &&
      -f "$locked_project/monitoring/locked/pyproject.toml" && ! -e "$locked_project/unrelated" &&
      ! -e "$locked_project/monitoring/locked/.venv" ]] || fail "incorrect locked sparse checkout"
   cp monitoring/worktree.cue "$test_root/monitoring-profile.cue"
@@ -195,7 +222,7 @@ main_content="$(cat "$canonical/README.md")"
   expect_error "could not project the CUE worktree profile" bash "$helper" --project ivac --baseline "$pin" feat 52 invalid-profile
   cp "$test_root/valid-profile.cue" ivac/worktree.cue
   sed -i 's|"README.md"|"unrelated/fixture.txt"|' ivac/worktree.cue
-  expect_error "sparse profile omits required file" bash "$helper" --project ivac --baseline "$pin" --sparse feat 53 missing-cone
+  expect_error "sparse profile omits required file" bash "$helper" --project ivac --baseline "$pin" feat 53 missing-cone
   cp "$test_root/valid-profile.cue" ivac/worktree.cue
   sed -i 's|"README.md"|"missing.txt"|' ivac/worktree.cue
   expect_error "missing regular profile file" bash "$helper" --project ivac --baseline "$pin" feat 54 missing-baseline-path
@@ -222,9 +249,10 @@ main_content="$(cat "$canonical/README.md")"
 )
 (
   cd "$worktrees/feat-47-pinned-sparse"
-  FACTORY_WORKTREE_ROOT="$worktrees" bash "$helper" --project ivac --baseline "$pin" feat 61 from-sparse >/dev/null
+  bash "$helper" --project ivac --full feat 61 from-sparse >/dev/null
   [[ ! -e unrelated/fixture.txt ]] || fail "full mode changed the invoking sparse checkout"
   full="$worktrees/feat-61-from-sparse"
+  [[ "$(git -C "$full" rev-parse HEAD)" == "$cached_main" ]] || fail "full override changed the default pin"
   [[ -f "$full/unrelated/fixture.txt" ]] || fail "full mode inherited the invoking checkout's cone"
   [[ "$(git -C "$full" config --bool core.sparseCheckout)" == false ]] || fail "full mode did not disable sparse config"
   [[ -z "$(git -C "$full" status --porcelain)" ]] || fail "full checkout from sparse is not clean"
@@ -239,7 +267,7 @@ for s in feat-46-pinned-full feat-47-pinned-sparse; do
 done
 [[ -f "$worktrees/feat-46-pinned-full/unrelated/fixture.txt" ]] || fail "full mode excluded a tracked file"
 [[ ! -e "$worktrees/feat-47-pinned-sparse/unrelated" ]] || fail "sparse mode included unrelated directory"
-for ref in 48-symbolic-base 49-unverified-base 50-cached-collision 51-path-collision 52-invalid-profile 53-missing-cone 54-missing-baseline-path 57-replacement-ancestry 59-locked-registration 63-graft-ancestry 67-missing-lock; do
+for ref in 48-symbolic-base 49-unverified-base 50-cached-collision 51-path-collision 52-invalid-profile 53-missing-cone 54-missing-baseline-path 57-replacement-ancestry 59-locked-registration 63-graft-ancestry 67-missing-lock 69-conflict 70-no-project 71-unknown 72-missing-cache; do
   if git -C "$canonical" show-ref --verify --quiet "refs/heads/feat/$ref"; then
     fail "failed bootstrap created branch feat/$ref"
   fi
@@ -262,7 +290,6 @@ EOF
 chmod +x "$test_root/mock-bin/git"
 (
   cd "$canonical"
-  export FACTORY_WORKTREE_ROOT="$worktrees"
   expect_error "local branch currently exists: feat/64-partial-checkout" \
     env FACTORY_TEST_REAL_GIT="$(command -v git)" PATH="$test_root/mock-bin:$PATH" \
     bash "$helper" --project ivac --baseline "$pin" feat 64 partial-checkout
@@ -328,4 +355,14 @@ git -C "$canonical" worktree add --no-track -b feat/62-fresh-publication "$fresh
   [[ "$(git rev-parse '@{upstream}')" == "$pin" ]] || fail "same-tip rerun changed existing tracking"
 )
 
-echo "create-task-worktree tests passed (default, pinned full/sparse, negative cases and publication)"
+# Shared work launched from a project checkout must not inherit its cone.
+git -C "$canonical" restore README.md
+(
+  cd "$worktrees/feat-68-project-default"
+  bash "$helper" chore 73 shared >/dev/null
+  [[ ! -e unrelated && -f "$worktrees/chore-73-shared/unrelated/fixture.txt" &&
+     "$(git -C "$worktrees/chore-73-shared" rev-parse HEAD)" == "$(git -C "$seed" rev-parse main)" ]] ||
+    fail "shared task did not refresh into a separate full checkout"
+)
+
+echo "create-task-worktree tests passed (refreshed full, project sparse, overrides, negative cases and publication)"
