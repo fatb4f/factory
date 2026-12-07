@@ -89,14 +89,14 @@ harnessReview: {
 				reason:       "Prepare a versioned offline release."
 				owner:        "Compute"
 				prerequisite: "Pinned inputs and prefetched dependencies"
-				acceptance:   "The installed release starts with the worktree unavailable."
+				acceptance:   "The installed release starts offline without the source worktree. With services stopped and Xonsh absent, the prepared interpreter and CLI load the same typed Python API and report the selected release without starting services."
 			}
 			xonsh: {
-				decision:     "adopt"
-				reason:       "Expose a thin adapter over the shared Python API independently of service health."
+				decision:     "defer"
+				reason:       "The prepared Python API and CLI cover the initial operator tasks. Interactive Python use is optional."
 				owner:        "Compute"
-				prerequisite: "Selected release"
-				acceptance:   "factory-shell opens with the service stopped and resolves the pinned uv."
+				prerequisite: "Identify a concrete operator task and a measurable benefit to test against the Python API or CLI."
+				acceptance:   "Demonstrate the benefit on the same task and release. Removing the optional client leaves startup, operator access and native recovery intact."
 			}
 			policy: {
 				decision:     "conditional"

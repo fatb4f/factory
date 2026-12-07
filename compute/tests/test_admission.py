@@ -51,6 +51,12 @@ def verify_sources(record):
     ]
 
 
+def test_xonsh_is_deferred_for_initial_operator_access():
+    capabilities = export("harnessReview.architecture.capabilities")
+    assert capabilities["xonsh"]["decision"] == "defer"
+    assert capabilities["uv"]["decision"] == "adopt"
+
+
 def test_concrete_candidate(decision, tmp_path):
     result = vet(decision, tmp_path)
     assert result.returncode == 0, result.stderr
