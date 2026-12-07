@@ -41,6 +41,7 @@ The [weekly task](oss-landscapes/schedule.json) reads these registrations on eac
 | [OASIS Open STIX](oss-landscapes/oasis-open/registration.json) | 1 | 1 |
 | [OSS code forges](oss-landscapes/oss-code-forges/registration.json) | 1 | 10 |
 | [OWASP ASVS](oss-landscapes/owasp/registration.json) | 1 | 1 |
+| [PORTAL and network privacy projects](oss-landscapes/portal-networking/registration.json) | 1 | 9 |
 | [Python OpenTelemetry](oss-landscapes/python-opentelemetry/registration.json) | 1 | 4 |
 | [Python supervision, policy authorization and OpenTelemetry accounting](oss-landscapes/python-supervision-authorization-accounting/registration.json) | 1 | 4 |
 | [Python terminal environments](oss-landscapes/python-terminal/registration.json) | 1 | 3 |

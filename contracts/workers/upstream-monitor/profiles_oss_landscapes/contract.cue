@@ -56,9 +56,19 @@ profile: {
 }
 
 // Manual receipts and successful weekly results share the same scope checks.
-#ReviewData: {
+#ReviewData: Review={
 	#Sources: [...#Source]
 	snapshot: #RegisteredSnapshot
+	if snapshot.id == research.#PortalID {
+		research.#PortalReview
+		let repositories = [Review.portal.projects.wireguard.linuxRepository, for p in snapshot.projects {p.repository}]
+		_registered: [for repo in repositories {
+			found: true & list.Contains(#Sources, repo)
+		}]
+		_assessed: [for src in #Sources {
+			found: true & list.Contains(repositories, src)
+		}]
+	}
 	if snapshot.id == research.#TrainingID {
 		research.#TrainingReview
 		_assessed: [for src in #Sources {
@@ -69,7 +79,7 @@ profile: {
 
 // Bind each successful research snapshot to its actual coverage reference.
 // Missing evidence stays explicit and cannot manufacture an unchanged result.
-#Result: {
+#Result: Result={
 	registration: #Registration
 	let scope = registration
 	status: "baseline" | "changed" | "unchanged" | "coverage_gap"
@@ -80,6 +90,9 @@ profile: {
 		#ReviewData
 		snapshot: {id: scope.id, name: scope.title}
 		#Sources: scope.sources
+		if scope.id == research.#PortalID && status != "changed" {
+			_noDeltas: [for _, p in Result.portal.projects {count: 0 & len(p.changes)}]
+		}
 		if status == "changed" || status == "unchanged" {
 			baselineRun: string & =~"^[0-9]{8}T[0-9]{6}Z$"
 		}
