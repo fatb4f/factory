@@ -230,6 +230,9 @@ python3 projects/cyber-incidents/test_replay.py
 python3 projects/cyber-incidents/upstream-monitor/test_weekly.py
 python3 projects/cyber-incidents/upstream-monitor/test_ttp.py
 
+section "RF model-training split manifest"
+bash scripts/validate-rf-splits.sh
+
 section "engineering signals"
 cue vet -c=false ./contracts/world/engineering-signals:engineeringsignals
 
