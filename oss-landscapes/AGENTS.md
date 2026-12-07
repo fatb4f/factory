@@ -27,7 +27,50 @@ OSS Landscapes is a leaf of Factory's [Monitoring catalog](../monitoring/README.
 Read `contracts/architecture/monitoring-catalog.cue` and `monitoring.cue` for its
 navigation and current registration state. The catalog does not enable a task.
 
-Every new landscape overview triggers an attempt to register or reconcile its distinct coverage in Factory's existing Monitoring system. Consult `registry.cue`, `contracts/workers/upstream-monitor/AGENTS.md`, and the appropriate selected profile and unit procedure. Reuse their existing registration, cadence, immutable runs, notification and publication rules. Do not invent a new scheduler or treat a proposed monitoring section as an active registered task. Report blocked or incomplete registration explicitly.
+For every manual landscape review, register the request before reporting the
+review complete. Reconcile by stable public scope, including synonyms. A new
+scope gets one folder. A later review of the same scope adds a new public request
+slug to that folder. Retries reuse the same slug. Split distinct scopes and give
+each a separate slug. Do not use private thread IDs, user text, native bindings
+or credentials. Scheduled refreshes do not register themselves.
+
+1. Inspect `monitoring/oss-landscapes/schedule.json` and compare scope and sources.
+   Follow the root issue and worktree procedure. Select verified primary URLs.
+2. Run the intake command below, repeating `--source` for all new sources.
+   The existing title must match for an existing ID. The adapter preserves
+   previous requests and sources. It validates the entire proposed schedule
+   before writing and regenerates the catalog and schedule projections.
+
+   ```sh
+   python3 scripts/landscape_registration.py <scope-id> --title '<public title>' \
+     --request <public-review-slug> --source https://github.com/owner/repository
+   python3 scripts/project_monitoring_catalog.py --check
+   python3 monitoring/tests/check_landscapes.py
+   ```
+
+3. With GitHub-only access, prepare the same registration and projections on a
+   task branch and require the validation checks. Confirm the returned request
+   and path in the selected profile's schedule on current main before claiming
+   registration. Report `pending` with branch/PR when awaiting integration or
+   `failed` with the blocker if the write or validation failed. Never silently
+   skip enrollment. Include the registration reference and distinguish repository
+   configuration, hosted activation, baseline and latest run in the review.
+
+For a machine-readable completion receipt, validate the public request slug
+and research snapshot together with `cue vet -c . receipt.json -d '#LandscapeReview'`.
+The receipt has fields `request` and `snapshot`. For specialized security training,
+also include the [training assessment](contracts/specialized-security-training.cue)
+as described in the [weekly procedure](.agents/AGENTS.md#specialized-security-training).
+The scoped check binds identity,
+title and registration reference to current coverage. The historical research
+schema alone cannot establish enrollment.
+
+CUE gathers `monitoring/oss-landscapes/<scope-id>/registration.json` directly.
+Read `landscape-schedule.cue`, the registered profile and
+`oss-landscapes/.agents/AGENTS.md` for the shared Monday task. Keep specialist
+profile admission separate. Do not create per-topic schedules or another
+dispatcher. A repository check cannot discover a request that never reached
+intake.
 
 ## Engineering changes
 Follow `contracts/state/tracker.cue`, `.github/ISSUES/AGENTS.md` and `docs/development/codex-github-workflow.md` for durable repository changes. Validate CUE and implementation before merging.

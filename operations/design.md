@@ -26,7 +26,7 @@ their existing domain authorities. Compute and Mobile have qualification
 entrypoints with unresolved scope, authority and implementation. Organizational
 admission is distinct from admitting domain semantics or execution.
 
-Spaces, Cyber Incidents, IVAC and Gym own their existing registry units without
+Spaces, OSS Landscapes, Cyber Incidents, IVAC and Gym own their existing registry units without
 changing the registered paths or identities. The remaining registered units are
 accounted for as candidates. Candidate rows are derived by subtracting admitted
 ownership from the registry; every unit must appear exactly once. Neither a unit

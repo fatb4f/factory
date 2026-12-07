@@ -53,6 +53,9 @@ def main():
     good_review = vet(with_review)
     assert good_review.returncode == 0, good_review.stderr
 
+    # Select a live binding even when the catalog contains research-only leaves.
+    index = next(i for i, leaf in enumerate(catalog["leaves"]) if leaf["id"] == "engineering-signals")
+    task_id, = catalog["leaves"][index]["taskRefs"]
     cases = []
 
     def case(name, mutate):
@@ -64,20 +67,20 @@ def main():
     case("leaf identity collision", lambda x: x["leaves"][2].update(id=x["leaves"][1]["id"]))
     case("missing OSS leaf", lambda x: x["leaves"].pop(0))
     case("missing navigation destination", lambda x: x["leaves"][0].update(content=[]))
-    case("dangling task", lambda x: x["leaves"][1].update(taskRefs=["projects.unknown.monitor"]))
-    case("unmapped registered task", lambda x: x["leaves"].pop())
-    case("wrong authority for task", lambda x: x["leaves"][1].update(authorities=["contracts/unit.cue"]))
-    case("wrong procedure for task", lambda x: x["leaves"][1].update(procedures=["projects/cyber-incidents/.agents/AGENTS.md"]))
-    case("registry identity collision", lambda x: x["registeredTasks"]["projects.ctrl.upstream-monitor"].update(id="projects.unknown.monitor"))
+    case("dangling task", lambda x: x["leaves"][index].update(taskRefs=["projects.unknown.monitor"]))
+    case("unmapped registered task", lambda x: x["leaves"].pop(index))
+    case("wrong authority for task", lambda x: x["leaves"][index].update(authorities=["contracts/unit.cue"]))
+    case("wrong procedure for task", lambda x: x["leaves"][index].update(procedures=["projects/cyber-incidents/.agents/AGENTS.md"]))
+    case("registry identity collision", lambda x: x["registeredTasks"][task_id].update(id="projects.unknown.monitor"))
     case("mapped and excluded task", lambda x: x["excludedTasks"].append({
-        "task": x["leaves"][1]["taskRefs"][0], "reason": "synthetic collision",
+        "task": task_id, "reason": "synthetic collision",
     }))
     case("false complete bounded search", lambda x: x["coverage"]["repositoryTasks"].update(method="bounded-search"))
     case("false complete unresolved inventory", lambda x: x["coverage"]["repositoryTasks"].update(unresolved=1))
     case("false complete pagination", lambda x: x["coverage"]["repositoryTasks"].update(paginationExhausted=False))
     case("unsupported coverage extension", lambda x: x["coverage"]["repositoryTasks"].update(claimedComplete=True))
     case("unsupported execution extension", lambda x: x["leaves"][0]["execution"].update(inferredRunning=True))
-    case("unregistered leaf claims task", lambda x: x["leaves"][0].update(taskRefs=["projects.ctrl.upstream-monitor"]))
+    case("unregistered leaf claims task", lambda x: x["leaves"][0].update(registration="research-only"))
     case("observed run without evidence", lambda x: x["leaves"][0].update(execution={
         "status": "observed", "observedAt": "2026-12-04T00:00:00Z",
     }))

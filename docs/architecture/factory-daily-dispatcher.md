@@ -31,7 +31,7 @@ The dispatcher does not create a second semantic control plane and does not infe
 
 ## Registry boundary
 
-Root `registry.cue` records unit/task identity, optional semantic-authority path, task-local agent path, enabled state, and cadence. The weekly dispatcher selects only weekly entries. The existing hourly Cyber Incident Watch invokes its registered entry directly. CUE is structured repository configuration here; there is no dispatcher semantic admission package.
+Root `registry.cue` records unit/task identity, optional semantic-authority path, task-local agent path, enabled state, and cadence. The weekly dispatcher selects only weekly entries. The existing daily Cyber Incident Watch invokes its registered entry directly. CUE is structured repository configuration here; there is no dispatcher semantic admission package.
 
 ### Enabled Monday tasks
 
@@ -40,11 +40,8 @@ current registry. Repository enabled state does not establish hosted schedule
 state or a recent completed run.
 
 ```text
-projects.biochemical-wearables.upstream-monitor
-projects.ctrl.upstream-monitor
-projects.epistemic-plant-bootstrap.upstream-monitor
-academic.uqam.events
-academic.uqam.catalog
+projects.oss-landscapes.upstream-monitor
+projects.cyber-incidents.ttp-review
 world.engineering-signals.monitor
 world.industrial-signals.monitor
 world.industrial-constraints.monitor
@@ -64,16 +61,7 @@ canada-climate-readiness   resilience/adaptation demand relevant to engineering/
 
 They are observation phases, not a currently executable multi-graph correlation pipeline.
 
-### Registered but disabled
-
-```text
-world.financial-signals.monitor
-world.resource-allocation.correlate
-world.financial-opportunities.qualify
-projects.engineering-pocs.qualify
-```
-
-These tasks remain disabled until their prerequisite source universes, graph snapshots, bridges, conjunctions or qualification evidence exist. Registration is discovery/configuration, not an assertion of executable capability.
+The weekly TTP review reads the previous Toronto calendar week of sealed Cyber publications. The daily watch remains the sole writer of those publications.
 
 ## Due semantics
 
@@ -151,7 +139,7 @@ Task-owned evidence, graph snapshots, hypotheses, qualification state, immutable
 The dispatcher does not provision containers, archives, analytical engines or source credentials. Those remain task/domain realization concerns. A task that cannot obtain evidence required by its selected execution phase must preserve the task-native coverage gap rather than fabricate validation.
 
 The intended scheduler topology is one Monday-morning dispatcher over enabled
-weekly tasks, plus the directly invoked hourly Cyber Incident Watch. Actual
+weekly tasks, plus the directly invoked daily Cyber Incident Watch. Actual
 hosted schedule state must be observed separately. Legacy task-specific
 recurring automations should remain disabled once their function is represented
 by the dispatcher.

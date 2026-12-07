@@ -9,23 +9,44 @@ The catalog joins current registry configuration; domain contracts and task proc
 
 | Leaf | Registration and repository configuration | Authority | Procedure |
 | --- | --- | --- | --- |
-| [OSS Landscapes](../oss-landscapes) | research-only; no registered task | [oss-landscapes/contracts/landscape.cue](../oss-landscapes/contracts/landscape.cue); [python-stack/contract.cue](../python-stack/contract.cue) | [oss-landscapes/AGENTS.md](../oss-landscapes/AGENTS.md) |
-| [ctrl upstream intelligence](../projects/ctrl/upstream-monitor) | `projects.ctrl.upstream-monitor`: enabled, weekly / monday | [contracts/workers/upstream-monitor/profiles_ctrl/contract.cue](../contracts/workers/upstream-monitor/profiles_ctrl/contract.cue) | [projects/ctrl/.agents/AGENTS.md](../projects/ctrl/.agents/AGENTS.md) |
-| [Epistemic Plant upstream intelligence](../projects/epistemic-plant-bootstrap/upstream-monitor) | `projects.epistemic-plant-bootstrap.upstream-monitor`: enabled, weekly / monday | [contracts/workers/upstream-monitor/profiles_epistemic_plant_bootstrap/contract.cue](../contracts/workers/upstream-monitor/profiles_epistemic_plant_bootstrap/contract.cue) | [projects/epistemic-plant-bootstrap/.agents/AGENTS.md](../projects/epistemic-plant-bootstrap/.agents/AGENTS.md) |
-| [Global major cyber incidents](../projects/cyber-incidents/global-major-cyber) | `projects.cyber-incidents.upstream-monitor`: enabled, hourly | [contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue](../contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue) | [projects/cyber-incidents/.agents/AGENTS.md](../projects/cyber-incidents/.agents/AGENTS.md) |
-| [Canadian surveillance and privacy](../projects/cyber-incidents/canadian-surveillance) | `projects.cyber-incidents.upstream-monitor`: enabled, hourly | [contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue](../contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue) | [projects/cyber-incidents/.agents/AGENTS.md](../projects/cyber-incidents/.agents/AGENTS.md) |
-| [Biochemical wearables](../projects/biochemical-wearables) | `projects.biochemical-wearables.upstream-monitor`: enabled, weekly / monday | [contracts/workers/upstream-monitor/profiles_biochemical_wearables/contract.cue](../contracts/workers/upstream-monitor/profiles_biochemical_wearables/contract.cue) | [projects/biochemical-wearables/.agents/AGENTS.md](../projects/biochemical-wearables/.agents/AGENTS.md) |
-| [UQAM events](../academic/uqam/events) | `academic.uqam.events`: enabled, weekly / monday | [contracts/academic/uqam/events/contract.cue](../contracts/academic/uqam/events/contract.cue) | [academic/uqam/.agents/events/AGENTS.md](../academic/uqam/.agents/events/AGENTS.md) |
-| [UQAM catalog](../academic/uqam/catalog) | `academic.uqam.catalog`: enabled, weekly / monday | [contracts/academic/uqam/catalog/contract.cue](../contracts/academic/uqam/catalog/contract.cue) | [academic/uqam/.agents/catalog/AGENTS.md](../academic/uqam/.agents/catalog/AGENTS.md) |
+| [OSS Landscapes](../oss-landscapes) | `projects.oss-landscapes.upstream-monitor`: enabled, weekly / monday | [oss-landscapes/contracts/landscape.cue](../oss-landscapes/contracts/landscape.cue); [python-stack/contract.cue](../python-stack/contract.cue); [contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue](../contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue) | [oss-landscapes/AGENTS.md](../oss-landscapes/AGENTS.md); [oss-landscapes/.agents/AGENTS.md](../oss-landscapes/.agents/AGENTS.md) |
+| [Security standards](../monitoring/security-standards) | `projects.oss-landscapes.upstream-monitor`: enabled, weekly / monday | [monitoring/security-standards/contract.cue](../monitoring/security-standards/contract.cue); [oss-landscapes/contracts/landscape.cue](../oss-landscapes/contracts/landscape.cue); [python-stack/contract.cue](../python-stack/contract.cue); [contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue](../contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue) | [oss-landscapes/.agents/AGENTS.md](../oss-landscapes/.agents/AGENTS.md); [monitoring/security-standards/AGENTS.md](../monitoring/security-standards/AGENTS.md); [monitoring/security-standards/README.md](../monitoring/security-standards/README.md) |
+| [Montréal maker resources](../monitoring/montreal-maker-resources) | research-only; no registered task | [monitoring/montreal-maker-resources/contract.cue](../monitoring/montreal-maker-resources/contract.cue) | [monitoring/montreal-maker-resources/AGENTS.md](../monitoring/montreal-maker-resources/AGENTS.md) |
+| [ctrl upstream intelligence](../projects/ctrl/upstream-monitor) | research-only; no registered task | [contracts/workers/upstream-monitor/profiles_ctrl/contract.cue](../contracts/workers/upstream-monitor/profiles_ctrl/contract.cue) | [projects/ctrl/.agents/AGENTS.md](../projects/ctrl/.agents/AGENTS.md) |
+| [Epistemic Plant upstream intelligence](../projects/epistemic-plant-bootstrap/upstream-monitor) | research-only; no registered task | [contracts/workers/upstream-monitor/profiles_epistemic_plant_bootstrap/contract.cue](../contracts/workers/upstream-monitor/profiles_epistemic_plant_bootstrap/contract.cue) | [projects/epistemic-plant-bootstrap/.agents/AGENTS.md](../projects/epistemic-plant-bootstrap/.agents/AGENTS.md) |
+| [Global major cyber incidents](../projects/cyber-incidents/global-major-cyber) | `projects.cyber-incidents.upstream-monitor`: enabled, daily; `projects.cyber-incidents.ttp-review`: enabled, weekly / monday | [contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue](../contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue) | [projects/cyber-incidents/.agents/AGENTS.md](../projects/cyber-incidents/.agents/AGENTS.md); [projects/cyber-incidents/.agents/ttp-review/AGENTS.md](../projects/cyber-incidents/.agents/ttp-review/AGENTS.md) |
+| [Canadian surveillance and privacy](../projects/cyber-incidents/canadian-surveillance) | `projects.cyber-incidents.upstream-monitor`: enabled, daily; `projects.cyber-incidents.ttp-review`: enabled, weekly / monday | [contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue](../contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue) | [projects/cyber-incidents/.agents/AGENTS.md](../projects/cyber-incidents/.agents/AGENTS.md); [projects/cyber-incidents/.agents/ttp-review/AGENTS.md](../projects/cyber-incidents/.agents/ttp-review/AGENTS.md) |
+| [Biochemical wearables](../projects/biochemical-wearables) | research-only; no registered task | [contracts/workers/upstream-monitor/profiles_biochemical_wearables/contract.cue](../contracts/workers/upstream-monitor/profiles_biochemical_wearables/contract.cue) | [projects/biochemical-wearables/.agents/AGENTS.md](../projects/biochemical-wearables/.agents/AGENTS.md) |
+| [UQAM events](../academic/uqam/events) | research-only; no registered task | [contracts/academic/uqam/events/contract.cue](../contracts/academic/uqam/events/contract.cue) | [academic/uqam/.agents/events/AGENTS.md](../academic/uqam/.agents/events/AGENTS.md) |
+| [UQAM catalog](../academic/uqam/catalog) | research-only; no registered task | [contracts/academic/uqam/catalog/contract.cue](../contracts/academic/uqam/catalog/contract.cue) | [academic/uqam/.agents/catalog/AGENTS.md](../academic/uqam/.agents/catalog/AGENTS.md) |
 | [Engineering signals](../world/engineering-signals) | `world.engineering-signals.monitor`: enabled, weekly / monday | [contracts/world/engineering-signals/contract.cue](../contracts/world/engineering-signals/contract.cue) | [world/engineering-signals/.agents/AGENTS.md](../world/engineering-signals/.agents/AGENTS.md) |
 | [Industrial signals](../world/industrial-signals) | `world.industrial-signals.monitor`: enabled, weekly / monday | [contracts/world/industrial-signals/contract.cue](../contracts/world/industrial-signals/contract.cue) | [world/industrial-signals/.agents/AGENTS.md](../world/industrial-signals/.agents/AGENTS.md) |
 | [Industrial constraints](../world/industrial-constraints) | `world.industrial-constraints.monitor`: enabled, weekly / monday | [contracts/world/industrial-constraints/contract.cue](../contracts/world/industrial-constraints/contract.cue) | [world/industrial-constraints/.agents/AGENTS.md](../world/industrial-constraints/.agents/AGENTS.md) |
 | [Canada clean energy](../world/canada-clean-energy) | `world.canada-clean-energy.monitor`: enabled, weekly / monday | [contracts/world/canada-clean-energy/contract.cue](../contracts/world/canada-clean-energy/contract.cue) | [world/canada-clean-energy/.agents/AGENTS.md](../world/canada-clean-energy/.agents/AGENTS.md) |
 | [Canada climate readiness](../world/canada-climate-readiness) | `world.canada-climate-readiness.monitor`: enabled, weekly / monday | [contracts/world/canada-climate-readiness/contract.cue](../contracts/world/canada-climate-readiness/contract.cue) | [world/canada-climate-readiness/.agents/AGENTS.md](../world/canada-climate-readiness/.agents/AGENTS.md) |
-| [Financial signals](../world/financial-signals) | `world.financial-signals.monitor`: disabled, weekly / monday | [contracts/world/financial-signals/contract.cue](../contracts/world/financial-signals/contract.cue) | [world/financial-signals/.agents/AGENTS.md](../world/financial-signals/.agents/AGENTS.md) |
+| [Financial signals](../world/financial-signals) | research-only; no registered task | [contracts/world/financial-signals/contract.cue](../contracts/world/financial-signals/contract.cue) | [world/financial-signals/.agents/AGENTS.md](../world/financial-signals/.agents/AGENTS.md) |
 
-The two cyber leaves share one task and one immutable evidence stream bundle. Their separate subject views do not create two schedules.
-OSS research instructions and a landscape schema exist; a broad OSS scheduled monitor remains unregistered.
+Both Cyber streams share one daily watch and one Monday TTP review. The weekly review reads sealed daily evidence without repeating acquisition.
+
+## OSS landscape coverage
+
+The [weekly task](oss-landscapes/schedule.json) reads these registrations on each run.
+
+| Landscape | Review requests | Primary sources |
+| --- | --- | --- |
+| [Docs as code](oss-landscapes/docs-as-code/registration.json) | 1 | 3 |
+| [MISP standards](oss-landscapes/misp/registration.json) | 1 | 1 |
+| [MITRE ATT&CK](oss-landscapes/mitre/registration.json) | 1 | 1 |
+| [NIST OSCAL](oss-landscapes/nist/registration.json) | 1 | 1 |
+| [OASIS Open STIX](oss-landscapes/oasis-open/registration.json) | 1 | 1 |
+| [OSS code forges](oss-landscapes/oss-code-forges/registration.json) | 1 | 10 |
+| [OWASP ASVS](oss-landscapes/owasp/registration.json) | 1 | 1 |
+| [Python OpenTelemetry](oss-landscapes/python-opentelemetry/registration.json) | 1 | 4 |
+| [Python supervision, policy authorization and OpenTelemetry accounting](oss-landscapes/python-supervision-authorization-accounting/registration.json) | 1 | 4 |
+| [Python terminal environments](oss-landscapes/python-terminal/registration.json) | 1 | 3 |
+| [Software-defined radio](oss-landscapes/software-defined-radio/registration.json) | 1 | 2 |
+| [Specialized security training](oss-landscapes/specialized-security-training/registration.json) | 1 | 6 |
+
 Python OSS registration and the data/analytics taxonomy/compendium retain their own acceptance criteria.
 
 ## Execution evidence
@@ -33,6 +54,8 @@ Python OSS registration and the data/analytics taxonomy/compendium retain their 
 | Leaf | Current observation in this projection |
 | --- | --- |
 | OSS Landscapes | not-observed: Registry configuration does not establish current hosted execution. |
+| Security standards | not-observed: Weekly registration does not establish hosted execution. |
+| Montréal maker resources | not-observed: Contract only. No registered runner or hosted schedule. |
 | ctrl upstream intelligence | not-observed: Registry configuration does not establish current hosted execution. |
 | Epistemic Plant upstream intelligence | not-observed: Registry configuration does not establish current hosted execution. |
 | Global major cyber incidents | not-observed: Registry configuration does not establish current hosted execution. |
@@ -56,14 +79,13 @@ Historical run manifests and scheduler ledgers stay with their owning units; thi
 - [Issue #235](https://github.com/fatb4f/factory/issues/235)
 - [Issue #239](https://github.com/fatb4f/factory/issues/239)
 - [Issue #312](https://github.com/fatb4f/factory/issues/312)
+- [Issue #349](https://github.com/fatb4f/factory/issues/349)
 
 ## Registered tasks outside this branch
 
 | Task | Rationale |
 | --- | --- |
-| `world.resource-allocation.correlate` | Downstream graph/snapshot correlation; not an acquisition monitor. |
-| `world.financial-opportunities.qualify` | Downstream investment qualification; not an acquisition monitor. |
-| `projects.engineering-pocs.qualify` | Factory decision/POC qualification; not an acquisition monitor. |
+| None | All registered tasks appear above. |
 
 ## Coverage and consolidation
 
