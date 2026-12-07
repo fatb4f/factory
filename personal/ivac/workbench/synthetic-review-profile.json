@@ -1,0 +1,349 @@
+{
+  "apiVersion": "ivac.review-evidence-profile/v1",
+  "snapshot": {
+    "label": "Invented model-kit exercise; every source and both identifiers are test data.",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "repositoryCommit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "sources": {
+    "practice-rule": {
+      "role": "lapvic-law",
+      "kind": "regulation",
+      "title": "Invented rule card for the model-kit exercise",
+      "locator": "invented model-kit exercise / rule card"
+    },
+    "practice-comparator": {
+      "role": "cnesst-apipp",
+      "kind": "synthetic-comparator",
+      "title": "Invented occupational comparison card",
+      "locator": "invented model-kit exercise / comparison card"
+    },
+    "practice-study": {
+      "role": "scientific-literature",
+      "kind": "synthetic-study",
+      "title": "Invented timed assembly study",
+      "locator": "invented model-kit exercise / study card"
+    },
+    "practice-support-study": {
+      "role": "daily-support-literature",
+      "kind": "synthetic-study",
+      "title": "Invented partner-checking study",
+      "locator": "invented model-kit exercise / support study card"
+    },
+    "recollection": {
+      "role": "primary-assessment",
+      "kind": "final-psychological-report",
+      "title": "Invented interview summary",
+      "locator": "invented model-kit exercise / interview"
+    },
+    "clinical-session": {
+      "role": "primary-assessment",
+      "kind": "gp-final-report",
+      "title": "Invented clinical task note",
+      "locator": "invented model-kit exercise / clinic"
+    },
+    "bench-evaluation": {
+      "role": "primary-assessment",
+      "kind": "neuropsychological-report",
+      "title": "Invented assessment of checking behavior",
+      "locator": "invented model-kit exercise / test bench"
+    },
+    "workshop-log": {
+      "role": "supporting-archive",
+      "kind": "activity-log",
+      "title": "Invented kit assembly log",
+      "locator": "invented model-kit exercise / workshop",
+      "originID": "kit-log-original"
+    },
+    "workshop-log-copy": {
+      "role": "supporting-archive",
+      "kind": "transcription",
+      "title": "Transcription of the invented kit assembly log",
+      "locator": "invented model-kit exercise / transcript",
+      "originID": "kit-log-original"
+    },
+    "application": {
+      "role": "ivac-decision-record",
+      "kind": "initial-filing",
+      "title": "Invented application",
+      "locator": "invented model-kit exercise / application card"
+    },
+    "intake": {
+      "role": "ivac-decision-record",
+      "kind": "initial-acceptance",
+      "title": "Invented acceptance notice",
+      "locator": "invented model-kit exercise / acceptance card"
+    },
+    "consultation": {
+      "role": "ivac-decision-record",
+      "kind": "internal-opinion",
+      "title": "Invented assessor memorandum",
+      "locator": "invented model-kit exercise / memorandum"
+    },
+    "outcome": {
+      "role": "ivac-decision-record",
+      "kind": "formal-decision",
+      "title": "Invented decision on the kit exercise",
+      "locator": "invented model-kit exercise / decision card"
+    }
+  },
+  "observations": {
+    "criterion-text": {
+      "sourceID": "practice-rule",
+      "anchor": "rule A",
+      "statement": "The exercise calls for a description of changes in completing a model kit.",
+      "basis": "legal-text",
+      "period": "exercise instructions"
+    },
+    "comparator-text": {
+      "sourceID": "practice-comparator",
+      "anchor": "item B",
+      "statement": "The comparison card considers the demands of a timed workshop station.",
+      "basis": "legal-text",
+      "period": "comparison exercise"
+    },
+    "group-checks": {
+      "sourceID": "practice-study",
+      "anchor": "results, row A",
+      "statement": "In the invented group, participants rechecked labels more often during timed trials.",
+      "basis": "published-group-evidence",
+      "period": "study trials"
+    },
+    "group-support": {
+      "sourceID": "practice-support-study",
+      "anchor": "results, row B",
+      "statement": "In the invented group, a partner could shorten checks on unfamiliar kits.",
+      "basis": "published-group-evidence",
+      "period": "study trials"
+    },
+    "childhood-account": {
+      "sourceID": "recollection",
+      "anchor": "interview, response A",
+      "statement": "The participant recalled learning to assemble models from pictograms as a child.",
+      "basis": "patient-reported",
+      "period": "childhood, recalled at interview"
+    },
+    "clock-account": {
+      "sourceID": "recollection",
+      "anchor": "interview, response B",
+      "statement": "The participant recalled returning to an already checked label after seeing the countdown.",
+      "basis": "patient-reported",
+      "period": "timed round"
+    },
+    "clinical-independence": {
+      "sourceID": "clinical-session",
+      "anchor": "observation A",
+      "statement": "The participant completed an untimed kit without another person's help.",
+      "basis": "clinician-assessment",
+      "period": "untimed round"
+    },
+    "test-checks": {
+      "sourceID": "bench-evaluation",
+      "anchor": "scoring sheet, timed round",
+      "statement": "Two repeated label checks used part of the time available for the final step.",
+      "basis": "clinician-assessment",
+      "period": "timed round"
+    },
+    "prompt-needed": {
+      "sourceID": "workshop-log",
+      "anchor": "entry 2, line 1",
+      "statement": "A workshop partner identified the tray for the next step after the participant asked for a cue.",
+      "basis": "source-documented",
+      "period": "first unfamiliar kit"
+    },
+    "prompt-copy": {
+      "sourceID": "workshop-log-copy",
+      "anchor": "entry 2, transcribed line 1",
+      "statement": "The copied entry also records the partner's cue about the tray.",
+      "basis": "source-documented",
+      "period": "first unfamiliar kit"
+    },
+    "countertrial": {
+      "sourceID": "workshop-log",
+      "anchor": "entry 3, line 2",
+      "statement": "On a later timed round, the participant finished a clearly labelled kit without repeating checks or asking for help.",
+      "basis": "source-documented",
+      "period": "second unfamiliar kit"
+    },
+    "request": {
+      "sourceID": "application",
+      "anchor": "request, line 1",
+      "statement": "The participant asked for help in every kit assembly round.",
+      "basis": "source-documented",
+      "period": "initial request"
+    },
+    "intake-record": {
+      "sourceID": "intake",
+      "anchor": "notice, line 1",
+      "statement": "The notice accepted the application for examination without deciding whether the requested support was needed.",
+      "basis": "source-documented",
+      "period": "intake"
+    },
+    "opinion-record": {
+      "sourceID": "consultation",
+      "anchor": "analysis, line 2",
+      "statement": "The assessor suggested reviewing whether the tray labels accounted for the different outcomes.",
+      "basis": "source-documented",
+      "period": "assessment"
+    },
+    "decision-record": {
+      "sourceID": "outcome",
+      "anchor": "reasons, line 1",
+      "statement": "The decision cited an independently completed kit when it found that the record did not show help was needed in every round.",
+      "basis": "source-documented",
+      "period": "decision"
+    }
+  },
+  "claims": {
+    "learned-method": {
+      "kind": "developmental-history",
+      "statement": "The participant recalls using pictograms for model assembly in childhood.",
+      "supportIDs": [
+        "childhood-account"
+      ],
+      "contraryIDs": [],
+      "gaps": [
+        "There is no contemporary record of the learning method."
+      ]
+    },
+    "time-pressure": {
+      "kind": "functional-impact",
+      "statement": "The participant experienced time pressure during the timed assembly round.",
+      "supportIDs": [
+        "clock-account",
+        "test-checks"
+      ],
+      "contraryIDs": [
+        "countertrial"
+      ],
+      "gaps": [
+        "The participant's experience in other settings is unknown."
+      ]
+    },
+    "checking": {
+      "kind": "functional-impact",
+      "statement": "Some timed assembly steps were interrupted by repeated label checks.",
+      "supportIDs": [
+        "test-checks",
+        "clock-account"
+      ],
+      "contraryIDs": [
+        "countertrial"
+      ],
+      "gaps": [
+        "Label design varied between rounds."
+      ]
+    },
+    "kit-support": {
+      "kind": "support-need",
+      "statement": "One workshop entry records help identifying a tray on an unfamiliar kit.",
+      "supportIDs": [
+        "prompt-needed",
+        "prompt-copy"
+      ],
+      "contraryIDs": [
+        "clinical-independence",
+        "countertrial"
+      ],
+      "gaps": [
+        "The transcription repeats the first entry. Independent observation in a similar round is unavailable."
+      ]
+    },
+    "stated-reason": {
+      "kind": "decision-reason",
+      "statement": "The decision relied on successful independent completion in one round to address a request for help in every round.",
+      "supportIDs": [
+        "decision-record"
+      ],
+      "contraryIDs": [
+        "prompt-needed"
+      ],
+      "gaps": [
+        "The first kit shows why help on a specific task remains a distinct question."
+      ]
+    },
+    "assessor-reason": {
+      "kind": "decision-reason",
+      "statement": "The internal assessor identified differences between tray labels as an alternative explanation.",
+      "supportIDs": [
+        "opinion-record"
+      ],
+      "contraryIDs": [],
+      "gaps": [
+        "The final decision does not mention the assessor's suggestion."
+      ]
+    },
+    "practice-criterion": {
+      "kind": "legal-criterion",
+      "statement": "The test rule asks about changes in task performance.",
+      "supportIDs": [
+        "criterion-text"
+      ],
+      "contraryIDs": [],
+      "gaps": []
+    },
+    "workshop-comparison": {
+      "kind": "comparator",
+      "statement": "Timing is an occupational comparison dimension in the exercise.",
+      "supportIDs": [
+        "comparator-text"
+      ],
+      "contraryIDs": [],
+      "gaps": [
+        "The comparison card does not rate the participant."
+      ]
+    }
+  },
+  "edges": {
+    "pressure-checking": {
+      "from": "time-pressure",
+      "to": "checking",
+      "polarity": "increases",
+      "status": "candidate",
+      "observationIDs": [
+        "clock-account",
+        "group-checks"
+      ],
+      "contraryIDs": [
+        "countertrial"
+      ],
+      "alternatives": [
+        "Similar tray labels could account for the checks."
+      ],
+      "gaps": [
+        "No repeated trials held label design constant."
+      ]
+    },
+    "checking-pressure": {
+      "from": "checking",
+      "to": "time-pressure",
+      "polarity": "increases",
+      "status": "candidate",
+      "observationIDs": [
+        "test-checks"
+      ],
+      "contraryIDs": [
+        "countertrial"
+      ],
+      "alternatives": [
+        "A shorter initial time allowance could account for the time remaining."
+      ],
+      "gaps": [
+        "Independent timing for each step is unavailable."
+      ]
+    }
+  },
+  "loops": {
+    "clock-and-labels": {
+      "edgeIDs": [
+        "pressure-checking",
+        "checking-pressure"
+      ],
+      "challenge": "Compare identically labelled kits with and without a countdown to test whether the association persists."
+    }
+  },
+  "gaps": [
+    "The clinical and workshop rounds used different kits. All records, criteria, studies and identifiers in this fixture are invented."
+  ],
+  "adjudication": "not-determined"
+}
