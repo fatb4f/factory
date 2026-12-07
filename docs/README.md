@@ -2,6 +2,10 @@
 
 Factory documentation is organized by the repository subject it explains rather than by a global document type.
 
+The [Monitoring catalog](../monitoring/README.md) presents the Factory → Monitoring
+branch, including OSS Landscapes, without moving domain authorities or changing
+registered task execution.
+
 For Wi-Fi, Bluetooth, SDR and Android measurement workflows, see [RF signal processing and wireless assessment](signal-processing/README.md).
 
 ## Layout
