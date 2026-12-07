@@ -1,0 +1,708 @@
+{
+  "apiVersion": "factory.project-layout/v2",
+  "candidates": [
+    {
+      "currentRoot": "projects/biochemical-wearables",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "projects.biochemical-wearables"
+    },
+    {
+      "currentRoot": "projects/ctrl",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "projects.ctrl"
+    },
+    {
+      "currentRoot": "projects/epistemic-plant-bootstrap",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "projects.epistemic-plant-bootstrap"
+    },
+    {
+      "currentRoot": "projects/engineering-pocs",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "projects.engineering-pocs"
+    },
+    {
+      "currentRoot": "academic/uqam",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "academic.uqam"
+    },
+    {
+      "currentRoot": "world/engineering-signals",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "world.engineering-signals"
+    },
+    {
+      "currentRoot": "world/industrial-signals",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "world.industrial-signals"
+    },
+    {
+      "currentRoot": "world/industrial-constraints",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "world.industrial-constraints"
+    },
+    {
+      "currentRoot": "world/canada-clean-energy",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "world.canada-clean-energy"
+    },
+    {
+      "currentRoot": "world/canada-climate-readiness",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "world.canada-climate-readiness"
+    },
+    {
+      "currentRoot": "world/financial-signals",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "world.financial-signals"
+    },
+    {
+      "currentRoot": "world/resource-allocation",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "world.resource-allocation"
+    },
+    {
+      "currentRoot": "world/financial-opportunities",
+      "reason": "Registered unit awaiting explicit project admission; its name does not establish a native ChatGPT Project or Space binding.",
+      "status": "candidate",
+      "unitId": "world.financial-opportunities"
+    }
+  ],
+  "coverage": {
+    "chatgptProjects": {
+      "method": "none",
+      "paginationExhausted": false,
+      "reason": "Native Project census is not part of the public repository projection.",
+      "status": "not-observed",
+      "total": null,
+      "unresolved": 0
+    },
+    "chatgptSpaces": {
+      "method": "none",
+      "paginationExhausted": false,
+      "reason": "Private Space observations and binding receipts remain outside Git.",
+      "status": "not-observed",
+      "total": null,
+      "unresolved": 0
+    },
+    "repositoryUnits": {
+      "method": "exhaustive",
+      "paginationExhausted": true,
+      "status": "complete",
+      "total": 18,
+      "unresolved": 0
+    }
+  },
+  "groups": {
+    "security": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/332"
+        ]
+      },
+      "agentsPath": "security/AGENTS.md",
+      "contractPath": "security/contract.cue",
+      "current": {
+        "contracts": [
+          "security/contract.cue",
+          "operations/contract.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "security/AGENTS.md"
+        ],
+        "reason": "Security groups project homes and Factory navigation without owning a project identity, native Space, registry unit or domain authority.",
+        "roots": [
+          "security"
+        ]
+      },
+      "depth": 1,
+      "groupFolder": "security",
+      "id": "security",
+      "kind": "organizational-group",
+      "logicalParent": "factory",
+      "title": "Security"
+    }
+  },
+  "nativeBindingPolicy": "one-canonical-space-per-admitted-project",
+  "nativeBindings": "private-input-only",
+  "projects": {
+    "compute": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/323"
+        ]
+      },
+      "agentsPath": "compute/AGENTS.md",
+      "contractPath": "compute/contract.cue",
+      "current": {
+        "contracts": [
+          "compute/contract.cue",
+          "operations/contract.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "compute/AGENTS.md"
+        ],
+        "reason": "Qualification entrypoints exist; domain scope, semantic authority and implementation remain unresolved. Shared tooling and infrastructure monitoring are not inferred to belong to Compute.",
+        "roots": [
+          "compute"
+        ]
+      },
+      "depth": 1,
+      "id": "compute",
+      "logicalParent": "factory",
+      "projectPath": "compute",
+      "title": "Compute",
+      "unitRefs": []
+    },
+    "cyber-incidents": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/323"
+        ]
+      },
+      "agentsPath": "cyber-incidents/AGENTS.md",
+      "contractPath": "cyber-incidents/contract.cue",
+      "current": {
+        "contracts": [
+          "cyber-incidents/contract.cue",
+          "contracts/projects/cyber-incidents/acquisition.cue",
+          "contracts/projects/cyber-incidents/incident.cue",
+          "contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "cyber-incidents/AGENTS.md",
+          "projects/cyber-incidents/.agents/AGENTS.md"
+        ],
+        "reason": "Canonical entrypoints delegate to existing incident and watch authorities; implementation, registry paths and immutable runs remain under projects/cyber-incidents.",
+        "roots": [
+          "cyber-incidents"
+        ]
+      },
+      "depth": 2,
+      "id": "cyber-incidents",
+      "logicalParent": "monitoring",
+      "projectPath": "cyber-incidents",
+      "title": "Cyber Incidents",
+      "unitRefs": [
+        "projects.cyber-incidents"
+      ]
+    },
+    "gym": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/323"
+        ]
+      },
+      "agentsPath": "gym/AGENTS.md",
+      "contractPath": "gym/contract.cue",
+      "current": {
+        "contracts": [
+          "gym/contract.cue",
+          "contracts/personal/gym/contract.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "gym/AGENTS.md",
+          "personal/gym/.agents/AGENTS.md"
+        ],
+        "reason": "Canonical entrypoints delegate to existing Gym semantics and the active local workflow; programming, implementation and capture paths remain under their current owners.",
+        "roots": [
+          "gym"
+        ]
+      },
+      "depth": 1,
+      "id": "gym",
+      "logicalParent": "factory",
+      "projectPath": "gym",
+      "title": "Gym",
+      "unitRefs": [
+        "personal.gym"
+      ]
+    },
+    "ivac": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/323"
+        ]
+      },
+      "agentsPath": "ivac/AGENTS.md",
+      "contractPath": "ivac/contract.cue",
+      "current": {
+        "contracts": [
+          "ivac/contract.cue",
+          "contracts/personal/ivac/contract.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "ivac/AGENTS.md",
+          "personal/ivac/AGENTS.md",
+          "personal/ivac/.agents/AGENTS.md"
+        ],
+        "reason": "Canonical entrypoints delegate to the existing IVAC package and task router; domain implementation and evidence paths remain unchanged.",
+        "roots": [
+          "ivac"
+        ]
+      },
+      "depth": 1,
+      "id": "ivac",
+      "logicalParent": "factory",
+      "projectPath": "ivac",
+      "title": "IVAC",
+      "unitRefs": [
+        "personal.ivac"
+      ]
+    },
+    "mobile": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/323"
+        ]
+      },
+      "agentsPath": "security/mobile/AGENTS.md",
+      "contractPath": "security/mobile/contract.cue",
+      "current": {
+        "contracts": [
+          "security/mobile/contract.cue",
+          "operations/contract.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "security/mobile/AGENTS.md"
+        ],
+        "reason": "Qualification entrypoints are grouped under Security; domain scope, semantic authority and implementation remain unresolved. Existing device integration notes remain evidence to qualify.",
+        "roots": [
+          "security/mobile"
+        ]
+      },
+      "depth": 2,
+      "id": "mobile",
+      "logicalParent": "security",
+      "projectPath": "security/mobile",
+      "title": "Mobile",
+      "unitRefs": []
+    },
+    "monitoring": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/318"
+        ]
+      },
+      "agentsPath": "monitoring/AGENTS.md",
+      "contractPath": "monitoring/contract.cue",
+      "current": {
+        "contracts": [
+          "monitoring/contract.cue",
+          "contracts/architecture/monitoring-catalog.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "monitoring/AGENTS.md"
+        ],
+        "reason": "The colocated entrypoint delegates to the narrower architecture catalog; domain authority was not relocated.",
+        "roots": [
+          "monitoring"
+        ]
+      },
+      "depth": 1,
+      "id": "monitoring",
+      "logicalParent": "factory",
+      "projectPath": "monitoring",
+      "title": "Monitoring",
+      "unitRefs": []
+    },
+    "operations": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/318"
+        ]
+      },
+      "agentsPath": "operations/AGENTS.md",
+      "contractPath": "operations/contract.cue",
+      "current": {
+        "contracts": [
+          "operations/contract.cue",
+          "operations/private-bindings.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "operations/AGENTS.md"
+        ],
+        "reason": "Cross-Factory layout and reconciliation only; schedules and task-native outcomes remain with the registry and task owners.",
+        "roots": [
+          "operations"
+        ]
+      },
+      "depth": 1,
+      "id": "operations",
+      "logicalParent": "factory",
+      "projectPath": "operations",
+      "title": "Factory operations",
+      "unitRefs": []
+    },
+    "opsec": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/323"
+        ]
+      },
+      "agentsPath": "security/opsec/AGENTS.md",
+      "contractPath": "security/opsec/contract.cue",
+      "current": {
+        "contracts": [
+          "security/opsec/contract.cue",
+          "projects/opsec/opsec_operational_root.cue",
+          "projects/opsec/phase_02_observe.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "security/opsec/AGENTS.md"
+        ],
+        "reason": "The canonical home is grouped under Security and delegates to the manual operational contract in projects/opsec; independent UAV research and draft qualification boundaries remain separate.",
+        "roots": [
+          "security/opsec"
+        ]
+      },
+      "depth": 2,
+      "id": "opsec",
+      "logicalParent": "security",
+      "projectPath": "security/opsec",
+      "title": "Opsec",
+      "unitRefs": []
+    },
+    "oss-landscapes": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/318"
+        ]
+      },
+      "agentsPath": "oss-landscapes/AGENTS.md",
+      "contractPath": "oss-landscapes/contract.cue",
+      "current": {
+        "contracts": [
+          "oss-landscapes/contract.cue",
+          "oss-landscapes/contracts/landscape.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "oss-landscapes/AGENTS.md",
+          "oss-landscapes/.agents/AGENTS.md"
+        ],
+        "reason": "The colocated entrypoint delegates to the existing landscape contract; selected monitor profiles keep their authority.",
+        "roots": [
+          "oss-landscapes"
+        ]
+      },
+      "depth": 2,
+      "id": "oss-landscapes",
+      "logicalParent": "monitoring",
+      "projectPath": "oss-landscapes",
+      "title": "OSS Landscapes",
+      "unitRefs": [
+        "projects.oss-landscapes"
+      ]
+    },
+    "python-stack": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/318"
+        ]
+      },
+      "agentsPath": "python-stack/AGENTS.md",
+      "contractPath": "python-stack/contract.cue",
+      "current": {
+        "contracts": [
+          "python-stack/contract.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "python-stack/AGENTS.md"
+        ],
+        "reason": "The shared compatibility profile has its own top-level home; domain semantics and runtime dependency pins retain their narrower owners.",
+        "roots": [
+          "python-stack"
+        ]
+      },
+      "depth": 1,
+      "id": "python-stack",
+      "logicalParent": "factory",
+      "projectPath": "python-stack",
+      "title": "Python stack",
+      "unitRefs": []
+    },
+    "spaces": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/318"
+        ]
+      },
+      "agentsPath": "spaces/AGENTS.md",
+      "contractPath": "spaces/contract.cue",
+      "current": {
+        "contracts": [
+          "spaces/contract.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "spaces/AGENTS.md",
+          "spaces/.agents/AGENTS.md"
+        ],
+        "reason": "The canonical top-level home contains the existing contract, adapter, generated types and task dispatcher; registry identity and plan-only qualification remain unchanged.",
+        "roots": [
+          "spaces"
+        ]
+      },
+      "depth": 1,
+      "id": "spaces",
+      "logicalParent": "factory",
+      "projectPath": "spaces",
+      "title": "ChatGPT Spaces integration",
+      "unitRefs": [
+        "projects.chatgpt-spaces"
+      ]
+    }
+  },
+  "registryTasks": {
+    "projects.cyber-incidents.ttp-review": {
+      "agent": "projects/cyber-incidents/.agents/ttp-review/AGENTS.md",
+      "authority": "contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "projects.cyber-incidents.ttp-review",
+      "name": "ttp-review",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "projects.cyber-incidents"
+    },
+    "projects.cyber-incidents.upstream-monitor": {
+      "agent": "projects/cyber-incidents/.agents/AGENTS.md",
+      "authority": "contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue",
+      "cadence": {
+        "frequency": "daily"
+      },
+      "enabled": true,
+      "id": "projects.cyber-incidents.upstream-monitor",
+      "name": "upstream-monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "projects.cyber-incidents"
+    },
+    "projects.oss-landscapes.upstream-monitor": {
+      "agent": "oss-landscapes/.agents/AGENTS.md",
+      "authority": "contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "projects.oss-landscapes.upstream-monitor",
+      "name": "upstream-monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "projects.oss-landscapes"
+    },
+    "world.canada-clean-energy.monitor": {
+      "agent": "world/canada-clean-energy/.agents/AGENTS.md",
+      "authority": "contracts/world/canada-clean-energy/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "world.canada-clean-energy.monitor",
+      "name": "monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "world.canada-clean-energy"
+    },
+    "world.canada-climate-readiness.monitor": {
+      "agent": "world/canada-climate-readiness/.agents/AGENTS.md",
+      "authority": "contracts/world/canada-climate-readiness/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "world.canada-climate-readiness.monitor",
+      "name": "monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "world.canada-climate-readiness"
+    },
+    "world.engineering-signals.monitor": {
+      "agent": "world/engineering-signals/.agents/AGENTS.md",
+      "authority": "contracts/world/engineering-signals/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "world.engineering-signals.monitor",
+      "name": "monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "world.engineering-signals"
+    },
+    "world.industrial-constraints.monitor": {
+      "agent": "world/industrial-constraints/.agents/AGENTS.md",
+      "authority": "contracts/world/industrial-constraints/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "world.industrial-constraints.monitor",
+      "name": "monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "world.industrial-constraints"
+    },
+    "world.industrial-signals.monitor": {
+      "agent": "world/industrial-signals/.agents/AGENTS.md",
+      "authority": "contracts/world/industrial-signals/contract.cue",
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "enabled": true,
+      "id": "world.industrial-signals.monitor",
+      "name": "monitor",
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      },
+      "unit": "world.industrial-signals"
+    }
+  },
+  "registryUnits": {
+    "academic.uqam": {
+      "agents": "academic/uqam/.agents",
+      "id": "academic.uqam",
+      "kind": "academic"
+    },
+    "personal.gym": {
+      "agents": "personal/gym/.agents",
+      "id": "personal.gym",
+      "kind": "personal"
+    },
+    "personal.ivac": {
+      "agents": "personal/ivac/.agents",
+      "id": "personal.ivac",
+      "kind": "personal"
+    },
+    "projects.biochemical-wearables": {
+      "agents": "projects/biochemical-wearables/.agents",
+      "id": "projects.biochemical-wearables",
+      "kind": "project"
+    },
+    "projects.chatgpt-spaces": {
+      "agents": "spaces/.agents",
+      "id": "projects.chatgpt-spaces",
+      "kind": "project"
+    },
+    "projects.ctrl": {
+      "agents": "projects/ctrl/.agents",
+      "id": "projects.ctrl",
+      "kind": "project"
+    },
+    "projects.cyber-incidents": {
+      "agents": "projects/cyber-incidents/.agents",
+      "id": "projects.cyber-incidents",
+      "kind": "project"
+    },
+    "projects.engineering-pocs": {
+      "agents": "projects/engineering-pocs/.agents",
+      "id": "projects.engineering-pocs",
+      "kind": "project"
+    },
+    "projects.epistemic-plant-bootstrap": {
+      "agents": "projects/epistemic-plant-bootstrap/.agents",
+      "id": "projects.epistemic-plant-bootstrap",
+      "kind": "project"
+    },
+    "projects.oss-landscapes": {
+      "agents": "oss-landscapes/.agents",
+      "id": "projects.oss-landscapes",
+      "kind": "project"
+    },
+    "world.canada-clean-energy": {
+      "agents": "world/canada-clean-energy/.agents",
+      "id": "world.canada-clean-energy",
+      "kind": "world"
+    },
+    "world.canada-climate-readiness": {
+      "agents": "world/canada-climate-readiness/.agents",
+      "id": "world.canada-climate-readiness",
+      "kind": "world"
+    },
+    "world.engineering-signals": {
+      "agents": "world/engineering-signals/.agents",
+      "id": "world.engineering-signals",
+      "kind": "world"
+    },
+    "world.financial-opportunities": {
+      "agents": "world/financial-opportunities/.agents",
+      "id": "world.financial-opportunities",
+      "kind": "world"
+    },
+    "world.financial-signals": {
+      "agents": "world/financial-signals/.agents",
+      "id": "world.financial-signals",
+      "kind": "world"
+    },
+    "world.industrial-constraints": {
+      "agents": "world/industrial-constraints/.agents",
+      "id": "world.industrial-constraints",
+      "kind": "world"
+    },
+    "world.industrial-signals": {
+      "agents": "world/industrial-signals/.agents",
+      "id": "world.industrial-signals",
+      "kind": "world"
+    },
+    "world.resource-allocation": {
+      "agents": "world/resource-allocation/.agents",
+      "id": "world.resource-allocation",
+      "kind": "world"
+    }
+  },
+  "root": {
+    "id": "factory",
+    "title": "Factory"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "python-supervision-authorization-accounting",
+  "title": "Python supervision, policy authorization and OpenTelemetry accounting",
+  "requests": [
+    "python-s6-authz-otel"
+  ],
+  "sources": [
+    "https://github.com/skarnet/s6",
+    "https://github.com/casbin/pycasbin",
+    "https://github.com/open-telemetry/opentelemetry-python",
+    "https://github.com/open-telemetry/weaver"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "mitre",
+  "title": "MITRE ATT&CK",
+  "requests": [
+    "security-standards-mitre"
+  ],
+  "sources": [
+    "https://github.com/mitre-attack/attack-stix-data"
+  ]
+}

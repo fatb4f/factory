@@ -1,0 +1,19 @@
+groups:
+  - id: metric.factory.monitoring.observations
+    type: metric
+    metric_name: factory.monitoring.observations
+    brief: Number of validated observations processed by the weekly projection.
+    instrument: counter
+    unit: "{observation}"
+    stability: development
+    attributes:
+      - id: factory.monitoring.kind
+        type:
+          members:
+            - {id: release, value: release, brief: Published release., stability: development}
+            - {id: citation, value: citation, brief: Public citation., stability: development}
+            - {id: reference, value: reference, brief: Structured report., stability: development}
+            - {id: collection, value: collection, brief: Public collection., stability: development}
+        brief: Observation category without source or subject identifiers.
+        stability: development
+        requirement_level: required
