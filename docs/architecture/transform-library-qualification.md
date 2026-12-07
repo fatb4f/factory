@@ -2,6 +2,8 @@
 
 `factory-domain-core` 0.1.0rc1 contains the shared typed transform port, entry-point discovery, executor, Ibis lowering adapter and the CUE module files needed to validate invocation receipts. The Review Desk extension and its domain fixture are separate. The candidate wheel SHA-256 is recorded in [m1-candidate.sha256](../../state/transform-core/m1-candidate.sha256). A successful build of that digest qualifies the candidate for review. The M1 owner records acceptance of the exact version and digest on [#293](https://github.com/fatb4f/factory/issues/293) before M2 can use it.
 
+The [frozen M1 unit contract](../../state/transform-core/m1/unit.cue) preserves the [approved source bytes](https://github.com/fatb4f/factory/blob/93016c7a70073d354fd8cccca7601621504b239b/contracts/unit.cue) used by the wheel. The shared scheduler contract has since gained daily cadence and notification settings. The M1 comparison schema uses only the unchanged task ID and repository path types. Keep the live scheduler contract authoritative for current schedules. Changes to the frozen input require a new Core review under [#293](https://github.com/fatb4f/factory/issues/293).
+
 | Input | Evidence exercised for M1 |
 | --- | --- |
 | [T0 #285](https://github.com/fatb4f/factory/pull/285) | Port, two smoke tests and original T0 design are byte-identical to `cd583653f3f367629ff6232839124275c0093f8f`. The executor rejects loss that the pilot receipt cannot represent. |

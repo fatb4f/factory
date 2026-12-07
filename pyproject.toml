@@ -17,13 +17,14 @@ only-include = [
 # Preserve the module layout of the authoritative CUE files for offline validation.
 [tool.hatch.build.targets.wheel.force-include]
 "cue.mod/module.cue" = "runtime/_cue/cue.mod/module.cue"
-"contracts/unit.cue" = "runtime/_cue/contracts/unit.cue"
+# Reproduce the approved M1 input independently of later scheduler changes.
+"state/transform-core/m1/unit.cue" = "runtime/_cue/contracts/unit.cue"
 "contracts/state/comparison.cue" = "runtime/_cue/contracts/state/comparison.cue"
 "contracts/state/transform-invocation.cue" = "runtime/_cue/contracts/state/transform-invocation.cue"
 
 [tool.hatch.build.targets.sdist]
 only-include = [
-  "pyproject.toml", "cue.mod/module.cue", "contracts/unit.cue", "contracts/state/comparison.cue",
+  "pyproject.toml", "cue.mod/module.cue", "state/transform-core/m1/unit.cue", "contracts/state/comparison.cue",
   "contracts/state/transform-invocation.cue", "runtime/__init__.py", "runtime/py.typed", "runtime/typed_transform.py",
   "runtime/transform_discovery.py", "runtime/transform_execution.py", "runtime/ibis_adapter.py",
 ]
