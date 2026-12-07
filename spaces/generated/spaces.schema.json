@@ -1,0 +1,495 @@
+{
+  "$defs": {
+    "CapabilityProbe": {
+      "additionalProperties": false,
+      "properties": {
+        "apiVersion": {
+          "const": "factory.chatgpt-spaces.probe/v1"
+        },
+        "checkedOn": {
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "type": "string"
+        },
+        "listSpaces": {
+          "$ref": "#/$defs/ProbeResult"
+        },
+        "readPageMetadata": {
+          "$ref": "#/$defs/ProbeResult"
+        },
+        "searchTemplates": {
+          "$ref": "#/$defs/ProbeResult"
+        },
+        "surface": {
+          "const": "chatgpt-work"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "checkedOn",
+        "listSpaces",
+        "readPageMetadata",
+        "searchTemplates",
+        "surface"
+      ],
+      "type": "object"
+    },
+    "FactorySection": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/SectionID"
+        },
+        "owner": {
+          "const": "factory"
+        },
+        "path": {
+          "$ref": "#/$defs/Path"
+        },
+        "title": {
+          "$ref": "#/$defs/Heading"
+        }
+      },
+      "required": [
+        "id",
+        "owner",
+        "path",
+        "title"
+      ],
+      "type": "object"
+    },
+    "GitHubSource": {
+      "additionalProperties": false,
+      "properties": {
+        "commit": {
+          "$ref": "#/$defs/SHA"
+        },
+        "repository": {
+          "not": {
+            "pattern": "/\\.{1,2}$"
+          },
+          "pattern": "^[A-Za-z0-9-]+/[A-Za-z0-9_.-]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "commit",
+        "repository"
+      ],
+      "type": "object"
+    },
+    "Handoff": {
+      "additionalProperties": false,
+      "properties": {
+        "apiVersion": {
+          "const": "factory.chatgpt-spaces.handoff/v1"
+        },
+        "previewMarkdown": {
+          "not": {
+            "const": ""
+          },
+          "type": "string"
+        },
+        "sections": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ManagedSection"
+              },
+              {
+                "$ref": "#/$defs/HumanSection"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "template": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/SectionID"
+            },
+            "version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "version"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "previewMarkdown",
+        "template"
+      ],
+      "type": "object"
+    },
+    "Heading": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9 .,&()/-]{0,95}$",
+      "type": "string"
+    },
+    "HumanSection": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/SectionID"
+        },
+        "owner": {
+          "const": "human"
+        },
+        "title": {
+          "$ref": "#/$defs/Heading"
+        }
+      },
+      "required": [
+        "id",
+        "owner",
+        "title"
+      ],
+      "type": "object"
+    },
+    "ManagedDigest": {
+      "additionalProperties": false,
+      "properties": {
+        "digest": {
+          "pattern": "^sha256:[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "id": {
+          "$ref": "#/$defs/SectionID"
+        }
+      },
+      "required": [
+        "digest",
+        "id"
+      ],
+      "type": "object"
+    },
+    "ManagedSection": {
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "$ref": "#/$defs/ProjectedContent"
+        },
+        "id": {
+          "$ref": "#/$defs/SectionID"
+        },
+        "owner": {
+          "const": "factory"
+        },
+        "title": {
+          "$ref": "#/$defs/Heading"
+        }
+      },
+      "required": [
+        "content",
+        "id",
+        "owner",
+        "title"
+      ],
+      "type": "object"
+    },
+    "PageState": {
+      "additionalProperties": false,
+      "properties": {
+        "apiVersion": {
+          "const": "factory.chatgpt-spaces.page-state/v1"
+        },
+        "managed": {
+          "items": {
+            "$ref": "#/$defs/ManagedDigest"
+          },
+          "type": "array"
+        },
+        "revision": {
+          "not": {
+            "const": ""
+          },
+          "type": "string"
+        },
+        "target": {
+          "$ref": "#/$defs/Target"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "managed",
+        "revision",
+        "target"
+      ],
+      "type": "object"
+    },
+    "Path": {
+      "$ref": "#/$defs/RepositoryPath"
+    },
+    "Plan": {
+      "additionalProperties": false,
+      "properties": {
+        "apiVersion": {
+          "const": "factory.chatgpt-spaces.plan/v1"
+        },
+        "conflicts": {
+          "items": {
+            "$ref": "#/$defs/SectionID"
+          },
+          "type": "array"
+        },
+        "observedRevision": {
+          "not": {
+            "const": ""
+          },
+          "type": "string"
+        },
+        "replacements": {
+          "items": {
+            "$ref": "#/$defs/Replacement"
+          },
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "unchanged",
+            "conflict"
+          ]
+        },
+        "target": {
+          "$ref": "#/$defs/Target"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "conflicts",
+        "observedRevision",
+        "replacements",
+        "status",
+        "target"
+      ],
+      "type": "object"
+    },
+    "ProbeResult": {
+      "enum": [
+        "ok",
+        "denied",
+        "error",
+        "not-run"
+      ]
+    },
+    "ProjectedContent": {
+      "additionalProperties": false,
+      "properties": {
+        "digest": {
+          "pattern": "^sha256:[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "markdown": {
+          "not": {
+            "const": ""
+          },
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/Provenance"
+        }
+      },
+      "required": [
+        "digest",
+        "markdown",
+        "source"
+      ],
+      "type": "object"
+    },
+    "Projection": {
+      "additionalProperties": false,
+      "properties": {
+        "apiVersion": {
+          "const": "factory.chatgpt-spaces/v1"
+        },
+        "policy": {
+          "additionalProperties": false,
+          "properties": {
+            "admitCopyToTarget": {
+              "type": "boolean"
+            },
+            "mode": {
+              "const": "plan-only"
+            },
+            "preserveHuman": {
+              "const": true
+            }
+          },
+          "required": [
+            "admitCopyToTarget",
+            "mode",
+            "preserveHuman"
+          ],
+          "type": "object"
+        },
+        "source": {
+          "$ref": "#/$defs/GitHubSource"
+        },
+        "target": {
+          "$ref": "#/$defs/Target"
+        },
+        "template": {
+          "$ref": "#/$defs/Template"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "policy",
+        "source",
+        "template"
+      ],
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "properties": {
+        "blob": {
+          "$ref": "#/$defs/SHA"
+        },
+        "github": {
+          "$ref": "#/$defs/GitHubSource"
+        },
+        "path": {
+          "$ref": "#/$defs/Path"
+        },
+        "url": {
+          "pattern": "^https://github\\.com/",
+          "type": "string"
+        }
+      },
+      "required": [
+        "blob",
+        "github",
+        "path",
+        "url"
+      ],
+      "type": "object"
+    },
+    "Replacement": {
+      "additionalProperties": false,
+      "properties": {
+        "expectedDigest": {
+          "pattern": "^sha256:[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "section": {
+          "$ref": "#/$defs/ManagedSection"
+        }
+      },
+      "required": [
+        "expectedDigest",
+        "section"
+      ],
+      "type": "object"
+    },
+    "RepositoryPath": {
+      "not": {
+        "pattern": "(^|/)\\.{1,2}(/|$)"
+      },
+      "pattern": "^[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$",
+      "type": "string"
+    },
+    "SHA": {
+      "pattern": "^[a-f0-9]{40}$",
+      "type": "string"
+    },
+    "Section": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/FactorySection"
+        },
+        {
+          "$ref": "#/$defs/HumanSection"
+        }
+      ]
+    },
+    "SectionID": {
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "Target": {
+      "additionalProperties": false,
+      "properties": {
+        "pageId": {
+          "pattern": "^page_[a-f0-9]{32}$",
+          "type": "string"
+        },
+        "spaceId": {
+          "pattern": "^page_space_[A-Za-z0-9_-]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "pageId",
+        "spaceId"
+      ],
+      "type": "object"
+    },
+    "Template": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/SectionID"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/$defs/Section"
+          },
+          "minLength": 1,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/Section"
+            }
+          ],
+          "type": "array"
+        },
+        "title": {
+          "$ref": "#/$defs/Heading"
+        },
+        "version": {
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "sections",
+        "title",
+        "version"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "handoff": {
+      "$ref": "#/$defs/Handoff"
+    },
+    "pageState": {
+      "$ref": "#/$defs/PageState"
+    },
+    "plan": {
+      "$ref": "#/$defs/Plan"
+    },
+    "probe": {
+      "$ref": "#/$defs/CapabilityProbe"
+    },
+    "projection": {
+      "$ref": "#/$defs/Projection"
+    }
+  },
+  "required": [
+    "handoff",
+    "pageState",
+    "plan",
+    "probe",
+    "projection"
+  ],
+  "type": "object"
+}
