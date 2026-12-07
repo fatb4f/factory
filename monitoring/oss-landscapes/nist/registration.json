@@ -1,0 +1,10 @@
+{
+  "id": "nist",
+  "title": "NIST OSCAL",
+  "requests": [
+    "security-standards-nist"
+  ],
+  "sources": [
+    "https://github.com/usnistgov/OSCAL"
+  ]
+}

@@ -10,7 +10,7 @@ At each dispatcher tick:
 4. For each due task, read its declared `agent` file and execute that task procedure exactly as instructed. When an `authority` path is declared, preserve that task's semantic contract and do not reinterpret it. Task-owned comparison state, run bundles, qualification state, or evidence remain task-local surfaces; the dispatcher neither supplies nor interprets them. When `authority` is absent, do not invent a semantic contract, qualification layer, or publication protocol.
 5. After a task finishes, replace its scheduler ledger with task ID, run time, the task-native outcome label, and run ID when available. Remove any cutover-only `seeded_from` field.
 6. Continue with other due tasks even when one task reports failure, deferral, coverage gap, `source_gap`, `comparison_gap`, `state_conflict`, or another task-native non-success outcome.
-7. Return a compact per-task summary.
+7. Apply the scheduled notification policy in the root `AGENTS.md`. Keep the compact per-task summary as a run result. Include only task-reported changes and gaps or failures that the task already treats as reportable in a user notification. Suppress delivery when all results are quiet or no task was due.
 
 An ad-hoc direct invocation of a task is outside dispatcher due selection. When such an invocation is intentionally performed as a real task run, its completed task-native outcome may update the same scheduler ledger; that does not suppress a later scheduled run on a different local calendar date.
 
