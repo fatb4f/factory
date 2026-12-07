@@ -46,6 +46,8 @@ class TransitionTests(unittest.TestCase):
         for kind in ['prescription', 'administration', 'exposure', 'symptom', 'onset']:
             self.link['reports'].append(dict(self.link['reports'][1], id=kind, kind=kind,
                                              description='Invented ' + kind))
+        del self.link["reports"][0]["conflicts"]
+        del self.link["reports"][0]["explanations"]
         before = copy.deepcopy(self.base)
         history, rows = transitions.append(self.base, [], self.link, bindings=self.bindings)
         self.assertEqual(before, self.base)

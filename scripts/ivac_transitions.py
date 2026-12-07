@@ -55,7 +55,7 @@ def append(base, history, supplement, *, bindings):
 def _project(link, fingerprint):
     rows = []
     for position, report in enumerate(link['reports']):
-        native = TransitionReport.model_validate(report).model_dump(mode='json')
+        native = TransitionReport.model_validate(report).model_dump(mode='json', exclude_unset=True)
         if native != report:
             raise ValueError('lossy report transport')
         row = TransitionRow(snapshotID=link['snapshot']['id'], snapshotDigest=fingerprint,
