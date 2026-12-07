@@ -1,0 +1,10 @@
+[project]
+dependencies = []
+description = 'Local validation for the Factory Montréal maker resources monitor'
+name = 'factory-montreal-maker-resources'
+requires-python = '>=3.12'
+version = '0.1.0'
+
+[tool]
+[tool.uv]
+package = false

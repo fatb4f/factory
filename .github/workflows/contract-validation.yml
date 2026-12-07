@@ -28,6 +28,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.13"
+          enable-cache: false
+
       - name: Install source conversion dependency
         run: |
           sudo apt-get update
@@ -79,3 +84,29 @@ jobs:
         run: |
           python3 -m monitoring.defensive.test_interop
           python3 projects/cyber-incidents/upstream-monitor/test_weekly.py
+
+  qualify-python-packaging-fixture:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read fixture toolchain pins
+        id: pins
+        run: |
+          jq -r '"cue=v\(.cue)\npython=\(.python)\nuv=\(.uv)"' python-stack/tests/packaging-toolchain.json >> "$GITHUB_OUTPUT"
+
+      - uses: cue-lang/setup-cue@v1.0.0
+        with:
+          version: ${{ steps.pins.outputs.cue }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ steps.pins.outputs.python }}
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: ${{ steps.pins.outputs.uv }}
+          enable-cache: false
+
+      - name: Qualify the synthetic independent fixture
+        run: python python-stack/tests/check_packaging.py
