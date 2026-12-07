@@ -1,6 +1,9 @@
 package cyberincidents
 
-import "list"
+import (
+	"list"
+	"strings"
+)
 
 // Both streams use #Acquisition as input to #IncidentBundle. Their original
 // project brief is in projects/cyber-incidents/README.md.
@@ -88,6 +91,11 @@ watchStreams: {
 	let publicIDs = [for id, _ in incident.publicClaims {id}]
 	if incident.catalogDate != _|_ {
 		_catalogClaimResolves: true & list.Contains(publicIDs, incident.catalogDate.publicClaimID)
+		// Compare calendar days in UTC without inventing an incident timestamp.
+		if _catalogClaimResolves {
+			let cited = incident.publicClaims[incident.catalogDate.publicClaimID]
+			_catalogDateOrder: true & (incident.catalogDate.day <= strings.Split(cited.knownAt, "T")[0])
+		}
 	}
 	let technicalIDs = [for id, _ in incident.technicalObservations {id}]
 	for a in assertions {

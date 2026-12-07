@@ -74,8 +74,16 @@ def main():
 
     directory = EXAMPLES / "global-major-cyber" / "incidents"
     entry = json.loads((directory / "wannacry" / "bundle.json").read_text())
+    same_day = copy.deepcopy(entry)
+    date = same_day["incident"]["catalogDate"]
+    claim = same_day["incident"]["publicClaims"][date["publicClaimID"]]
+    date["day"] = claim["knownAt"][:10]
+    result = vet(same_day, "#CatalogBundle")
+    if result.returncode:
+        raise SystemExit(f"same-day catalog entry: {result.stderr}")
     for path, replacement, diagnostic in [
         (("incident", "catalogDate", "day"), "2017-02-30", "_validDay"),
+        (("incident", "catalogDate", "day"), "2099-01-01", "_catalogDateOrder"),
         (("incident", "catalogDate", "publicClaimID"), "missing", "_catalogClaimResolves"),
         (("incident", "stream"), "canadian-surveillance", "stream"),
         (("view", "mode"), "historical-replay", "mode"),
@@ -86,7 +94,7 @@ def main():
         result = vet(fixture, "#CatalogBundle")
         if not result.returncode or diagnostic not in result.stderr:
             raise SystemExit(f"catalog {path}: unexpected validation result\n{result.stderr}")
-    print("Passed five directory rejection cases.")
+    print("Passed same-day acceptance and six directory rejection cases.")
 
 
 if __name__ == "__main__":
