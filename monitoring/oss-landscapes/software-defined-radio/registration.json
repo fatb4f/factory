@@ -1,0 +1,11 @@
+{
+  "id": "software-defined-radio",
+  "title": "Software-defined radio",
+  "requests": [
+    "sdr-projects"
+  ],
+  "sources": [
+    "https://github.com/gnuradio/gnuradio",
+    "https://github.com/pothosware/SoapySDR"
+  ]
+}
