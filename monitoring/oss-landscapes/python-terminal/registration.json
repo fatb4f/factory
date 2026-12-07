@@ -1,0 +1,12 @@
+{
+  "id": "python-terminal",
+  "title": "Python terminal environments",
+  "requests": [
+    "python-terminal-ecosystem"
+  ],
+  "sources": [
+    "https://github.com/xonsh/xonsh",
+    "https://github.com/Textualize/textual",
+    "https://github.com/prompt-toolkit/python-prompt-toolkit"
+  ]
+}

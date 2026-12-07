@@ -17,7 +17,7 @@ package unit
 	agents: #AgentRootPath
 })
 
-#Cadence: close({
+#Cadence: close({frequency: "hourly" | "daily"}) | close({
 	frequency: "weekly"
 	weekday:   #Weekday
 })
@@ -30,4 +30,7 @@ package unit
 	agent:      #AgentPath
 	enabled:    bool
 	cadence:    #Cadence
+
+	// The task owns the comparison and the decision that a change is reportable.
+	scheduledNotification: onNoChange: "suppress"
 })
