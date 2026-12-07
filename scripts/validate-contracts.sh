@@ -196,6 +196,8 @@ cue vet -c=false ./operations ./monitoring ./oss-landscapes \
 cue export . -e projectLayout --out json >/dev/null
 python3 operations/project_layout.py project --check
 python3 operations/tests/check_layout.py
+cue vet -c ./compute
+python3 -m pytest -q compute/tests
 cue vet -c ./docs/workstreams
 python3 scripts/test_workstreams.py
 
@@ -227,6 +229,9 @@ python3 contracts/projects/cyber-incidents/testdata/check.py
 python3 projects/cyber-incidents/test_replay.py
 python3 projects/cyber-incidents/upstream-monitor/test_weekly.py
 python3 projects/cyber-incidents/upstream-monitor/test_ttp.py
+
+section "RF model-training split manifest"
+bash scripts/validate-rf-splits.sh
 
 section "engineering signals"
 cue vet -c=false ./contracts/world/engineering-signals:engineeringsignals

@@ -1,14 +1,23 @@
-# Compute qualification home
+# Compute admission
 
-Read root `AGENTS.md`, `operations/AGENTS.md`, and `compute/contract.cue` before
-work. The contract admits inventory and scope qualification only; domain scope,
-semantic authority and implementation remain unresolved.
+Read root `AGENTS.md`, `operations/AGENTS.md` and `compute/contract.cue`.
+Export `domain` for the active entrypoint and `admission` for the disposition
+and pinned evidence. The separate `qualification` value preserves the baseline.
+Technology dispositions and prerequisites are in `compute/harness-review.cue`.
 
-Inspect current source evidence and repository ownership before proposing a
-domain contract or adapter. Shared Python-stack profiles and infrastructure
-monitoring records are adjacent material, not automatic Compute authority.
-Record the required evidence named by the contract and track any domain
-admission as distinct engineering work under its actual authority.
+A proposal, deferral, rejection or scope-only acceptance retains the
+qualification home. For an accepted candidate, review the scope, set
+`admission.disposition` to `accepted` and bind `domain` to `candidateAuthority`
+in the same change. Record the review rationale. Effective admission requires
+the reviewed accepted change on Factory main. Track review and integration
+revisions separately from the inspected baseline.
 
-Keep native bindings, account inventories and source conversation content
-private. This home adds no task, runtime, deployment or execution authority.
+After effective admission and closure of #326, a bounded offline follow-up
+can qualify one manual profile and deterministic instruction projection.
+Runtime effects require separate qualification. Keep native bindings, account
+inventories, observations and source conversations outside Git.
+
+Qualify admission with CUE v0.18 and the latest stable CPython 3 release.
+Record the exact versions from `cue version` and `python -VV` for each run.
+With the pinned baseline commit available locally, run `cue vet -c ./compute`
+and `python -m pytest -q compute/tests`.

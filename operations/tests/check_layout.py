@@ -166,8 +166,11 @@ for parent, depth in [("factory", 1), ("monitoring", 2)]:
     invalid["projects"]["mobile"].update(logicalParent=parent, depth=depth)
     reject("nested project requires group parent", lambda: adapter.vet(invalid, "#ProjectLayout"))
 
-# These homes are organizational entrypoints, not inferred domain implementations.
-# Their constrained instances must preserve the shared qualification boundary.
+# Compute retains its baseline qualification record across admission.
+domain = adapter.decode(adapter.cue("export", "./compute", "-e", "domain"))
+decision = adapter.decode(adapter.cue("export", "./compute", "-e", "admission"))
+assert decision["activeAuthority"] == domain
+
 for project_id in ["compute", "mobile"]:
     qualification = adapter.decode(adapter.cue("export", f"./{layout['projects'][project_id]['projectPath']}", "-e", "qualification"))
     accept(f"{project_id} qualification home", qualification, "#QualificationHome")
