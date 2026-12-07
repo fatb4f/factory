@@ -62,7 +62,11 @@ The planned first adapter is fixture-backed and read-only. It will retain the or
 3. Use the deterministic replay projection to provide only eligible assertions and citation metadata to the model. A later adapter must retrieve and verify cited material. Exclude retrospective assessments, untimed open questions, unselected captures, and later labels from model inputs.
 4. Benchmark against a rules-only baseline. Keep related campaigns together across splits. Use separate validation for tuning and reserve the test set for final evaluation. Measure late-evidence leakage, false attribution, abstention, and calibration before considering any integration.
 
-No adapters, live feeds, generated types, graph admission, or registry entries are implemented in this scaffold.
+The incident-analysis scaffold has no live acquisition adapter, generated types
+or graph admission. The separate [Cyber Incident Watch](upstream-monitor/README.md)
+is registered in Factory for daily observation and publishes immutable runs
+for both streams. Repository registration does not establish current hosted
+schedule state. Both subject views appear in the [Monitoring catalog](../../monitoring/README.md).
 
 ## Evidence-only replay projection
 
