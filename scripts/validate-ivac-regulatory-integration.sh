@@ -18,3 +18,4 @@ python3 scripts/generate_ivac_timeline_types.py --check
 python3 scripts/test_ivac_timeline.py
 python3 scripts/generate_ivac_corpus_types.py --check
 python3 scripts/test_ivac_official_corpus.py
+python3 scripts/test_ivac_transitions.py

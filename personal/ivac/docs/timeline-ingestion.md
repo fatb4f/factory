@@ -117,3 +117,33 @@ Public code/tests contain invented records only. Private package, database,
 query outputs and ingestion reports stay outside Git. The workbench UI,
 independent medical/legal review, complete clinical abstraction and complete
 regulatory semantic mapping remain separate work.
+
+## Append treatment-transition reports
+
+Use `scripts/ivac_transitions.py` for an already authorized private workbench.
+The caller supplies a trusted workbench, an accepted supplement list (initially
+empty), a new `#TransitionSupplement` and the same explicit bindings as
+`ivac_workbench.verify`, extended with the new evidence and anchor paths.
+Keep all of these outside Git. Use a unique anchor ID for each new passage.
+
+```python
+history, rows = ivac_transitions.append(base, history, supplement, bindings=bindings)
+```
+
+Pin `previousDigest` with `ivac_transitions.digest(history[-1] if history else base)`.
+The snapshot must advance the unique latest ordinal by one and name that parent.
+Retain the returned history privately as a new version. The caller owns access
+control, trusted head selection and persistence. The adapter does no file writes
+to the evidence store and cannot detect a rollback of the entire trusted input.
+
+Each report carries its own attribution, source kind and event and report clocks.
+Use null for an unknown clock. Record onset separately. When an anchor is missing,
+supply a missing-source explanation. Conflict IDs refer to reports in the same
+supplement. Preserve competing explanations and outstanding review gaps.
+The ordered DuckDB rows cover only the new supplement. Resolve their report
+anchor IDs against that supplement, whose digest includes the anchors and gaps.
+Verification checks byte integrity and exact spans. It cannot establish the
+truth of a statement, an actual administration, causation or qualification.
+
+See `scripts/test_ivac_transitions.py` for invented examples and run
+`python3 scripts/generate_ivac_timeline_types.py --check` to verify generation.
