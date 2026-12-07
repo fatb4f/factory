@@ -3,9 +3,12 @@
 
 import copy
 import json
+import os
 from pathlib import Path
+import shutil
 import subprocess
-from tempfile import NamedTemporaryFile
+import sys
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -49,6 +52,37 @@ def evaluate(findings=(), baseline=None, *, coverage=None):
              node.name, "-e", "run"], cwd=ROOT, capture_output=True, text=True,
         )
     return json.loads(result.stdout) if not result.returncode else result.stderr
+
+
+class LockedEnvironment(unittest.TestCase):
+    def test_actual_project_syncs_offline_with_committed_lock(self):
+        with TemporaryDirectory(prefix="montreal-packaging-") as scratch:
+            root = Path(scratch)
+            env = {key: value for key, value in os.environ.items()
+                   if not key.startswith("UV_") and key not in {"VIRTUAL_ENV", "CONDA_PREFIX"}}
+            env.update(UV_CACHE_DIR=str(root / "cache"),
+                       UV_PROJECT_ENVIRONMENT=str(root / "venv"),
+                       XDG_CONFIG_HOME=str(root / "config"),
+                       XDG_CONFIG_DIRS=str(root / "system-config"))
+
+            def uv(directory, *args):
+                return subprocess.run(
+                    ["uv", *args, "--offline", "--no-python-downloads", "--python", sys.executable],
+                    cwd=directory, env=env, capture_output=True, text=True,
+                )
+
+            for args in (("lock", "--check"), ("sync", "--locked")):
+                result = uv(LEAF, *args)
+                self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue((root / "venv" / "pyvenv.cfg").is_file())
+
+            missing = root / "missing-lock"
+            missing.mkdir()
+            shutil.copyfile(LEAF / "pyproject.toml", missing / "pyproject.toml")
+            result = uv(missing, "lock", "--check")
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("uv.lock", result.stderr)
+            self.assertFalse((missing / "uv.lock").exists())
 
 
 class WatchPolicy(unittest.TestCase):
@@ -102,6 +136,13 @@ class WatchPolicy(unittest.TestCase):
 
     def test_baseline_cannot_alias_another_occurrence(self):
         self.assertIn("_baselineIDs", evaluate([event()], {"lespacemaker/other": event()}))
+
+    def test_future_baseline_evidence_cannot_trigger_change(self):
+        future = event()
+        future["evidence"]["checkedAt"] = AS_OF + 1
+        result = evaluate([event(fingerprint="b" * 64)], {"lespacemaker/intro-tour": future})
+        self.assertIsInstance(result, str)
+        self.assertIn("_baselineEvidence", result)
 
     def test_first_seen_cancellation_does_not_alert(self):
         self.assertEqual(evaluate([event(status="cancelled")], {})["decision"], "quiet")

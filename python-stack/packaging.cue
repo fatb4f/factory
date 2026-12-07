@@ -37,6 +37,10 @@ import "list"
 	groups: [string]: [...#DirectPin]
 	scripts: [string]: string
 	entryPoints: [string]: {[string]: string}
+	if build == null {
+		_noScripts:      len(scripts) & 0
+		_noEntryPoints: len(entryPoints) & 0
+	}
 }
 
 #MemberPath: =~"^[a-zA-Z0-9_-]+(/[a-zA-Z0-9_-]+)*$"

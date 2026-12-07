@@ -100,6 +100,7 @@ import "list"
 	if baseline != null {_prior: baseline}
 	if baseline == null {_prior: {}}
 	_baselineIDs: [for key, prev in _prior {prev.id & key}]
+	_baselineEvidence: [for _, prev in _prior {prev.evidence.checkedAt & <=asOf}]
 	_until: asOf + watch.acquisition.lookAheadDays*86400
 	// A missing listing is never a cancellation. A reschedule beyond the
 	// horizon may still matter if the original date was in range.
