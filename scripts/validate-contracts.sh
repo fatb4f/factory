@@ -29,8 +29,19 @@ validate_registry() {
     [[ -e "$path" ]] || { echo "registry agent path missing: $path" >&2; exit 1; }
   done < <(jq -r '.tasks[] | .agent' "$registry_json")
 
-  grep -Fq 'authority -> contracts/academic/uqam/events/contract.cue' docs/architecture/factory-unit-registry-refactor.md
-  grep -Fq 'contracts/academic/uqam/catalog/contract.cue' registry.cue
+  # Check the effective dispatcher selection and preserve the independent daily watch.
+  jq -e '
+    ([.tasks[] | select(.cadence.frequency == "weekly") | .id] | sort) == [
+      "projects.cyber-incidents.ttp-review",
+      "projects.oss-landscapes.upstream-monitor",
+      "world.canada-clean-energy.monitor",
+      "world.canada-climate-readiness.monitor",
+      "world.engineering-signals.monitor",
+      "world.industrial-constraints.monitor",
+      "world.industrial-signals.monitor"
+    ] and all(.tasks[] | select(.cadence.frequency == "weekly"); .enabled and .cadence.weekday == "monday")
+    and (.tasks["projects.cyber-incidents.upstream-monitor"] | .enabled and .cadence.frequency == "daily")
+  ' "$registry_json" >/dev/null
   grep -Fq 'contracts/workers/upstream-monitor/AGENTS.md' docs/architecture/factory-unit-registry-refactor.md
 }
 
@@ -196,6 +207,12 @@ cue vet -c ./python-stack:pythonstack
 cue export . -e monitoringCatalog --out json >/dev/null
 python3 scripts/project_monitoring_catalog.py --check
 python3 monitoring/tests/check_catalog.py
+cue vet -c ./monitoring/montreal-maker-resources
+cue export ./monitoring -e worktreeProfile >/dev/null
+python3 python-stack/project_to_toml.py check monitoring/montreal-maker-resources
+python3 monitoring/tests/check_montreal_maker_resources.py
+cue vet -c=false ./contracts/workers/upstream-monitor/profiles_oss_landscapes
+python3 monitoring/tests/check_landscapes.py
 
 section "ChatGPT Spaces"
 cue vet -c ./spaces:chatgptspaces
@@ -210,6 +227,8 @@ section "cyber incidents"
 cue vet -c=false ./contracts/projects/cyber-incidents:cyberincidents
 python3 contracts/projects/cyber-incidents/testdata/check.py
 python3 projects/cyber-incidents/test_replay.py
+python3 projects/cyber-incidents/upstream-monitor/test_weekly.py
+python3 projects/cyber-incidents/upstream-monitor/test_ttp.py
 
 section "engineering signals"
 cue vet -c=false ./contracts/world/engineering-signals:engineeringsignals

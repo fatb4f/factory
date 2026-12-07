@@ -64,7 +64,7 @@ The planned first adapter is fixture-backed and read-only. It will retain the or
 
 The incident-analysis scaffold has no live acquisition adapter, generated types
 or graph admission. The separate [Cyber Incident Watch](upstream-monitor/README.md)
-is registered in Factory for hourly observation and publishes immutable runs
+is registered in Factory for daily observation and publishes immutable runs
 for both streams. Repository registration does not establish current hosted
 schedule state. Both subject views appear in the [Monitoring catalog](../../monitoring/README.md).
 

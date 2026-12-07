@@ -42,10 +42,10 @@ candidateAuthority: #BoundedAuthority & {
 }
 
 #AdmissionDecision: {
-	issueKey!:    "engineering:project:compute:qualification:domain-admission"
-	repository!:  "fatb4f/factory"
-	baseline!:    string & =~"^[0-9a-f]{40}$"
-	disposition!: "proposed" | "scope-accepted-authority-pending" | "accepted" | "deferred" | "rejected"
+	issueKey!:        "engineering:project:compute:qualification:domain-admission"
+	repository!:      "fatb4f/factory"
+	baseline!:        string & =~"^[0-9a-f]{40}$"
+	disposition!:     "proposed" | "scope-accepted-authority-pending" | "accepted" | "deferred" | "rejected"
 	activeAuthority!: (operations.#QualificationHome & {projectId: "compute"}) | #BoundedAuthority
 	if disposition == "accepted" {
 		activeAuthority!: #BoundedAuthority
@@ -76,19 +76,23 @@ candidateAuthority: #BoundedAuthority & {
 	}
 	sources!: {
 		pythonInstructions!: #Source & {path!: "python-stack/AGENTS.md"}
-		layoutChecks!: #Source & {path!: "operations/tests/check_layout.py"}
-		compute!: #Source & {path!: "compute/contract.cue"}
-		instructions!: #Source & {path!: "compute/AGENTS.md"}
-		operations!: #Source & {path!: "operations/contract.cue"}
-		layout!: #Source & {path!: "project-layout.cue"}
-		pythonStack!: #Source & {path!: "python-stack/contract.cue"}
-		monitoring!: #Source & {path!: "monitoring/contract.cue"}
-		spaces!: #Source & {path!: "spaces/contract.cue"}
-		generator!: #Source & {path!: "spaces/generate_types.py"}
-		shell!: #Source & {path!: "scripts/spaces.xsh"}
-		nativeBinding!: #Source & {path!: "runtime/native_binding.py"}
-		worktree!: #Source & {path!: "scripts/create-task-worktree.sh"}
-		access!: #Source & {path!: "docs/development/pixel-chromebook/README.md"}
+		layoutChecks!:       #Source & {path!: "operations/tests/check_layout.py"}
+		compute!:            #Source & {path!: "compute/contract.cue"}
+		instructions!:       #Source & {path!: "compute/AGENTS.md"}
+		operations!:         #Source & {path!: "operations/contract.cue"}
+		layout!:             #Source & {path!: "project-layout.cue"}
+		pythonStack!:        #Source & {path!: "python-stack/contract.cue"}
+		monitoring!:         #Source & {path!: "monitoring/contract.cue"}
+		pythonPackaging!:    #Source & {path!: "python-stack/packaging.cue"}
+		packagingTopology!:  #Source & {path!: "python-stack/packaging-topology.md"}
+		monitoringWorktree!: #Source & {path!: "monitoring/worktree.cue"}
+		montrealProfile!:    #Source & {path!: "monitoring/montreal-maker-resources/profile.cue"}
+		spaces!:             #Source & {path!: "spaces/contract.cue"}
+		generator!:          #Source & {path!: "spaces/generate_types.py"}
+		shell!:              #Source & {path!: "scripts/spaces.xsh"}
+		nativeBinding!:      #Source & {path!: "runtime/native_binding.py"}
+		worktree!:           #Source & {path!: "scripts/create-task-worktree.sh"}
+		access!:             #Source & {path!: "docs/development/pixel-chromebook/README.md"}
 	}
 }
 

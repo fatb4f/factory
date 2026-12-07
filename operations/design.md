@@ -26,7 +26,7 @@ their existing domain authorities. Mobile has a qualification entrypoint. Comput
 and the review of its proposed bounded harness under `compute/`. Organizational
 admission is distinct from admitting domain semantics or execution.
 
-Spaces, Cyber Incidents, IVAC and Gym own their existing registry units without
+Spaces, OSS Landscapes, Cyber Incidents, IVAC and Gym own their existing registry units without
 changing the registered paths or identities. The remaining registered units are
 accounted for as candidates. Candidate rows are derived by subtracting admitted
 ownership from the registry; every unit must appear exactly once. Neither a unit

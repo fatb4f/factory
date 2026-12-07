@@ -3,9 +3,9 @@ package compute
 admission: {
 	issueKey:     "engineering:project:compute:qualification:domain-admission"
 	repository:   "fatb4f/factory"
-	baseline:     "1682dfdcfb002b390dd56ce5a0559ed25560af0c"
+	baseline:     "72f188b492d8fa0d55ff21b27b23b6adb92f5cf6"
 	disposition:  "proposed"
-	reviewReason: "The inspected Compute tree contains a qualification home. Bounded scope and the candidate entrypoint require review."
+	reviewReason: "Current main still exposes only the Compute qualification home. Bounded scope and the candidate entrypoint require review."
 	findings: {
 		implementation:    "absent-from-inspected-compute-tree"
 		runtime:           "unverified"
@@ -13,27 +13,31 @@ admission: {
 	}
 	sources: {
 		pythonInstructions: {path: "python-stack/AGENTS.md", blob: "2a1b57bdbc791f1314b8f111d84407f7226d45c3"}
-		layoutChecks: {path: "operations/tests/check_layout.py", blob: "a7074ac9e65a8ac8c33b9b54c57c91a77ef84e5a"}
-		compute: {path: "compute/contract.cue", blob: "54f72ba2ba483668334e028309c3804481dd71c9"}
-		instructions: {path: "compute/AGENTS.md", blob: "8c82fc360aa53f6545a3e8766b5bfec7f9f1593e"}
-		operations: {path: "operations/contract.cue", blob: "5908d66878039bbadf072ff045d78a941dfc13fa"}
-		layout: {path: "project-layout.cue", blob: "4d5b051f05db17abe9a34ca87330cfb602042841"}
-		pythonStack: {path: "python-stack/contract.cue", blob: "0f0e4ef89f901e679a75bc88d6d910cb9d69772a"}
-		monitoring: {path: "monitoring/contract.cue", blob: "c7effd09275286176753f0b31e605e7289994071"}
-		spaces: {path: "spaces/contract.cue", blob: "29e04ab36dc41c9a59024f2b658ded107999d47b"}
-		generator: {path: "spaces/generate_types.py", blob: "e0b102c146f6118f0ed94e32c297c48ccdbb7a28"}
-		shell: {path: "scripts/spaces.xsh", blob: "dc3e16196e82c2faf9e59962729ecbcee96981df"}
-		nativeBinding: {path: "runtime/native_binding.py", blob: "66cb2c2c736de0bfc7b108fa926d9a70c771263e"}
-		worktree: {path: "scripts/create-task-worktree.sh", blob: "6b87325401ba8e28c3ef1147ef4d0f14644bbda6"}
-		access: {path: "docs/development/pixel-chromebook/README.md", blob: "b1a491666bc8cb7cec71e25522d09ac8a3787806"}
+		layoutChecks:       {path: "operations/tests/check_layout.py", blob: "a7074ac9e65a8ac8c33b9b54c57c91a77ef84e5a"}
+		compute:            {path: "compute/contract.cue", blob: "54f72ba2ba483668334e028309c3804481dd71c9"}
+		instructions:       {path: "compute/AGENTS.md", blob: "8c82fc360aa53f6545a3e8766b5bfec7f9f1593e"}
+		operations:         {path: "operations/contract.cue", blob: "5908d66878039bbadf072ff045d78a941dfc13fa"}
+		layout:             {path: "project-layout.cue", blob: "480f769bd9698f07a9574ff0b39ee812413e8dfa"}
+		pythonStack:        {path: "python-stack/contract.cue", blob: "0f0e4ef89f901e679a75bc88d6d910cb9d69772a"}
+		monitoring:         {path: "monitoring/contract.cue", blob: "c7effd09275286176753f0b31e605e7289994071"}
+		pythonPackaging:    {path: "python-stack/packaging.cue", blob: "4cbdacedd6afdc4eea645b6a2db211574f54f576"}
+		packagingTopology:  {path: "python-stack/packaging-topology.md", blob: "17f374b67ea964226a941e0ad998a1029e783310"}
+		monitoringWorktree: {path: "monitoring/worktree.cue", blob: "8d358a950cc2f2aa537266406e7c82fe0bc25af4"}
+		montrealProfile:    {path: "monitoring/montreal-maker-resources/profile.cue", blob: "f7bda18e063ed344ba74f290da58c1d9b57654e5"}
+		spaces:             {path: "spaces/contract.cue", blob: "29e04ab36dc41c9a59024f2b658ded107999d47b"}
+		generator:          {path: "spaces/generate_types.py", blob: "e0b102c146f6118f0ed94e32c297c48ccdbb7a28"}
+		shell:              {path: "scripts/spaces.xsh", blob: "dc3e16196e82c2faf9e59962729ecbcee96981df"}
+		nativeBinding:      {path: "runtime/native_binding.py", blob: "66cb2c2c736de0bfc7b108fa926d9a70c771263e"}
+		worktree:           {path: "scripts/create-task-worktree.sh", blob: "f7a52ef38ed26c68d2dd1b79e2bb4e70945bfba5"}
+		access:             {path: "docs/development/pixel-chromebook/README.md", blob: "b1a491666bc8cb7cec71e25522d09ac8a3787806"}
 	}
 	scope: {
 		owner:      "Compute owns the proposed runtime profile, release identity, lifecycle requests, observations, receipts and harness-specific instruction projection."
 		outcome:    "Prepare, manually start, observe, stop and restore one user-owned runtime. One read-only observer qualifies readiness, progress, restart and shutdown."
 		exclusions: "General infrastructure monitoring, host policy, private host bindings and consumer workload semantics are outside the proposed scope."
 		neighbors: {
-			pythonStack: "Shared compatibility guidance. Each consumer owns its dependencies and workload semantics."
-			monitoring:  "Monitoring retains catalog ownership."
+			pythonStack: "Shared compatibility and packaging contracts. Each project owns its pins and workload semantics. The synthetic uv fixture does not admit or qualify Compute."
+			monitoring:  "Monitoring retains catalog and worktree profile ownership. The independent Montréal environment is not a Compute package or runtime."
 			hardware:    "#342 qualifies the native baseline and hardware policy."
 			operations:  "Operations owns project placement and reconciliation."
 			engineering: "Root engineering owns repository and task-worktree procedure."
@@ -49,14 +53,14 @@ harnessReview: {
 	architecture: {
 		baseline:             admission.baseline
 		status:               "proposed"
-		repositoryDelta:      "Main matched the inspected revision during review. The candidate adds admission semantics and regression tests. Runtime qualification is pending."
+		repositoryDelta:      "Current main adds shared packaging and the independent Montréal environment. The inspected Compute tree is still qualification-only. This candidate adds admission semantics and regression tests, not runtime implementation."
 		offlineQualification: "Use generated Pydantic request types, deterministic pytest cases, and bounded Hypothesis strategies checked against CUE. Qualify hypothesis-jsonschema for structural generation."
 		consumers: {
 			managedEquivalence: "#337 consumes the prepared runtime and baseline receipt."
 			topology:           "#338 identifies placement and runtime boundaries."
 		}
 		issueKey: "engineering:project:compute:architecture:harness-preimplementation-review"
-		evidence: "Issue #340 review packet at the baseline above; SSH access workflow in docs/development/pixel-chromebook/README.md."
+		evidence: "Issue #340 review packet and the pinned SSH access workflow in docs/development/pixel-chromebook/README.md. These technology proposals are inputs, not the disposition tracked in #340."
 		capabilities: [string]: #TechnologyReview
 		capabilities: {
 			hostSystemd: {

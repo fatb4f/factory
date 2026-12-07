@@ -76,12 +76,12 @@ projectLayout: operations.#ProjectLayout & {
 			depth:         2
 			projectPath:   "oss-landscapes"
 			admission: {basis: "explicit-user-request", evidence: [admissionEvidence]}
-			unitRefs: []
+			unitRefs: ["projects.oss-landscapes"]
 			current: {
 				entrypoints: "realized"
 				roots: ["oss-landscapes"]
 				contracts: ["oss-landscapes/contract.cue", "oss-landscapes/contracts/landscape.cue"]
-				procedures: ["oss-landscapes/AGENTS.md"]
+				procedures: ["oss-landscapes/AGENTS.md", "oss-landscapes/.agents/AGENTS.md"]
 				reason: "The colocated entrypoint delegates to the existing landscape contract; selected monitor profiles keep their authority."
 			}
 		}
