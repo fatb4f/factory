@@ -19,6 +19,8 @@ validate_registry() {
   trap 'rm -f "$registry_json"' RETURN
   cue export ./registry.cue --out json >"$registry_json"
 
+  jq -e 'all(.tasks[]; .scheduledNotification.onNoChange == "suppress")' "$registry_json" >/dev/null
+
   while IFS= read -r path; do
     [[ -e "$path" ]] || { echo "registry authority path missing: $path" >&2; exit 1; }
   done < <(jq -r '.tasks[] | .authority // empty' "$registry_json")
@@ -27,8 +29,19 @@ validate_registry() {
     [[ -e "$path" ]] || { echo "registry agent path missing: $path" >&2; exit 1; }
   done < <(jq -r '.tasks[] | .agent' "$registry_json")
 
-  grep -Fq 'authority -> contracts/academic/uqam/events/contract.cue' docs/architecture/factory-unit-registry-refactor.md
-  grep -Fq 'contracts/academic/uqam/catalog/contract.cue' registry.cue
+  # Check the effective dispatcher selection and preserve the independent daily watch.
+  jq -e '
+    ([.tasks[] | select(.cadence.frequency == "weekly") | .id] | sort) == [
+      "projects.cyber-incidents.ttp-review",
+      "projects.oss-landscapes.upstream-monitor",
+      "world.canada-clean-energy.monitor",
+      "world.canada-climate-readiness.monitor",
+      "world.engineering-signals.monitor",
+      "world.industrial-constraints.monitor",
+      "world.industrial-signals.monitor"
+    ] and all(.tasks[] | select(.cadence.frequency == "weekly"); .enabled and .cadence.weekday == "monday")
+    and (.tasks["projects.cyber-incidents.upstream-monitor"] | .enabled and .cadence.frequency == "daily")
+  ' "$registry_json" >/dev/null
   grep -Fq 'contracts/workers/upstream-monitor/AGENTS.md' docs/architecture/factory-unit-registry-refactor.md
 }
 
@@ -177,6 +190,44 @@ validate_gym_public() {
 # contract regressions visible rather than masking them behind unrelated state.
 validate_registry
 
+section "Project layout and private reconciliation"
+cue vet -c=false ./operations ./monitoring ./oss-landscapes \
+  ./cyber-incidents ./ivac ./gym ./security ./security/opsec ./compute ./security/mobile
+cue export . -e projectLayout --out json >/dev/null
+python3 operations/project_layout.py project --check
+python3 operations/tests/check_layout.py
+cue vet -c ./docs/workstreams
+python3 scripts/test_workstreams.py
+
+section "Monitoring catalog and OSS research"
+cue vet -c=false ./contracts/architecture ./oss-landscapes/contracts
+cue vet -c ./python-stack:pythonstack
+cue export . -e monitoringCatalog --out json >/dev/null
+python3 scripts/project_monitoring_catalog.py --check
+python3 monitoring/tests/check_catalog.py
+cue vet -c ./monitoring/montreal-maker-resources
+cue export ./monitoring -e worktreeProfile >/dev/null
+python3 python-stack/project_to_toml.py check monitoring/montreal-maker-resources
+python3 monitoring/tests/check_montreal_maker_resources.py
+cue vet -c=false ./contracts/workers/upstream-monitor/profiles_oss_landscapes
+python3 monitoring/tests/check_landscapes.py
+
+section "ChatGPT Spaces"
+cue vet -c ./spaces:chatgptspaces
+cue vet -c spaces/fixtures/projection.json spaces/contract.cue -d '#Projection'
+cue vet -c spaces/fixtures/probe.json spaces/contract.cue -d '#CapabilityProbe'
+
+section "biochemical wearables"
+cue vet -c=false ./contracts/workers/upstream-monitor/profiles_biochemical_wearables:biowear
+python3 contracts/workers/upstream-monitor/profiles_biochemical_wearables/testdata/check.py
+
+section "cyber incidents"
+cue vet -c=false ./contracts/projects/cyber-incidents:cyberincidents
+python3 contracts/projects/cyber-incidents/testdata/check.py
+python3 projects/cyber-incidents/test_replay.py
+python3 projects/cyber-incidents/upstream-monitor/test_weekly.py
+python3 projects/cyber-incidents/upstream-monitor/test_ttp.py
+
 section "engineering signals"
 cue vet -c=false ./contracts/world/engineering-signals:engineeringsignals
 
@@ -207,6 +258,7 @@ bash projects/cyber-incidents/shadow-rail/upstream/validate.sh
 
 section "Shadow Rail canonical ontology"
 bash projects/cyber-incidents/shadow-rail/world/validate.sh
+bash projects/cyber-incidents/shadow-rail/galaxy/validate.sh
 
 section "engineering POCs"
 cue vet -c=false ./contracts/projects/engineering-pocs:engineeringpocs
@@ -214,6 +266,7 @@ cue vet -c=false ./contracts/projects/engineering-pocs:engineeringpocs
 section "shared state"
 cue vet -c=false ./contracts/state:state
 cue vet -c=false ./state/fixtures:statefixtures
+python3 scripts/test_tracker_contract.py
 bash state/fixtures/negative/run.sh
 bash scripts/validate-python-native-bindings.sh
 

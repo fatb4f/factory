@@ -1,0 +1,10 @@
+{
+  "id": "misp",
+  "title": "MISP standards",
+  "requests": [
+    "security-standards-misp"
+  ],
+  "sources": [
+    "https://github.com/MISP/misp-rfc"
+  ]
+}

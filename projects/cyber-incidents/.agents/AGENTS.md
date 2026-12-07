@@ -1,6 +1,6 @@
-# Hourly Cyber Incident Watch
+# Daily Cyber Incident Watch
 
-Run the enabled `projects.cyber-incidents.upstream-monitor` entry from current Factory main. Read the shared upstream-monitor procedure and contract, every CUE file under `profiles_cyber_incidents`, and the local report template. Read the latest sealed run, and search earlier evidence by stable item ID before acquiring deltas. The hourly automation owns this invocation. The weekly dispatcher selects weekly tasks.
+Run the enabled `projects.cyber-incidents.upstream-monitor` entry from current Factory main. Read the shared upstream-monitor procedure and contract, every CUE file under `profiles_cyber_incidents`, and the local report template. Read the latest sealed run, and search earlier evidence by stable item ID before acquiring deltas. The daily automation checks both streams. Continue to capture incident-specific facts and contradictory disclosures. The Monday dispatcher owns the separate [weekly TTP review](ttp-review/AGENTS.md).
 
 ## Acquire and compare
 
@@ -9,6 +9,8 @@ Run the enabled `projects.cyber-incidents.upstream-monitor` entry from current F
 3. Rotate Québec, intelligence oversight, procurement and public community channels within retrieval limits. Revisit unresolved gaps. Use technical research, news, bilingual copies and public discussions as discovery. Attribute leads, check their underlying sources, and group repeated dispatches by provenance. Limit collection to public disclosures. Keep independent source identity even when several records describe one event.
 4. Route each item to its contracted stream. Reuse a stable item ID when new evidence concerns the same incident, bill and session, or consultation. Record the basis for correlation. Separate public assertions, policy stages, impacts and disputed interpretations. A revised advisory can strengthen one record. Exploitation on unnamed sites establishes neither named victims nor local exposure. Relate Factory to a record only through a documented dependency. Foreign precedents need their own sources and remain comparative context.
 5. Capture the exact source, scoped channel, URL, record ID, version, dated event or publication when known, locator within the record, and UTC check time. Add newly encountered publishers in `additionalSources`; use primary for their own disclosures and reporting/community for leads. Attribute secondary assertions. Mark material acquisition failures and the next recovery action. A partial scan cannot establish an empty period.
+
+6. Mark a primary fact with `evidenceKind: "documented-behavior"` only when the cited passage explicitly documents actual use. Mark legal authority and purchasing records as `policy` and `procurement`. Leave ambiguous facts unmarked. Preserve old runs unchanged.
 
 ## Publish
 
