@@ -44,7 +44,7 @@ git init --bare --initial-branch=main "$remote" >/dev/null
 git init -b main "$seed" >/dev/null
 git -C "$seed" config user.name "Factory workflow test"
 git -C "$seed" config user.email "workflow-test@example.invalid"
-mkdir -p "$seed/contracts/state" "$seed/cue.mod" "$seed/ivac" "$seed/scripts" "$seed/unrelated"
+mkdir -p "$seed/contracts/state" "$seed/cue.mod" "$seed/ivac" "$seed/scripts" "$seed/unrelated" "$seed/monitoring/locked" "$seed/monitoring/unlocked"
 cp "$script_dir/../contracts/state/project-worktree.cue" "$seed/contracts/state/"
 cat >"$seed/cue.mod/module.cue" <<'EOF'
 module: "github.com/fatb4f/factory"
@@ -62,6 +62,21 @@ worktreeProfile: state.#ProjectWorktreeProfile & {
   environment: requirements: "scripts/requirements.txt"
 }
 EOF
+cat >"$seed/monitoring/worktree.cue" <<'EOF'
+package monitoring
+import "github.com/fatb4f/factory/contracts/state"
+worktreeProfile: state.#ProjectWorktreeProfile & {
+  project: "monitoring"
+  checkout: {
+    sparseDirs: ["monitoring", "contracts", "cue.mod"]
+    requiredFiles: ["README.md"]
+  }
+  environment: projectDirectory: "monitoring/locked"
+}
+EOF
+: >"$seed/monitoring/locked/pyproject.toml"
+: >"$seed/monitoring/locked/uv.lock"
+: >"$seed/monitoring/unlocked/pyproject.toml"
 : >"$seed/scripts/requirements.txt"
 : >"$seed/unrelated/fixture.txt"
 printf '%s\n' "seed" >"$seed/README.md"
@@ -137,6 +152,16 @@ main_content="$(cat "$canonical/README.md")"
   export FACTORY_WORKTREE_ROOT="$worktrees"
   bash "$helper" --project ivac --baseline "$pin" feat 46 pinned-full >/dev/null
   bash "$helper" --project ivac --baseline "$pin" --sparse feat 47 pinned-sparse >/dev/null
+  bash "$helper" --project monitoring --baseline "$pin" --sparse feat 66 uv-lock-sparse >/dev/null
+  locked_project="$worktrees/feat-66-uv-lock-sparse"
+  [[ "$(git -C "$locked_project" rev-parse HEAD)" == "$pin" && -f "$locked_project/monitoring/locked/uv.lock" &&
+     -f "$locked_project/monitoring/locked/pyproject.toml" && ! -e "$locked_project/unrelated" &&
+     ! -e "$locked_project/monitoring/locked/.venv" ]] || fail "incorrect locked sparse checkout"
+  cp monitoring/worktree.cue "$test_root/monitoring-profile.cue"
+  sed -i 's|monitoring/locked|monitoring/unlocked|' monitoring/worktree.cue
+  expect_error "baseline is missing regular profile file: monitoring/unlocked/uv.lock" \
+    bash "$helper" --project monitoring --baseline "$pin" --sparse feat 67 missing-lock
+  cp "$test_root/monitoring-profile.cue" monitoring/worktree.cue
   expect_error "full lowercase commit ID" bash "$helper" --project ivac --baseline origin/main feat 48 symbolic-base
   expect_error "local branch already exists" bash "$helper" --project ivac --baseline "$pin" feat 46 pinned-full
 
@@ -214,7 +239,7 @@ for s in feat-46-pinned-full feat-47-pinned-sparse; do
 done
 [[ -f "$worktrees/feat-46-pinned-full/unrelated/fixture.txt" ]] || fail "full mode excluded a tracked file"
 [[ ! -e "$worktrees/feat-47-pinned-sparse/unrelated" ]] || fail "sparse mode included unrelated directory"
-for ref in 48-symbolic-base 49-unverified-base 50-cached-collision 51-path-collision 52-invalid-profile 53-missing-cone 54-missing-baseline-path 57-replacement-ancestry 59-locked-registration 63-graft-ancestry; do
+for ref in 48-symbolic-base 49-unverified-base 50-cached-collision 51-path-collision 52-invalid-profile 53-missing-cone 54-missing-baseline-path 57-replacement-ancestry 59-locked-registration 63-graft-ancestry 67-missing-lock; do
   if git -C "$canonical" show-ref --verify --quiet "refs/heads/feat/$ref"; then
     fail "failed bootstrap created branch feat/$ref"
   fi

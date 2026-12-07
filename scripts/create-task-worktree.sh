@@ -84,7 +84,14 @@ if p["apiVersion"] != "factory.project-worktree/v1" or p["project"] != sys.argv[
     sys.exit("unexpected worktree profile identity")
 for directory in p["checkout"]["sparseDirs"]:
     print("dir", directory)
-for file in dict.fromkeys([*p["checkout"]["requiredFiles"], p["environment"]["requirements"]]):
+env = p["environment"]
+if "requirements" in env and "pyproject" not in env and "lockfile" not in env:
+    inputs = (env["requirements"],)
+elif "requirements" not in env and "pyproject" in env and "lockfile" in env:
+    inputs = (env["pyproject"], env["lockfile"])
+else:
+    sys.exit("unsupported uv environment inputs")
+for file in dict.fromkeys([*p["checkout"]["requiredFiles"], *inputs]):
     print("file", file)
 ' "$project" <<<"$projected")" || die "invalid projected worktree profile"
   while read -r kind path; do

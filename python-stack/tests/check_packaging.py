@@ -120,8 +120,23 @@ def main():
                            'workspace: members: ["declared"]}\n')
         project(a, "generate", error="_declared")
         profile.write_text('package fixture\nprofile: output: project: name: "bypass"\n')
-        project(a, "generate", error="incomplete value")
+        project(a, "generate", error="unresolved disjunction")
         assert manifest.read_bytes() == original
+        profile.write_text(source)
+
+        # A virtual project may not publish scripts or entry-point groups.
+        start = source.index("\t\tbuild:")
+        end = source.index("\t\tdependencies:")
+        virtual = source[:start] + "\t\tbuild: null\n" + source[end:]
+        for candidate, field in (
+            (virtual, "_noScripts"),
+            (virtual.replace('scripts: "factory-packaging-fixture": "factory_packaging_fixture:main"',
+                             "scripts: {}").replace("entryPoints: {}",
+                             'entryPoints: plugins: sample: "factory_packaging_fixture:main"'), "_noEntryPoints"),
+        ):
+            profile.write_text(candidate)
+            project(a, "generate", error=field)
+            assert manifest.read_bytes() == original
         profile.write_text(source)
 
         lock = a / FIXTURE / "uv.lock"

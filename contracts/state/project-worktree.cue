@@ -20,5 +20,11 @@ import "list"
 		manager:      "uv"
 		location:     ".venv"
 		requirements: #ProjectWorktreePath
+	}) | close({
+		manager:          "uv"
+		location:         ".venv"
+		projectDirectory: #ProjectWorktreePath
+		pyproject:        "\(projectDirectory)/pyproject.toml"
+		lockfile:         "\(projectDirectory)/uv.lock"
 	})
 })

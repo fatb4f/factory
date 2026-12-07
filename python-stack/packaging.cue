@@ -7,10 +7,10 @@ import "list"
 // PEP 440 version identifiers, without surrounding whitespace, wildcards or operators.
 // https://packaging.python.org/en/latest/specifications/version-specifiers/
 #PinVersion: =~(
-	#"(?i)^v?([0-9]+!)?[0-9]+(\.[0-9]+)*"# +
-		#"([._-]?(alpha|a|beta|b|preview|pre|c|rc)[._-]?[0-9]*)?"# +
-		#"(-[0-9]+|[._-]?(post|rev|r)[._-]?[0-9]*)?"# +
-		#"([._-]?dev[._-]?[0-9]*)?(\+[a-z0-9]+([._-][a-z0-9]+)*)?$"#) & =~"^[A-Za-z0-9.!+_-]+$"
+		#"(?i)^v?([0-9]+!)?[0-9]+(\.[0-9]+)*"# +
+	#"([._-]?(alpha|a|beta|b|preview|pre|c|rc)[._-]?[0-9]*)?"# +
+	#"(-[0-9]+|[._-]?(post|rev|r)[._-]?[0-9]*)?"# +
+	#"([._-]?dev[._-]?[0-9]*)?(\+[a-z0-9]+([._-][a-z0-9]+)*)?$"#) & =~"^[A-Za-z0-9.!+_-]+$"
 
 #DirectPin: {
 	name:    #DistributionName
@@ -28,15 +28,19 @@ import "list"
 	version:        string
 	requiresPython: string & !=""
 	description?:   string
-	build: {
-		backend:  string
+	build: null | {
+		backend: string
 		requires: [...#DirectPin]
 	}
 	dependencies: [...#DirectPin]
-	extras: [string]:      [...#DirectPin]
-	groups: [string]:      [...#DirectPin]
-	scripts: [string]:     string
+	extras: [string]: [...#DirectPin]
+	groups: [string]: [...#DirectPin]
+	scripts: [string]: string
 	entryPoints: [string]: {[string]: string}
+	if build == null {
+		_noScripts:      len(scripts) & 0
+		_noEntryPoints: len(entryPoints) & 0
+	}
 }
 
 #MemberPath: =~"^[a-zA-Z0-9_-]+(/[a-zA-Z0-9_-]+)*$"
@@ -65,14 +69,14 @@ import "list"
 
 // The first adapter intentionally projects only independent profiles.
 #IndependentPyproject: {
-	source:     #PythonProjectProfile
+	source: #PythonProjectProfile
 	resolution: #UvResolutionProfile & {mode: "independent"}
 	output: {
 		project: {
 			name:              source.name
 			version:           source.version
 			"requires-python": source.requiresPython
-			dependencies:      [for pin in source.dependencies {pin.requirement}]
+			dependencies: [for pin in source.dependencies {pin.requirement}]
 			if source.description != _|_ {description: source.description}
 			if len(source.scripts) > 0 {scripts: source.scripts}
 			if len(source.entryPoints) > 0 {"entry-points": source.entryPoints}
@@ -82,10 +86,13 @@ import "list"
 				}}
 			}
 		}
-		"build-system": {
-			"build-backend": source.build.backend
-			requires:        [for pin in source.build.requires {pin.requirement}]
+		if source.build != null {
+			"build-system": {
+				"build-backend": source.build.backend
+				requires: [for pin in source.build.requires {pin.requirement}]
+			}
 		}
+		if source.build == null {tool: uv: package: false}
 		if len(source.groups) > 0 {
 			"dependency-groups": {for name, pins in source.groups {
 				"\(name)": [for pin in pins {pin.requirement}]
