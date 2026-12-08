@@ -227,6 +227,7 @@ section "cyber incidents"
 cue vet -c=false ./contracts/projects/cyber-incidents:cyberincidents
 python3 contracts/projects/cyber-incidents/testdata/check.py
 python3 projects/cyber-incidents/test_replay.py
+python3 projects/cyber-incidents/directory.py --check
 python3 projects/cyber-incidents/upstream-monitor/test_weekly.py
 python3 projects/cyber-incidents/upstream-monitor/test_ttp.py
 
