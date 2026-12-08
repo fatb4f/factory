@@ -10,9 +10,11 @@ import ivac_regulatory_sources as sources
 from personal.ivac.regulatory.generated.annex_corpus import AnnexCorpus
 
 TITLES = "I II III IV V VI VII VIII IX X XI XII".split()
+FRACTION = re.compile(r",\d+")
+TITLE_REFERENCE = r"Titres?\s+([IVX]+)(?:(?:\s*-\s*|\s+et\s+)([IVX]+))?\b"
 PATTERNS = {
     "exception": r"\b(?:sauf|exception\w*|exclu\w*|nonobstant|à moins|toutefois|cependant|ne peut|ne doit|à l’exclusion)\b",
-    "reference": r"\b(?:voir|référer|renvoi|titres?|chapitre|annexe|articles?|unités?|rubrique|tableau)\b(?:\s+(?:[IVX]+|\d+(?:\.\d+)*)(?:\s*-\s*[IVX]+)?)?",
+    "reference": rf"\b{TITLE_REFERENCE}|\b(?:voir|référer|renvoi|titres?|chapitre|annexe|articles?|unités?|rubrique|tableau)\b(?:\s+(?:[IVX]+|\d+(?:\.\d+)*)(?:\s*-\s*[IVX]+)?)?",
     "threshold": r"sous le seuil|seuil minimal",
 }
 EXTRA = {"percentage": r"\d+(?:,\d+)?\s*%", "alternative": r"\bou\b"}
@@ -59,6 +61,13 @@ def project(index, candidate, text):
             if mark["kind"] == "percentage":
                 mark["percentageText"] = token.rstrip("%").strip().replace(",", ".")
             if mark["kind"] == "severity":
+                # The schedule scanner stops at the comma in GRAVITÉ 0,5.
+                span = mark["citation"]
+                fraction = FRACTION.match(text, span["end"], b)
+                if fraction:
+                    mark["citation"] = cite(span["start"], fraction.end())
+                    mark["layoutAmbiguous"] = True
+                    continue
                 number = int(token.split()[-1])
                 if number <= 8:
                     mark["severityNumber"] = number
@@ -66,9 +75,9 @@ def project(index, candidate, text):
                     # E.g. a running page number following GRAVITÉ.
                     mark["layoutAmbiguous"] = True
             if annex == "II" and mark["kind"] == "reference" and owners:
-                targets = re.fullmatch(r"Titres?\s+([IVX]+)(?:\s*-\s*([IVX]+))?", token)
+                targets = re.fullmatch(TITLE_REFERENCE, token, re.IGNORECASE)
                 if targets:
-                    mark["titleTargets"] = [v for v in targets.groups() if v]
+                    mark["titleTargets"] = [v.upper() for v in targets.groups() if v]
         passages = []
         last = a
         for stop in [
