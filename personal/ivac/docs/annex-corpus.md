@@ -29,7 +29,8 @@ several criteria. Preserve the original PDF for column and matrix verification.
 Annexe I retains the existing shared section 13 and section 25 navigation.
 Percentage strings retain decimal precision. Some percentages describe
 thresholds or measurements. The severity scanner includes running text and
-four suspicious matches flagged for layout review. Reference and exception
+four suspicious layout matches. Three decimal severity mentions retain their
+full citations and are flagged for review without an integer severity value. Reference and exception
 keywords are discovery aids with possible false positives and omissions.
 
 Annexe II shares two tables across VI/VII and VIII/IX. Its 319 scored rows
