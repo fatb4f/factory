@@ -6,6 +6,7 @@ export HYPOTHESIS_STORAGE_DIRECTORY="${TMPDIR:-/tmp}/factory-ivac-hypothesis"
 python3 scripts/generate_ivac_regulatory_types.py --check
 python3 scripts/test_ivac_legal_units.py
 python3 scripts/test_ivac_regulatory_schedule_index.py
+python3 scripts/test_ivac_annex_corpus.py
 python3 scripts/test_ivac_regulatory_bulk.py
 python3 scripts/test_ivac_regulatory_analytics.py
 cue vet -c personal/ivac/regulatory/bulk-observations-20261017.json contracts/personal/ivac/*.cue -d '#RegulatoryBulkObservations'
