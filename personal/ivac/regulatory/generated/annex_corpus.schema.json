@@ -1,0 +1,262 @@
+{
+  "$defs": {
+    "#AnnexBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "annex": {
+          "enum": [
+            "I",
+            "II"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "owners": {
+          "items": {
+            "$ref": "#/$defs/%23ID"
+          },
+          "type": "array"
+        },
+        "passages": {
+          "items": {
+            "$ref": "#/$defs/%23AnnexPassage"
+          },
+          "minLength": 1,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/%23AnnexPassage"
+            }
+          ],
+          "type": "array"
+        },
+        "ratings": {
+          "items": {
+            "$ref": "#/$defs/%23InjuryRating"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "annex",
+        "id",
+        "passages"
+      ],
+      "type": "object"
+    },
+    "#AnnexCorpus": {
+      "additionalProperties": false,
+      "properties": {
+        "applicability": {
+          "const": "unresolved"
+        },
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/%23AnnexBlock"
+          },
+          "minLength": 1,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/%23AnnexBlock"
+            }
+          ],
+          "type": "array"
+        },
+        "format": {
+          "const": "ivac.annex-corpus/v1"
+        },
+        "semantics": {
+          "const": "pending-review"
+        },
+        "sourceVersion": {
+          "const": "gazette-2021-39"
+        },
+        "textDigest": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "units": {
+          "items": {
+            "$ref": "#/$defs/%23ScheduleLeaf"
+          },
+          "minLength": 1,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/%23ScheduleLeaf"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "blocks",
+        "textDigest",
+        "units"
+      ],
+      "type": "object"
+    },
+    "#AnnexMark": {
+      "additionalProperties": false,
+      "properties": {
+        "citation": {
+          "$ref": "#/$defs/%23CitationTransport"
+        },
+        "kind": {
+          "enum": [
+            "severity",
+            "percentage",
+            "alternative",
+            "evaluation-rules",
+            "exception",
+            "reference",
+            "threshold"
+          ]
+        },
+        "layoutAmbiguous": {
+          "type": "boolean"
+        },
+        "percentageText": {
+          "pattern": "^[0-9]+([.][0-9]+)?$",
+          "type": "string"
+        },
+        "severityNumber": {
+          "maximum": 8,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "titleTargets": {
+          "items": {
+            "$ref": "#/$defs/%23ID"
+          },
+          "minLength": 1,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/%23ID"
+            }
+          ],
+          "type": "array"
+        }
+      },
+      "required": [
+        "citation",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "#AnnexPassage": {
+      "additionalProperties": false,
+      "properties": {
+        "citation": {
+          "$ref": "#/$defs/%23CitationTransport"
+        },
+        "marks": {
+          "items": {
+            "$ref": "#/$defs/%23AnnexMark"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "citation"
+      ],
+      "type": "object"
+    },
+    "#CitationTransport": {
+      "additionalProperties": false,
+      "properties": {
+        "end": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "exactText": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "locator": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "sourceVersion": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "start": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "end",
+        "exactText",
+        "locator",
+        "sourceVersion",
+        "start"
+      ],
+      "type": "object"
+    },
+    "#ID": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "#InjuryRating": {
+      "additionalProperties": false,
+      "properties": {
+        "citation": {
+          "$ref": "#/$defs/%23CitationTransport"
+        },
+        "score": {
+          "maximum": 6,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "citation",
+        "score"
+      ],
+      "type": "object"
+    },
+    "#ScheduleLeaf": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "functional",
+            "aesthetic"
+          ]
+        },
+        "label": {
+          "$ref": "#/$defs/%23CitationTransport"
+        },
+        "number": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "pieceIDs": {
+          "items": {
+            "$ref": "#/$defs/%23ID"
+          },
+          "minLength": 1,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/%23ID"
+            }
+          ],
+          "type": "array"
+        },
+        "section": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "number",
+        "pieceIDs",
+        "section"
+      ],
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/%23AnnexCorpus",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

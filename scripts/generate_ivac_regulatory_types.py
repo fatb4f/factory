@@ -56,7 +56,7 @@ if __name__ == '__main__':
     p.add_argument('--check', action='store_true')
     a = p.parse_args()
     outputs = []
-    for stem, expression in [('rows', 'regulatoryRowSchemas'), ('legal_unit', 'legalUnitTransport')]:
+    for stem, expression in [('rows', 'regulatoryRowSchemas'), ('legal_unit', 'legalUnitTransport'), ('annex_corpus', 'annexTransport')]:
         schema, code = generate(expression)
         code = code.replace(b'(CUE regulatoryRowSchemas)', f'(CUE {expression})'.encode())
         outputs.extend([(stem + '.schema.json', schema), (stem + '.py', code)])
