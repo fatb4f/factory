@@ -41,7 +41,7 @@ jobs:
           test "$converter_version" = "pdftotext version 24.02.0"
 
       - name: Install IVAC validation dependencies
-        run: python3 -m pip install -r scripts/requirements-ivac-regulatory.txt
+        run: python3 -m pip install -r scripts/requirements-ivac-regulatory.txt ./extensions/review-desk-navigation
 
       - name: Install admission regression test runner
         run: python3 -m pip install pytest==8.4.2
