@@ -298,6 +298,7 @@ validate_epistemic_template
 
 section "industrial constraints fixtures"
 cue vet -c=false ./world/industrial-constraints/fixtures:qualification
+python3 scripts/test_industrial_constraints_seal.py
 if [[ -x world/industrial-constraints/fixtures/negative/run.sh ]]; then
   bash world/industrial-constraints/fixtures/negative/run.sh
 fi

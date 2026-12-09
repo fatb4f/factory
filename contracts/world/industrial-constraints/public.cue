@@ -160,3 +160,12 @@ publicSurface: close({
 		manifest: "manifest.json"
 	})
 })
+
+// The event-watch sealer verifies the authored native decision and evidence.
+// A digest identifies exact stored bytes, including whitespace and final LF.
+#EventWatchSeal: {
+	manifest!: #EventWatchRunManifest & {
+		publication!: #EventWatchPublicationAdmission & {decision!: "admit"}
+	}
+	evidence!: [...#EventWatchEvidenceRecord]
+}
