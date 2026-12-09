@@ -1,0 +1,13 @@
+[project]
+dependencies = ['pytest==8.4.2']
+name = 'factory-validation'
+requires-python = '>=3.12'
+version = '0.1.0'
+
+[tool]
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+exclude = ['spaces', 'cyber-incidents', 'monitoring/defensive', 'runtime/observatory', 'monitoring/montreal-maker-resources', 'python-stack/tests/packaging-fixture']
+members = ['ivac']

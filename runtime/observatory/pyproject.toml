@@ -1,0 +1,9 @@
+[project]
+dependencies = ['ibis-framework==12.0.0', 'rich==15.0.0']
+name = 'factory-runtime-observatory'
+requires-python = '>=3.12,<3.13'
+version = '0.1.0'
+
+[tool]
+[tool.uv]
+package = false

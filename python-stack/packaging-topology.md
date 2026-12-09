@@ -1,47 +1,67 @@
-# Factory packaging qualification for #338
+# Factory Python environments
 
-This is a proposed topology decision, not an admission or migration. The
-inventory is bounded to Factory at `cf956d3a6f7b9a007c9eb507fb3bbe2eec65d45c`.
-Operations' [project layout](../project-layout.cue) still owns canonical placement.
-Root engineering reviews packaging topology with each project owner. Python Stack
-owns the shared packaging vocabulary and projector. Project owners maintain their
-configuration and direct pins. uv owns resolution and the lock.
+[Rollout #416](https://github.com/fatb4f/factory/issues/416) applies the projector
+qualified under #338. The [workspace declaration](rollout.cue) lists every member
+and independent environment. The [packaging contract](packaging.cue) owns the
+shape of the inputs. Each consumer owns its direct pins. uv resolves transitive
+dependencies and writes each lock. Operations retains project placement.
 
-## Placement and resolution
+| Project | Resolution and use |
+| --- | --- |
+| Factory root | Workspace owner. The validation project supplies pytest for the full suite and the separate latest-stable Compute admission job. |
+| [IVAC](../ivac/profile.cue) | Explicit workspace member. Shares the root lock and environment. Run regulatory and analytical checks on Python 3.12. |
+| [Spaces](../spaces/profile.cue) | Independent. Pydantic 2.14.4 differs from IVAC 2.14.0. Keep the formatter and Xonsh pins local. |
+| [Cyber Incidents](../cyber-incidents/profile.cue) | Independent minimal environment for the weekly adapter. |
+| [Defensive Monitoring](../monitoring/defensive/profile.cue) | Independent. Imports the Cyber direct pins and adds reference, telemetry and analytical dependencies. |
+| [Montréal](../monitoring/montreal-maker-resources/profile.cue) | Independent, dependency-free tooling with a separate sparse checkout. |
+| [Observatory](../runtime/observatory/profile.cue) | Independent rendering checks use Ibis 12, while IVAC and defensive monitoring use Ibis 11. |
+| [Packaging fixture](tests/packaging-fixture/profile.cue) | Independent synthetic installable package with its own toolchain. |
 
-At the reviewed baseline there were no tracked `pyproject.toml`, `uv.toml`,
-or `uv.lock` files. Existing workflows use requirements files, CI toolchain
-settings, or standalone adapters. Being a layout project or registered unit
-does not make a directory a package. No live project is enrolled by this decision.
+The rollout covers the existing Python installation steps and requirements
+files. Compute admission runs tests only. No Compute harness, worker activation,
+external native tools or new distributions are installed by a checkout.
+Other domains use their existing standard-library or non-Python workflows.
 
-| Canonical home | Configuration owner | Resolution recommendation |
-| --- | --- | --- |
-| `python-stack` | Python Stack | Independent synthetic fixture only. The reference profile itself is not a distribution. |
-| `spaces` | Spaces adapter | Keep independent. CI installs `scripts/requirements-chatgpt-spaces.txt`. Packaging migration is deferred. |
-| `ivac` | IVAC regulatory adapter | Keep independent. CI installs `scripts/requirements-ivac-regulatory.txt`. Packaging migration is deferred. |
-| `monitoring` | Monitoring, with narrow adapter owners | Defer packaging. The defensive adapter has its own requirements. The catalog does not own all monitored dependencies. |
-| `cyber-incidents` | Cyber Incidents, with the upstream-monitor profile owner | Defer packaging. The weekly worker's requirements stay with its realized implementation under `projects/cyber-incidents`. |
-| `oss-landscapes` | OSS Landscapes | Defer packaging. Landscape registration and the shared watch do not imply a project package. |
-| `operations` | Operations | Defer packaging of repository validation scripts. Keep placement independent of Python resolution. |
-| `compute` | Compute qualification, under Operations until admitted | Defer. Candidate first installable member of a limited root tooling workspace only after #326 admission, #340 review, and a separate packaging decision. |
-| `gym`, `security/opsec`, `security/mobile` | Respective narrow project homes | No package is proposed in this slice. Do not infer one from adjacent scripts or research. |
+## Prepare and validate
 
-Propose independent resolution by default. A future workspace would need an
-explicit member list, evidence that members can share Python and dependency
-constraints, and a workspace-owned lockfile. Review effective root uv
-configuration and any member source overrides. The shared resolution and
-environment are not boundaries for dependency or runtime isolation. External
-native toolchains retain their own pins and qualification. Registry candidates
-without an admitted canonical package are deferred, not silently assigned a home.
+From a full checkout use uv 0.13.13, CUE 0.16.1 and CPython 3.12 for the
+repository suites. The Gazette checks also require Poppler 24.02.0.
 
-### Spaces and IVAC compatibility
+```sh
+python3 python-stack/project_to_toml.py check --all
+uv sync --locked --all-packages --python 3.12
+. .venv/bin/activate
+python python-stack/tests/check_rollout.py
+bash scripts/validate-contracts.sh
+bash scripts/validate-ivac-regulatory-integration.sh
+```
 
-On uv 0.13.13 and CPython 3.12.13, compiling the original requirements together
-failed on the exact Pydantic requirements, `2.14.4` for Spaces and `2.14.0`
-for IVAC. Using copies with both set to the then-current stable
-`2.14.4` resolved and installed 44 packages. This demonstrates resolution
-and installation on the tested host, not adoption, universal compatibility,
-or workspace eligibility. Neither project's source pins changed.
+Use `--all-packages` to include IVAC. A bare root sync selects only the root
+project. In a sparse IVAC checkout use `check .` instead of `check --all` and
+run the [IVAC checks](../ivac/AGENTS.md). To prepare a separate project use
+`uv sync --locked --project spaces --python 3.12`, substituting its directory.
+Run its commands with `uv run --locked --project spaces …` so child processes
+use that environment too. Each checkout owns its environments. Leave
+`UV_PROJECT_ENVIRONMENT` unset to avoid sharing one across checkouts.
+
+## Update a dependency
+
+1. Change the owning CUE profile and record the pin selection evidence.
+2. Run `python3 python-stack/project_to_toml.py generate --all` in a full checkout.
+   Use `generate .` for the root and IVAC only. Regenerate both Cyber and defensive
+   manifests when changing shared Cyber pins.
+3. Run `uv lock --python 3.12` at the root for workspace changes or
+   `uv lock --project <directory> --python 3.12` for each changed independent
+   project. Review transitive changes and commit manifests and locks together.
+4. Keep the legacy requirements lists aligned for older external consumers.
+   The rollout check compares their direct requirements to the projected manifests.
+   CI installs from the locks. Repeat the checks above and the affected project tests.
+
+A first sync may need network access. After preparation, add `--offline`
+to replay a locked sync from the local cache. If resolution fails, review
+the declared pins and restore the last reviewed set together. Do not bypass
+the lock check or reuse another checkout’s environment. Native toolchain
+versions remain separate from Python dependencies.
 
 ## Fixture boundary
 

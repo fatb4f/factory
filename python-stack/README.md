@@ -22,6 +22,11 @@ evaluating ecosystem fit. [`Monitoring`](../monitoring/README.md) references it
 as an authority for that research leaf. Relocating this profile preserves its
 `python-centric` identity, version `1.0.0`, and exported values.
 
+## Python packaging
+
+Use the [Factory uv setup and project matrix](packaging-topology.md) for the
+shared validation workspace, IVAC and independent environments.
+
 ## Validation
 
 From the Factory repository root:

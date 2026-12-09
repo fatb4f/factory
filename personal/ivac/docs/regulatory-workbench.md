@@ -100,7 +100,7 @@ Neither semantic completeness nor production case ingestion is claimed.
 
 ## Reproduce
 
-With CUE 0.16.1 and `scripts/requirements-ivac-regulatory.txt` installed:
+With CUE 0.16.1 and the [locked IVAC environment](../../../ivac/AGENTS.md#validation-environment) active:
 
 ```bash
 python3 scripts/generate_ivac_workbench_types.py --check

@@ -89,22 +89,21 @@ inspect the reported path and branch with `git worktree list --porcelain`
 and `git branch --list` before retrying. The helper leaves existing and
 partially created worktrees alone.
 
-For IVAC validation, prepare an independent environment in the worktree
-using the repository workflow's Python version:
+For IVAC validation in a full or sparse checkout, use the workspace lock with
+CUE 0.16.1, uv 0.13.13 and Poppler `pdftotext` 24.02.0 on PATH.
 
 ```bash
-uv venv --python 3.12 .venv
-uv pip sync --python .venv/bin/python scripts/requirements-ivac-regulatory.txt
-PATH="$PWD/.venv/bin:$PATH" bash scripts/validate-ivac-regulatory.sh
+python3 python-stack/project_to_toml.py check .
+uv sync --locked --all-packages --python 3.12
+. .venv/bin/activate
+bash scripts/validate-ivac-regulatory.sh
+bash scripts/validate-ivac-regulatory-integration.sh
 ```
 
-The core suite uses `defusedxml`. For exact source reproduction, put
-Poppler `pdftotext` 24.02.0 on PATH, matching the hosted workflow. Run
-`bash scripts/validate-ivac-regulatory-integration.sh` in the prepared
-environment when changing projections or analytical adapters. Dependency
-preparation can need package access. The
-existing requirements list pins direct dependencies and is not a new workspace
-lockfile. Nothing is auto-synced during checkout.
+The checkout helper verifies the root manifest, root lock and IVAC member
+manifest before creating the worktree. It never syncs automatically. Initial
+preparation may require network access. See [packaging](../../python-stack/packaging-topology.md)
+for dependency changes and independent environments.
 
 Do not copy private IVAC evidence, credentials, or machine-local state into a
 worktree. Do not add a private file to `.worktreeinclude`. Keep evidence outside

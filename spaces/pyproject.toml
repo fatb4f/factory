@@ -1,0 +1,9 @@
+[project]
+dependencies = ['pydantic==2.14.4', 'datamodel-code-generator==0.35.0', 'black==26.10.1', 'isort==6.1.0', 'xonsh==0.25.0']
+name = 'factory-spaces'
+requires-python = '>=3.12,<3.13'
+version = '0.1.0'
+
+[tool]
+[tool.uv]
+package = false

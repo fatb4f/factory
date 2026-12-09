@@ -26,5 +26,12 @@ import "list"
 		projectDirectory: #ProjectWorktreePath
 		pyproject:        "\(projectDirectory)/pyproject.toml"
 		lockfile:         "\(projectDirectory)/uv.lock"
+	}) | close({
+		manager:         "uv"
+		location:        ".venv"
+		workspaceMember: #ProjectWorktreePath & project
+		pyproject:       "pyproject.toml"
+		lockfile:        "uv.lock"
+		memberManifest:  "\(workspaceMember)/pyproject.toml"
 	})
 })

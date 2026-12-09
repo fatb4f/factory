@@ -1,6 +1,9 @@
 package pythonstack
 
-import "list"
+import (
+	"list"
+	"strings"
+)
 
 #DistributionName: =~"^[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$"
 
@@ -20,7 +23,9 @@ import "list"
 		rationale: =~"\\S"
 		evidence:  =~"\\S"
 	}
-	requirement: "\(name)==\(version)"
+	extras: *[] | ([#DistributionName, ...#DistributionName] & list.UniqueItems())
+	if len(extras) == 0 {requirement: "\(name)==\(version)"}
+	if len(extras) > 0 {requirement: "\(name)[\(strings.Join(extras, ","))]==\(version)"}
 }
 
 #PythonProjectProfile: {
@@ -38,7 +43,7 @@ import "list"
 	scripts: [string]: string
 	entryPoints: [string]: {[string]: string}
 	if build == null {
-		_noScripts:      len(scripts) & 0
+		_noScripts:     len(scripts) & 0
 		_noEntryPoints: len(entryPoints) & 0
 	}
 }
@@ -46,7 +51,7 @@ import "list"
 #MemberPath: =~"^[a-zA-Z0-9_-]+(/[a-zA-Z0-9_-]+)*$"
 
 #UvResolutionProfile: {
-	mode:        *"independent" | "workspace-member"
+	mode:        *"independent" | "workspace-member" | "workspace-root"
 	environment: ".venv"
 	lockfile:    "uv.lock"
 	indexes?: [...{
@@ -56,21 +61,31 @@ import "list"
 	if mode == "independent" {
 		lockOwner: "project"
 	}
+	if mode == "workspace-root" {
+		lockOwner: "workspace"
+		workspace: #Workspace
+	}
 	if mode == "workspace-member" {
+		indexes?:  _|_
 		lockOwner: "workspace"
 		member:    #MemberPath
 		// The workspace owner supplies the explicit membership declaration.
-		workspace: {
-			members: [#MemberPath, ...#MemberPath] & list.UniqueItems
-		}
+		workspace: #Workspace
 		_declared: list.Contains(workspace.members, member) & true
 	}
 }
 
-// The first adapter intentionally projects only independent profiles.
-#IndependentPyproject: {
-	source: #PythonProjectProfile
-	resolution: #UvResolutionProfile & {mode: "independent"}
+#Workspace: {
+	members: [#MemberPath, ...#MemberPath] & list.UniqueItems()
+	exclude: *[] | ([#MemberPath, ...#MemberPath] & list.UniqueItems())
+	for item in members {_disjoint: list.Contains(exclude, item) & false}
+}
+
+#IndependentPyproject: #Pyproject & {resolution: mode: "independent"}
+
+#Pyproject: {
+	source:     #PythonProjectProfile
+	resolution: #UvResolutionProfile
 	output: {
 		project: {
 			name:              source.name
@@ -98,6 +113,7 @@ import "list"
 				"\(name)": [for pin in pins {pin.requirement}]
 			}}
 		}
+		if resolution.mode == "workspace-root" {tool: uv: workspace: resolution.workspace}
 		if resolution.indexes != _|_ {tool: uv: index: resolution.indexes}
 	}
 }

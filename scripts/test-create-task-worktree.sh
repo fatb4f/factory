@@ -74,6 +74,9 @@ worktreeProfile: state.#ProjectWorktreeProfile & {
   environment: projectDirectory: "monitoring/locked"
 }
 EOF
+: >"$seed/pyproject.toml"
+: >"$seed/uv.lock"
+: >"$seed/ivac/pyproject.toml"
 : >"$seed/monitoring/locked/pyproject.toml"
 : >"$seed/monitoring/locked/uv.lock"
 : >"$seed/monitoring/unlocked/pyproject.toml"
@@ -152,6 +155,18 @@ main_content="$(cat "$canonical/README.md")"
   export FACTORY_WORKTREE_ROOT="$worktrees"
   bash "$helper" --project ivac --baseline "$pin" feat 46 pinned-full >/dev/null
   bash "$helper" --project ivac --baseline "$pin" --sparse feat 47 pinned-sparse >/dev/null
+  cp ivac/worktree.cue "$test_root/ivac-workspace.cue"
+  sed -i 's|environment: requirements: "scripts/requirements.txt"|environment: workspaceMember: "ivac"|' ivac/worktree.cue
+  bash "$helper" --project ivac --baseline "$pin" --sparse feat 68 workspace >/dev/null
+  ws="$worktrees/feat-68-workspace"
+  [[ -f "$ws/pyproject.toml" && -f "$ws/uv.lock" && -f "$ws/ivac/pyproject.toml" &&
+     ! -e "$ws/unrelated" && ! -e "$ws/.venv" ]] || fail "incorrect workspace checkout"
+  cp "$test_root/ivac-workspace.cue" ivac/worktree.cue
+  cp monitoring/worktree.cue "$test_root/missing-member.cue"
+  sed -i 's|environment: projectDirectory: "monitoring/locked"|environment: workspaceMember: "monitoring"|' monitoring/worktree.cue
+  expect_error "baseline is missing regular profile file: monitoring/pyproject.toml" \
+    bash "$helper" --project monitoring --baseline "$pin" --sparse feat 69 missing-member
+  cp "$test_root/missing-member.cue" monitoring/worktree.cue
   bash "$helper" --project monitoring --baseline "$pin" --sparse feat 66 uv-lock-sparse >/dev/null
   locked_project="$worktrees/feat-66-uv-lock-sparse"
   [[ "$(git -C "$locked_project" rev-parse HEAD)" == "$pin" && -f "$locked_project/monitoring/locked/uv.lock" &&
@@ -239,7 +254,7 @@ for s in feat-46-pinned-full feat-47-pinned-sparse; do
 done
 [[ -f "$worktrees/feat-46-pinned-full/unrelated/fixture.txt" ]] || fail "full mode excluded a tracked file"
 [[ ! -e "$worktrees/feat-47-pinned-sparse/unrelated" ]] || fail "sparse mode included unrelated directory"
-for ref in 48-symbolic-base 49-unverified-base 50-cached-collision 51-path-collision 52-invalid-profile 53-missing-cone 54-missing-baseline-path 57-replacement-ancestry 59-locked-registration 63-graft-ancestry 67-missing-lock; do
+for ref in 48-symbolic-base 49-unverified-base 50-cached-collision 51-path-collision 52-invalid-profile 53-missing-cone 54-missing-baseline-path 57-replacement-ancestry 59-locked-registration 63-graft-ancestry 67-missing-lock 69-missing-member; do
   if git -C "$canonical" show-ref --verify --quiet "refs/heads/feat/$ref"; then
     fail "failed bootstrap created branch feat/$ref"
   fi

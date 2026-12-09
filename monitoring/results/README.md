@@ -29,7 +29,7 @@ The adapter validates each envelope, reproduces it from its retained native mani
 ```sh
 cue vet -c=false ./monitoring/results
 uv run --no-project --python 3.12 python -m unittest -v monitoring.tests.test_results
-uv run --no-project --python 3.12 --with-requirements scripts/requirements-ivac-regulatory.txt python monitoring/results/generate_types.py --check
+uv run --locked --all-packages --python 3.12 python monitoring/results/generate_types.py --check
 ```
 
 The last command checks the generated Python transport types using the existing pinned generator. The runtime requires only CUE and the Python standard library. To reproduce the offline Chromium compatibility trial, make the inspected public Desk commit available in the local object database and run the following commands.

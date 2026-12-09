@@ -7,9 +7,8 @@
 From a full Linux checkout with CUE 0.16.1 and Python 3.12, use the existing defensive environment. The historical checkout supplies the inputs. Run the test from a revision containing this directory.
 
 ```sh
-uv venv --python 3.12
-. .venv/bin/activate
-uv pip install -r monitoring/defensive/requirements.txt
+uv sync --locked --project monitoring/defensive --python 3.12
+. monitoring/defensive/.venv/bin/activate
 export PYTHONPATH=.:scripts PYTHONDONTWRITEBYTECODE=1 TZ=UTC
 python monitoring/tests/comparison/replay.py
 python scripts/test_landscape_baselines.py

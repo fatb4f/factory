@@ -89,6 +89,8 @@ if "requirements" in env and "pyproject" not in env and "lockfile" not in env:
     inputs = (env["requirements"],)
 elif "requirements" not in env and "pyproject" in env and "lockfile" in env:
     inputs = (env["pyproject"], env["lockfile"])
+    if "workspaceMember" in env:
+        inputs += (env["memberManifest"],)
 else:
     sys.exit("unsupported uv environment inputs")
 for file in dict.fromkeys([*p["checkout"]["requiredFiles"], *inputs]):
