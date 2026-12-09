@@ -99,3 +99,9 @@ Acquire all three channels for both trees. Reuse acquisitions across scopes.
   or no category change. Follow the shared gap and quiet-delivery rules.
   Review public upstream evidence only. This scope grants no device access
   and makes no Mobile qualification, deployment or anonymity decision.
+
+Run `python3 scripts/landscape_baselines.py` from a full checkout before
+comparison. It checks each committed latest-pointer transition against the
+retained bundle and its pinned CUE schedule, then returns the most recent
+successful run for each currently registered source set. A null entry needs a
+first complete acquisition. A failed verification blocks comparison.

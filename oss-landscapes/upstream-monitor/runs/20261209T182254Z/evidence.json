@@ -1,0 +1,1905 @@
+{
+  "run_id": "20261209T182254Z",
+  "authority_revision": "6703a21374a9ab44c55ada16ab77c5a4bd87593a",
+  "schedule": {
+    "task": {
+      "id": "projects.oss-landscapes.upstream-monitor",
+      "name": "upstream-monitor",
+      "unit": "projects.oss-landscapes",
+      "authority": "contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue",
+      "agent": "oss-landscapes/.agents/AGENTS.md",
+      "enabled": true,
+      "cadence": {
+        "frequency": "weekly",
+        "weekday": "monday"
+      },
+      "scheduledNotification": {
+        "onNoChange": "suppress"
+      }
+    },
+    "landscapes": {
+      "docs-as-code": {
+        "id": "docs-as-code",
+        "title": "Docs as code",
+        "requests": [
+          "docs-as-code-ecosystem"
+        ],
+        "sources": [
+          "https://github.com/sphinx-doc/sphinx",
+          "https://github.com/mkdocs/mkdocs",
+          "https://github.com/structurizr/structurizr"
+        ]
+      },
+      "misp": {
+        "id": "misp",
+        "title": "MISP standards",
+        "requests": [
+          "security-standards-misp"
+        ],
+        "sources": [
+          "https://github.com/MISP/misp-rfc"
+        ]
+      },
+      "mitre": {
+        "id": "mitre",
+        "title": "MITRE ATT&CK",
+        "requests": [
+          "security-standards-mitre"
+        ],
+        "sources": [
+          "https://github.com/mitre-attack/attack-stix-data"
+        ]
+      },
+      "nist": {
+        "id": "nist",
+        "title": "NIST OSCAL",
+        "requests": [
+          "security-standards-nist"
+        ],
+        "sources": [
+          "https://github.com/usnistgov/OSCAL"
+        ]
+      },
+      "oasis-open": {
+        "id": "oasis-open",
+        "title": "OASIS Open STIX",
+        "requests": [
+          "security-standards-oasis-open"
+        ],
+        "sources": [
+          "https://github.com/oasis-open/cti-stix2-json-schemas"
+        ]
+      },
+      "oss-code-forges": {
+        "id": "oss-code-forges",
+        "title": "OSS code forges",
+        "requests": [
+          "oss-code-forges-chatgpt-desktop"
+        ],
+        "sources": [
+          "https://github.com/openai/codex",
+          "https://gitlab.com/gitlab-org/gitlab",
+          "https://github.com/go-gitea/gitea",
+          "https://gitea.com/gitea/gitea-mcp",
+          "https://codeberg.org/forgejo/forgejo",
+          "https://codeberg.org/brechanbech/forgejo-mcp-rs",
+          "https://tangled.org/tangled.org/core",
+          "https://files.radicle.dev/releases",
+          "https://sourcehut.org/blog",
+          "https://gerrit.googlesource.com/gerrit"
+        ]
+      },
+      "owasp": {
+        "id": "owasp",
+        "title": "OWASP ASVS",
+        "requests": [
+          "security-standards-owasp"
+        ],
+        "sources": [
+          "https://github.com/OWASP/ASVS"
+        ]
+      },
+      "portal-networking": {
+        "id": "portal-networking",
+        "title": "PORTAL and network privacy projects",
+        "requests": [
+          "portal-networking-upstreams"
+        ],
+        "sources": [
+          "https://github.com/grugq/portal",
+          "https://git.openwrt.org/openwrt/openwrt",
+          "https://gitlab.torproject.org/tpo/core/tor",
+          "https://gitlab.torproject.org/tpo/core/arti",
+          "https://git.zx2c4.com/wireguard-tools",
+          "https://git.zx2c4.com/wireguard-linux",
+          "https://gitlab.freedesktop.org/mobile-broadband/ModemManager",
+          "https://github.com/svinota/pyroute2",
+          "https://gitlab.torproject.org/tpo/network-health/stem"
+        ]
+      },
+      "python-opentelemetry": {
+        "id": "python-opentelemetry",
+        "title": "Python OpenTelemetry",
+        "requests": [
+          "python-otel-ecosystem"
+        ],
+        "sources": [
+          "https://github.com/open-telemetry/opentelemetry-python",
+          "https://github.com/open-telemetry/opentelemetry-python-contrib",
+          "https://github.com/open-telemetry/semantic-conventions",
+          "https://github.com/open-telemetry/weaver"
+        ]
+      },
+      "python-supervision-authorization-accounting": {
+        "id": "python-supervision-authorization-accounting",
+        "title": "Python supervision, policy authorization and OpenTelemetry accounting",
+        "requests": [
+          "python-s6-authz-otel"
+        ],
+        "sources": [
+          "https://github.com/skarnet/s6",
+          "https://github.com/casbin/pycasbin",
+          "https://github.com/open-telemetry/opentelemetry-python",
+          "https://github.com/open-telemetry/weaver"
+        ]
+      },
+      "python-terminal": {
+        "id": "python-terminal",
+        "title": "Python terminal environments",
+        "requests": [
+          "python-terminal-ecosystem"
+        ],
+        "sources": [
+          "https://github.com/xonsh/xonsh",
+          "https://github.com/Textualize/textual",
+          "https://github.com/prompt-toolkit/python-prompt-toolkit"
+        ]
+      },
+      "software-defined-radio": {
+        "id": "software-defined-radio",
+        "title": "Software-defined radio",
+        "requests": [
+          "sdr-projects"
+        ],
+        "sources": [
+          "https://github.com/gnuradio/gnuradio",
+          "https://github.com/pothosware/SoapySDR"
+        ]
+      },
+      "specialized-security-training": {
+        "id": "specialized-security-training",
+        "title": "Specialized security training",
+        "requests": [
+          "specialized-security-training-trends"
+        ],
+        "sources": [
+          "https://github.com/OWASP/mastg",
+          "https://github.com/gnuradio/gnuradio",
+          "https://github.com/ReFirmLabs/binwalk",
+          "https://github.com/hardbyte/python-can",
+          "https://github.com/ArduPilot/pymavlink",
+          "https://github.com/secdev/scapy"
+        ]
+      }
+    }
+  },
+  "results": {
+    "docs-as-code": {
+      "registration": {
+        "id": "docs-as-code",
+        "title": "Docs as code",
+        "requests": [
+          "docs-as-code-ecosystem"
+        ],
+        "sources": [
+          "https://github.com/sphinx-doc/sphinx",
+          "https://github.com/mkdocs/mkdocs",
+          "https://github.com/structurizr/structurizr"
+        ]
+      },
+      "status": "baseline",
+      "snapshot": {
+        "schemaVersion": "1.0.0",
+        "id": "docs-as-code",
+        "name": "Docs as code",
+        "observedAt": "2026-12-09T18:22:54Z",
+        "scope": [
+          "First bounded release, pending work and published repository advisory sample"
+        ],
+        "projects": [
+          {
+            "id": "sphinx",
+            "name": "sphinx",
+            "repository": "https://github.com/sphinx-doc/sphinx",
+            "developments": [
+              {
+                "id": "releases",
+                "title": "Releases sample",
+                "status": "established",
+                "summary": "Latest published release v9.2.0.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/sphinx-doc/sphinx/releases/tag/v9.2.0",
+                    "observedAt": "2026-12-09T18:22:52Z",
+                    "kind": "release",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "pending",
+                "title": "Pending sample",
+                "status": "pending",
+                "summary": "Sampled an open pull request updated 2026-12-09T17:53:37Z.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/sphinx-doc/sphinx/pull/14882",
+                    "observedAt": "2026-12-09T18:22:52Z",
+                    "kind": "issue",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "advisories",
+                "title": "Advisories sample",
+                "status": "established",
+                "summary": "The published repository advisory endpoint returned zero rows.",
+                "evidence": [
+                  {
+                    "url": "https://api.github.com/repos/sphinx-doc/sphinx/security-advisories?state=published&per_page=1",
+                    "observedAt": "2026-12-09T18:22:52Z",
+                    "kind": "advisory",
+                    "confidence": "high"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "mkdocs",
+            "name": "mkdocs",
+            "repository": "https://github.com/mkdocs/mkdocs",
+            "developments": [
+              {
+                "id": "releases",
+                "title": "Releases sample",
+                "status": "established",
+                "summary": "Latest published release 1.6.1.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/mkdocs/mkdocs/releases/tag/1.6.1",
+                    "observedAt": "2026-12-09T18:22:49Z",
+                    "kind": "release",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "pending",
+                "title": "Pending sample",
+                "status": "pending",
+                "summary": "Sampled an open pull request updated 2026-11-17T04:51:27Z.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/mkdocs/mkdocs/pull/4162",
+                    "observedAt": "2026-12-09T18:22:49Z",
+                    "kind": "issue",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "advisories",
+                "title": "Advisories sample",
+                "status": "established",
+                "summary": "The published repository advisory endpoint returned zero rows.",
+                "evidence": [
+                  {
+                    "url": "https://api.github.com/repos/mkdocs/mkdocs/security-advisories?state=published&per_page=1",
+                    "observedAt": "2026-12-09T18:22:49Z",
+                    "kind": "advisory",
+                    "confidence": "high"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "structurizr",
+            "name": "structurizr",
+            "repository": "https://github.com/structurizr/structurizr",
+            "developments": [
+              {
+                "id": "releases",
+                "title": "Releases sample",
+                "status": "established",
+                "summary": "Latest published release v2026.10.26.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/structurizr/structurizr/releases/tag/v2026.10.26",
+                    "observedAt": "2026-12-09T18:22:52Z",
+                    "kind": "release",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "pending",
+                "title": "Pending sample",
+                "status": "pending",
+                "summary": "The open pull request query returned zero rows.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/structurizr/structurizr/pulls",
+                    "observedAt": "2026-12-09T18:22:52Z",
+                    "kind": "issue",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "advisories",
+                "title": "Advisories sample",
+                "status": "established",
+                "summary": "The published repository advisory endpoint returned zero rows.",
+                "evidence": [
+                  {
+                    "url": "https://api.github.com/repos/structurizr/structurizr/security-advisories?state=published&per_page=1",
+                    "observedAt": "2026-12-09T18:22:52Z",
+                    "kind": "advisory",
+                    "confidence": "high"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "monitoring": {
+          "status": "registered",
+          "reference": "monitoring/oss-landscapes/docs-as-code/registration.json"
+        }
+      },
+      "observations": [
+        {
+          "source": "https://github.com/sphinx-doc/sphinx",
+          "channel": "releases",
+          "status": "resolved",
+          "head_commit": "456bf308c6fdf530a7f3e03098462470381bca93",
+          "evidence": [
+            "https://github.com/sphinx-doc/sphinx/releases/tag/v9.2.0",
+            "Latest published release v9.2.0."
+          ],
+          "version": "v9.2.0"
+        },
+        {
+          "source": "https://github.com/sphinx-doc/sphinx",
+          "channel": "pending",
+          "status": "resolved",
+          "head_commit": "456bf308c6fdf530a7f3e03098462470381bca93",
+          "evidence": [
+            "https://github.com/sphinx-doc/sphinx/pull/14882",
+            "Sampled an open pull request updated 2026-12-09T17:53:37Z."
+          ]
+        },
+        {
+          "source": "https://github.com/sphinx-doc/sphinx",
+          "channel": "advisories",
+          "status": "resolved",
+          "head_commit": "456bf308c6fdf530a7f3e03098462470381bca93",
+          "evidence": [
+            "https://api.github.com/repos/sphinx-doc/sphinx/security-advisories?state=published&per_page=1",
+            "The published repository advisory endpoint returned zero rows."
+          ]
+        },
+        {
+          "source": "https://github.com/mkdocs/mkdocs",
+          "channel": "releases",
+          "status": "resolved",
+          "head_commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+          "evidence": [
+            "https://github.com/mkdocs/mkdocs/releases/tag/1.6.1",
+            "Latest published release 1.6.1."
+          ],
+          "version": "1.6.1"
+        },
+        {
+          "source": "https://github.com/mkdocs/mkdocs",
+          "channel": "pending",
+          "status": "resolved",
+          "head_commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+          "evidence": [
+            "https://github.com/mkdocs/mkdocs/pull/4162",
+            "Sampled an open pull request updated 2026-11-17T04:51:27Z."
+          ]
+        },
+        {
+          "source": "https://github.com/mkdocs/mkdocs",
+          "channel": "advisories",
+          "status": "resolved",
+          "head_commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+          "evidence": [
+            "https://api.github.com/repos/mkdocs/mkdocs/security-advisories?state=published&per_page=1",
+            "The published repository advisory endpoint returned zero rows."
+          ]
+        },
+        {
+          "source": "https://github.com/structurizr/structurizr",
+          "channel": "releases",
+          "status": "resolved",
+          "head_commit": "b5368825527f2f44ce8e5c148947a0d746dc1f99",
+          "evidence": [
+            "https://github.com/structurizr/structurizr/releases/tag/v2026.10.26",
+            "Latest published release v2026.10.26."
+          ],
+          "version": "v2026.10.26"
+        },
+        {
+          "source": "https://github.com/structurizr/structurizr",
+          "channel": "pending",
+          "status": "resolved",
+          "head_commit": "b5368825527f2f44ce8e5c148947a0d746dc1f99",
+          "evidence": [
+            "https://github.com/structurizr/structurizr/pulls",
+            "The open pull request query returned zero rows."
+          ]
+        },
+        {
+          "source": "https://github.com/structurizr/structurizr",
+          "channel": "advisories",
+          "status": "resolved",
+          "head_commit": "b5368825527f2f44ce8e5c148947a0d746dc1f99",
+          "evidence": [
+            "https://api.github.com/repos/structurizr/structurizr/security-advisories?state=published&per_page=1",
+            "The published repository advisory endpoint returned zero rows."
+          ]
+        }
+      ]
+    },
+    "misp": {
+      "registration": {
+        "id": "misp",
+        "title": "MISP standards",
+        "requests": [
+          "security-standards-misp"
+        ],
+        "sources": [
+          "https://github.com/MISP/misp-rfc"
+        ]
+      },
+      "status": "baseline",
+      "snapshot": {
+        "schemaVersion": "1.0.0",
+        "id": "misp",
+        "name": "MISP standards",
+        "observedAt": "2026-12-09T18:22:54Z",
+        "scope": [
+          "First bounded release, pending work and published repository advisory sample"
+        ],
+        "projects": [
+          {
+            "id": "misp-rfc",
+            "name": "misp-rfc",
+            "repository": "https://github.com/MISP/misp-rfc",
+            "developments": [
+              {
+                "id": "releases",
+                "title": "Releases sample",
+                "status": "established",
+                "summary": "The release and tag queries were empty.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/MISP/misp-rfc/tags",
+                    "observedAt": "2026-12-09T18:22:46Z",
+                    "kind": "release",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "pending",
+                "title": "Pending sample",
+                "status": "pending",
+                "summary": "The open pull request query returned zero rows.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/MISP/misp-rfc/pulls",
+                    "observedAt": "2026-12-09T18:22:46Z",
+                    "kind": "issue",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "advisories",
+                "title": "Advisories sample",
+                "status": "established",
+                "summary": "The published repository advisory endpoint returned zero rows.",
+                "evidence": [
+                  {
+                    "url": "https://api.github.com/repos/MISP/misp-rfc/security-advisories?state=published&per_page=1",
+                    "observedAt": "2026-12-09T18:22:46Z",
+                    "kind": "advisory",
+                    "confidence": "high"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "monitoring": {
+          "status": "registered",
+          "reference": "monitoring/oss-landscapes/misp/registration.json"
+        }
+      },
+      "observations": [
+        {
+          "source": "https://github.com/MISP/misp-rfc",
+          "channel": "releases",
+          "status": "resolved",
+          "head_commit": "0fb59b215760963eebb788dbbd79fe921998b3f8",
+          "evidence": [
+            "https://github.com/MISP/misp-rfc/tags",
+            "The release and tag queries were empty."
+          ]
+        },
+        {
+          "source": "https://github.com/MISP/misp-rfc",
+          "channel": "pending",
+          "status": "resolved",
+          "head_commit": "0fb59b215760963eebb788dbbd79fe921998b3f8",
+          "evidence": [
+            "https://github.com/MISP/misp-rfc/pulls",
+            "The open pull request query returned zero rows."
+          ]
+        },
+        {
+          "source": "https://github.com/MISP/misp-rfc",
+          "channel": "advisories",
+          "status": "resolved",
+          "head_commit": "0fb59b215760963eebb788dbbd79fe921998b3f8",
+          "evidence": [
+            "https://api.github.com/repos/MISP/misp-rfc/security-advisories?state=published&per_page=1",
+            "The published repository advisory endpoint returned zero rows."
+          ]
+        }
+      ]
+    },
+    "mitre": {
+      "registration": {
+        "id": "mitre",
+        "title": "MITRE ATT&CK",
+        "requests": [
+          "security-standards-mitre"
+        ],
+        "sources": [
+          "https://github.com/mitre-attack/attack-stix-data"
+        ]
+      },
+      "status": "baseline",
+      "snapshot": {
+        "schemaVersion": "1.0.0",
+        "id": "mitre",
+        "name": "MITRE ATT&CK",
+        "observedAt": "2026-12-09T18:22:54Z",
+        "scope": [
+          "First bounded release, pending work and published repository advisory sample"
+        ],
+        "projects": [
+          {
+            "id": "attack-stix-data",
+            "name": "attack-stix-data",
+            "repository": "https://github.com/mitre-attack/attack-stix-data",
+            "developments": [
+              {
+                "id": "releases",
+                "title": "Releases sample",
+                "status": "established",
+                "summary": "Latest published release v20.1.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/mitre-attack/attack-stix-data/releases/tag/v20.1",
+                    "observedAt": "2026-12-09T18:22:49Z",
+                    "kind": "release",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "pending",
+                "title": "Pending sample",
+                "status": "pending",
+                "summary": "The open pull request query returned zero rows.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/mitre-attack/attack-stix-data/pulls",
+                    "observedAt": "2026-12-09T18:22:49Z",
+                    "kind": "issue",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "advisories",
+                "title": "Advisories sample",
+                "status": "established",
+                "summary": "The published repository advisory endpoint returned zero rows.",
+                "evidence": [
+                  {
+                    "url": "https://api.github.com/repos/mitre-attack/attack-stix-data/security-advisories?state=published&per_page=1",
+                    "observedAt": "2026-12-09T18:22:49Z",
+                    "kind": "advisory",
+                    "confidence": "high"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "monitoring": {
+          "status": "registered",
+          "reference": "monitoring/oss-landscapes/mitre/registration.json"
+        }
+      },
+      "observations": [
+        {
+          "source": "https://github.com/mitre-attack/attack-stix-data",
+          "channel": "releases",
+          "status": "resolved",
+          "head_commit": "a8db2f52eb933c9c99060c123e088b3326d3a607",
+          "evidence": [
+            "https://github.com/mitre-attack/attack-stix-data/releases/tag/v20.1",
+            "Latest published release v20.1."
+          ],
+          "version": "v20.1"
+        },
+        {
+          "source": "https://github.com/mitre-attack/attack-stix-data",
+          "channel": "pending",
+          "status": "resolved",
+          "head_commit": "a8db2f52eb933c9c99060c123e088b3326d3a607",
+          "evidence": [
+            "https://github.com/mitre-attack/attack-stix-data/pulls",
+            "The open pull request query returned zero rows."
+          ]
+        },
+        {
+          "source": "https://github.com/mitre-attack/attack-stix-data",
+          "channel": "advisories",
+          "status": "resolved",
+          "head_commit": "a8db2f52eb933c9c99060c123e088b3326d3a607",
+          "evidence": [
+            "https://api.github.com/repos/mitre-attack/attack-stix-data/security-advisories?state=published&per_page=1",
+            "The published repository advisory endpoint returned zero rows."
+          ]
+        }
+      ]
+    },
+    "nist": {
+      "registration": {
+        "id": "nist",
+        "title": "NIST OSCAL",
+        "requests": [
+          "security-standards-nist"
+        ],
+        "sources": [
+          "https://github.com/usnistgov/OSCAL"
+        ]
+      },
+      "status": "baseline",
+      "snapshot": {
+        "schemaVersion": "1.0.0",
+        "id": "nist",
+        "name": "NIST OSCAL",
+        "observedAt": "2026-12-09T18:22:54Z",
+        "scope": [
+          "First bounded release, pending work and published repository advisory sample"
+        ],
+        "projects": [
+          {
+            "id": "oscal",
+            "name": "OSCAL",
+            "repository": "https://github.com/usnistgov/OSCAL",
+            "developments": [
+              {
+                "id": "releases",
+                "title": "Releases sample",
+                "status": "established",
+                "summary": "Latest published release v1.2.3.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/usnistgov/OSCAL/releases/tag/v1.2.3",
+                    "observedAt": "2026-12-09T18:22:53Z",
+                    "kind": "release",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "pending",
+                "title": "Pending sample",
+                "status": "pending",
+                "summary": "Sampled an open pull request updated 2026-12-08T15:08:10Z.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/usnistgov/OSCAL/pull/2316",
+                    "observedAt": "2026-12-09T18:22:53Z",
+                    "kind": "issue",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "advisories",
+                "title": "Advisories sample",
+                "status": "established",
+                "summary": "The published repository advisory endpoint returned zero rows.",
+                "evidence": [
+                  {
+                    "url": "https://api.github.com/repos/usnistgov/OSCAL/security-advisories?state=published&per_page=1",
+                    "observedAt": "2026-12-09T18:22:53Z",
+                    "kind": "advisory",
+                    "confidence": "high"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "monitoring": {
+          "status": "registered",
+          "reference": "monitoring/oss-landscapes/nist/registration.json"
+        }
+      },
+      "observations": [
+        {
+          "source": "https://github.com/usnistgov/OSCAL",
+          "channel": "releases",
+          "status": "resolved",
+          "head_commit": "2b6c31a9c9f825d1c021689f4941df0d07458239",
+          "evidence": [
+            "https://github.com/usnistgov/OSCAL/releases/tag/v1.2.3",
+            "Latest published release v1.2.3."
+          ],
+          "version": "v1.2.3"
+        },
+        {
+          "source": "https://github.com/usnistgov/OSCAL",
+          "channel": "pending",
+          "status": "resolved",
+          "head_commit": "2b6c31a9c9f825d1c021689f4941df0d07458239",
+          "evidence": [
+            "https://github.com/usnistgov/OSCAL/pull/2316",
+            "Sampled an open pull request updated 2026-12-08T15:08:10Z."
+          ]
+        },
+        {
+          "source": "https://github.com/usnistgov/OSCAL",
+          "channel": "advisories",
+          "status": "resolved",
+          "head_commit": "2b6c31a9c9f825d1c021689f4941df0d07458239",
+          "evidence": [
+            "https://api.github.com/repos/usnistgov/OSCAL/security-advisories?state=published&per_page=1",
+            "The published repository advisory endpoint returned zero rows."
+          ]
+        }
+      ]
+    },
+    "oasis-open": {
+      "registration": {
+        "id": "oasis-open",
+        "title": "OASIS Open STIX",
+        "requests": [
+          "security-standards-oasis-open"
+        ],
+        "sources": [
+          "https://github.com/oasis-open/cti-stix2-json-schemas"
+        ]
+      },
+      "status": "baseline",
+      "snapshot": {
+        "schemaVersion": "1.0.0",
+        "id": "oasis-open",
+        "name": "OASIS Open STIX",
+        "observedAt": "2026-12-09T18:22:54Z",
+        "scope": [
+          "First bounded release, pending work and published repository advisory sample"
+        ],
+        "projects": [
+          {
+            "id": "cti-stix2-json-schemas",
+            "name": "cti-stix2-json-schemas",
+            "repository": "https://github.com/oasis-open/cti-stix2-json-schemas",
+            "developments": [
+              {
+                "id": "releases",
+                "title": "Releases sample",
+                "status": "established",
+                "summary": "Repository has no published release in this query. Sampled tag v2.1-wd03.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/oasis-open/cti-stix2-json-schemas/tags",
+                    "observedAt": "2026-12-09T18:22:49Z",
+                    "kind": "release",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "pending",
+                "title": "Pending sample",
+                "status": "pending",
+                "summary": "Sampled an open pull request updated 2026-02-10T09:10:47Z.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/oasis-open/cti-stix2-json-schemas/pull/170",
+                    "observedAt": "2026-12-09T18:22:49Z",
+                    "kind": "issue",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "advisories",
+                "title": "Advisories sample",
+                "status": "established",
+                "summary": "The published repository advisory endpoint returned zero rows.",
+                "evidence": [
+                  {
+                    "url": "https://api.github.com/repos/oasis-open/cti-stix2-json-schemas/security-advisories?state=published&per_page=1",
+                    "observedAt": "2026-12-09T18:22:49Z",
+                    "kind": "advisory",
+                    "confidence": "high"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "monitoring": {
+          "status": "registered",
+          "reference": "monitoring/oss-landscapes/oasis-open/registration.json"
+        }
+      },
+      "observations": [
+        {
+          "source": "https://github.com/oasis-open/cti-stix2-json-schemas",
+          "channel": "releases",
+          "status": "resolved",
+          "head_commit": "9af1db41b7b86c06324f899649ae83480134f66e",
+          "evidence": [
+            "https://github.com/oasis-open/cti-stix2-json-schemas/tags",
+            "Repository has no published release in this query. Sampled tag v2.1-wd03."
+          ]
+        },
+        {
+          "source": "https://github.com/oasis-open/cti-stix2-json-schemas",
+          "channel": "pending",
+          "status": "resolved",
+          "head_commit": "9af1db41b7b86c06324f899649ae83480134f66e",
+          "evidence": [
+            "https://github.com/oasis-open/cti-stix2-json-schemas/pull/170",
+            "Sampled an open pull request updated 2026-02-10T09:10:47Z."
+          ]
+        },
+        {
+          "source": "https://github.com/oasis-open/cti-stix2-json-schemas",
+          "channel": "advisories",
+          "status": "resolved",
+          "head_commit": "9af1db41b7b86c06324f899649ae83480134f66e",
+          "evidence": [
+            "https://api.github.com/repos/oasis-open/cti-stix2-json-schemas/security-advisories?state=published&per_page=1",
+            "The published repository advisory endpoint returned zero rows."
+          ]
+        }
+      ]
+    },
+    "oss-code-forges": {
+      "registration": {
+        "id": "oss-code-forges",
+        "title": "OSS code forges",
+        "requests": [
+          "oss-code-forges-chatgpt-desktop"
+        ],
+        "sources": [
+          "https://github.com/openai/codex",
+          "https://gitlab.com/gitlab-org/gitlab",
+          "https://github.com/go-gitea/gitea",
+          "https://gitea.com/gitea/gitea-mcp",
+          "https://codeberg.org/forgejo/forgejo",
+          "https://codeberg.org/brechanbech/forgejo-mcp-rs",
+          "https://tangled.org/tangled.org/core",
+          "https://files.radicle.dev/releases",
+          "https://sourcehut.org/blog",
+          "https://gerrit.googlesource.com/gerrit"
+        ]
+      },
+      "status": "coverage_gap",
+      "reason": "https://gitlab.com/gitlab-org/gitlab — Registered origin was reachable. Release, pending and advisory channel acquisition for this host remains incomplete. https://gitea.com/gitea/gitea-mcp — Registered origin was reachable. Release, pending and advisory channel acquisition for this host remains incomplete. https://codeberg.org/forgejo/forgejo — Registered origin was reachable. Release, pending and advisory channel acquisition for this host remains incomplete. https://codeberg.org/brechanbech/forgejo-mcp-rs — Registered origin was reachable. Release, pending and advisory channel acquisition for this host remains incomplete. https://tangled.org/tangled.org/core — Registered origin was reachable. Release, pending and advisory channel acquisition for this host remains incomplete. https://files.radicle.dev/releases — Registered origin was reachable. Release, pending and advisory channel acquisition for this host remains incomplete. https://sourcehut.org/blog — Registered origin was reachable. Release, pending and advisory channel acquisition for this host remains incomplete. https://gerrit.googlesource.com/gerrit — Registered origin was reachable. Release, pending and advisory channel acquisition for this host remains incomplete."
+    },
+    "owasp": {
+      "registration": {
+        "id": "owasp",
+        "title": "OWASP ASVS",
+        "requests": [
+          "security-standards-owasp"
+        ],
+        "sources": [
+          "https://github.com/OWASP/ASVS"
+        ]
+      },
+      "status": "baseline",
+      "snapshot": {
+        "schemaVersion": "1.0.0",
+        "id": "owasp",
+        "name": "OWASP ASVS",
+        "observedAt": "2026-12-09T18:22:54Z",
+        "scope": [
+          "First bounded release, pending work and published repository advisory sample"
+        ],
+        "projects": [
+          {
+            "id": "asvs",
+            "name": "ASVS",
+            "repository": "https://github.com/OWASP/ASVS",
+            "developments": [
+              {
+                "id": "releases",
+                "title": "Releases sample",
+                "status": "established",
+                "summary": "Latest published release latest.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/OWASP/ASVS/releases/tag/latest",
+                    "observedAt": "2026-12-09T18:22:47Z",
+                    "kind": "release",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "pending",
+                "title": "Pending sample",
+                "status": "pending",
+                "summary": "Sampled an open pull request updated 2026-12-09T14:04:35Z.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/OWASP/ASVS/pull/3476",
+                    "observedAt": "2026-12-09T18:22:47Z",
+                    "kind": "issue",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "advisories",
+                "title": "Advisories sample",
+                "status": "established",
+                "summary": "The published repository advisory endpoint returned zero rows.",
+                "evidence": [
+                  {
+                    "url": "https://api.github.com/repos/OWASP/ASVS/security-advisories?state=published&per_page=1",
+                    "observedAt": "2026-12-09T18:22:47Z",
+                    "kind": "advisory",
+                    "confidence": "high"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "monitoring": {
+          "status": "registered",
+          "reference": "monitoring/oss-landscapes/owasp/registration.json"
+        }
+      },
+      "observations": [
+        {
+          "source": "https://github.com/OWASP/ASVS",
+          "channel": "releases",
+          "status": "resolved",
+          "head_commit": "55c2dab2cbfc9b80c8e838c114febf3b9dea733d",
+          "evidence": [
+            "https://github.com/OWASP/ASVS/releases/tag/latest",
+            "Latest published release latest."
+          ],
+          "version": "latest"
+        },
+        {
+          "source": "https://github.com/OWASP/ASVS",
+          "channel": "pending",
+          "status": "resolved",
+          "head_commit": "55c2dab2cbfc9b80c8e838c114febf3b9dea733d",
+          "evidence": [
+            "https://github.com/OWASP/ASVS/pull/3476",
+            "Sampled an open pull request updated 2026-12-09T14:04:35Z."
+          ]
+        },
+        {
+          "source": "https://github.com/OWASP/ASVS",
+          "channel": "advisories",
+          "status": "resolved",
+          "head_commit": "55c2dab2cbfc9b80c8e838c114febf3b9dea733d",
+          "evidence": [
+            "https://api.github.com/repos/OWASP/ASVS/security-advisories?state=published&per_page=1",
+            "The published repository advisory endpoint returned zero rows."
+          ]
+        }
+      ]
+    },
+    "portal-networking": {
+      "registration": {
+        "id": "portal-networking",
+        "title": "PORTAL and network privacy projects",
+        "requests": [
+          "portal-networking-upstreams"
+        ],
+        "sources": [
+          "https://github.com/grugq/portal",
+          "https://git.openwrt.org/openwrt/openwrt",
+          "https://gitlab.torproject.org/tpo/core/tor",
+          "https://gitlab.torproject.org/tpo/core/arti",
+          "https://git.zx2c4.com/wireguard-tools",
+          "https://git.zx2c4.com/wireguard-linux",
+          "https://gitlab.freedesktop.org/mobile-broadband/ModemManager",
+          "https://github.com/svinota/pyroute2",
+          "https://gitlab.torproject.org/tpo/network-health/stem"
+        ]
+      },
+      "status": "coverage_gap",
+      "reason": "https://git.openwrt.org/openwrt/openwrt — Registered origin was reachable. Release, pending and advisory channel acquisition for this host remains incomplete. https://gitlab.torproject.org/tpo/core/tor — HTTP Error 403: Forbidden https://gitlab.torproject.org/tpo/core/arti — HTTP Error 403: Forbidden https://git.zx2c4.com/wireguard-tools — Registered origin was reachable. Release, pending and advisory channel acquisition for this host remains incomplete. https://git.zx2c4.com/wireguard-linux — Registered origin was reachable. Release, pending and advisory channel acquisition for this host remains incomplete. https://gitlab.freedesktop.org/mobile-broadband/ModemManager — Registered origin was reachable. Release, pending and advisory channel acquisition for this host remains incomplete. https://gitlab.torproject.org/tpo/network-health/stem — HTTP Error 403: Forbidden Project-specific migration, maintenance and interface assessments remain incomplete."
+    },
+    "python-opentelemetry": {
+      "registration": {
+        "id": "python-opentelemetry",
+        "title": "Python OpenTelemetry",
+        "requests": [
+          "python-otel-ecosystem"
+        ],
+        "sources": [
+          "https://github.com/open-telemetry/opentelemetry-python",
+          "https://github.com/open-telemetry/opentelemetry-python-contrib",
+          "https://github.com/open-telemetry/semantic-conventions",
+          "https://github.com/open-telemetry/weaver"
+        ]
+      },
+      "status": "baseline",
+      "snapshot": {
+        "schemaVersion": "1.0.0",
+        "id": "python-opentelemetry",
+        "name": "Python OpenTelemetry",
+        "observedAt": "2026-12-09T18:22:54Z",
+        "scope": [
+          "First bounded release, pending work and published repository advisory sample"
+        ],
+        "projects": [
+          {
+            "id": "opentelemetry-python",
+            "name": "opentelemetry-python",
+            "repository": "https://github.com/open-telemetry/opentelemetry-python",
+            "developments": [
+              {
+                "id": "releases",
+                "title": "Releases sample",
+                "status": "established",
+                "summary": "Latest published release v1.46.1.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/open-telemetry/opentelemetry-python/releases/tag/v1.46.1",
+                    "observedAt": "2026-12-09T18:22:49Z",
+                    "kind": "release",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "pending",
+                "title": "Pending sample",
+                "status": "pending",
+                "summary": "Sampled an open pull request updated 2026-12-09T18:12:45Z.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/open-telemetry/opentelemetry-python/pull/6046",
+                    "observedAt": "2026-12-09T18:22:49Z",
+                    "kind": "issue",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "advisories",
+                "title": "Advisories sample",
+                "status": "established",
+                "summary": "Sampled published repository advisory GHSA-mf5v-w3w3-f6cg.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/open-telemetry/opentelemetry-python/security/advisories/GHSA-mf5v-w3w3-f6cg",
+                    "observedAt": "2026-12-09T18:22:49Z",
+                    "kind": "advisory",
+                    "confidence": "high"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "opentelemetry-python-contrib",
+            "name": "opentelemetry-python-contrib",
+            "repository": "https://github.com/open-telemetry/opentelemetry-python-contrib",
+            "developments": [
+              {
+                "id": "releases",
+                "title": "Releases sample",
+                "status": "established",
+                "summary": "Latest published release v0.67b1.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/open-telemetry/opentelemetry-python-contrib/releases/tag/v0.67b1",
+                    "observedAt": "2026-12-09T18:22:50Z",
+                    "kind": "release",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "pending",
+                "title": "Pending sample",
+                "status": "pending",
+                "summary": "Sampled an open pull request updated 2026-12-09T16:54:18Z.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5424",
+                    "observedAt": "2026-12-09T18:22:50Z",
+                    "kind": "issue",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "advisories",
+                "title": "Advisories sample",
+                "status": "established",
+                "summary": "Sampled published repository advisory GHSA-xvh2-qr4p-hfvp.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/open-telemetry/opentelemetry-python-contrib/security/advisories/GHSA-xvh2-qr4p-hfvp",
+                    "observedAt": "2026-12-09T18:22:50Z",
+                    "kind": "advisory",
+                    "confidence": "high"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "semantic-conventions",
+            "name": "semantic-conventions",
+            "repository": "https://github.com/open-telemetry/semantic-conventions",
+            "developments": [
+              {
+                "id": "releases",
+                "title": "Releases sample",
+                "status": "established",
+                "summary": "Latest published release v1.45.0.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/open-telemetry/semantic-conventions/releases/tag/v1.45.0",
+                    "observedAt": "2026-12-09T18:22:50Z",
+                    "kind": "release",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "pending",
+                "title": "Pending sample",
+                "status": "pending",
+                "summary": "Sampled an open pull request updated 2026-12-09T16:24:31Z.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/open-telemetry/semantic-conventions/pull/3993",
+                    "observedAt": "2026-12-09T18:22:50Z",
+                    "kind": "issue",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "advisories",
+                "title": "Advisories sample",
+                "status": "established",
+                "summary": "The published repository advisory endpoint returned zero rows.",
+                "evidence": [
+                  {
+                    "url": "https://api.github.com/repos/open-telemetry/semantic-conventions/security-advisories?state=published&per_page=1",
+                    "observedAt": "2026-12-09T18:22:50Z",
+                    "kind": "advisory",
+                    "confidence": "high"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "weaver",
+            "name": "weaver",
+            "repository": "https://github.com/open-telemetry/weaver",
+            "developments": [
+              {
+                "id": "releases",
+                "title": "Releases sample",
+                "status": "established",
+                "summary": "Latest published release v0.29.0.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/open-telemetry/weaver/releases/tag/v0.29.0",
+                    "observedAt": "2026-12-09T18:22:51Z",
+                    "kind": "release",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "pending",
+                "title": "Pending sample",
+                "status": "pending",
+                "summary": "Sampled an open pull request updated 2026-12-09T18:07:50Z.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/open-telemetry/weaver/pull/1987",
+                    "observedAt": "2026-12-09T18:22:51Z",
+                    "kind": "issue",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "advisories",
+                "title": "Advisories sample",
+                "status": "established",
+                "summary": "Sampled published repository advisory GHSA-qxmh-qqjj-4q3x.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/open-telemetry/weaver/security/advisories/GHSA-qxmh-qqjj-4q3x",
+                    "observedAt": "2026-12-09T18:22:51Z",
+                    "kind": "advisory",
+                    "confidence": "high"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "monitoring": {
+          "status": "registered",
+          "reference": "monitoring/oss-landscapes/python-opentelemetry/registration.json"
+        }
+      },
+      "observations": [
+        {
+          "source": "https://github.com/open-telemetry/opentelemetry-python",
+          "channel": "releases",
+          "status": "resolved",
+          "head_commit": "8608f812c978dd475ae02b0df038f879cd8225e5",
+          "evidence": [
+            "https://github.com/open-telemetry/opentelemetry-python/releases/tag/v1.46.1",
+            "Latest published release v1.46.1."
+          ],
+          "version": "v1.46.1"
+        },
+        {
+          "source": "https://github.com/open-telemetry/opentelemetry-python",
+          "channel": "pending",
+          "status": "resolved",
+          "head_commit": "8608f812c978dd475ae02b0df038f879cd8225e5",
+          "evidence": [
+            "https://github.com/open-telemetry/opentelemetry-python/pull/6046",
+            "Sampled an open pull request updated 2026-12-09T18:12:45Z."
+          ]
+        },
+        {
+          "source": "https://github.com/open-telemetry/opentelemetry-python",
+          "channel": "advisories",
+          "status": "resolved",
+          "head_commit": "8608f812c978dd475ae02b0df038f879cd8225e5",
+          "evidence": [
+            "https://github.com/open-telemetry/opentelemetry-python/security/advisories/GHSA-mf5v-w3w3-f6cg",
+            "Sampled published repository advisory GHSA-mf5v-w3w3-f6cg."
+          ]
+        },
+        {
+          "source": "https://github.com/open-telemetry/opentelemetry-python-contrib",
+          "channel": "releases",
+          "status": "resolved",
+          "head_commit": "0ea3835a1ca47958808a96aa2eb9e23ea4a5b873",
+          "evidence": [
+            "https://github.com/open-telemetry/opentelemetry-python-contrib/releases/tag/v0.67b1",
+            "Latest published release v0.67b1."
+          ],
+          "version": "v0.67b1"
+        },
+        {
+          "source": "https://github.com/open-telemetry/opentelemetry-python-contrib",
+          "channel": "pending",
+          "status": "resolved",
+          "head_commit": "0ea3835a1ca47958808a96aa2eb9e23ea4a5b873",
+          "evidence": [
+            "https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5424",
+            "Sampled an open pull request updated 2026-12-09T16:54:18Z."
+          ]
+        },
+        {
+          "source": "https://github.com/open-telemetry/opentelemetry-python-contrib",
+          "channel": "advisories",
+          "status": "resolved",
+          "head_commit": "0ea3835a1ca47958808a96aa2eb9e23ea4a5b873",
+          "evidence": [
+            "https://github.com/open-telemetry/opentelemetry-python-contrib/security/advisories/GHSA-xvh2-qr4p-hfvp",
+            "Sampled published repository advisory GHSA-xvh2-qr4p-hfvp."
+          ]
+        },
+        {
+          "source": "https://github.com/open-telemetry/semantic-conventions",
+          "channel": "releases",
+          "status": "resolved",
+          "head_commit": "7292ae8851c0e19eb5ce8308b89221f054a485b8",
+          "evidence": [
+            "https://github.com/open-telemetry/semantic-conventions/releases/tag/v1.45.0",
+            "Latest published release v1.45.0."
+          ],
+          "version": "v1.45.0"
+        },
+        {
+          "source": "https://github.com/open-telemetry/semantic-conventions",
+          "channel": "pending",
+          "status": "resolved",
+          "head_commit": "7292ae8851c0e19eb5ce8308b89221f054a485b8",
+          "evidence": [
+            "https://github.com/open-telemetry/semantic-conventions/pull/3993",
+            "Sampled an open pull request updated 2026-12-09T16:24:31Z."
+          ]
+        },
+        {
+          "source": "https://github.com/open-telemetry/semantic-conventions",
+          "channel": "advisories",
+          "status": "resolved",
+          "head_commit": "7292ae8851c0e19eb5ce8308b89221f054a485b8",
+          "evidence": [
+            "https://api.github.com/repos/open-telemetry/semantic-conventions/security-advisories?state=published&per_page=1",
+            "The published repository advisory endpoint returned zero rows."
+          ]
+        },
+        {
+          "source": "https://github.com/open-telemetry/weaver",
+          "channel": "releases",
+          "status": "resolved",
+          "head_commit": "182426c949e0ba1b841a72952689ffc9b966219b",
+          "evidence": [
+            "https://github.com/open-telemetry/weaver/releases/tag/v0.29.0",
+            "Latest published release v0.29.0."
+          ],
+          "version": "v0.29.0"
+        },
+        {
+          "source": "https://github.com/open-telemetry/weaver",
+          "channel": "pending",
+          "status": "resolved",
+          "head_commit": "182426c949e0ba1b841a72952689ffc9b966219b",
+          "evidence": [
+            "https://github.com/open-telemetry/weaver/pull/1987",
+            "Sampled an open pull request updated 2026-12-09T18:07:50Z."
+          ]
+        },
+        {
+          "source": "https://github.com/open-telemetry/weaver",
+          "channel": "advisories",
+          "status": "resolved",
+          "head_commit": "182426c949e0ba1b841a72952689ffc9b966219b",
+          "evidence": [
+            "https://github.com/open-telemetry/weaver/security/advisories/GHSA-qxmh-qqjj-4q3x",
+            "Sampled published repository advisory GHSA-qxmh-qqjj-4q3x."
+          ]
+        }
+      ]
+    },
+    "python-supervision-authorization-accounting": {
+      "registration": {
+        "id": "python-supervision-authorization-accounting",
+        "title": "Python supervision, policy authorization and OpenTelemetry accounting",
+        "requests": [
+          "python-s6-authz-otel"
+        ],
+        "sources": [
+          "https://github.com/skarnet/s6",
+          "https://github.com/casbin/pycasbin",
+          "https://github.com/open-telemetry/opentelemetry-python",
+          "https://github.com/open-telemetry/weaver"
+        ]
+      },
+      "status": "coverage_gap",
+      "reason": "https://github.com/casbin/pycasbin — registered repository visibility or canonical identity differs"
+    },
+    "python-terminal": {
+      "registration": {
+        "id": "python-terminal",
+        "title": "Python terminal environments",
+        "requests": [
+          "python-terminal-ecosystem"
+        ],
+        "sources": [
+          "https://github.com/xonsh/xonsh",
+          "https://github.com/Textualize/textual",
+          "https://github.com/prompt-toolkit/python-prompt-toolkit"
+        ]
+      },
+      "status": "baseline",
+      "snapshot": {
+        "schemaVersion": "1.0.0",
+        "id": "python-terminal",
+        "name": "Python terminal environments",
+        "observedAt": "2026-12-09T18:22:54Z",
+        "scope": [
+          "First bounded release, pending work and published repository advisory sample"
+        ],
+        "projects": [
+          {
+            "id": "xonsh",
+            "name": "xonsh",
+            "repository": "https://github.com/xonsh/xonsh",
+            "developments": [
+              {
+                "id": "releases",
+                "title": "Releases sample",
+                "status": "established",
+                "summary": "Latest published release 0.25.0.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/xonsh/xonsh/releases/tag/0.25.0",
+                    "observedAt": "2026-12-09T18:22:53Z",
+                    "kind": "release",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "pending",
+                "title": "Pending sample",
+                "status": "pending",
+                "summary": "Sampled an open pull request updated 2026-12-08T08:31:54Z.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/xonsh/xonsh/pull/6688",
+                    "observedAt": "2026-12-09T18:22:53Z",
+                    "kind": "issue",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "advisories",
+                "title": "Advisories sample",
+                "status": "established",
+                "summary": "The published repository advisory endpoint returned zero rows.",
+                "evidence": [
+                  {
+                    "url": "https://api.github.com/repos/xonsh/xonsh/security-advisories?state=published&per_page=1",
+                    "observedAt": "2026-12-09T18:22:53Z",
+                    "kind": "advisory",
+                    "confidence": "high"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "textual",
+            "name": "textual",
+            "repository": "https://github.com/Textualize/textual",
+            "developments": [
+              {
+                "id": "releases",
+                "title": "Releases sample",
+                "status": "established",
+                "summary": "Latest published release v8.2.8.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/Textualize/textual/releases/tag/v8.2.8",
+                    "observedAt": "2026-12-09T18:22:47Z",
+                    "kind": "release",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "pending",
+                "title": "Pending sample",
+                "status": "pending",
+                "summary": "Sampled an open pull request updated 2026-12-08T17:51:12Z.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/Textualize/textual/pull/6681",
+                    "observedAt": "2026-12-09T18:22:47Z",
+                    "kind": "issue",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "advisories",
+                "title": "Advisories sample",
+                "status": "established",
+                "summary": "The published repository advisory endpoint returned zero rows.",
+                "evidence": [
+                  {
+                    "url": "https://api.github.com/repos/Textualize/textual/security-advisories?state=published&per_page=1",
+                    "observedAt": "2026-12-09T18:22:47Z",
+                    "kind": "advisory",
+                    "confidence": "high"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "python-prompt-toolkit",
+            "name": "python-prompt-toolkit",
+            "repository": "https://github.com/prompt-toolkit/python-prompt-toolkit",
+            "developments": [
+              {
+                "id": "releases",
+                "title": "Releases sample",
+                "status": "established",
+                "summary": "Latest published release 3.0.53.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/prompt-toolkit/python-prompt-toolkit/releases/tag/3.0.53",
+                    "observedAt": "2026-12-09T18:22:51Z",
+                    "kind": "release",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "pending",
+                "title": "Pending sample",
+                "status": "pending",
+                "summary": "Sampled an open pull request updated 2026-12-07T06:54:28Z.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/prompt-toolkit/python-prompt-toolkit/pull/2186",
+                    "observedAt": "2026-12-09T18:22:51Z",
+                    "kind": "issue",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "advisories",
+                "title": "Advisories sample",
+                "status": "established",
+                "summary": "The published repository advisory endpoint returned zero rows.",
+                "evidence": [
+                  {
+                    "url": "https://api.github.com/repos/prompt-toolkit/python-prompt-toolkit/security-advisories?state=published&per_page=1",
+                    "observedAt": "2026-12-09T18:22:51Z",
+                    "kind": "advisory",
+                    "confidence": "high"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "monitoring": {
+          "status": "registered",
+          "reference": "monitoring/oss-landscapes/python-terminal/registration.json"
+        }
+      },
+      "observations": [
+        {
+          "source": "https://github.com/xonsh/xonsh",
+          "channel": "releases",
+          "status": "resolved",
+          "head_commit": "c34607cd1688954cf7c2fb6475e2fba8fb9716c3",
+          "evidence": [
+            "https://github.com/xonsh/xonsh/releases/tag/0.25.0",
+            "Latest published release 0.25.0."
+          ],
+          "version": "0.25.0"
+        },
+        {
+          "source": "https://github.com/xonsh/xonsh",
+          "channel": "pending",
+          "status": "resolved",
+          "head_commit": "c34607cd1688954cf7c2fb6475e2fba8fb9716c3",
+          "evidence": [
+            "https://github.com/xonsh/xonsh/pull/6688",
+            "Sampled an open pull request updated 2026-12-08T08:31:54Z."
+          ]
+        },
+        {
+          "source": "https://github.com/xonsh/xonsh",
+          "channel": "advisories",
+          "status": "resolved",
+          "head_commit": "c34607cd1688954cf7c2fb6475e2fba8fb9716c3",
+          "evidence": [
+            "https://api.github.com/repos/xonsh/xonsh/security-advisories?state=published&per_page=1",
+            "The published repository advisory endpoint returned zero rows."
+          ]
+        },
+        {
+          "source": "https://github.com/Textualize/textual",
+          "channel": "releases",
+          "status": "resolved",
+          "head_commit": "5e5b7ef58b8c5572c13a3ff9027d756623661495",
+          "evidence": [
+            "https://github.com/Textualize/textual/releases/tag/v8.2.8",
+            "Latest published release v8.2.8."
+          ],
+          "version": "v8.2.8"
+        },
+        {
+          "source": "https://github.com/Textualize/textual",
+          "channel": "pending",
+          "status": "resolved",
+          "head_commit": "5e5b7ef58b8c5572c13a3ff9027d756623661495",
+          "evidence": [
+            "https://github.com/Textualize/textual/pull/6681",
+            "Sampled an open pull request updated 2026-12-08T17:51:12Z."
+          ]
+        },
+        {
+          "source": "https://github.com/Textualize/textual",
+          "channel": "advisories",
+          "status": "resolved",
+          "head_commit": "5e5b7ef58b8c5572c13a3ff9027d756623661495",
+          "evidence": [
+            "https://api.github.com/repos/Textualize/textual/security-advisories?state=published&per_page=1",
+            "The published repository advisory endpoint returned zero rows."
+          ]
+        },
+        {
+          "source": "https://github.com/prompt-toolkit/python-prompt-toolkit",
+          "channel": "releases",
+          "status": "resolved",
+          "head_commit": "6c7fbc1080dd331a031a2be1f96d4ebc0421f7ea",
+          "evidence": [
+            "https://github.com/prompt-toolkit/python-prompt-toolkit/releases/tag/3.0.53",
+            "Latest published release 3.0.53."
+          ],
+          "version": "3.0.53"
+        },
+        {
+          "source": "https://github.com/prompt-toolkit/python-prompt-toolkit",
+          "channel": "pending",
+          "status": "resolved",
+          "head_commit": "6c7fbc1080dd331a031a2be1f96d4ebc0421f7ea",
+          "evidence": [
+            "https://github.com/prompt-toolkit/python-prompt-toolkit/pull/2186",
+            "Sampled an open pull request updated 2026-12-07T06:54:28Z."
+          ]
+        },
+        {
+          "source": "https://github.com/prompt-toolkit/python-prompt-toolkit",
+          "channel": "advisories",
+          "status": "resolved",
+          "head_commit": "6c7fbc1080dd331a031a2be1f96d4ebc0421f7ea",
+          "evidence": [
+            "https://api.github.com/repos/prompt-toolkit/python-prompt-toolkit/security-advisories?state=published&per_page=1",
+            "The published repository advisory endpoint returned zero rows."
+          ]
+        }
+      ]
+    },
+    "software-defined-radio": {
+      "registration": {
+        "id": "software-defined-radio",
+        "title": "Software-defined radio",
+        "requests": [
+          "sdr-projects"
+        ],
+        "sources": [
+          "https://github.com/gnuradio/gnuradio",
+          "https://github.com/pothosware/SoapySDR"
+        ]
+      },
+      "status": "baseline",
+      "snapshot": {
+        "schemaVersion": "1.0.0",
+        "id": "software-defined-radio",
+        "name": "Software-defined radio",
+        "observedAt": "2026-12-09T18:22:54Z",
+        "scope": [
+          "First bounded release, pending work and published repository advisory sample"
+        ],
+        "projects": [
+          {
+            "id": "gnuradio",
+            "name": "gnuradio",
+            "repository": "https://github.com/gnuradio/gnuradio",
+            "developments": [
+              {
+                "id": "releases",
+                "title": "Releases sample",
+                "status": "established",
+                "summary": "Latest published release v3.10.12.0.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/gnuradio/gnuradio/releases/tag/v3.10.12.0",
+                    "observedAt": "2026-12-09T18:22:48Z",
+                    "kind": "release",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "pending",
+                "title": "Pending sample",
+                "status": "pending",
+                "summary": "Sampled an open pull request updated 2026-12-09T17:19:51Z.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/gnuradio/gnuradio/pull/8286",
+                    "observedAt": "2026-12-09T18:22:48Z",
+                    "kind": "issue",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "advisories",
+                "title": "Advisories sample",
+                "status": "established",
+                "summary": "The published repository advisory endpoint returned zero rows.",
+                "evidence": [
+                  {
+                    "url": "https://api.github.com/repos/gnuradio/gnuradio/security-advisories?state=published&per_page=1",
+                    "observedAt": "2026-12-09T18:22:48Z",
+                    "kind": "advisory",
+                    "confidence": "high"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "soapysdr",
+            "name": "SoapySDR",
+            "repository": "https://github.com/pothosware/SoapySDR",
+            "developments": [
+              {
+                "id": "releases",
+                "title": "Releases sample",
+                "status": "established",
+                "summary": "Repository has no published release in this query. Sampled tag soapy-sdr-0.9.0.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/pothosware/SoapySDR/tags",
+                    "observedAt": "2026-12-09T18:22:51Z",
+                    "kind": "release",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "pending",
+                "title": "Pending sample",
+                "status": "pending",
+                "summary": "Sampled an open pull request updated 2026-12-02T22:32:38Z.",
+                "evidence": [
+                  {
+                    "url": "https://github.com/pothosware/SoapySDR/pull/505",
+                    "observedAt": "2026-12-09T18:22:51Z",
+                    "kind": "issue",
+                    "confidence": "high"
+                  }
+                ]
+              },
+              {
+                "id": "advisories",
+                "title": "Advisories sample",
+                "status": "established",
+                "summary": "The published repository advisory endpoint returned zero rows.",
+                "evidence": [
+                  {
+                    "url": "https://api.github.com/repos/pothosware/SoapySDR/security-advisories?state=published&per_page=1",
+                    "observedAt": "2026-12-09T18:22:51Z",
+                    "kind": "advisory",
+                    "confidence": "high"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "monitoring": {
+          "status": "registered",
+          "reference": "monitoring/oss-landscapes/software-defined-radio/registration.json"
+        }
+      },
+      "observations": [
+        {
+          "source": "https://github.com/gnuradio/gnuradio",
+          "channel": "releases",
+          "status": "resolved",
+          "head_commit": "ce7ce9da09eb654bab51f2c62fc1a1437d6e92dd",
+          "evidence": [
+            "https://github.com/gnuradio/gnuradio/releases/tag/v3.10.12.0",
+            "Latest published release v3.10.12.0."
+          ],
+          "version": "v3.10.12.0"
+        },
+        {
+          "source": "https://github.com/gnuradio/gnuradio",
+          "channel": "pending",
+          "status": "resolved",
+          "head_commit": "ce7ce9da09eb654bab51f2c62fc1a1437d6e92dd",
+          "evidence": [
+            "https://github.com/gnuradio/gnuradio/pull/8286",
+            "Sampled an open pull request updated 2026-12-09T17:19:51Z."
+          ]
+        },
+        {
+          "source": "https://github.com/gnuradio/gnuradio",
+          "channel": "advisories",
+          "status": "resolved",
+          "head_commit": "ce7ce9da09eb654bab51f2c62fc1a1437d6e92dd",
+          "evidence": [
+            "https://api.github.com/repos/gnuradio/gnuradio/security-advisories?state=published&per_page=1",
+            "The published repository advisory endpoint returned zero rows."
+          ]
+        },
+        {
+          "source": "https://github.com/pothosware/SoapySDR",
+          "channel": "releases",
+          "status": "resolved",
+          "head_commit": "c7113ac3bf6adbda3fd97c036acb622f77012425",
+          "evidence": [
+            "https://github.com/pothosware/SoapySDR/tags",
+            "Repository has no published release in this query. Sampled tag soapy-sdr-0.9.0."
+          ]
+        },
+        {
+          "source": "https://github.com/pothosware/SoapySDR",
+          "channel": "pending",
+          "status": "resolved",
+          "head_commit": "c7113ac3bf6adbda3fd97c036acb622f77012425",
+          "evidence": [
+            "https://github.com/pothosware/SoapySDR/pull/505",
+            "Sampled an open pull request updated 2026-12-02T22:32:38Z."
+          ]
+        },
+        {
+          "source": "https://github.com/pothosware/SoapySDR",
+          "channel": "advisories",
+          "status": "resolved",
+          "head_commit": "c7113ac3bf6adbda3fd97c036acb622f77012425",
+          "evidence": [
+            "https://api.github.com/repos/pothosware/SoapySDR/security-advisories?state=published&per_page=1",
+            "The published repository advisory endpoint returned zero rows."
+          ]
+        }
+      ]
+    },
+    "specialized-security-training": {
+      "registration": {
+        "id": "specialized-security-training",
+        "title": "Specialized security training",
+        "requests": [
+          "specialized-security-training-trends"
+        ],
+        "sources": [
+          "https://github.com/OWASP/mastg",
+          "https://github.com/gnuradio/gnuradio",
+          "https://github.com/ReFirmLabs/binwalk",
+          "https://github.com/hardbyte/python-can",
+          "https://github.com/ArduPilot/pymavlink",
+          "https://github.com/secdev/scapy"
+        ]
+      },
+      "status": "coverage_gap",
+      "reason": "Provider syllabi, issuer catalogs, matched periods and competency coverage were outside this repository metadata sample."
+    }
+  },
+  "terminal_state": "coverage_gap"
+}

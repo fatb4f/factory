@@ -1,0 +1,31 @@
+{
+  "apiVersion": "factory.upstream-monitor.run-bundle/v3",
+  "kind": "UpstreamMonitorRunBundle",
+  "run_id": "20261209T182254Z",
+  "profile_id": "oss-landscapes",
+  "authority_revision": "6703a21374a9ab44c55ada16ab77c5a4bd87593a",
+  "subject_revision": "6703a21374a9ab44c55ada16ab77c5a4bd87593a",
+  "terminal_state": "coverage_gap",
+  "qualification_state": "executable_validated",
+  "export_unit": "directory",
+  "artifacts": [
+    {
+      "kind": "report",
+      "filename": "report.md",
+      "mediaType": "text/markdown",
+      "gitBlobSHA": "5665c25d56755cb76a687301acca9b2c424221fb"
+    },
+    {
+      "kind": "summary",
+      "filename": "summary.md",
+      "mediaType": "text/markdown",
+      "gitBlobSHA": "1201f52416ae379778a266ff8b52c458cb350c10"
+    },
+    {
+      "kind": "evidence",
+      "filename": "evidence.json",
+      "mediaType": "application/json",
+      "gitBlobSHA": "e08b46b8e781a437f1ccb3256cf221065859a9e8"
+    }
+  ]
+}

@@ -67,3 +67,29 @@ These become operative only when `contract.execution.phase == "relational-pipeli
 - `projections/`: target Ibis projection implementations and generated adapters for the relational pipeline.
 - `runs/`: immutable admitted run bundles for either phase.
 - `report-template.md`: current public report structure; phase-specific sections must follow `public.cue`.
+
+## Event-watch bundle sealing
+
+Prepare the report, summary, evidence and explicit native publication decision in
+a candidate directory outside the immutable runs tree. Run
+`python3 scripts/industrial_constraints_seal.py <candidate-directory>` from the
+repository root. Supply the manifest's native artifact names. A new candidate
+may omit the digests field. A supplied digest is a binding assertion and must
+match the staged bytes. The sealer validates the native CUE shape and publishes
+the complete directory once. Downstream Monitoring performs its own admission.
+
+Artifact SHA-256 covers exact bytes. A canonical JSON digest would identify a
+specified serialization of parsed data. RFC 8785 additionally specifies I-JSON,
+ECMAScript primitive serialization and deterministic property ordering. The
+native contract has no cross-runtime content-address consumer requiring that
+identity. Schema-qualified semantic equivalence depends separately on the
+selected schema and comparison. Neither property authorizes publication.
+[JSON Canonicalization Scheme](https://www.rfc-editor.org/rfc/rfc8785)
+
+Run `20260907T121304Z` is a retained serialization-drift rejection. Its two
+historical commits (2a6cc745 and 014e2381) carry the same evidence blob
+`c6d8b85f3ac267f42a0da44159630ee825461cab`. Its 3,904 bytes hash to
+`7cb9fc8ad5bead0a570cbba3466dba6904df1abac3a560353844c202333be522`.
+Re-encoding the parsed JSON with Python's default escaping, indent 2 and final
+LF yields 4,220 bytes and the manifest's digest
+`bfc84d69b11e4ca86b662dbd7a3da4b951940414fc0bc680b0ab2097da601c94`.

@@ -52,7 +52,8 @@ class Interop(unittest.TestCase):
                 str(path), "--snapshot-dir", tmp,
             ])
             result = json.loads(raw)
-            self.assertEqual(result["observationCounts"]["release"], 5)
+            self.assertEqual(result["observationCounts"]["release"], 4)
+            self.assertEqual(result["observationCounts"]["release-channel-check"], 1)
             self.assertGreater(result["observationCounts"]["citation"], 0)
             self.assertEqual(len(list(Path(tmp).glob("*.parquet"))), 1)
 
