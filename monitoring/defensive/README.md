@@ -59,3 +59,7 @@ weaver registry check -r monitoring/defensive/telemetry
 The telemetry registry was checked with Weaver 0.29.0. The interoperability
 suite uses synthetic references, a simulated TAXII transport and temporary
 snapshots. It never requests a hosted run.
+
+The release count requires a source-reported version. A checked releases channel
+without a version contributes a `release-channel-check` row. Its optional
+revision identifies the source head observed during acquisition.
