@@ -3,6 +3,7 @@
 import argparse
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -41,18 +42,25 @@ def check_run(run):
         raise ValueError("incomplete normalized envelope")
 
 
+def retained_git(*args):
+    # Resolve provenance in this clone, using original objects and ancestry.
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env.update(GIT_NO_REPLACE_OBJECTS="1", GIT_GRAFT_FILE=os.devnull, GIT_NO_LAZY_FETCH="1")
+    return subprocess.check_output(["git", "-c", "advice.graftFileDeprecated=false", *args], cwd=ROOT, env=env)
+
+
 def project(target, run_id) -> Run:
     if not re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", target) or not re.fullmatch("[0-9]{8}T[0-9]{6}Z", run_id):
         raise ValueError("invalid target or run identifier")
-    shallow = subprocess.check_output(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT)
+    shallow = retained_git("rev-parse", "--is-shallow-repository")
     if shallow.strip() != b"false":
         raise ValueError("source provenance requires complete Git history")
     path = f"world/{target}/runs/{run_id}/manifest.json"
-    commit = subprocess.check_output(["git", "log", "-1", "--format=%H", "HEAD", "--", path], cwd=ROOT).decode().strip()
+    commit = retained_git("log", "-1", "--format=%H", "HEAD", "--", path).decode().strip()
     if not commit:
         raise ValueError(f"no retained manifest for {target}/{run_id}")
     # Read from the committed tree, independently of working-copy contents.
-    raw = subprocess.check_output(["git", "show", f"{commit}:{path}"], cwd=ROOT)
+    raw = retained_git("cat-file", "blob", f"{commit}:{path}")
     manifest = decode(raw)
     if manifest.get("runID") != run_id:
         raise ValueError("manifest run ID differs from its storage path")

@@ -4,6 +4,8 @@ from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
+import os
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -111,8 +113,6 @@ class Results(unittest.TestCase):
 
     def test_binding_drift(self):
         # Exercise the actual projector against a copy with a changed registry.
-        import shutil
-
         repo = self.root / "factory"
         subprocess.run(["git", "clone", "-q", "--local", "--no-hardlinks", str(p.ROOT), str(repo)], check=True)
         shutil.copytree(p.STORE, repo / "monitoring/results", dirs_exist_ok=True)
@@ -121,6 +121,37 @@ class Results(unittest.TestCase):
                                            "world/industrial-signals/.agents/AGENTS.md"))
         with patch.object(p, "ROOT", repo), self.assertRaises(subprocess.CalledProcessError):
             p.project(TARGET, NEW)
+
+    def test_native_phase_binding(self):
+        repo = self.root / "factory"
+        subprocess.run(["git", "clone", "-q", "--local", "--no-hardlinks", str(p.ROOT), str(repo)], check=True)
+        shutil.copytree(p.STORE, repo / "monitoring/results", dirs_exist_ok=True)
+        contract = repo / "contracts/world/engineering-signals/contract.cue"
+        contract.write_text(contract.read_text().replace("execution: #EventWatchExecution\n",
+                                                        "execution: #EngineeringGraphExecution\n"))
+        with patch.object(p, "ROOT", repo), self.assertRaises(subprocess.CalledProcessError):
+            p.project(TARGET, NEW)
+
+    def test_provenance_uses_original_git_history(self):
+        repo = self.root / "originals"
+        subprocess.run(["git", "init", "-q", str(repo)], check=True)
+
+        def git(*args, data=None):
+            return subprocess.check_output(["git", *args], cwd=repo, input=data).strip()
+
+        (repo / "source").write_bytes(b"retained")
+        git("add", "source")
+        git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.org", "commit", "-qm", "source")
+        source_commit = git("rev-parse", "HEAD")
+        git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.org", "commit", "--allow-empty",
+            "-qm", "later")
+        git("replace", git("rev-parse", "HEAD:source"), git("hash-object", "-w", "--stdin", data=b"alternate"))
+        grafts = repo / ".git/info/grafts"
+        grafts.write_bytes(git("rev-parse", "HEAD") + b"\n")
+        with patch.object(p, "ROOT", repo), patch.dict(os.environ, {"GIT_DIR": str(self.root / "elsewhere")}):
+            self.assertEqual(p.retained_git("cat-file", "blob", "HEAD:source"), b"retained")
+            self.assertEqual(p.retained_git("log", "-1", "--format=%H", "HEAD", "--", "source").strip(),
+                             source_commit)
 
     def test_missing_fields_and_duplicate_json_keys(self):
         for key in ["gaps", "results", "schemaVersion"]:
