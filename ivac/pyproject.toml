@@ -1,5 +1,5 @@
 [project]
-dependencies = ['defusedxml==0.7.1', 'datamodel-code-generator[black,isort]==0.110.0', 'pydantic==2.14.4', 'ibis-framework[duckdb]==12.0.0', 'sqlglot==30.17.0', 'duckdb==2.0.1', 'pyarrow==26.0.1', 'hypothesis==6.170.35']
+dependencies = ['defusedxml==0.7.1', 'datamodel-code-generator[black,isort]==0.110.0', 'pydantic==2.14.4', 'ibis-framework[duckdb]==12.0.0', 'sqlglot==30.17.0', 'duckdb==2.0.1', 'pyarrow==26.0.1', 'hypothesis==6.170.36']
 name = 'factory-ivac'
 requires-python = '==3.15.3'
 version = '0.1.0'

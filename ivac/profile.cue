@@ -20,7 +20,7 @@ profile: stack.#FactoryMember & {
 			}},
 			{name: "duckdb", version: "2.0.1", selection: kind: "latest-qualified"},
 			{name: "pyarrow", version: "26.0.1", selection: kind: "latest-qualified"},
-			{name: "hypothesis", version: "6.170.35", selection: kind: "latest-qualified"},
+			{name: "hypothesis", version: "6.170.36", selection: kind: "latest-qualified"},
 		]
 		extras:      {}
 		groups:      {}
