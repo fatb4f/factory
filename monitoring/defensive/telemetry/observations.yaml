@@ -11,6 +11,7 @@ groups:
         type:
           members:
             - {id: release, value: release, brief: Published release., stability: development}
+            - {id: release_channel_check, value: release-channel-check, brief: Release channel checked without a known version., stability: development}
             - {id: citation, value: citation, brief: Public citation., stability: development}
             - {id: reference, value: reference, brief: Structured report., stability: development}
             - {id: collection, value: collection, brief: Public collection., stability: development}

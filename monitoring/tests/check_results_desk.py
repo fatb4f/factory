@@ -15,9 +15,10 @@ def asset(name):
     return subprocess.check_output(["git", "show", DESK + name], cwd=ROOT, text=True)
 
 
-def main():
-    runs = [project("engineering-signals", t) for t in ("20260914T123200Z", "20261127T153805Z")]
+def trial_runs(target, run_ids, expected_gap):
+    runs = [project(target, t) for t in run_ids]
     pack = json.dumps(collections(runs)).replace("<", "\\u003c")
+    daily = json.dumps(collections([project("canadian-surveillance", "20261127T153805Z")])).replace("<", "\\u003c")
     scripts = "\n".join(asset(name) for name in ("records.mjs", "public/matrix.js", "public/desk.js"))
     trial = """
     usePack(pack);
@@ -26,16 +27,22 @@ def main():
     first.click();
     document.querySelector('#detail-body button.related').click();
     if ($('detail-title').textContent !== second.querySelector('.row-title').textContent ||
-        !$('detail-body').textContent.includes('gap.qualification')) throw Error('history or gaps');
+        !$('detail-body').textContent.includes(expectedGap)) throw Error('history or gaps');
     [...document.querySelectorAll('#detail-body button.related')].at(-1).click();
     const row = pack.sections.Records[0], body = $('detail-body');
     if (!body.textContent.includes(row.description) || !body.textContent.includes('acquiredAt') ||
         row.urls.some(([, url]) => ![...body.querySelectorAll('a')].some(a => a.href === url)))
       throw Error('summary, provenance or source navigation');
+    usePack(daily);
+    selectCollection('Records');
+    document.querySelector('#rows button').click();
+    const cyberDetail = $('detail-body').textContent;
+    if (!cyberDetail.includes('jurisdiction') || !cyberDetail.includes('revision') || cyberDetail.includes('acquiredAt'))
+      throw Error('Cyber temporal scope or attribution');
     document.body.dataset.result = 'monitoring-pass';
     """
     html = asset("public/index.html").replace('<script defer src="/desk.js"></script>', '')
-    html = html.replace("</body>", f"<script>{scripts}\nconst pack={pack};\n{trial}</script></body>")
+    html = html.replace("</body>", f"<script>{scripts}\nconst pack={pack}, daily={daily}, expectedGap={json.dumps(expected_gap)};\n{trial}</script></body>")
     with tempfile.TemporaryDirectory() as tmp:
         page = Path(tmp) / "desk.html"
         page.write_text(html)
@@ -44,7 +51,12 @@ def main():
                                       timeout=35, text=True)
     if 'data-result="monitoring-pass"' not in dom:
         raise SystemExit("Collections Browser trial failed")
-    print("Collections Browser passed history, comparison links, coverage, summaries, provenance and source links")
+    print(f"{target}: Collections Browser passed history, comparison links, coverage, summaries, provenance and source links")
+
+
+def main():
+    trial_runs("engineering-signals", ("20260914T123200Z", "20261127T153805Z"), "gap.qualification")
+    trial_runs("industrial-constraints", ("20260914T123204Z", "20261127T153805Z"), "gap.bounded-acquisition")
 
 
 if __name__ == "__main__":

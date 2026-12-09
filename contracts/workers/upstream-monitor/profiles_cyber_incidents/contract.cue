@@ -48,11 +48,13 @@ profile: {
 	citations: [#Citation, ...#Citation]
 }
 
+#Disposition: "material" | "baseline" | "lead"
+
 #Item: {
 	stream:       #Stream
 	title:        #Text
 	delta:        #Text
-	disposition:  "material" | "baseline" | "lead"
+	disposition:  #Disposition
 	status:       #Text
 	jurisdiction: #Text
 	next:         #Text

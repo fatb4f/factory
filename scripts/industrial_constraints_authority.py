@@ -8,7 +8,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 
-def verify_contract_revision(repo, manifest, tree):
+def verify_contract_revision(repo, manifest, tree, evidence, *, retained=False):
     directory = "contracts/world/industrial-constraints"
     revision = manifest["contractRevision"]
     if manifest["contractPath"] != f"{directory}/contract.cue" or not re.fullmatch("[0-9a-f]{40}", revision):
@@ -19,6 +19,11 @@ def verify_contract_revision(repo, manifest, tree):
     def git(*args):
         return subprocess.check_output(["git", "-c", "advice.graftFileDeprecated=false", *args], cwd=repo, env=env)
 
+    if retained and git("cat-file", "-t", revision).strip() == b"blob":
+        # The September 21 seal identifies contract.cue by blob, not by commit.
+        if git("rev-parse", f"{tree}:{manifest['contractPath']}").decode().strip() != revision:
+            raise ValueError("declared contract blob differs from the sealed tree")
+        revision = tree
     git("merge-base", "--is-ancestor", revision, tree)
     with TemporaryDirectory() as temp:
         root = Path(temp)
@@ -39,9 +44,18 @@ def verify_contract_revision(repo, manifest, tree):
             raise ValueError("native contract file missing at declared revision")
         (root / "cue.mod").mkdir()
         (root / "cue.mod/module.cue").write_bytes(git("cat-file", "blob", f"{revision}:cue.mod/module.cue"))
+        env = {**os.environ, "CUE_REGISTRY": "none"}
         authority = subprocess.check_output(
             ["cue", "export", *files, "-e", "{id: contract.id, phase: contract.execution.phase}"],
-            cwd=root, env={**os.environ, "CUE_REGISTRY": "none"},
+            cwd=root, env=env,
         )
-    if json.loads(authority) != {"id": "world.industrial-constraints", "phase": manifest["phase"]}:
-        raise ValueError("native phase or domain differs at declared revision")
+        if json.loads(authority) != {"id": "world.industrial-constraints", "phase": manifest["phase"]}:
+            raise ValueError("native phase or domain differs at declared revision")
+        payload = {"manifest": manifest, "evidence": evidence}
+        qualified = subprocess.check_output(
+            ["cue", "export", *files, "json:", "-", "-d",
+             "{manifest: #EventWatchRunManifest, evidence: [...#EventWatchEvidenceRecord]}"],
+            cwd=root, env=env, input=json.dumps(payload, allow_nan=False).encode(),
+        )
+        if json.loads(qualified) != payload:
+            raise ValueError("incomplete manifest or evidence at declared native revision")

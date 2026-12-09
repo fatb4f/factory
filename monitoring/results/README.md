@@ -38,3 +38,62 @@ The last command checks the generated Python transport types using the existing 
 git fetch origin refs/pull/364/head
 uv run --no-project --python 3.12 python -m monitoring.tests.check_results_desk
 ```
+
+## Industrial Constraints
+
+`python -m monitoring.results.project industrial-constraints 20261127T153805Z`
+selects the [event-watch mapping](industrial_constraints.cue). The native
+manifest selects the admitted events. Its explicit document references resolve
+opaque record IDs. The publisher verifies the exact report, summary and evidence
+bytes from the same Git tree, then preserves the primary source family,
+publisher, channel, record ID, URI, revision and acquisition time. Observation
+dates preserve native precision. The manifest URI and SHA-256 bind the run to
+its decision and declared digests. Evidence locators identify both the event
+and the retained documents within the pinned evidence artifact. Publication
+preserves affected record references in the coverage gaps.
+
+| Native run | Admitted native references | Exact artifact digests | Normalized disposition |
+| --- | ---: | ---: | --- |
+| 20260905T171620Z | 4 | 3/3 | 4 unassessed observations, partial coverage |
+| 20260907T121304Z | 2 | 2/3 | Rejected at byte verification. Separately, the NRC document kind fails its declared native schema in both serializations. |
+| 20260914T123204Z | 0 | 3/3 | Empty admitted run, partial coverage |
+| 20260921T122705Z | 1 | 3/3 | Rejected. The event kind `funding-awarded` is outside the native vocabulary. |
+| 20261127T153805Z | 1 | 3/3 | 1 unassessed observation, partial coverage, day-precision observation date |
+
+The September 21 manifest records the Git blob ID of its contract file. The
+reader verifies the exact path and blob in the sealing tree before evaluating
+that revision’s domain and phase. The remaining contract revisions identify
+commits. The reader qualifies both manifest and evidence against the declared
+native revision and current mapping. A diagnostic replay of September 7
+found that record 1, `doc.nrc.advanced-manufacturing-initiative.2026-09-04`,
+uses `documentKind: government-program`. Both equal parsed inputs fail the
+original `#DocumentKind` at `ac5721e`. The other three records pass
+their individual native types. The date-only observation on November 27 remains `2026-11-23`.
+
+Run `python -m unittest monitoring.tests.test_constraints_results` to
+reproduce all five dispositions, the adversarial fixtures, backfill and Desk
+reproduction. The offline Chromium trial above also exercises Industrial
+Constraints, including source links and the empty run.
+
+## Industrial Signals
+
+The event-watch reader requires an admitted source channel, record URL, native observation date or timestamp, and one matching successful acquisition attempt per event. The JSON preserves industrial event details, typed acquisition attempts, source provider bindings, and follow-through gaps. Run the historical audit from the repository root.
+
+```sh
+python -m monitoring.results.industrial_audit
+python -m monitoring.results.project industrial-signals 20261127T153805Z
+```
+
+The audit accepts `--revision <commit>` to examine a candidate history separately. Its disposition concerns publication eligibility at the selected revision. Publishing a normalized run is a separate operation.
+
+## Cyber Incident Watch
+
+The two stream views read the daily publisher's exact manifest, Git blobs, originating pointer and predecessor chain. Each native fact remains an unassessed observation, including attributed reports. The v2 daily transport has a run-scoped `checkedAt`. Record acquisition, observation, publication and run generation times have no corresponding field in daily v1 evidence. Native event dates, event timestamps and citation source dates retain their separate meanings and precision.
+
+```sh
+python -m monitoring.results.project global-cyber-incidents 20261127T153805Z
+python -m monitoring.results.project canadian-surveillance 20261127T153805Z
+python -m monitoring.results.cyber_weekly /path/to/native-weekly-review.json --repos /path/to/catalog-repos
+```
+
+The weekly command invokes the native weekly receipt checker, resolves assessments to their committed daily facts, and preserves assessed use and explicitly cited contradictions. It returns a review-date projection. Weekly publication requires a retained weekly result and a separately admitted publication identity. The December 7 candidate dispatcher ledger records `coverage_gap` and contains no weekly assessment artifact.

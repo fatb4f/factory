@@ -209,13 +209,14 @@ python3 scripts/project_monitoring_catalog.py --check
 python3 monitoring/tests/check_catalog.py
 cue vet -c=false ./monitoring/results
 python3 monitoring/results/generate_types.py --check
-python3 -m unittest monitoring.tests.test_results
+python3 -m unittest monitoring.tests.test_results monitoring.tests.test_constraints_results monitoring.tests.test_industrial_signals monitoring.tests.test_cyber_results
 cue vet -c ./monitoring/montreal-maker-resources
 cue export ./monitoring -e worktreeProfile >/dev/null
 python3 python-stack/project_to_toml.py check monitoring/montreal-maker-resources
 python3 monitoring/tests/check_montreal_maker_resources.py
 cue vet -c=false ./contracts/workers/upstream-monitor/profiles_oss_landscapes
 python3 monitoring/tests/check_landscapes.py
+python3 scripts/test_landscape_baselines.py
 
 section "ChatGPT Spaces"
 cue vet -c ./spaces:chatgptspaces
