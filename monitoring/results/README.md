@@ -74,3 +74,14 @@ Run `python -m unittest monitoring.tests.test_constraints_results` to
 reproduce all five dispositions, the adversarial fixtures, backfill and Desk
 reproduction. The offline Chromium trial above also exercises Industrial
 Constraints, including source links and the empty run.
+
+## Industrial Signals
+
+The event-watch reader requires an admitted source channel, record URL, native observation date or timestamp, and one matching successful acquisition attempt per event. The JSON preserves industrial event details, typed acquisition attempts, source provider bindings, and follow-through gaps. Run the historical audit from the repository root.
+
+```sh
+python -m monitoring.results.industrial_audit
+python -m monitoring.results.project industrial-signals 20261127T153805Z
+```
+
+The audit accepts `--revision <commit>` to examine a candidate history separately. Its disposition concerns publication eligibility at the selected revision. Publishing a normalized run is a separate operation.
