@@ -44,6 +44,9 @@ def check_run(run):
 def project(target, run_id) -> Run:
     if not re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", target) or not re.fullmatch("[0-9]{8}T[0-9]{6}Z", run_id):
         raise ValueError("invalid target or run identifier")
+    shallow = subprocess.check_output(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT)
+    if shallow.strip() != b"false":
+        raise ValueError("source provenance requires complete Git history")
     path = f"world/{target}/runs/{run_id}/manifest.json"
     commit = subprocess.check_output(["git", "log", "-1", "--format=%H", "HEAD", "--", path], cwd=ROOT).decode().strip()
     if not commit:

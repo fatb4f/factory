@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 import sys
 
-from .project import check_run, decode, encode
+from .project import check_run, decode, encode, project
 
 
 def collections(runs):
@@ -12,6 +12,8 @@ def collections(runs):
         raise ValueError("expected at least one run")
     for run in runs:
         check_run(run)
+        if run != project(run["targetID"], run["runID"]):
+            raise ValueError("envelope differs from its retained source projection")
     if len({(r["targetID"], r["taskID"]) for r in runs}) != 1:
         raise ValueError("compare runs of one target and task")
     history, records = [], []
@@ -33,7 +35,7 @@ def collections(runs):
         for item in run["results"]:
             rid = f"Records/{run['runID']}/{item['itemID']}"
             links.append(rid)
-            fields = list(item["source"].items())
+            fields = sorted(item["source"].items())
             urls = [["Source", item["source"]["uri"]]]
             for ref in item["evidence"]:
                 urls.append([f"{ref['role']} · {ref['locator']}", ref["uri"]])

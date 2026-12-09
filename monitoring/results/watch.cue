@@ -27,6 +27,7 @@ import (
 	if target == "canada-clean-energy" {manifest: energy.#RunManifest}
 	if target == "canada-climate-readiness" {manifest: climate.#RunManifest}
 	let m = W.manifest
+	_gaps: [for g in m.coverageGaps {id: g.id & #Text, description: g.description & #Text}]
 	run: #RegisteredRun & {
 		schemaVersion:   "factory.monitoring-run/v1"
 		taskID:          W._bound.id

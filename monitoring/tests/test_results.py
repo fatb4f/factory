@@ -151,6 +151,12 @@ class Results(unittest.TestCase):
             self.publish()
         self.assertEqual(index, (self.target / "index.json").read_bytes())
 
+    def test_lost_index_is_not_a_new_store(self):
+        self.publish()
+        (self.target / "index.json").unlink()
+        with self.assertRaisesRegex(ValueError, "missing publication index"):
+            self.publish()
+
     def test_failed_commit_and_exact_retry(self):
         self.publish(OLD)
         index = (self.target / "index.json").read_bytes()
@@ -182,6 +188,30 @@ class Results(unittest.TestCase):
         with self.assertRaises(OSError):
             self.publish()
         self.assertEqual(list(outside.iterdir()), [])
+
+    def test_collections_rejects_invented_decision(self):
+        self.item.update(kind="supported-claim", assessment="supported", decisionRef="https://example.org/decision")
+        p.check_run(self.run_data)
+        with self.assertRaisesRegex(ValueError, "retained source"):
+            collections([self.run_data])
+
+    def test_reordered_json_fields(self):
+        a = collections([self.run_data])
+        self.item["source"] = dict(reversed(self.item["source"].items()))
+        self.assertEqual(p.encode(a), p.encode(collections([self.run_data])))
+
+    def test_shallow_source_provenance(self):
+        clone = self.root / "shallow"
+        subprocess.run(["git", "clone", "-q", "--depth=1", p.ROOT.as_uri(), str(clone)], check=True)
+        with patch.object(p, "ROOT", clone), self.assertRaisesRegex(ValueError, "complete Git history"):
+            p.project(TARGET, NEW)
+
+    def test_blank_gap(self):
+        path = p.ROOT / f"world/{TARGET}/runs/{NEW}/manifest.json"
+        manifest = p.decode(path.read_bytes())
+        manifest["coverageGaps"][0]["description"] = " "
+        with self.assertRaises(subprocess.CalledProcessError):
+            p.cue_export("#Watch", {"manifest": manifest, "artifact": self.run_data["artifact"], "target": TARGET})
 
     def test_collections_comparison(self):
         a, b = p.project(TARGET, OLD), self.run_data

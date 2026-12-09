@@ -37,10 +37,16 @@ def index_for(runs):
 def verify_index(fd, pending):
     names = set(os.listdir(fd))
     runs = {}
-    if "index.json" in names:
+    if "index.json" not in names:
+        if any(not re.fullmatch(r"\.stage-[a-f0-9]{32}", name) for name in names):
+            raise ValueError("missing publication index with retained artifacts")
+        # Establish an empty commit point before linking the first immutable file.
+        write(fd, "index.json", encode(index_for(runs)))
+        os.fsync(fd)
+    else:
         index = decode(read(fd, "index.json"))
         runs = index["runs"]
-        if not isinstance(runs, dict) or not runs or index != index_for(runs):
+        if not isinstance(runs, dict) or index != index_for(runs):
             raise ValueError("invalid publication index")
         names.remove("index.json")
     for run_id, digests in runs.items():
@@ -86,7 +92,9 @@ def publish(root: Path, target_id, run_id):
     if run["publication"] != "admitted":
         raise ValueError("only admitted projections can enter history")
     target = root / run["targetID"]
-    target.mkdir(exist_ok=True)
+    with directory(root) as parent:
+        target.mkdir(exist_ok=True)
+        os.fsync(parent)
     products = {f"{run_id}.json": encode(run), f"{run_id}.md": markdown(run)}
     with directory(target) as fd:
         runs = verify_index(fd, products)

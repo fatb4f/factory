@@ -2,7 +2,7 @@
 
 The [target audit](audit.md) covers every Monitoring leaf and registry task. The first native reader projects committed engineering-signals, canada-clean-energy and canada-climate-readiness manifests. Their narrow CUE definitions validate each input. The [watch mapping](watch.cue) verifies the live catalog and procedure binding, maps events to observations and unifies every result with its enclosing [run](contract.cue).
 
-Use CUE 0.16.1 and Python 3.12 from the Factory root.
+Use CUE 0.16.1 and Python 3.12 from a Factory clone with full Git history.
 
 ```sh
 uv run --no-project --python 3.12 python -m monitoring.results.project engineering-signals 20261127T153805Z
@@ -22,7 +22,7 @@ Writers on a local POSIX filesystem lock the target directory, verify indexed by
 uv run --no-project --python 3.12 python -m monitoring.results.review /path/to/first.json /path/to/second.json > /tmp/monitoring-review.json
 ```
 
-The adapter validates each envelope and exports two generic `review-desk/1` collections for one target and task. Runs link to adjacent selected runs for manual comparison. Records expose summaries, source URIs, locators and provenance. The run view includes coverage gaps. The Collections Browser of [Review Desk PR #364](https://github.com/fatb4f/factory/pull/364) can inspect these records offline. Its source-link renderer supports HTTPS. The IVAC annex enricher on main requires its own evidence profile and sequela units. This projection uses only generic collections. The Markdown files are a standalone reader.
+The adapter validates each envelope, reproduces it from its retained native manifest, and exports two generic `review-desk/1` collections for one target and task. Runs link to adjacent selected runs for manual comparison. Records expose summaries, source URIs, locators and provenance. The run view includes coverage gaps. The Collections Browser of [Review Desk PR #364](https://github.com/fatb4f/factory/pull/364) can inspect these records offline. Its source-link renderer supports HTTPS. The IVAC annex enricher on main requires its own evidence profile and sequela units. This projection uses only generic collections. The Markdown files are a standalone reader.
 
 ## Qualification
 
