@@ -3,7 +3,7 @@ from hashlib import sha1, sha256
 from importlib import import_module
 
 from .cyber_authority import declared_sources
-from .project import cue_export, decode, retained_git
+from .project import cue_export, decode, retained_file, retained_git
 
 PUBLICATION = "projects/cyber-incidents/upstream-monitor"
 STREAMS = {"global-cyber-incidents", "canadian-surveillance"}
@@ -23,19 +23,19 @@ def verified_bundle(revision, run_id):
     commit = additions[0]
     if retained_git("diff", "--name-only", commit, revision, "--", directory):
         raise ValueError("sealed Cyber publication was modified")
-    raw = retained_git("cat-file", "blob", f"{commit}:{path}")
+    raw = retained_file(commit, path)
     manifest = decode(raw)
     exact_schema("#CyberManifest", manifest)
     if manifest["run_id"] != run_id:
         raise ValueError("Cyber manifest run differs from path")
-    at_seal = decode(retained_git("cat-file", "blob", f"{commit}:{PUBLICATION}/latest.json"))
+    at_seal = decode(retained_file(commit, f"{PUBLICATION}/latest.json"))
     exact_schema("#CyberPointer", at_seal)
     if at_seal["run_id"] != run_id or at_seal["authority_revision"] != manifest["authority_revision"]:
         raise ValueError("Cyber bundle lacks its native publication pointer")
     retained_git("merge-base", "--is-ancestor", manifest["authority_revision"], commit)
     evidence = None
     for ref in manifest["artifacts"]:
-        data = retained_git("cat-file", "blob", f"{commit}:{directory}/{ref['filename']}")
+        data = retained_file(commit, f"{directory}/{ref['filename']}")
         header = f"blob {len(data)}\0".encode("ascii")
         if sha1(header + data).hexdigest() != ref["gitBlobSHA"]:
             raise ValueError(f"Cyber artifact digest mismatch: {ref['filename']}")
@@ -53,7 +53,7 @@ def verified_bundle(revision, run_id):
     parent = commit + "^"
     predecessor = None
     if retained_git("ls-tree", parent, "--", pointer_path):
-        prior = decode(retained_git("cat-file", "blob", f"{parent}:{pointer_path}"))
+        prior = decode(retained_file(parent, pointer_path))
         exact_schema("#CyberPointer", prior)
         predecessor = prior["run_id"]
     if previous != predecessor:
@@ -62,12 +62,12 @@ def verified_bundle(revision, run_id):
     # The native publisher owns all rendered reports and stream views. First
     # verify declared byte digests above, then independently reproduce its seal.
     publisher = import_module("projects.cyber-incidents.upstream-monitor.publish")
-    template = retained_git("cat-file", "blob", f"{commit}:projects/cyber-incidents/.agents/report-template.md")
+    template = retained_file(commit, "projects/cyber-incidents/.agents/report-template.md")
     files, expected_pointer = publisher.checked_run(evidence, template=template.decode())
     if expected_pointer != at_seal:
         raise ValueError("native Cyber publication pointer differs")
     for filename, expected in files.items():
-        if retained_git("cat-file", "blob", f"{revision}:{filename}") != expected:
+        if retained_file(revision, str(filename)) != expected:
             raise ValueError(f"native Cyber projection differs: {filename}")
     prefix = f"https://github.com/fatb4f/factory/blob/{commit}/{directory}/"
     return {
@@ -77,8 +77,10 @@ def verified_bundle(revision, run_id):
 
 
 def sealed_bundles():
+    if retained_git("rev-parse", "--is-shallow-repository").strip() != b"false":
+        raise ValueError("Cyber seal provenance requires complete Git history")
     revision = retained_git("rev-parse", "HEAD").decode().strip()
-    pointer = decode(retained_git("cat-file", "blob", f"{revision}:{PUBLICATION}/latest.json"))
+    pointer = decode(retained_file(revision, f"{PUBLICATION}/latest.json"))
     exact_schema("#CyberPointer", pointer)
     run_id = pointer["run_id"]
     while run_id is not None:

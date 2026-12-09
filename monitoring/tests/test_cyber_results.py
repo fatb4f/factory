@@ -96,13 +96,11 @@ class CyberResults(unittest.TestCase):
             p.cue_export("#CyberDaily", {"target": TARGET, **bundle})
 
     def test_rehashed_report(self):
-        original = cyber.retained_git
+        original = cyber.retained_file
         body = b"substitute report"
         digest = sha1(f"blob {len(body)}\0".encode() + body).hexdigest()
         def substituted(*args):
             raw = original(*args)
-            if args[:2] != ("cat-file", "blob"):
-                return raw
             if args[-1].endswith("report.md"):
                 return body
             if args[-1].endswith("/manifest.json"):
@@ -110,7 +108,7 @@ class CyberResults(unittest.TestCase):
                 manifest["artifacts"][0]["gitBlobSHA"] = digest
                 return p.encode(manifest)
             return raw
-        with patch.object(cyber, "retained_git", substituted), self.assertRaisesRegex(ValueError, "projection differs"):
+        with patch.object(cyber, "retained_file", substituted), self.assertRaisesRegex(ValueError, "projection differs"):
             cyber.verified_bundle("HEAD", RUN)
 
     def test_revision_before_authority(self):
@@ -118,13 +116,13 @@ class CyberResults(unittest.TestCase):
             cyber.declared_sources("1d00217f6bc6bbfecbfe4faf7b8b5a2fc6190cec", {}, {}, {})
 
     def test_prior_pointer(self):
-        original = cyber.retained_git
+        original = cyber.retained_file
         def stale(*args):
             raw = original(*args)
-            if args[:2] == ("cat-file", "blob") and "^:" in args[-1] and args[-1].endswith("latest.json"):
-                return original("cat-file", "blob", "HEAD:" + cyber.PUBLICATION + "/latest.json")
+            if args[0].endswith("^") and args[-1].endswith("latest.json"):
+                return original("HEAD", cyber.PUBLICATION + "/latest.json")
             return raw
-        with patch.object(cyber, "retained_git", stale), self.assertRaisesRegex(ValueError, "prior publication"):
+        with patch.object(cyber, "retained_file", stale), self.assertRaisesRegex(ValueError, "prior publication"):
             cyber.verified_bundle("HEAD", RUN)
 
     def test_unregistered_channel(self):
@@ -192,11 +190,11 @@ class CyberResults(unittest.TestCase):
             p.cue_export("#CyberWeeklyReview", source)
 
     def test_digest_and_orphan(self):
-        original = cyber.retained_git
+        original = cyber.retained_file
         def altered(*args):
             raw = original(*args)
             return raw + b" " if args[-1].endswith("/evidence.json") else raw
-        with patch.object(cyber, "retained_git", altered), self.assertRaisesRegex(ValueError, "digest mismatch"):
+        with patch.object(cyber, "retained_file", altered), self.assertRaisesRegex(ValueError, "digest mismatch"):
             cyber.verified_bundle("HEAD", RUN)
         with self.assertRaisesRegex(ValueError, "outside the sealed"):
             p.project(TARGET, "20261207T132937Z")
