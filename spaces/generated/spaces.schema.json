@@ -198,6 +198,7 @@
           "const": "factory.chatgpt-spaces.page-state/v1"
         },
         "managed": {
+          "description": "Bytes of logical managed sections from a trusted read, represented as digests.",
           "items": {
             "$ref": "#/$defs/ManagedDigest"
           },
@@ -440,7 +441,7 @@
           "items": {
             "$ref": "#/$defs/Section"
           },
-          "minLength": 1,
+          "minItems": 1,
           "prefixItems": [
             {
               "$ref": "#/$defs/Section"
@@ -467,6 +468,7 @@
   },
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
+  "description": "Export envelope for downstream schema/type generation, not a runtime input.",
   "properties": {
     "handoff": {
       "$ref": "#/$defs/Handoff"

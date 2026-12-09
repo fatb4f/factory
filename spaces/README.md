@@ -30,11 +30,11 @@ retain their own current locations and authority.
 
 ## Run it
 
-Use Python 3.12, Git, and CUE v0.16.1 (matching Factory CI). From the checkout:
+Use Python 3.15.3, Git, and CUE v0.18.0 (matching Factory CI). From the checkout:
 
 ```sh
 python3 python-stack/project_to_toml.py check spaces
-uv sync --locked --project spaces --python 3.12
+uv sync --locked --project spaces --python 3.15.3
 . spaces/.venv/bin/activate
 
 xonsh --no-rc -D SHELL_TYPE=none scripts/spaces.xsh discover \

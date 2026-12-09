@@ -2,30 +2,29 @@ package ivac
 
 import stack "github.com/fatb4f/factory/python-stack:pythonstack"
 
-let retained = {
-	kind:      "exception"
-	rationale: "Preserve the reviewed direct pins during the packaging migration."
-	evidence:  "f49f3ac:scripts/requirements-ivac-regulatory.txt"
-}
-
 profile: stack.#FactoryMember & {
 	source: {
 		name:           "factory-ivac"
 		version:        "0.1.0"
-		requiresPython: ">=3.12"
+		requiresPython: stack.#ValidationPython
 		build:          null
 		dependencies: [
-			{name: "defusedxml", version: "0.7.1", selection: retained},
-			{name: "datamodel-code-generator", version: "0.35.0", selection: retained},
-			{name: "pydantic", version: "2.14.0", selection: retained},
-			{name: "ibis-framework", version: "11.0.0", extras: ["duckdb"], selection: retained},
-			{name: "duckdb", version: "1.5.6", selection: retained},
-			{name: "pyarrow", version: "26.0.0", selection: retained},
-			{name: "hypothesis", version: "6.151.9", selection: retained},
+			{name: "defusedxml", version: "0.7.1", selection: kind: "latest-qualified"},
+			{name: "datamodel-code-generator", extras: ["black", "isort"], version: "0.110.0", selection: kind: "latest-qualified"},
+			{name: "pydantic", version: "2.14.4", selection: kind: "latest-qualified"},
+			{name: "ibis-framework", version: "12.0.0", extras: ["duckdb"], selection: kind: "latest-qualified"},
+			{name: "sqlglot", version: "30.17.0", selection: {
+				kind:      "exception"
+				rationale: "With Ibis 12, SQLGlot 30.18, 30.19 and 30.39 can omit the view name in DuckDB create_table cleanup."
+				evidence:  "https://github.com/fatb4f/factory/issues/419"
+			}},
+			{name: "duckdb", version: "2.0.1", selection: kind: "latest-qualified"},
+			{name: "pyarrow", version: "26.0.1", selection: kind: "latest-qualified"},
+			{name: "hypothesis", version: "6.170.35", selection: kind: "latest-qualified"},
 		]
-		extras: {}
-		groups: {}
-		scripts: {}
+		extras:      {}
+		groups:      {}
+		scripts:     {}
 		entryPoints: {}
 	}
 	resolution: member: "ivac"

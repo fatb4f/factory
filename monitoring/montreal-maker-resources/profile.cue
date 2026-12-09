@@ -7,13 +7,13 @@ profile: stack.#IndependentPyproject & {
 		name:           "factory-montreal-maker-resources"
 		version:        "0.1.0"
 		description:    "Local validation for the Factory Montréal maker resources monitor"
-		requiresPython: ">=3.12"
+		requiresPython: stack.#ValidationPython
 		build:          null
-		dependencies: []
-		extras: {}
-		groups: {}
-		scripts: {}
-		entryPoints: {}
+		dependencies:   []
+		extras:         {}
+		groups:         {}
+		scripts:        {}
+		entryPoints:    {}
 	}
 	resolution: mode: "independent"
 }

@@ -1,6 +1,6 @@
 {
   "$defs": {
-    "#AssertionBasis": {
+    "AssertionBasis": {
       "enum": [
         "source-documented",
         "clinician-assessment",
@@ -9,19 +9,20 @@
         "derived-longitudinal-inference"
       ]
     },
-    "#ID": {
+    "ID": {
       "minLength": 1,
       "type": "string"
     },
-    "#ReviewCausalEdge": {
+    "ReviewCausalEdge": {
       "additionalProperties": false,
+      "description": "Endpoints are claims, and citations point separately to attributed observations.",
       "properties": {
         "alternatives": {
           "items": {
             "minLength": 1,
             "type": "string"
           },
-          "minLength": 1,
+          "minItems": 1,
           "prefixItems": [
             {
               "minLength": 1,
@@ -32,19 +33,19 @@
         },
         "contraryIDs": {
           "items": {
-            "$ref": "#/$defs/%23ID"
+            "$ref": "#/$defs/ID"
           },
           "type": "array"
         },
         "from": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "gaps": {
           "items": {
             "minLength": 1,
             "type": "string"
           },
-          "minLength": 1,
+          "minItems": 1,
           "prefixItems": [
             {
               "minLength": 1,
@@ -59,12 +60,12 @@
         },
         "observationIDs": {
           "items": {
-            "$ref": "#/$defs/%23ID"
+            "$ref": "#/$defs/ID"
           },
-          "minLength": 1,
+          "minItems": 1,
           "prefixItems": [
             {
-              "$ref": "#/$defs/%23ID"
+              "$ref": "#/$defs/ID"
             }
           ],
           "type": "array"
@@ -84,7 +85,7 @@
           "const": "candidate"
         },
         "to": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         }
       },
       "required": [
@@ -97,12 +98,12 @@
       ],
       "type": "object"
     },
-    "#ReviewClaim": {
+    "ReviewClaim": {
       "additionalProperties": false,
       "properties": {
         "contraryIDs": {
           "items": {
-            "$ref": "#/$defs/%23ID"
+            "$ref": "#/$defs/ID"
           },
           "type": "array"
         },
@@ -114,7 +115,7 @@
           "type": "array"
         },
         "kind": {
-          "$ref": "#/$defs/%23ReviewClaimKind"
+          "$ref": "#/$defs/ReviewClaimKind"
         },
         "statement": {
           "minLength": 1,
@@ -122,12 +123,12 @@
         },
         "supportIDs": {
           "items": {
-            "$ref": "#/$defs/%23ID"
+            "$ref": "#/$defs/ID"
           },
-          "minLength": 1,
+          "minItems": 1,
           "prefixItems": [
             {
-              "$ref": "#/$defs/%23ID"
+              "$ref": "#/$defs/ID"
             }
           ],
           "type": "array"
@@ -140,7 +141,7 @@
       ],
       "type": "object"
     },
-    "#ReviewClaimKind": {
+    "ReviewClaimKind": {
       "enum": [
         "developmental-history",
         "functional-impact",
@@ -151,7 +152,7 @@
         "legal-criterion"
       ]
     },
-    "#ReviewFeedbackLoop": {
+    "ReviewFeedbackLoop": {
       "additionalProperties": false,
       "properties": {
         "challenge": {
@@ -160,15 +161,15 @@
         },
         "edgeIDs": {
           "items": {
-            "$ref": "#/$defs/%23ID"
+            "$ref": "#/$defs/ID"
           },
-          "minLength": 2,
+          "minItems": 2,
           "prefixItems": [
             {
-              "$ref": "#/$defs/%23ID"
+              "$ref": "#/$defs/ID"
             },
             {
-              "$ref": "#/$defs/%23ID"
+              "$ref": "#/$defs/ID"
             }
           ],
           "type": "array"
@@ -180,7 +181,7 @@
       ],
       "type": "object"
     },
-    "#ReviewObservation": {
+    "ReviewObservation": {
       "additionalProperties": false,
       "properties": {
         "anchor": {
@@ -194,7 +195,7 @@
         "basis": {
           "anyOf": [
             {
-              "$ref": "#/$defs/%23AssertionBasis"
+              "$ref": "#/$defs/AssertionBasis"
             },
             {
               "const": "published-group-evidence"
@@ -209,12 +210,14 @@
           "type": "string"
         },
         "period": {
+          "description": "Period described by the source, separately from its authorship date.",
           "minLength": 1,
           "type": "string"
         },
         "snapshotRecordIDs": {
+          "description": "Optional links preserve the source inventory identity without promoting its statements.",
           "items": {
-            "$ref": "#/$defs/%23ID"
+            "$ref": "#/$defs/ID"
           },
           "type": "array"
         },
@@ -223,7 +226,7 @@
           "type": "string"
         },
         "sourceID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "statement": {
           "minLength": 1,
@@ -239,8 +242,9 @@
       ],
       "type": "object"
     },
-    "#ReviewProfileTransport": {
+    "ReviewProfileTransport": {
       "additionalProperties": false,
+      "description": "This structural transport supports native code generation. CUE additionally\nchecks references, evidence roles and directed closure on complete instances.",
       "properties": {
         "adjudication": {
           "const": "not-determined"
@@ -250,13 +254,13 @@
         },
         "claims": {
           "additionalProperties": {
-            "$ref": "#/$defs/%23ReviewClaim"
+            "$ref": "#/$defs/ReviewClaim"
           },
           "type": "object"
         },
         "edges": {
           "additionalProperties": {
-            "$ref": "#/$defs/%23ReviewCausalEdge"
+            "$ref": "#/$defs/ReviewCausalEdge"
           },
           "type": "object"
         },
@@ -269,13 +273,13 @@
         },
         "loops": {
           "additionalProperties": {
-            "$ref": "#/$defs/%23ReviewFeedbackLoop"
+            "$ref": "#/$defs/ReviewFeedbackLoop"
           },
           "type": "object"
         },
         "observations": {
           "additionalProperties": {
-            "$ref": "#/$defs/%23ReviewObservation"
+            "$ref": "#/$defs/ReviewObservation"
           },
           "type": "object"
         },
@@ -304,7 +308,7 @@
         },
         "sources": {
           "additionalProperties": {
-            "$ref": "#/$defs/%23ReviewSource"
+            "$ref": "#/$defs/ReviewSource"
           },
           "type": "object"
         }
@@ -314,7 +318,7 @@
       ],
       "type": "object"
     },
-    "#ReviewSource": {
+    "ReviewSource": {
       "additionalProperties": false,
       "properties": {
         "availability": {
@@ -341,10 +345,10 @@
           "type": "string"
         },
         "originID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "role": {
-          "$ref": "#/$defs/%23ReviewSourceRole"
+          "$ref": "#/$defs/ReviewSourceRole"
         },
         "sha256": {
           "pattern": "^[0-9a-f]{64}$",
@@ -363,7 +367,8 @@
       ],
       "type": "object"
     },
-    "#ReviewSourceRole": {
+    "ReviewSourceRole": {
+      "description": "The six evidence roles and the administrative record answer different questions.\nA source may be cited repeatedly. originID identifies copies of the same original.",
       "enum": [
         "lapvic-law",
         "primary-assessment",
@@ -375,6 +380,6 @@
       ]
     }
   },
-  "$ref": "#/$defs/%23ReviewProfileTransport",
+  "$ref": "#/$defs/ReviewProfileTransport",
   "$schema": "https://json-schema.org/draft/2020-12/schema"
 }

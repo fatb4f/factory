@@ -1,10 +1,10 @@
 {
   "$defs": {
-    "#ID": {
+    "ID": {
       "minLength": 1,
       "type": "string"
     },
-    "#InterpretationComparisonRow": {
+    "InterpretationComparisonRow": {
       "additionalProperties": false,
       "properties": {
         "claimantCandidate": {
@@ -20,16 +20,16 @@
           "const": "unresolved-no-automatic-selection"
         },
         "opportunityID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "restrictiveCandidate": {
           "type": "boolean"
         },
         "scenarioID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "sourceVersion": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         }
       },
       "required": [
@@ -42,17 +42,17 @@
       ],
       "type": "object"
     },
-    "#RegulatoryAlternativeRow": {
+    "RegulatoryAlternativeRow": {
       "additionalProperties": false,
       "properties": {
         "alternativeID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "classID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "compendiumID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "operator": {
           "const": "all-of"
@@ -62,10 +62,10 @@
           "type": "integer"
         },
         "sourceVersion": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "unitID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         }
       },
       "required": [
@@ -78,11 +78,11 @@
       ],
       "type": "object"
     },
-    "#RegulatoryCitationRow": {
+    "RegulatoryCitationRow": {
       "additionalProperties": false,
       "properties": {
         "compendiumID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "end": {
           "minimum": 1,
@@ -101,7 +101,7 @@
           "type": "string"
         },
         "sourceVersion": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "start": {
           "minimum": 0,
@@ -119,14 +119,14 @@
       ],
       "type": "object"
     },
-    "#RegulatoryClassRow": {
+    "RegulatoryClassRow": {
       "additionalProperties": false,
       "properties": {
         "classID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "compendiumID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "label": {
           "minLength": 1,
@@ -154,10 +154,10 @@
           "type": "string"
         },
         "sourceVersion": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "unitID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "value": {
           "maximum": 100,
@@ -175,30 +175,30 @@
       ],
       "type": "object"
     },
-    "#RegulatoryCriterionRow": {
+    "RegulatoryCriterionRow": {
       "additionalProperties": false,
       "properties": {
         "alternativeID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "classID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "compendiumID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "criterionID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "position": {
           "minimum": 0,
           "type": "integer"
         },
         "sourceVersion": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "unitID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         }
       },
       "required": [
@@ -212,7 +212,7 @@
       ],
       "type": "object"
     },
-    "#RegulatoryInterpretationScenario": {
+    "RegulatoryInterpretationScenario": {
       "additionalProperties": false,
       "properties": {
         "adjudication": {
@@ -234,7 +234,7 @@
             "minLength": 1,
             "type": "string"
           },
-          "minLength": 1,
+          "minItems": 1,
           "prefixItems": [
             {
               "minLength": 1,
@@ -244,7 +244,7 @@
           "type": "array"
         },
         "opportunityID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "resolutionEvidence": {
           "minLength": 1,
@@ -255,7 +255,7 @@
           "type": "string"
         },
         "scenarioID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "synthetic": {
           "const": true
@@ -272,11 +272,11 @@
       ],
       "type": "object"
     },
-    "#RegulatoryRuleRow": {
+    "RegulatoryRuleRow": {
       "additionalProperties": false,
       "properties": {
         "compendiumID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "ownerPath": {
           "minLength": 1,
@@ -287,10 +287,10 @@
           "type": "integer"
         },
         "sourceVersion": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "unitID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         }
       },
       "required": [
@@ -302,7 +302,7 @@
       ],
       "type": "object"
     },
-    "#RegulatoryScheduleOccurrenceRow": {
+    "RegulatoryScheduleOccurrenceRow": {
       "additionalProperties": false,
       "properties": {
         "end": {
@@ -326,16 +326,16 @@
           "type": "string"
         },
         "occurrenceID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "pieceID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "semantics": {
           "const": "pending-review"
         },
         "sourceVersion": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "start": {
           "minimum": 0,
@@ -366,11 +366,11 @@
       ],
       "type": "object"
     },
-    "#RegulatoryUnitRow": {
+    "RegulatoryUnitRow": {
       "additionalProperties": false,
       "properties": {
         "compendiumID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "kind": {
           "enum": [
@@ -393,10 +393,10 @@
           ]
         },
         "sourceVersion": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "unitID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         }
       },
       "required": [
@@ -412,33 +412,34 @@
     }
   },
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Projected research transport only; still no admitted interpretation or result.",
   "properties": {
     "alternative": {
-      "$ref": "#/$defs/%23RegulatoryAlternativeRow"
+      "$ref": "#/$defs/RegulatoryAlternativeRow"
     },
     "citation": {
-      "$ref": "#/$defs/%23RegulatoryCitationRow"
+      "$ref": "#/$defs/RegulatoryCitationRow"
     },
     "class": {
-      "$ref": "#/$defs/%23RegulatoryClassRow"
+      "$ref": "#/$defs/RegulatoryClassRow"
     },
     "criterion": {
-      "$ref": "#/$defs/%23RegulatoryCriterionRow"
+      "$ref": "#/$defs/RegulatoryCriterionRow"
     },
     "interpretationComparison": {
-      "$ref": "#/$defs/%23InterpretationComparisonRow"
+      "$ref": "#/$defs/InterpretationComparisonRow"
     },
     "interpretationScenario": {
-      "$ref": "#/$defs/%23RegulatoryInterpretationScenario"
+      "$ref": "#/$defs/RegulatoryInterpretationScenario"
     },
     "rule": {
-      "$ref": "#/$defs/%23RegulatoryRuleRow"
+      "$ref": "#/$defs/RegulatoryRuleRow"
     },
     "scheduleOccurrence": {
-      "$ref": "#/$defs/%23RegulatoryScheduleOccurrenceRow"
+      "$ref": "#/$defs/RegulatoryScheduleOccurrenceRow"
     },
     "unit": {
-      "$ref": "#/$defs/%23RegulatoryUnitRow"
+      "$ref": "#/$defs/RegulatoryUnitRow"
     }
   },
   "required": [

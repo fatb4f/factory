@@ -60,7 +60,7 @@ not an access boundary. Keep repository-wide catalog validation in a full
 checkout. For publication, follow the [pinned task branch
 procedure](../../docs/development/codex-github-workflow.md#publish-a-pinned-task-branch).
 
-From the issue worktree root, with CUE, uv and Python 3.12+ installed:
+From the issue worktree root, with CUE, uv and Python 3.15.3 installed:
 
 ```bash
 leaf=monitoring/montreal-maker-resources
@@ -68,7 +68,7 @@ python3 python-stack/project_to_toml.py check "$leaf"
 (
   cd "$leaf"
   export UV_PROJECT_ENVIRONMENT="$PWD/.venv"
-  uv lock --check --offline --no-python-downloads
+  uv lock --upgrade --check --offline --no-python-downloads
   uv sync --locked --offline --no-python-downloads
 )
 "$leaf/.venv/bin/python" monitoring/tests/check_montreal_maker_resources.py

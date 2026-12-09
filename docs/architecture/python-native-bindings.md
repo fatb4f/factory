@@ -27,7 +27,7 @@ string literals. The original projection remains unchanged for compatibility.
 The schema and compiler accept an explicit owning CUE source/package, so another
 domain can author a binding plan without changing the compiler. The implemented
 API target capability is deliberately small: `dataclasses.dataclass`, built-in
-`str`, `int`, `tuple`, and `typing.Literal` on Python 3.12. Other constructors,
+`str`, `int`, `tuple`, and `typing.Literal` on Python 3.15.3. Other constructors,
 scalar types, unions, generic forms, or libraries require explicit qualification
 extensions. Unsupported forms fail rather than degrading to `Any`.
 
@@ -125,7 +125,7 @@ causal attribution and transition rules remain with their domain-owned contracts
 
 ## Reproduce and validate
 
-From repository root, with CUE v0.16.1 and Python 3.12:
+From repository root, with CUE v0.18.0 and Python 3.15.3:
 
 ```sh
 python3 scripts/python_api_facts.py --check state/python-api/facts.json
@@ -137,7 +137,7 @@ bash scripts/validate-python-native-bindings.sh
 ```
 
 Both the contract suite and Observatory validation invoke the new checks. CI pins
-Python 3.12 and watches API-evidence/compiler paths. No network access is required
+Python 3.15.3 and watches API-evidence/compiler paths. No network access is required
 to extract, generate or test the bridge. The native adapter checks its configured
 Python major/minor and source digest before use.
 

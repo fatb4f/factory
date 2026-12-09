@@ -20,12 +20,12 @@ a release. Do not query installations, gather personal records or run probes.
 
 ## Monday aggregate
 
-From the pinned repository root, use Python 3.12, CUE 0.16.1 and the
+From the pinned repository root, use Python 3.15.3, CUE 0.18.0 and the
 [Cyber environment](../../cyber-incidents/profile.cue).
 
 ```sh
-uv run --locked --project cyber-incidents --python 3.12 python projects/cyber-incidents/upstream-monitor/weekly.py /path/to/oss-evidence.json
-uv run --locked --project cyber-incidents --python 3.12 python projects/cyber-incidents/upstream-monitor/test_weekly.py
+uv run --locked --project cyber-incidents --python 3.15.3 python projects/cyber-incidents/upstream-monitor/weekly.py /path/to/oss-evidence.json
+uv run --locked --project cyber-incidents --python 3.15.3 python projects/cyber-incidents/upstream-monitor/test_weekly.py
 ```
 
 The first command reads the current candidate for the entire OSS task and

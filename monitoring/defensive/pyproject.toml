@@ -1,7 +1,7 @@
 [project]
-dependencies = ['pydantic==2.14.0', 'stix2==3.0.2', 'taxii2-client==2.3.0', 'pymisp==3.0.0', 'misp-stix==2026.11.27', 'pyarrow==26.0.0', 'ibis-framework[duckdb]==11.0.0', 'duckdb==1.5.6', 'opentelemetry-api==1.46.1', 'xonsh==0.25.0']
+dependencies = ['pydantic==2.14.4', 'stix2==3.0.2', 'taxii2-client==2.3.0', 'pymisp==3.0.0', 'misp-stix==2026.12.7', 'pyarrow==26.0.1', 'ibis-framework[duckdb]==12.0.0', 'sqlglot==30.17.0', 'duckdb==2.0.1', 'opentelemetry-api==1.46.1', 'xonsh==0.25.0']
 name = 'factory-monitoring-defensive'
-requires-python = '>=3.12,<3.13'
+requires-python = '==3.15.3'
 version = '0.1.0'
 
 [tool]

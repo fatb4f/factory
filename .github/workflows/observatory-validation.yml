@@ -71,10 +71,10 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.15.3"
       - uses: cue-lang/setup-cue@v1.0.0
         with:
-          version: v0.16.1
+          version: v0.18.0
       - name: Validate Observatory V1 convergence
         run: bash scripts/validate-observatory-v1.sh
       - name: Validate Observatory semantic introspection

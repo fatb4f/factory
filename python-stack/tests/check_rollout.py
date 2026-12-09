@@ -1,4 +1,5 @@
 """Check every deployed resolution and exercise workspace failure paths offline."""
+import json
 import os
 from pathlib import Path
 import shutil
@@ -15,7 +16,39 @@ def manifest(directory):
     return tomllib.loads((directory / "pyproject.toml").read_text())
 
 
+def check_toolchain():
+    pins = json.loads(subprocess.check_output(
+        ["cue", "export", "./python-stack:pythonstack", "-e", "toolchain"], cwd=ROOT))
+    assert pins == json.loads((ROOT / "python-stack/tests/packaging-toolchain.json").read_text())
+    assert ".".join(map(str, sys.version_info[:3])) == pins["python"]
+    assert subprocess.check_output(["cue", "version"], text=True).split()[:3] == [
+        "cue", "version", "v" + pins["cue"]]
+    assert subprocess.check_output(["uv", "--version"], text=True).split()[1] == pins["uv"]
+    # Setup runs before CUE is available. Check both literal and fixture-fed steps.
+    actions = {"cue-lang/setup-cue": "cue", "actions/setup-python": "python",
+               "astral-sh/setup-uv": "uv"}
+    for workflow in (ROOT / ".github/workflows").glob("*.yml"):
+        lines = workflow.read_text().splitlines()
+        for i, line in enumerate(lines):
+            action = line.partition("uses: ")[2].partition("@")[0]
+            if action in actions:
+                tool = actions[action]
+                key = "python-version" if tool == "python" else "version"
+                expected = ("v" if tool == "cue" else "") + pins[tool]
+                version = None
+                for field in lines[i + 1:]:
+                    if field.lstrip().startswith("- "):
+                        break
+                    if field.strip().startswith(key + ":"):
+                        version = field.split(":", 1)[1].strip().strip("\"'")
+                        break
+                assert version in (expected, "${{ steps.pins.outputs." + tool + " }}"), (
+                    workflow, tool, version, expected)
+    return "==" + pins["python"]
+
+
 def check_locks():
+    required = check_toolchain()
     topology = manifest(ROOT)["tool"]["uv"]["workspace"]
     # A new manifest must have an explicit resolution owner before CI can use it.
     tracked = set(subprocess.check_output(
@@ -26,6 +59,9 @@ def check_locks():
     for name in topology["exclude"]:
         expected.update({f"{name}/pyproject.toml", f"{name}/uv.lock"})
     assert tracked == expected, f"unclassified or missing packaging inputs: {tracked ^ expected}"
+
+    for name in [".", *topology["members"], *topology["exclude"]]:
+        assert manifest(ROOT / name)["project"]["requires-python"] == required, name
 
     # The synthetic fixture has its own pinned interpreter and CI job.
     for name in [".", *topology["exclude"]]:

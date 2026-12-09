@@ -67,7 +67,7 @@ rejected rather than rounded. This storage choice is not an award formula.
 
 ## Reproduce
 
-Activate the [locked IVAC environment](../../../ivac/AGENTS.md#validation-environment) and use CUE 0.16.1, then run the following commands.
+Activate the [locked IVAC environment](../../../ivac/AGENTS.md#validation-environment) and use CUE 0.18.0, then run the following commands.
 
 ```bash
 python3 scripts/generate_ivac_timeline_types.py --check

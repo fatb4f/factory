@@ -9,12 +9,12 @@ dependencies and writes each lock. Operations retains project placement.
 | Project | Resolution and use |
 | --- | --- |
 | Factory root | Workspace owner. The validation project supplies pytest for the full suite and the separate latest-stable Compute admission job. |
-| [IVAC](../ivac/profile.cue) | Explicit workspace member. Shares the root lock and environment. Run regulatory and analytical checks on Python 3.12. |
-| [Spaces](../spaces/profile.cue) | Independent. Pydantic 2.14.4 differs from IVAC 2.14.0. Keep the formatter and Xonsh pins local. |
+| [IVAC](../ivac/profile.cue) | Explicit workspace member. Shares the root lock and environment. Run regulatory and analytical checks on Python 3.15.3. |
+| [Spaces](../spaces/profile.cue) | Independent. Keep the formatter and Xonsh pins local. |
 | [Cyber Incidents](../cyber-incidents/profile.cue) | Independent minimal environment for the weekly adapter. |
 | [Defensive Monitoring](../monitoring/defensive/profile.cue) | Independent. Imports the Cyber direct pins and adds reference, telemetry and analytical dependencies. |
 | [Montréal](../monitoring/montreal-maker-resources/profile.cue) | Independent, dependency-free tooling with a separate sparse checkout. |
-| [Observatory](../runtime/observatory/profile.cue) | Independent rendering checks use Ibis 12, while IVAC and defensive monitoring use Ibis 11. |
+| [Observatory](../runtime/observatory/profile.cue) | Independent rendering checks use Ibis 12 without the DuckDB adapter. |
 | [Packaging fixture](tests/packaging-fixture/profile.cue) | Independent synthetic installable package with its own toolchain. |
 
 The rollout covers the existing Python installation steps and requirements
@@ -22,14 +22,33 @@ files. Compute admission runs tests only. No Compute harness, worker activation,
 external native tools or new distributions are installed by a checkout.
 Other domains use their existing standard-library or non-Python workflows.
 
+## Toolchain and compatibility
+
+The [packaging contract](packaging.cue) pins the validation interpreter and
+CLI releases. Install the exact CPython release before syncing if uv cannot
+download it yet. Refresh the fixture copy with
+`cue export ./python-stack:pythonstack -e toolchain | jq . > python-stack/tests/packaging-toolchain.json`
+and match the setup steps in CI. The module language declaration remains the
+CUE syntax baseline. Poppler stays pinned for retained text extraction.
+
+[Qualification #419](https://github.com/fatb4f/factory/issues/419) selects stable
+releases with two compatibility constraints.
+
+- datamodel-code-generator 0.110.0 requires isort below 9 for its isort extra.
+  The formatter locks resolve to 8.0.1.
+- IVAC and defensive Monitoring use SQLGlot 30.17.0. With Ibis 12.0.0 and
+  DuckDB 2.0.1, 30.18.0 and 30.39.0 produced a nameless `DROP VIEW IF EXISTS`
+  during table creation. Recheck table creation and the Monitoring replay
+  before lifting the pin. Observatory resolves SQLGlot independently.
+
 ## Prepare and validate
 
-From a full checkout use uv 0.13.13, CUE 0.16.1 and CPython 3.12 for the
+From a full checkout use uv 0.13.13, CUE 0.18.0 and CPython 3.15.3 for the
 repository suites. The Gazette checks also require Poppler 24.02.0.
 
 ```sh
 python3 python-stack/project_to_toml.py check --all
-uv sync --locked --all-packages --python 3.12
+uv sync --locked --all-packages --python 3.15.3
 . .venv/bin/activate
 python python-stack/tests/check_rollout.py
 bash scripts/validate-contracts.sh
@@ -39,7 +58,7 @@ bash scripts/validate-ivac-regulatory-integration.sh
 Use `--all-packages` to include IVAC. A bare root sync selects only the root
 project. In a sparse IVAC checkout use `check .` instead of `check --all` and
 run the [IVAC checks](../ivac/AGENTS.md). To prepare a separate project use
-`uv sync --locked --project spaces --python 3.12`, substituting its directory.
+`uv sync --locked --project spaces --python 3.15.3`, substituting its directory.
 Run its commands with `uv run --locked --project spaces …` so child processes
 use that environment too. Each checkout owns its environments. Leave
 `UV_PROJECT_ENVIRONMENT` unset to avoid sharing one across checkouts.
@@ -50,8 +69,8 @@ use that environment too. Each checkout owns its environments. Leave
 2. Run `python3 python-stack/project_to_toml.py generate --all` in a full checkout.
    Use `generate .` for the root and IVAC only. Regenerate both Cyber and defensive
    manifests when changing shared Cyber pins.
-3. Run `uv lock --python 3.12` at the root for workspace changes or
-   `uv lock --project <directory> --python 3.12` for each changed independent
+3. Run `uv lock --upgrade --python 3.15.3` at the root for workspace changes or
+   `uv lock --upgrade --project <directory> --python 3.15.3` for each changed independent
    project. Review transitive changes and commit manifests and locks together.
 4. Keep the legacy requirements lists aligned for older external consumers.
    The rollout check compares their direct requirements to the projected manifests.
@@ -73,9 +92,8 @@ A future typed consumer can project a CUE wire schema into generated Python
 types and validate again at its adapter boundary.
 
 The fixture CI job uses the exact pins in
-[`packaging-toolchain.json`](tests/packaging-toolchain.json) independently of
-Factory's existing toolchains. The fixture's `requires-python` is package
-metadata, not the exact test interpreter pin. Run from the repository root:
+[`packaging-toolchain.json`](tests/packaging-toolchain.json) in a separate job.
+The interpreter must match the projected `requires-python` exactly. Run from the repository root:
 
 ```sh
 python python-stack/tests/check_packaging.py

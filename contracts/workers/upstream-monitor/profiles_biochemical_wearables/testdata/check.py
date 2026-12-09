@@ -46,7 +46,7 @@ def main():
         ("offer for a different hardware generation", ("records", "offer", "offerScope", "models"),
          ["Synthetic S2"], "_modelSupported"),
         ("solver cannot invent a sale scope", ("records", "offer", "offerScope"), None, "_offerScopePresent"),
-        ("Canadian assessment omitted", (*retail, "offers", "CA"), None, "offers.CA"),
+        ("Canadian assessment omitted", (*retail, "offers", "CA"), None, "offerRefs: unresolved disjunction \"orderable\""),
         ("study cited for fulfillment", (*retail, "offers", "US", "shipping", "ref"), "first-study", "_fulfillment"),
         ("wrong region", (*retail, "offers", "US", "region"), "CA", "offers.US.region"),
         ("unsupported CSV claim", (*retail, "telemetry", "csvExport", "ref"), "missing", "_access"),

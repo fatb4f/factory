@@ -1,10 +1,10 @@
 {
   "$defs": {
-    "#ID": {
+    "ID": {
       "minLength": 1,
       "type": "string"
     },
-    "#RecordKind": {
+    "RecordKind": {
       "enum": [
         "filing",
         "clinical-evaluation",
@@ -14,25 +14,25 @@
         "review"
       ]
     },
-    "#RegulatoryDigest": {
+    "RegulatoryDigest": {
       "pattern": "^sha256:[0-9a-f]{64}$",
       "type": "string"
     },
-    "#WorkbenchAnchorRow": {
+    "WorkbenchAnchorRow": {
       "additionalProperties": false,
       "properties": {
         "anchorID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "artifactDigest": {
-          "$ref": "#/$defs/%23RegulatoryDigest"
+          "$ref": "#/$defs/RegulatoryDigest"
         },
         "end": {
           "minimum": 1,
           "type": "integer"
         },
         "evidenceID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "exactText": {
           "minLength": 1,
@@ -47,7 +47,7 @@
           "type": "integer"
         },
         "textDigest": {
-          "$ref": "#/$defs/%23RegulatoryDigest"
+          "$ref": "#/$defs/RegulatoryDigest"
         },
         "transcription": {
           "enum": [
@@ -56,7 +56,7 @@
           ]
         },
         "workbenchID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         }
       },
       "required": [
@@ -73,17 +73,17 @@
       ],
       "type": "object"
     },
-    "#WorkbenchStatementAnchorRow": {
+    "WorkbenchStatementAnchorRow": {
       "additionalProperties": false,
       "properties": {
         "anchorID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "statementID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "workbenchID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         }
       },
       "required": [
@@ -93,15 +93,16 @@
       ],
       "type": "object"
     },
-    "#WorkbenchStatementRow": {
+    "WorkbenchStatementRow": {
       "additionalProperties": false,
+      "description": "Projection-only transports. Unknown fields stay absent, never false/zero.",
       "properties": {
         "assertion": {
           "minLength": 1,
           "type": "string"
         },
         "caseID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "classLabel": {
           "minLength": 1,
@@ -147,19 +148,19 @@
           "type": "string"
         },
         "recordID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "recordKind": {
-          "$ref": "#/$defs/%23RecordKind"
+          "$ref": "#/$defs/RecordKind"
         },
         "snapshotID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "sourceVersion": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "statementID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "status": {
           "const": "attributed-source-statement"
@@ -169,7 +170,7 @@
           "type": "string"
         },
         "unitID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "value": {
           "maximum": 100,
@@ -177,7 +178,7 @@
           "type": "number"
         },
         "workbenchID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         }
       },
       "required": [
@@ -199,13 +200,13 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "properties": {
     "anchor": {
-      "$ref": "#/$defs/%23WorkbenchAnchorRow"
+      "$ref": "#/$defs/WorkbenchAnchorRow"
     },
     "statement": {
-      "$ref": "#/$defs/%23WorkbenchStatementRow"
+      "$ref": "#/$defs/WorkbenchStatementRow"
     },
     "statementAnchor": {
-      "$ref": "#/$defs/%23WorkbenchStatementAnchorRow"
+      "$ref": "#/$defs/WorkbenchStatementAnchorRow"
     }
   },
   "required": [
