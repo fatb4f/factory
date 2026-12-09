@@ -107,21 +107,38 @@ def advance(prior, evidence):
         prior[scope] = {'run': run, 'sources': sources}
 
 
+def publications(tip):
+    """Recover pointer transitions, including publications integrated on side branches."""
+    directories = {name.decode() for name in git('ls-tree', '-z', '--name-only',
+                                                  tip + ':' + STORE + '/runs').split(b'\0') if name} if git(
+        'ls-tree', tip, '--', STORE + '/runs') else set()
+    commits = git('log', '--full-history', '--reverse', '--topo-order', '--format=%H',
+                  tip, '--', POINTER).decode().split()
+    by_run = {}
+    for commit in commits:
+        raw = read(commit, POINTER)
+        run = decode(raw)['run_id']
+        if run in by_run:
+            origin, first = by_run[run]
+            if raw != first or git('rev-parse', f'{commit}:{STORE}/runs/{run}') != git(
+                    'rev-parse', f'{origin}:{STORE}/runs/{run}'):
+                raise ValueError(f'conflicting historical publication: {run}')
+        else:
+            by_run[run] = (commit, raw)
+    if directories != by_run.keys():
+        raise ValueError('stored run inventory differs from committed publication history')
+    if by_run and decode(read(tip, POINTER))['run_id'] != max(by_run):
+        raise ValueError('latest does not select the newest publication')
+    return [by_run[run][0] for run in sorted(by_run)]
+
+
 def baselines():
     if git('rev-parse', '--is-shallow-repository').strip() != b'false':
         raise ValueError('complete publication history required')
     tip = git('rev-parse', 'HEAD').decode().strip()
-    commits = git('log', '--first-parent', '--reverse', '--format=%H', tip, '--', POINTER).decode().split()
     prior = {}
-    latest = ''
-    for commit in commits:
-        evidence = verify(commit, tip)
-        if evidence['run_id'] <= latest:
-            raise ValueError('non-advancing OSS pointer')
-        latest = evidence['run_id']
-        advance(prior, evidence)
-    if not commits and git('ls-tree', '-r', tip, '--', STORE + '/runs'):
-        raise ValueError('retained OSS runs lack a publication pointer')
+    for publication in publications(tip):
+        advance(prior, verify(publication, tip))
     schedule = json.loads(subprocess.check_output(['cue', 'export', '.', '-e', 'landscapeSchedule'], cwd=ROOT))
     return {scope: prior[scope]['run'] if scope in prior and prior[scope]['sources'] == sorted(r['sources']) else None
             for scope, r in schedule['landscapes'].items()}

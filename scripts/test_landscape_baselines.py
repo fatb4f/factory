@@ -1,3 +1,7 @@
+import json
+from pathlib import Path
+import subprocess
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -21,6 +25,32 @@ class ScopeHistory(unittest.TestCase):
         record('E', 'baseline', ['another'])
         with self.assertRaisesRegex(ValueError, 'repeated baseline'):
             record('F', 'baseline', ['another'])
+
+    def test_merged_intermediate_publication_and_orphan(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(reader, 'ROOT', Path(temp)):
+            root = Path(temp)
+            def git(*args):
+                subprocess.run(['git', '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.org',
+                                *args], cwd=root, check=True, capture_output=True)
+            git('init', '-q', '-b', 'main')
+            git('commit', '--allow-empty', '-qm', 'start')
+            git('switch', '-qc', 'acquisition')
+            def record(run, move):
+                bundle = root / reader.STORE / 'runs' / run
+                bundle.mkdir(parents=True)
+                (bundle / 'manifest.json').write_text('{}')
+                if move:
+                    (root / reader.POINTER).write_text(json.dumps({'run_id': run}))
+                git('add', '.')
+                git('commit', '-qm', run)
+            record('20261101T000000Z', True)
+            record('20261102T000000Z', True)
+            git('switch', '-q', 'main')
+            git('merge', '--no-ff', '-qm', 'integrate', 'acquisition')
+            self.assertEqual(len(reader.publications('HEAD')), 2)
+            record('20261103T000000Z', False)
+            with self.assertRaisesRegex(ValueError, 'inventory differs'):
+                reader.publications('HEAD')
 
     def test_historical_seal_and_byte_tamper(self):
         commit = reader.git('log', '--reverse', '--format=%H', '--', reader.POINTER).decode().split()[0]
