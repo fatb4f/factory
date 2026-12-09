@@ -14,10 +14,10 @@ import (
 #Title:  string & =~"^[A-Za-z0-9][A-Za-z0-9 .+/#(),&_-]*$" & strings.MaxRunes(140)
 #Source: string & =~"^https://[a-zA-Z0-9.-]+(/[A-Za-z0-9_-][A-Za-z0-9._-]*)+$"
 #Registration: {
-	id:       #ID
-	title:    #Title
+	id:    #ID
+	title: #Title
 	requests: [#ID, ...#ID] & list.UniqueItems()
-	sources:  [#Source, ...#Source] & list.UniqueItems()
+	sources: [#Source, ...#Source] & list.UniqueItems()
 }
 
 profile: {
@@ -28,7 +28,7 @@ profile: {
 	reportTemplate: "oss-landscapes/.agents/report-template.md"
 	publication:    "oss-landscapes/upstream-monitor"
 	root:           "monitoring/oss-landscapes"
-	channels:       ["releases", "pending", "advisories"]
+	channels: ["releases", "pending", "advisories"]
 }
 
 // One dispatcher invocation fans out over all distinct registered scopes.
@@ -40,18 +40,18 @@ profile: {
 		authority: profile.authority
 		agent:     profile.agent
 		enabled:   true
-		cadence:   {frequency: "weekly", weekday: "monday"}
+		cadence: {frequency: "weekly", weekday: "monday"}
 	}
-	landscapes:      struct.MinFields(1) & {[key=#ID]: #Registration & {id: key}}
+	landscapes: struct.MinFields(1) & {[key=#ID]: #Registration & {id: key}}
 	_uniqueRequests: true & list.UniqueItems([for _, r in landscapes for request in r.requests {request}])
-	_uniqueTitles:   true & list.UniqueItems([for _, r in landscapes {strings.ToLower(strings.TrimSpace(r.title))}])
+	_uniqueTitles: true & list.UniqueItems([for _, r in landscapes {strings.ToLower(strings.TrimSpace(r.title))}])
 }
 
 #RegisteredSnapshot: research.#Landscape & {
 	id:         #ID
 	observedAt: time.Time
-	scope:      [core.#NonEmptyString, ...core.#NonEmptyString]
-	projects:   [research.#Project, ...research.#Project]
+	scope: [core.#NonEmptyString, ...core.#NonEmptyString]
+	projects: [research.#Project, ...research.#Project]
 	monitoring: {status: "registered", reference: "\(profile.root)/\(id)/registration.json"}
 }
 

@@ -213,6 +213,7 @@ python3 python-stack/project_to_toml.py check monitoring/montreal-maker-resource
 python3 monitoring/tests/check_montreal_maker_resources.py
 cue vet -c=false ./contracts/workers/upstream-monitor/profiles_oss_landscapes
 python3 monitoring/tests/check_landscapes.py
+python3 scripts/test_landscape_baselines.py
 
 section "ChatGPT Spaces"
 cue vet -c ./spaces:chatgptspaces
