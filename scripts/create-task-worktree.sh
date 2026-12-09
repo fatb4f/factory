@@ -6,6 +6,7 @@ usage() {
   echo "       $0 --project <profile> [--baseline <full-commit>] [--sparse|--full] <type> <issue-number> <slug>" >&2
   echo "project default: sparse checkout at cached origin/main" >&2
   echo "types: feat fix docs chore contracts test" >&2
+  echo "IVAC options before the type: --provision [--offline]" >&2
 }
 
 die() {
@@ -13,11 +14,15 @@ die() {
   exit 1
 }
 
+provision=false
+offline=false
 project=""
 baseline=""
 checkout=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    --provision) provision=true; shift ;;
+    --offline) offline=true; shift ;;
     --project) [[ $# -ge 2 && -z "$project" && -n "${2:-}" ]] || die "supply one project profile"; project="$2"; shift 2 ;;
     --baseline) [[ $# -ge 2 && -z "$baseline" && -n "${2:-}" ]] || die "supply one baseline"; baseline="$2"; shift 2 ;;
     --sparse|--full)
@@ -32,6 +37,9 @@ done
   usage
   exit 2
 }
+
+[[ "$provision" == false || "$project" == ivac ]] || die "--provision requires --project ivac"
+[[ "$offline" == false || "$provision" == true ]] || die "--offline requires --provision"
 
 task_type="$1"
 issue_number="$2"
@@ -100,13 +108,16 @@ for directory in p["checkout"]["sparseDirs"]:
 env = p["environment"]
 if "requirements" in env and "pyproject" not in env and "lockfile" not in env:
     inputs = (env["requirements"],)
+    if sys.argv[2] == "true":
+        q = env["qualification"]
+        inputs += (q["closure"], *q["requiredFiles"])
 elif "requirements" not in env and "pyproject" in env and "lockfile" in env:
     inputs = (env["pyproject"], env["lockfile"])
 else:
     sys.exit("unsupported uv environment inputs")
 for file in dict.fromkeys([*p["checkout"]["requiredFiles"], *inputs]):
     print("file", file)
-' "$project" <<<"$projected")" || die "invalid projected worktree profile"
+' "$project" "$provision" <<<"$projected")" || die "invalid projected worktree profile"
   while read -r kind path; do
     if [[ "$kind" == default ]]; then
       checkout="${checkout:-$path}"
@@ -240,4 +251,11 @@ if [[ -n "$project" ]]; then
   echo "baseline: $baseline"
   echo "checkout: $checkout"
   echo "remote branch availability: deferred to create-only first push"
+fi
+
+if [[ "$provision" == true ]]; then
+  options=(provision --project "$project")
+  if [[ "$offline" == true ]]; then options+=(--offline); fi
+  (cd "$worktree_path" && python3 -I scripts/worktree_environment.py "${options[@]}") ||
+    creation_failed "environment provisioning failed; rerun provision in the retained worktree"
 fi

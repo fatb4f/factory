@@ -16,3 +16,7 @@ Follow the [repository procedure](../docs/development/codex-github-workflow.md#p
 for overrides, environment preparation and publication.
 This does not change the domain authority, private storage, or GitHub issue
 tracking procedure.
+
+Before running the IVAC validators, follow [Provision and validate IVAC](../docs/development/codex-github-workflow.md#provision-and-validate-ivac).
+Use the checked-out plan, a worktree-local environment and the public validation
+scripts. Keep receipts and virtual environments out of Git.

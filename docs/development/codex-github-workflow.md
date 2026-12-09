@@ -104,18 +104,72 @@ For IVAC validation, prepare an independent environment in the worktree
 using the repository workflow's Python version:
 
 ```bash
-uv venv --python 3.12 .venv
-uv pip sync --python .venv/bin/python scripts/requirements-ivac-regulatory.txt
-PATH="$PWD/.venv/bin:$PATH" bash scripts/validate-ivac-regulatory.sh
+python3 -I scripts/worktree_environment.py provision --project ivac
 ```
 
-The core suite uses `defusedxml`. For exact source reproduction, put
-Poppler `pdftotext` 24.02.0 on PATH, matching the hosted workflow. Run
-`bash scripts/validate-ivac-regulatory-integration.sh` in the prepared
-environment when changing projections or analytical adapters. Dependency
-preparation can need package access. The
-existing requirements list pins direct dependencies and is not a new workspace
-lockfile. Nothing is auto-synced during checkout.
+#### Provision and validate IVAC
+
+Checkout alone does not install packages. To prepare a new IVAC worktree
+in the same operation, add `--provision` before the task type. Add `--offline`
+to require a cached interpreter, resolution metadata and wheels. This example uses a recorded baseline.
+
+```bash
+bash scripts/create-task-worktree.sh --project ivac --baseline "$baseline" --sparse --provision --offline feat 123 example
+```
+
+Older baselines remain available for checkout without provisioning. A failed
+sync after checkout retains the issue branch and worktree. Retry in that
+worktree. Do not create a second issue branch.
+
+Use Linux x86-64 with uv 0.13.13, CUE 0.16.1 and Poppler `pdftotext` 24.02.0
+on PATH, matching the hosted Gazette extraction baseline. The adapter uses
+the checked-out CUE profile to select Python 3.12 and worktree-local `.venv`.
+The bootstrap Python needs only the standard library. There is no activation
+step. After provisioning, run both IVAC suites.
+
+```bash
+bash scripts/validate-ivac-regulatory.sh
+bash scripts/validate-ivac-regulatory-integration.sh
+```
+
+Use a full checkout for `bash scripts/validate-contracts.sh` or for
+`python3 -I scripts/worktree_environment.py validate --project ivac --suite all`.
+The repository suite also needs jq and sha256sum. Each public validator
+rechecks the qualification, then runs its shell payload with both Python
+aliases bound to the environment. The payloads in `scripts/validation/` are
+internal. The contracts suite includes the core regulatory suite.
+
+Use `qualify` in place of `provision` to check an existing environment without
+synchronizing. After a revision or input change, qualify again or provision
+to repair missing packages. An incompatible interpreter or unsafe path fails
+closed. Move aside a verified disposable environment before recreating it.
+Do not share environments between checkouts. Synchronization removes extra
+distributions from this dedicated environment.
+
+The last JSON line and `$(git rev-parse --absolute-git-dir)/ivac-environment.json`
+record the latest attempt, including input hashes, observed versions, phase
+outcomes, failure reason and suite exit codes. The file is local to this
+worktree. An interrupted or failed attempt cannot replace live import checks.
+When CUE is unavailable only a bootstrap diagnostic can be emitted.
+
+#### Dependency and projection updates
+
+IVAC remains independent of any Python workspace. Update direct pins in
+`scripts/requirements-ivac-regulatory.txt` and run
+`bash scripts/compile-ivac-requirements.sh` on the supported platform.
+Review the complete uv-generated hash closure, then stage both inputs before
+provisioning. The adapter rejects untracked or unstaged dependency overrides,
+checks the manifest digest and dependency graph, and syncs only hashed wheels.
+A normal provisioning run never rewrites the reviewed pins.
+
+CUE validates the complete plan and receipt. Regenerate the transport with
+`.venv/bin/python scripts/generate_worktree_environment_types.py` and verify
+with `--check`. JSON Schema and Pydantic cannot preserve all CUE pattern-key,
+list uniqueness, lifecycle, cross-field and plan-dependent constraints.
+Neither generated representation proves interpreter isolation, importability,
+artifact identity or actual suite execution. Run
+`.venv/bin/python scripts/test_worktree_environment.py` after staging changes
+to exercise a disposable sparse checkout from the Git index.
 
 Do not copy private IVAC evidence, credentials, or machine-local state into a
 worktree. Do not add a private file to `.worktreeinclude`. Keep evidence outside
