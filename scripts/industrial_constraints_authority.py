@@ -8,7 +8,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 
-def verify_contract_revision(repo, manifest, tree):
+def verify_contract_revision(repo, manifest, tree, *, retained=False):
     directory = "contracts/world/industrial-constraints"
     revision = manifest["contractRevision"]
     if manifest["contractPath"] != f"{directory}/contract.cue" or not re.fullmatch("[0-9a-f]{40}", revision):
@@ -19,6 +19,11 @@ def verify_contract_revision(repo, manifest, tree):
     def git(*args):
         return subprocess.check_output(["git", "-c", "advice.graftFileDeprecated=false", *args], cwd=repo, env=env)
 
+    if retained and git("cat-file", "-t", revision).strip() == b"blob":
+        # The September 21 seal identifies contract.cue by blob, not by commit.
+        if git("rev-parse", f"{tree}:{manifest['contractPath']}").decode().strip() != revision:
+            raise ValueError("declared contract blob differs from the sealed tree")
+        revision = tree
     git("merge-base", "--is-ancestor", revision, tree)
     with TemporaryDirectory() as temp:
         root = Path(temp)

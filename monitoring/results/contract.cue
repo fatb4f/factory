@@ -11,7 +11,9 @@ import (
 #Text:  string & =~"[^[:space:]]"
 #URL:   string & =~"^https?://[A-Za-z0-9.-]+(:[0-9]+)?([/?#][^[:space:]<>]*)?$"
 #RunID: string & =~"^[0-9]{8}T[0-9]{6}Z$"
+#Day: string & =~"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
 #Source: {
+	family?: #Text
 	publisher:    #Text
 	channel:      #Text
 	recordID:     #Text
@@ -31,7 +33,7 @@ import (
 	runID:          #RunID
 	schemaVersion!: "factory.monitoring-result/v1"
 	itemID:         #Text
-	observedAt:     time.Time
+	observedAt:     time.Time | #Day
 	source:         #Source
 	evidence: [#Evidence, ...#Evidence]
 	kind:         "observation" | "assessment" | "inferred-relationship" | "supported-claim"
@@ -42,6 +44,8 @@ import (
 }
 #Result: Item={
 	#ResultFields
+	if Item.targetID != "industrial-constraints" && Item.targetID != "industrial-signals" {observedAt: time.Time}
+	if len(Item.observedAt) == 10 {_calendarDate: time.Parse("2006-01-02", Item.observedAt)}
 	if Item.source.recordID =~ "^https?://" {source: uri: Item.source.recordID}
 	let counter = [for e in Item.evidence if e.role == "counterevidence" {e}]
 	evidence: [#Evidence & {role: "basis"}, ...#Evidence]

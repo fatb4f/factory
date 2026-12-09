@@ -38,3 +38,34 @@ The last command checks the generated Python transport types using the existing 
 git fetch origin refs/pull/364/head
 uv run --no-project --python 3.12 python -m monitoring.tests.check_results_desk
 ```
+
+## Industrial Constraints
+
+`python -m monitoring.results.project industrial-constraints 20261127T153805Z`
+selects the [event-watch mapping](industrial_constraints.cue). The native
+manifest selects the admitted events. Its explicit document references resolve
+opaque record IDs. The publisher verifies the exact report, summary and evidence
+bytes from the same Git tree, then preserves the primary source family,
+publisher, channel, record ID, URI, revision and acquisition time. Observation
+dates preserve native precision. The manifest URI and SHA-256 bind the run to
+its decision and declared digests. Evidence locators identify both the event
+and the retained documents within the pinned evidence artifact. Publication
+preserves affected record references in the coverage gaps.
+
+| Native run | Admitted native references | Exact artifact digests | Normalized disposition |
+| --- | ---: | ---: | --- |
+| 20260905T171620Z | 4 | 3/3 | 4 unassessed observations, partial coverage |
+| 20260907T121304Z | 2 | 2/3 | Rejected. The evidence bytes differ from the declared SHA-256. |
+| 20260914T123204Z | 0 | 3/3 | Empty admitted run, partial coverage |
+| 20260921T122705Z | 1 | 3/3 | Rejected. The event kind `funding-awarded` is outside the native vocabulary. |
+| 20261127T153805Z | 1 | 3/3 | 1 unassessed observation, partial coverage, day-precision observation date |
+
+The September 21 manifest records the Git blob ID of its contract file. The
+reader verifies the exact path and blob in the sealing tree before evaluating
+that revision’s domain and phase. The remaining contract revisions identify
+commits. The date-only observation on November 27 remains `2026-11-23`.
+
+Run `python -m unittest monitoring.tests.test_constraints_results` to
+reproduce all five dispositions, the adversarial fixtures, backfill and Desk
+reproduction. The offline Chromium trial above also exercises Industrial
+Constraints, including source links and the empty run.
