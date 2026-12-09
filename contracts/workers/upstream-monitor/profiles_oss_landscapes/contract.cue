@@ -56,9 +56,19 @@ profile: {
 }
 
 // Manual receipts and successful weekly results share the same scope checks.
-#ReviewData: {
+#ReviewData: Review={
 	#Sources: [...#Source]
 	snapshot: #RegisteredSnapshot
+	if snapshot.id == research.#PortalID {
+		research.#PortalReview
+		let repositories = [Review.portal.projects.wireguard.linuxRepository, for p in snapshot.projects {p.repository}]
+		_registered: [for repo in repositories {
+			found: true & list.Contains(#Sources, repo)
+		}]
+		_assessed: [for src in #Sources {
+			found: true & list.Contains(repositories, src)
+		}]
+	}
 	if snapshot.id == research.#TrainingID {
 		research.#TrainingReview
 		_assessed: [for src in #Sources {
@@ -69,7 +79,7 @@ profile: {
 
 // Bind each successful research snapshot to its actual coverage reference.
 // Missing evidence stays explicit and cannot manufacture an unchanged result.
-#Result: {
+#Result: Result={
 	registration: #Registration
 	let scope = registration
 	status: "baseline" | "changed" | "unchanged" | "coverage_gap"
@@ -80,6 +90,9 @@ profile: {
 		#ReviewData
 		snapshot: {id: scope.id, name: scope.title}
 		#Sources: scope.sources
+		if scope.id == research.#PortalID && status != "changed" {
+			_noDeltas: [for _, p in Result.portal.projects {count: 0 & len(p.changes)}]
+		}
 		if status == "changed" || status == "unchanged" {
 			baselineRun: string & =~"^[0-9]{8}T[0-9]{6}Z$"
 		}
@@ -107,4 +120,35 @@ profile: {
 	let gaps = [for _, result in results if result.status == "coverage_gap" {result}]
 	if len(gaps) > 0 {terminal_state: "coverage_gap"}
 	if len(gaps) == 0 {terminal_state: "terminal_success"}
+}
+
+// Bind the shared wire formats to this profile's retained files. The reader
+// verifies the original blob bytes and the authority's historical schedule.
+#SealedRun: S={
+	evidence!: #RunEvidence
+	let e = S.evidence
+	_validUTC: time.Parse("20060102T150405Z", e.run_id)
+	let directory = "\(profile.publication)/runs/\(e.run_id)"
+	pointer!: core.#LatestRunPointer & {
+		run_id:        e.run_id
+		profile_id:    profile.id
+		bundle_path:   directory
+		manifest_path: "\(directory)/manifest.json"
+	}
+	manifest!: core.#RunBundleManifestV3 & {
+		run_id:              e.run_id
+		profile_id:          profile.id
+		authority_revision:  e.authority_revision
+		terminal_state:      e.terminal_state
+		qualification_state: "executable_validated"
+	}
+	if pointer.authority_revision != _|_ {pointer: authority_revision: e.authority_revision}
+	let roles = {report: "report.md", summary: "summary.md", evidence: "evidence.json"}
+	_count:    3 & len(manifest.artifacts)
+	_distinct: true & list.UniqueItems([for a in manifest.artifacts {a.kind}])
+	_bindings: [for a in manifest.artifacts {
+		name: roles[a.kind] & a.filename
+		if a.kind == "evidence" {media: a.mediaType & "application/json"}
+		if a.kind != "evidence" {media: a.mediaType & "text/markdown"}
+	}]
 }

@@ -20,6 +20,64 @@ def run(*args, valid=True, cwd=ROOT):
     return result.stdout
 
 
+def check_portal(data, vet, evidence):
+    scope = json.loads(run("cue", "export", "./oss-landscapes/contracts", "-e", "portalScope"))
+    result = data["results"][scope["id"]]
+    registration = result["registration"]
+    request = "portal-networking-upstreams"
+    assert request in registration["requests"]
+    sources = {url.rsplit("/", 1)[1].lower(): url for url in registration["sources"]}
+    assert len(sources) == len(registration["sources"]) == 9
+    assert set(scope["projects"]) == {
+        "portal", "openwrt", "tor", "arti", "wireguard", "modemmanager", "pyroute2", "stem"}
+    projects = []
+    assessments = {}
+    for key, spec in scope["projects"].items():
+        repo = sources["wireguard-tools" if key == "wireguard" else key]
+        finding = {"summary": "Synthetic observation", "evidence": [{**evidence, "url": repo}]}
+        projects.append({"id": key, "name": spec["name"], "repository": repo, "developments": [],
+                         "compatibility": {"classification": "unknown", "rationale": "Fixture only",
+                                           "confidence": "low", "evidence": finding["evidence"]}})
+        assessments[key] = {
+            "maintenance": {**finding, "status": "historical" if key == "portal" else "unknown"},
+            "security": finding, "interfaces": deepcopy(finding), "changes": [],
+            "pythonImpact": "No adapter tested",
+        }
+    assessments["wireguard"]["linuxRepository"] = sources["wireguard-linux"]
+    result["snapshot"]["projects"] = projects
+    result["portal"] = {"version": "1.0.0", "projects": assessments}
+    receipt = {"request": request, "snapshot": result["snapshot"], "portal": result["portal"]}
+    vet(receipt, True, "#LandscapeReview")
+    for change in (
+        lambda ps, a: ps.pop(),
+        lambda ps, a: ps.append(ps[0]),
+        lambda ps, a: ps[0].update(repository=ps[1]["repository"]),
+        lambda ps, a: ps[0].update(repository="https://example.org/" + ps[0]["id"]),
+        lambda ps, a: ps[0].pop("compatibility"),
+        lambda ps, a: a.pop("arti"),
+        lambda ps, a: a["portal"]["maintenance"].update(status="active"),
+        lambda ps, a: a["stem"]["security"].update(evidence=[]),
+        lambda ps, a: a["modemmanager"]["interfaces"]["evidence"][0].update(observedAt="undated"),
+        lambda ps, a: a["pyroute2"].update(pythonImpact=" "),
+        lambda ps, a: a["wireguard"].update(linuxRepository="https://example.org/wireguard-linux"),
+    ):
+        bad = deepcopy(receipt)
+        change(bad["snapshot"]["projects"], bad["portal"]["projects"])
+        vet(bad, False, "#LandscapeReview")
+
+    comparison = deepcopy(data)
+    row = comparison["results"][scope["id"]]
+    row.update(status="changed", baselineRun="20261128T000000Z")
+    row["portal"]["projects"]["tor"]["changes"] = ["security", "interfaces"]
+    vet(comparison, True, "#LandscapeRun")
+    row["status"] = "unchanged"
+    vet(comparison, False, "#LandscapeRun")
+    row["portal"]["projects"]["tor"]["changes"] = []
+    vet(comparison, True, "#LandscapeRun")
+    row["observations"].pop()
+    vet(comparison, False, "#LandscapeRun")
+
+
 def main(tmp):
     plan = json.loads(run("cue", "export", ".", "-e", "landscapeSchedule"))
     assert plan == json.loads((ROOT / COVERAGE / "schedule.json").read_text())
@@ -122,6 +180,7 @@ def main(tmp):
     other["competencies"] = [{"domain": d, "status": "gap", "evidence": [evidence]}
                              for d in other["domains"]]
     data["terminal_state"] = "terminal_success"
+    check_portal(data, vet, evidence)
     vet(data, True, "#LandscapeRun")
     manual = {"request": "specialized-security-training-trends",
               "snapshot": review["snapshot"], "training": review["training"]}

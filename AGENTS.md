@@ -89,8 +89,8 @@ Start Cyber Incidents, Gym and Opsec work at [`cyber-incidents/AGENTS.md`](cyber
 route to existing domain contracts and task procedures.
 
 [`compute/AGENTS.md`](compute/AGENTS.md) and [`security/mobile/AGENTS.md`](security/mobile/AGENTS.md)
-are qualification entrypoints. Their CUE contracts
-keep domain scope, authority and implementation unresolved until separately admitted.
+dispatch to their local contracts. Use Compute’s `domain` binding and admission
+decision for its active boundary. Mobile retains its qualification-only entrypoint.
 
 [`security/AGENTS.md`](security/AGENTS.md) owns the organizational group entrypoint
 for Mobile and Opsec. It adds navigation and directory placement without merging

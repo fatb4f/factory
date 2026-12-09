@@ -81,6 +81,24 @@
       ],
       "title": "OWASP ASVS"
     },
+    "portal-networking": {
+      "id": "portal-networking",
+      "requests": [
+        "portal-networking-upstreams"
+      ],
+      "sources": [
+        "https://github.com/grugq/portal",
+        "https://git.openwrt.org/openwrt/openwrt",
+        "https://gitlab.torproject.org/tpo/core/tor",
+        "https://gitlab.torproject.org/tpo/core/arti",
+        "https://git.zx2c4.com/wireguard-tools",
+        "https://git.zx2c4.com/wireguard-linux",
+        "https://gitlab.freedesktop.org/mobile-broadband/ModemManager",
+        "https://github.com/svinota/pyroute2",
+        "https://gitlab.torproject.org/tpo/network-health/stem"
+      ],
+      "title": "PORTAL and network privacy projects"
+    },
     "python-opentelemetry": {
       "id": "python-opentelemetry",
       "requests": [

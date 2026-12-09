@@ -11,16 +11,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
-    schema, code = generate('workbenchProjectionSchemas', './contracts/personal/ivac/workbench:ivacworkbench')
-    code = code.replace(b'(CUE regulatoryRowSchemas)', b'(CUE workbenchProjectionSchemas)')
-    for name, data in [('rows.schema.json', schema), ('rows.py', code)]:
-        path = TARGET/name
-        if args.check:
-            if path.read_bytes() != data:
-                raise SystemExit(f'generated drift: {path}')
-        else:
-            TARGET.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(data)
+    for stem, expression in [
+        ('rows', 'workbenchProjectionSchemas'),
+        ('review_profile', 'reviewEvidenceProfileTransport'),
+        ('longitudinal', 'longitudinalTransport'),
+        ('activity_assessment', 'activityAssessmentTransport'),
+    ]:
+        schema, code = generate(expression, './contracts/personal/ivac/workbench:ivacworkbench')
+        code = code.replace(b'(CUE regulatoryRowSchemas)', f'(CUE {expression})'.encode())
+        for extension, data in [('schema.json', schema), ('py', code)]:
+            path = TARGET / f'{stem}.{extension}'
+            if args.check:
+                if path.read_bytes() != data:
+                    raise SystemExit(f'generated drift: {path}')
+            else:
+                TARGET.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
 
 
 if __name__ == '__main__':

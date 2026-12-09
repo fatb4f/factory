@@ -176,9 +176,9 @@ projectLayout: operations.#ProjectLayout & {
 			current: {
 				entrypoints: "realized"
 				roots: ["compute"]
-				contracts: ["compute/contract.cue", "operations/contract.cue"]
+				contracts: ["compute/contract.cue", "compute/harness-review.cue", "operations/contract.cue"]
 				procedures: ["compute/AGENTS.md"]
-				reason: "Qualification entrypoints exist; domain scope, semantic authority and implementation remain unresolved. Shared tooling and infrastructure monitoring are not inferred to belong to Compute."
+				reason: "Compute records its active domain boundary and the disposition of its bounded harness proposal. Operations owns organizational placement."
 			}
 		}
 		mobile: {

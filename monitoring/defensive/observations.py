@@ -42,7 +42,8 @@ class Observation(BaseModel):
 def normalize(report, runs):
     for scope, result in report["standards"].items():
         for release in result.get("releases", []):
-            yield Observation(kind="release", scope=scope, source=release["source"],
+            kind = "release" if release["version"] else "release-channel-check"
+            yield Observation(kind=kind, scope=scope, source=release["source"],
                               channel="releases", revision=release["version"] or release["commit"],
                               observedAt=result["observedAt"], run=report["landscapeRun"],
                               digest=report["landscapeSHA256"])

@@ -61,6 +61,8 @@ and research snapshot together with `cue vet -c . receipt.json -d '#LandscapeRev
 The receipt has fields `request` and `snapshot`. For specialized security training,
 also include the [training assessment](contracts/specialized-security-training.cue)
 as described in the [weekly procedure](.agents/AGENTS.md#specialized-security-training).
+For PORTAL networking, include the [project assessments](contracts/portal-networking.cue)
+as described in the [weekly procedure](.agents/AGENTS.md#portal-networking).
 The scoped check binds identity,
 title and registration reference to current coverage. The historical research
 schema alone cannot establish enrollment.

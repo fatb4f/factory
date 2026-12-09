@@ -69,3 +69,39 @@ is a coverage gap. An unknown trend or AI status needs a reason.
   before accepting a demonstration. Keep private permissions and raw captures
   outside Git. No device access, transmission, interference, live vehicle or
   flight interaction, purchase, enrollment or lab execution by the monitor.
+
+## PORTAL networking
+
+For `portal-networking`, use [portalScope and #PortalReview](../contracts/portal-networking.cue)
+at the pinned revision. Include `portal` beside the v1 snapshot in manual receipts
+and complete weekly results. Use each project's registered repository, with
+`wireguard-tools` in the snapshot and `wireguard-linux` in `linuxRepository`.
+Acquire all three channels for both trees. Reuse acquisitions across scopes.
+
+* Treat PORTAL as historical design evidence. Track any revival or migration
+  explicitly. For each current upstream, check support policy, deprecations,
+  releases, pending changes and security advisories. Record affected and fixed
+  versions where known. A quiet repository alone cannot establish abandonment
+  or safety. Document the search window and sources for negative findings.
+* Check [Stem's maintenance notice](https://stem.torproject.org/) and linked
+  issue tracker alongside the Tor Project's GitLab maint branch. Distinguish
+  limited maintenance, merged fixes and published versions. Check OpenWrt
+  pull requests alongside its primary tree. Use the [WireGuard repository
+  index](https://www.wireguard.com/repositories/) to distinguish tool and
+  kernel changes. These links aid discovery without extra scheduled sources.
+* For each focus in `portalScope`, describe interface changes and their Python
+  impact. Use snapshot compatibility for evidenced stack fit. Distinguish
+  native pyroute2 and Stem APIs from candidate Python adapters for ubus,
+  D-Bus, netlink, CLI or RPC. Assess C Tor and Arti independently. Require
+  test evidence before claiming interoperability.
+* Report material differences from the sealed baseline in the corresponding
+  summaries and `changes` categories. Use an empty list for a first baseline
+  or no category change. Follow the shared gap and quiet-delivery rules.
+  Review public upstream evidence only. This scope grants no device access
+  and makes no Mobile qualification, deployment or anonymity decision.
+
+Run `python3 scripts/landscape_baselines.py` from a full checkout before
+comparison. It checks each committed latest-pointer transition against the
+retained bundle and its pinned CUE schedule, then returns the most recent
+successful run for each currently registered source set. A null entry needs a
+first complete acquisition. A failed verification blocks comparison.
