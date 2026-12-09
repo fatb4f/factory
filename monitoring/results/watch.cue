@@ -23,9 +23,23 @@ import (
 	_bound: catalog.tasks[selectedTask] & {authority: contractPath, agent: procedure}
 
 	artifact: #RunFields.artifact
-	if target == "engineering-signals" {manifest: engineering.#RunManifest}
-	if target == "canada-clean-energy" {manifest: energy.#RunManifest}
-	if target == "canada-climate-readiness" {manifest: climate.#RunManifest}
+	_domain: {
+		id: "world.\(W.target)"
+		execution: phase: "event-watch"
+		authority: runs:  "world/\(W.target)/runs"
+	}
+	if target == "engineering-signals" {
+		_domain:  engineering.contract
+		manifest: engineering.#RunManifest
+	}
+	if target == "canada-clean-energy" {
+		_domain:  energy.contract
+		manifest: energy.#RunManifest
+	}
+	if target == "canada-climate-readiness" {
+		_domain:  climate.contract
+		manifest: climate.#RunManifest
+	}
 	let m = W.manifest
 	_gaps: [for g in m.coverageGaps {id: g.id & #Text, description: g.description & #Text}]
 	run: #RegisteredRun & {
