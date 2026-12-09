@@ -39,19 +39,24 @@ def _compute(data, corpus):
                               '{paths: lattice.paths, catalog: lattice.catalog}'))
 
 
-def project(data, baseline, blobs):
-    """Require explicit bytes keyed by hash. Never open an input-provided path."""
+def verify_sources(data, baseline, blobs):
+    """Verify content identity without imposing a consumer-specific baseline format."""
     validate_input(data)
     if sha256(baseline).hexdigest() != data['baseline']:
         raise ValueError('baseline mismatch')
-    pack = json.loads(baseline, object_pairs_hook=_unique_object)
-    if pack.get('format') != 'review-desk/1':
-        raise ValueError('unknown snapshot')
-    corpus = pack['annexCorpus']
-    verified(corpus)
     for doc in data['documents'].values():
         for record in [doc, *doc['elements'].values()]:
             key = record['digest']
             if key not in blobs or sha256(blobs[key]).hexdigest() != key:
                 raise ValueError('missing or changed blob')
+
+
+def project(data, baseline, blobs):
+    """Require explicit bytes keyed by hash. Never open an input-provided path."""
+    verify_sources(data, baseline, blobs)
+    pack = json.loads(baseline, object_pairs_hook=_unique_object)
+    if pack.get('format') != 'review-desk/1':
+        raise ValueError('unknown snapshot')
+    corpus = pack['annexCorpus']
+    verified(corpus)
     return _compute(data, corpus)
