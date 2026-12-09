@@ -121,3 +121,34 @@ profile: {
 	if len(gaps) > 0 {terminal_state: "coverage_gap"}
 	if len(gaps) == 0 {terminal_state: "terminal_success"}
 }
+
+// Bind the shared wire formats to this profile's retained files. The reader
+// verifies the original blob bytes and the authority's historical schedule.
+#SealedRun: S={
+	evidence!: #RunEvidence
+	let e = S.evidence
+	_validUTC: time.Parse("20060102T150405Z", e.run_id)
+	let directory = "\(profile.publication)/runs/\(e.run_id)"
+	pointer!: core.#LatestRunPointer & {
+		run_id:        e.run_id
+		profile_id:    profile.id
+		bundle_path:   directory
+		manifest_path: "\(directory)/manifest.json"
+	}
+	manifest!: core.#RunBundleManifestV3 & {
+		run_id:              e.run_id
+		profile_id:          profile.id
+		authority_revision:  e.authority_revision
+		terminal_state:      e.terminal_state
+		qualification_state: "executable_validated"
+	}
+	if pointer.authority_revision != _|_ {pointer: authority_revision: e.authority_revision}
+	let roles = {report: "report.md", summary: "summary.md", evidence: "evidence.json"}
+	_count:    3 & len(manifest.artifacts)
+	_distinct: true & list.UniqueItems([for a in manifest.artifacts {a.kind}])
+	_bindings: [for a in manifest.artifacts {
+		name: roles[a.kind] & a.filename
+		if a.kind == "evidence" {media: a.mediaType & "application/json"}
+		if a.kind != "evidence" {media: a.mediaType & "text/markdown"}
+	}]
+}
