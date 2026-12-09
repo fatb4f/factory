@@ -14,7 +14,7 @@ The source URI identifies the retained commit, file and evidence locator. The SH
 
 `--publish` creates `monitoring/results/<target-id>/<run-id>.json` and `<run-id>.md`. Readers follow `index.json`, which contains both digests per run and the greatest indexed UTC run ID as `latest`. Backfilling an older run preserves that pointer. It represents normalized publication and can include a partial run. Native comparison baselines remain task-owned.
 
-Writers on a local POSIX filesystem lock the target directory, verify indexed bytes, link immutable files without replacement, sync them, then replace and sync the index. Repeating an indexed run fails. After interruption, repeat the identical publication to finish an exact unindexed pair or single file. A conflicting orphan, damaged pointer or modified indexed file stops publication. Readers should ignore unindexed files. A normalized projection can be regenerated offline from its retained upstream bytes and the corresponding adapter revision.
+Writers on a local POSIX filesystem lock the target directory, verify indexed bytes, link immutable files without replacement, read each installed artifact back and compare it with the admitted deterministic bytes, sync the directory, then replace and sync the index. The indexed SHA-256 values come from those readbacks, including when recovering an interrupted write. Repeating an indexed run fails. After interruption, repeat the identical publication to finish an exact unindexed pair or single file. A conflicting orphan, damaged pointer or modified indexed file stops publication. Readers should ignore unindexed files. A normalized projection can be regenerated offline from its retained upstream bytes and the corresponding adapter revision.
 
 ## Read-only review
 
