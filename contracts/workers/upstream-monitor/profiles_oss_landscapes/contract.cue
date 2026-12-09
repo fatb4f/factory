@@ -14,10 +14,10 @@ import (
 #Title:  string & =~"^[A-Za-z0-9][A-Za-z0-9 .+/#(),&_-]*$" & strings.MaxRunes(140)
 #Source: string & =~"^https://[a-zA-Z0-9.-]+(/[A-Za-z0-9_-][A-Za-z0-9._-]*)+$"
 #Registration: {
-	id:    #ID
-	title: #Title
+	id:       #ID
+	title:    #Title
 	requests: [#ID, ...#ID] & list.UniqueItems()
-	sources: [#Source, ...#Source] & list.UniqueItems()
+	sources:  [#Source, ...#Source] & list.UniqueItems()
 }
 
 profile: {
@@ -28,7 +28,7 @@ profile: {
 	reportTemplate: "oss-landscapes/.agents/report-template.md"
 	publication:    "oss-landscapes/upstream-monitor"
 	root:           "monitoring/oss-landscapes"
-	channels: ["releases", "pending", "advisories"]
+	channels:       ["releases", "pending", "advisories"]
 }
 
 // One dispatcher invocation fans out over all distinct registered scopes.
@@ -40,18 +40,18 @@ profile: {
 		authority: profile.authority
 		agent:     profile.agent
 		enabled:   true
-		cadence: {frequency: "weekly", weekday: "monday"}
+		cadence:   {frequency: "weekly", weekday: "monday"}
 	}
-	landscapes: struct.MinFields(1) & {[key=#ID]: #Registration & {id: key}}
+	landscapes:      struct.MinFields(1) & {[key=#ID]: #Registration & {id: key}}
 	_uniqueRequests: true & list.UniqueItems([for _, r in landscapes for request in r.requests {request}])
-	_uniqueTitles: true & list.UniqueItems([for _, r in landscapes {strings.ToLower(strings.TrimSpace(r.title))}])
+	_uniqueTitles:   true & list.UniqueItems([for _, r in landscapes {strings.ToLower(strings.TrimSpace(r.title))}])
 }
 
 #RegisteredSnapshot: research.#Landscape & {
 	id:         #ID
 	observedAt: time.Time
-	scope: [core.#NonEmptyString, ...core.#NonEmptyString]
-	projects: [research.#Project, ...research.#Project]
+	scope:      [core.#NonEmptyString, ...core.#NonEmptyString]
+	projects:   [research.#Project, ...research.#Project]
 	monitoring: {status: "registered", reference: "\(profile.root)/\(id)/registration.json"}
 }
 
@@ -120,4 +120,34 @@ profile: {
 	let gaps = [for _, result in results if result.status == "coverage_gap" {result}]
 	if len(gaps) > 0 {terminal_state: "coverage_gap"}
 	if len(gaps) == 0 {terminal_state: "terminal_success"}
+}
+
+// Bind the shared wire formats to this profile's retained files. The reader
+// verifies the original blob bytes and the authority's historical schedule.
+#SealedRun: S={
+	evidence!: #RunEvidence
+	let e = S.evidence
+	let directory = "\(profile.publication)/runs/\(e.run_id)"
+	pointer!: core.#LatestRunPointer & {
+		run_id:        e.run_id
+		profile_id:    profile.id
+		bundle_path:   directory
+		manifest_path: "\(directory)/manifest.json"
+	}
+	manifest!: core.#RunBundleManifestV3 & {
+		run_id:              e.run_id
+		profile_id:          profile.id
+		authority_revision:  e.authority_revision
+		terminal_state:      e.terminal_state
+		qualification_state: "executable_validated"
+	}
+	if pointer.authority_revision != _|_ {pointer: authority_revision: e.authority_revision}
+	let roles = {report: "report.md", summary: "summary.md", evidence: "evidence.json"}
+	_count:    3 & len(manifest.artifacts)
+	_distinct: true & list.UniqueItems([for a in manifest.artifacts {a.kind}])
+	_bindings: [for a in manifest.artifacts {
+		name: roles[a.kind] & a.filename
+		if a.kind == "evidence" {media: a.mediaType & "application/json"}
+		if a.kind != "evidence" {media: a.mediaType & "text/markdown"}
+	}]
 }
