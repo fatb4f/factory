@@ -1,0 +1,23 @@
+{
+  "gaps": [
+    "No sealed publication in this week. Daily coverage is unknown."
+  ],
+  "records": [],
+  "reviewDate": "2026-12-07",
+  "runs": [],
+  "sources": {
+    "misp": {
+      "records": 1358,
+      "revision": "85baf8a521644d2dccc1483bf16893a25e680671",
+      "sha256": "f3c390fa2ce2bc2380523e4f31793d4bb1f06f05d5c123165eae9adec995f60d",
+      "status": "read"
+    },
+    "stix": {
+      "records": 706,
+      "revision": "a8db2f52eb933c9c99060c123e088b3326d3a607",
+      "sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+      "status": "read"
+    }
+  },
+  "taskID": "projects.cyber-incidents.ttp-review"
+}

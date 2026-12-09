@@ -97,3 +97,28 @@ python -m monitoring.results.cyber_weekly /path/to/native-weekly-review.json --r
 ```
 
 The weekly command invokes the native weekly receipt checker, resolves assessments to their committed daily facts, and preserves assessed use and explicitly cited contradictions. It returns a review-date projection. Weekly publication requires a retained weekly result and a separately admitted publication identity. The December 7 candidate dispatcher ledger records `coverage_gap` and contains no weekly assessment artifact.
+
+### Retained weekly gap
+
+The [December 7 identity](../tests/weekly/identity.json) binds the exact
+[native review](../tests/weekly/review.json), normalizer revision and
+[qualified bytes](../tests/weekly/qualification.json). This December 9 manual
+replay covers November 30 through December 6 in Toronto. There were no sealed
+daily publications in that window. Coverage remains unknown in both streams.
+Catalog reads alone establish no assessments.
+
+```sh
+python -m unittest monitoring.tests.test_cyber_results.CyberResults.test_retained_weekly_identity
+python -m monitoring.tests.weekly.verify --repos /path/to/catalog-repos
+```
+
+The first command verifies the pinned bytes and [CUE binding](weekly_identity.cue)
+offline. The second also replays the native checker, daily chain and both
+catalogs against the pinned revisions in local Git repositories named
+`misp-galaxy` and `attack-stix-data`. Omit `--repos` to read those revisions
+from GitHub. Run with full Factory history.
+
+The identity applies only to qualification of this gap. It is independent of
+daily timestamps, dispatcher receipts and the normalized index. The existing
+v1 and v2 transports exclude weekly tasks. A weekly assessment requires its
+own admitted transport before the shared publisher can index it.
