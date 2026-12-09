@@ -1,0 +1,154 @@
+{
+  "fixture": "synthetic",
+  "platform": [
+    "Linux",
+    "x86_64",
+    "3.12.16"
+  ],
+  "versions": {
+    "ibis-framework": "11.0.0",
+    "duckdb": "1.5.6",
+    "pyarrow": "26.0.0",
+    "pydantic": "2.14.0",
+    "fsspec": "2026.9.0",
+    "dlt": "1.33.0"
+  },
+  "bigquery": {
+    "status": "compile-only",
+    "equivalence": null,
+    "bytes_scanned": null,
+    "cost": null
+  },
+  "schema": [
+    {
+      "name": "scope",
+      "type": "string"
+    },
+    {
+      "name": "source",
+      "type": "string"
+    },
+    {
+      "name": "observations",
+      "type": "int64"
+    },
+    {
+      "name": "revisions",
+      "type": "int64"
+    }
+  ],
+  "cases": [
+    {
+      "input_rows": 12,
+      "retry_rows": 1,
+      "parquet_bytes": 4157,
+      "records": [
+        {
+          "scope": "misp",
+          "source": "https://github.com/MISP/misp-rfc",
+          "observations": 12,
+          "revisions": 8
+        }
+      ],
+      "provenance": [
+        "sha256:3df8d871ed8036772b3dfcc31fe9f39b1eff7b70763094a9217e539d24410dca",
+        "analytics:fixture:releases-by-source",
+        "sha256:efadf688d306dfd3ff532398c20371a456e3cbc0b4a071c74d62f6305592530a",
+        "projects.oss-landscapes.upstream-monitor",
+        "factory.defensive.observations/v1"
+      ],
+      "bigquery_sql_sha256": "sha256:c9c8f7211e41bf77096b2969b2723b2e1d3ed792330aa2c943cd1b4d7ea326a6",
+      "materialization_ms": {
+        "samples": [
+          221.766,
+          40.487,
+          44.994
+        ],
+        "median": 44.994
+      },
+      "query_ms": {
+        "samples": [
+          9.993,
+          5.995,
+          4.366
+        ],
+        "median": 5.995
+      }
+    },
+    {
+      "input_rows": 300,
+      "retry_rows": 1,
+      "parquet_bytes": 26323,
+      "records": [
+        {
+          "scope": "misp",
+          "source": "https://github.com/MISP/misp-rfc",
+          "observations": 300,
+          "revisions": 200
+        }
+      ],
+      "provenance": [
+        "sha256:4a42200c047c6efe7fe55cf33f74f2000a47f09f37912b962391daf9e4408642",
+        "analytics:fixture:releases-by-source",
+        "sha256:efadf688d306dfd3ff532398c20371a456e3cbc0b4a071c74d62f6305592530a",
+        "projects.oss-landscapes.upstream-monitor",
+        "factory.defensive.observations/v1"
+      ],
+      "bigquery_sql_sha256": "sha256:c9c8f7211e41bf77096b2969b2723b2e1d3ed792330aa2c943cd1b4d7ea326a6",
+      "materialization_ms": {
+        "samples": [
+          86.089,
+          155.613,
+          77.826
+        ],
+        "median": 86.089
+      },
+      "query_ms": {
+        "samples": [
+          5.85,
+          4.292,
+          5.2
+        ],
+        "median": 5.2
+      }
+    },
+    {
+      "input_rows": 3000,
+      "retry_rows": 1,
+      "parquet_bytes": 236066,
+      "records": [
+        {
+          "scope": "misp",
+          "source": "https://github.com/MISP/misp-rfc",
+          "observations": 3000,
+          "revisions": 2000
+        }
+      ],
+      "provenance": [
+        "sha256:6b26772c3fc66ee6a67341e82a749f7cee53d035c2cc2ffe4f9e2eea3dbc7c40",
+        "analytics:fixture:releases-by-source",
+        "sha256:efadf688d306dfd3ff532398c20371a456e3cbc0b4a071c74d62f6305592530a",
+        "projects.oss-landscapes.upstream-monitor",
+        "factory.defensive.observations/v1"
+      ],
+      "bigquery_sql_sha256": "sha256:c9c8f7211e41bf77096b2969b2723b2e1d3ed792330aa2c943cd1b4d7ea326a6",
+      "materialization_ms": {
+        "samples": [
+          543.973,
+          341.496,
+          377.991
+        ],
+        "median": 377.991
+      },
+      "query_ms": {
+        "samples": [
+          4.959,
+          5.295,
+          4.452
+        ],
+        "median": 4.959
+      }
+    }
+  ],
+  "process_maxrss_bytes": 289492992
+}

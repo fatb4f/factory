@@ -1,0 +1,6 @@
+pyarrow==26.0.0
+duckdb==1.5.6
+pydantic==2.14.0
+dlt==1.33.0
+fsspec==2026.9.0
+ibis-framework[duckdb,bigquery]==11.0.0
