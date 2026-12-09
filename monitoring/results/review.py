@@ -34,12 +34,16 @@ def collections(runs):
         })
         if "checkedAt" in run:
             history[-1]["fields"].append(["Checked at (run)", run["checkedAt"]])
+        if "industrial" in run:
+            history[-1]["fields"].append(["Industrial acquisition", encode(run["industrial"]).decode().rstrip()])
         for item in run["results"]:
             rid = f"Records/{run['runID']}/{item['itemID']}"
             links.append(rid)
             fields = sorted(item["source"].items())
             if "cyber" in item:
                 fields.append(("Native Cyber observation", encode(item["cyber"]).decode().rstrip()))
+            if "industrialDetail" in item:
+                fields.append(("Industrial observation", encode(item["industrialDetail"]).decode().rstrip()))
             urls = [["Source", item["source"]["uri"]]]
             for ref in item["evidence"]:
                 urls.append([f"{ref['role']} · {ref['locator']}", ref["uri"]])

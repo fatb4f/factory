@@ -4,6 +4,7 @@ import (
 	"list"
 	"time"
 	daily "github.com/fatb4f/factory/contracts/workers/upstream-monitor/profiles_cyber_incidents:cyberwatch"
+	signals "github.com/fatb4f/factory/contracts/world/industrial-signals:industrialsignals"
 	unit "github.com/fatb4f/factory/contracts:unit"
 )
 
@@ -14,6 +15,7 @@ import (
 #RunID: string & =~"^[0-9]{8}T[0-9]{6}Z$"
 #Day:   string & =~"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
 #Source: {
+	family?:      #Text
 	publisher:    #Text
 	channel:      #Text
 	recordID:     #Text
@@ -28,12 +30,13 @@ import (
 	role:    "basis" | "counterevidence"
 }
 #ResultFields: {
-	taskID:         unit.#TaskID
-	targetID:       unit.#Name
-	runID:          #RunID
-	schemaVersion!: "factory.monitoring-result/v1" | "factory.monitoring-result/v2"
-	itemID:         #Text
-	observedAt?:    time.Time
+	taskID:            unit.#TaskID
+	targetID:          unit.#Name
+	runID:             #RunID
+	schemaVersion!:    "factory.monitoring-result/v1" | "factory.monitoring-result/v2"
+	itemID:            #Text
+	observedAt?:       time.Time | #Day
+	industrialDetail?: signals.#WatchDetail
 	cyber?: {
 		item:         daily.#ID
 		jurisdiction: #Text
@@ -57,7 +60,9 @@ import (
 	#ResultFields
 	if Item.schemaVersion == "factory.monitoring-result/v1" {
 		taskID:      !=daily.profile.task & !=daily.weeklyTask
-		observedAt!: time.Time
+		observedAt!: time.Time | #Day
+		if Item.targetID != "industrial-constraints" && Item.targetID != "industrial-signals" {observedAt: time.Time}
+		if len(Item.observedAt) == 10 {_calendarDate: time.Parse("2006-01-02", Item.observedAt)}
 		source: acquiredAt!: time.Time
 		cyber?: _|_
 	}
@@ -67,6 +72,10 @@ import (
 		kind:        "observation"
 		observedAt?: _|_
 		source: {acquiredAt?: _|_, publishedAt?: _|_}
+	}
+	if Item.targetID != "industrial-signals" {industrialDetail?: _|_}
+	if Item.targetID == "industrial-signals" {
+		industrialDetail: signals.#WatchDetail
 	}
 	if Item.source.recordID =~ "^https?://" {source: uri: Item.source.recordID}
 	let counter = [for e in Item.evidence if e.role == "counterevidence" {e}]
@@ -80,10 +89,15 @@ import (
 	if Item.kind == "observation" {assessment: "unassessed"}
 }
 #RunFields: {
-	taskID:          unit.#TaskID
-	targetID:        unit.#Name
-	runID:           #RunID
-	schemaVersion!:  "factory.monitoring-run/v1" | "factory.monitoring-run/v2"
+	taskID:         unit.#TaskID
+	targetID:       unit.#Name
+	runID:          #RunID
+	schemaVersion!: "factory.monitoring-run/v1" | "factory.monitoring-run/v2"
+	industrial?: {
+		providers!: [string]: #Text
+		acquisition!: [...signals.#IndustrialAcquisitionAttempt]
+		coverageGaps!: [...signals.#CoverageGap]
+	}
 	upstreamOutcome: #Text
 	generatedAt?:    time.Time
 	checkedAt?:      time.Time
@@ -110,6 +124,8 @@ import (
 		generatedAt?: _|_
 		results: [...{schemaVersion: "factory.monitoring-result/v2"}]
 	}
+	if R.targetID != "industrial-signals" {industrial?: _|_}
+	if R.targetID == "industrial-signals" {industrial!: _}
 	_validRunID: time.Parse("20060102T150405Z", R.runID)
 	results: [...#Result & {taskID: R.taskID, targetID: R.targetID, runID: R.runID}]
 	if R.coverage == "complete" {gaps: []}
