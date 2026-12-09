@@ -115,6 +115,25 @@ class CyberResults(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "registered authority"):
             cyber.declared_sources("1d00217f6bc6bbfecbfe4faf7b8b5a2fc6190cec", {}, {}, {})
 
+    def test_latest_pointer_rollback(self):
+        original = cyber.retained_file
+        previous = cyber.retained_git("log", "--format=%H", "--", cyber.PUBLICATION + "/latest.json").decode().splitlines()[1]
+        tip = cyber.retained_git("rev-parse", "HEAD").decode().strip()
+
+        def rolled_back(revision, path):
+            if revision == tip and path == cyber.PUBLICATION + "/latest.json":
+                return original(previous, path)
+            return original(revision, path)
+
+        with patch.object(cyber, "retained_file", rolled_back), self.assertRaisesRegex(ValueError, "newest retained"):
+            list(cyber.sealed_bundles())
+
+    def test_rollback_followed_by_publication(self):
+        bundle = deepcopy(self.native)
+        bundle["evidence"]["previous_run"] = "20261125T105956Z"
+        with patch.object(cyber, "verified_bundle", return_value=bundle), self.assertRaisesRegex(ValueError, "omits"):
+            next(cyber.sealed_bundles())
+
     def test_prior_pointer(self):
         original = cyber.retained_file
         def stale(*args):
