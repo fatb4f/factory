@@ -3,7 +3,8 @@ set -euo pipefail
 
 usage() {
   echo "usage: $0 <type> <issue-number> <slug>" >&2
-  echo "       $0 --project <profile> --baseline <full-commit> [--sparse] <type> <issue-number> <slug>" >&2
+  echo "       $0 --project <profile> [--baseline <full-commit>] [--sparse|--full] <type> <issue-number> <slug>" >&2
+  echo "project default: sparse checkout at cached origin/main" >&2
   echo "types: feat fix docs chore contracts test" >&2
   echo "IVAC options before the type: --provision [--offline]" >&2
 }
@@ -17,14 +18,17 @@ provision=false
 offline=false
 project=""
 baseline=""
-sparse=false
+checkout=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --provision) provision=true; shift ;;
     --offline) offline=true; shift ;;
     --project) [[ $# -ge 2 && -z "$project" && -n "${2:-}" ]] || die "supply one project profile"; project="$2"; shift 2 ;;
     --baseline) [[ $# -ge 2 && -z "$baseline" && -n "${2:-}" ]] || die "supply one baseline"; baseline="$2"; shift 2 ;;
-    --sparse) [[ "$sparse" == false ]] || die "supply --sparse only once"; sparse=true; shift ;;
+    --sparse|--full)
+      [[ -z "$checkout" ]] || die "choose --sparse or --full only once"
+      checkout="${1#--}"
+      shift ;;
     --*) die "unknown option: $1" ;;
     *) break ;;
   esac
@@ -67,6 +71,12 @@ start=origin/main
 sparse_dirs=()
 if [[ -n "$project" ]]; then
   [[ "$project" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || die "invalid project profile name"
+  # Resolve the default once. Verification and checkout use original objects.
+  export GIT_NO_REPLACE_OBJECTS=1 GIT_GRAFT_FILE=/dev/null GIT_NO_LAZY_FETCH=1
+  if [[ -z "$baseline" ]]; then
+    baseline="$(git_in_repo show-ref --verify --hash refs/remotes/origin/main 2>/dev/null)" ||
+      die "cached origin/main is unavailable (refresh explicitly if needed)"
+  fi
   case "$(git_in_repo rev-parse --show-object-format)" in
     sha1) sha_len=40 ;;
     sha256) sha_len=64 ;;
@@ -74,8 +84,6 @@ if [[ -n "$project" ]]; then
   esac
   [[ "${#baseline}" -eq "$sha_len" && "$baseline" =~ ^[a-f0-9]+$ ]] ||
     die "pinned mode requires the full lowercase commit ID"
-  # Verify ancestry and materialize the same, original objects.
-  export GIT_NO_REPLACE_OBJECTS=1 GIT_GRAFT_FILE=/dev/null GIT_NO_LAZY_FETCH=1
   [[ "$(git_in_repo cat-file -t "$baseline" 2>/dev/null)" == commit ]] ||
     die "baseline is not an available commit"
   git_in_repo merge-base --is-ancestor "$baseline" refs/remotes/origin/main 2>/dev/null ||
@@ -90,6 +98,11 @@ import json, sys
 p = json.load(sys.stdin)
 if p["apiVersion"] != "factory.project-worktree/v1" or p["project"] != sys.argv[1]:
     sys.exit("unexpected worktree profile identity")
+if p["baseline"] != "cached-origin-main-or-explicit-ancestor" or p["publish"] != "create-only-first-push":
+    sys.exit("unsupported worktree policy")
+if p["checkout"]["default"] not in ("sparse", "full"):
+    sys.exit("unsupported checkout default")
+print("default", p["checkout"]["default"])
 for directory in p["checkout"]["sparseDirs"]:
     print("dir", directory)
 env = p["environment"]
@@ -106,6 +119,10 @@ for file in dict.fromkeys([*p["checkout"]["requiredFiles"], *inputs]):
     print("file", file)
 ' "$project" "$provision" <<<"$projected")" || die "invalid projected worktree profile"
   while read -r kind path; do
+    if [[ "$kind" == default ]]; then
+      checkout="${checkout:-$path}"
+      continue
+    fi
     # Only relative literal paths are sent to Git, even if a profile is
     # malformed or does not use the shared schema.
     [[ "$path" =~ ^[.]?[a-zA-Z0-9_][a-zA-Z0-9_.-]*(/[.]?[a-zA-Z0-9_][a-zA-Z0-9_.-]*)*$ ]] ||
@@ -119,7 +136,7 @@ for file in dict.fromkeys([*p["checkout"]["requiredFiles"], *inputs]):
       file)
         [[ "$entry" == "100644 blob "* || "$entry" == "100755 blob "* ]] ||
           die "baseline is missing regular profile file: $path"
-        if [[ "$sparse" == true && "$path" == */* ]]; then
+        if [[ "$checkout" == sparse && "$path" == */* ]]; then
           included=false
           for dir in "${sparse_dirs[@]}"; do
             # Cone mode includes files along parent paths as well.
@@ -135,7 +152,7 @@ for file in dict.fromkeys([*p["checkout"]["requiredFiles"], *inputs]):
     esac
   done <<<"$manifest"
 else
-  [[ -z "$baseline" && "$sparse" == false ]] || die "--baseline and --sparse require --project"
+  [[ -z "$baseline" && -z "$checkout" ]] || die "--baseline, --sparse and --full require --project"
 fi
 
 # Use Git's common directory only for locating the default sibling root. The
@@ -214,7 +231,7 @@ creation_failed() {
 if [[ -n "$project" ]]; then
   git_in_repo worktree add --no-checkout --no-track -b "$branch_name" "$worktree_path" "$start" ||
     creation_failed "worktree creation failed"
-  if [[ "$sparse" == true ]]; then
+  if [[ "$checkout" == sparse ]]; then
     printf '%s\n' "${sparse_dirs[@]}" | task_git -C "$worktree_path" sparse-checkout set --cone --stdin ||
       creation_failed "sparse setup failed"
   else
@@ -223,7 +240,7 @@ if [[ -n "$project" ]]; then
   fi
   task_git -C "$worktree_path" read-tree -mu HEAD || creation_failed "checkout population failed"
 else
-  git_in_repo worktree add --no-track -b "$branch_name" "$worktree_path" "$start" ||
+  git -C "$canonical_worktree" worktree add --no-track -b "$branch_name" "$worktree_path" "$start" ||
     creation_failed "worktree creation failed"
 fi
 
@@ -232,6 +249,7 @@ echo "worktree: $worktree_path"
 if [[ -n "$project" ]]; then
   echo "project: $project"
   echo "baseline: $baseline"
+  echo "checkout: $checkout"
   echo "remote branch availability: deferred to create-only first push"
 fi
 

@@ -9,10 +9,10 @@ import "list"
 #ProjectWorktreeProfile: close({
 	apiVersion: "factory.project-worktree/v1"
 	project:    #Slug
-	baseline:   "explicit-cached-origin-main-ancestor"
+	baseline:   "cached-origin-main-or-explicit-ancestor"
 	publish:    "create-only-first-push"
 	checkout: close({
-		default: "full"
+		default: "sparse"
 		sparseDirs: [#ProjectWorktreePath & project, ...#ProjectWorktreePath] & list.UniqueItems()
 		requiredFiles: [#ProjectWorktreePath, ...#ProjectWorktreePath] & list.UniqueItems()
 	})

@@ -9,9 +9,11 @@ Keep the `personal.ivac` registry identity and existing procedure paths. Preserv
 source-anchored private snapshots outside Git and follow the existing disclosure
 and professional qualification boundaries.
 
-For project-local development, use the [IVAC pinned worktree
-profile](worktree.cue) and the [repository worktree
-procedure](../docs/development/codex-github-workflow.md#start-an-ivac-task-from-a-pinned-baseline).
+Reuse the existing issue worktree. For a new IVAC-local task, run
+`bash scripts/create-task-worktree.sh --project ivac <type> <issue-number> <slug>`.
+The [IVAC profile](worktree.cue) defaults to a pinned sparse checkout.
+Follow the [repository procedure](../docs/development/codex-github-workflow.md#project-local-default)
+for overrides, environment preparation and publication.
 This does not change the domain authority, private storage, or GitHub issue
 tracking procedure.
 

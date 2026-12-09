@@ -52,24 +52,28 @@ Use the task’s existing rules for first baselines, reportable changes, failure
 
 ## Git task isolation
 
-Use the primary `main` checkout as the integration mirror of `origin/main`. Do
-not implement durable work directly on `main`. Correlate the work to its stable
-`factory-issue-key`, then create one task branch and one worktree with
-`scripts/create-task-worktree.sh` or the Codex app's Worktree action.
+Keep the primary `main` checkout as the integration mirror of `origin/main`.
+For durable work, correlate the stable `factory-issue-key` and reuse its task
+branch and worktree. For a new task, choose the start by scope:
 
-Branch names use `<type>/<issue-number>-<slug>`, where `type` is `feat`, `fix`,
-`docs`, `chore`, `contracts`, or `test`. Integrate through a pull request after
-the relevant CUE and implementation validations pass. Never reset or delete an
-unmerged task to resolve worktree contention; use Codex Handoff or switch the
-other worktree away from the branch.
+- **Project-local work covered by a profile** defaults to a pinned sparse
+  worktree. Run `bash scripts/create-task-worktree.sh --project <profile> <type> <issue-number> <slug>`.
+  Use `ivac` for IVAC and `monitoring` for the Montréal maker leaf. Record the
+  reported baseline. Use `--baseline <full-sha>` for a prior pin or `--full`
+  for additional files. A failed profile check requires investigation.
+- **Shared, cross-project or unprofiled work** uses a refreshed full checkout.
+  Run `bash scripts/create-task-worktree.sh <type> <issue-number> <slug>`
+  or use the Codex Worktree action from refreshed main.
 
-An admitted project worktree profile can start project-local tasks from an
-explicit commit verified against cached `origin/main` history. IVAC is the
-pilot. Do not repeatedly refresh, rebase, or inspect unrelated work on `main`
-during pinned execution. Review the current target and affected consumers at
-integration. Use the refreshed default for shared-contract or repository-wide
-work. See
-[`docs/development/codex-github-workflow.md`](docs/development/codex-github-workflow.md).
+Keep one branch and worktree per task. Branch names use
+`<type>/<issue-number>-<slug>`, where `type` is `feat`, `fix`, `docs`, `chore`,
+`contracts`, or `test`. Never reset or delete an unmerged task to resolve
+contention. Use Codex Handoff or switch the other worktree away from the branch.
+
+During pinned work, avoid repeated refreshes and rebases. Use the create-only
+publisher for the first push. Review the current target and affected consumers
+at integration and validate changes before merging through a pull request.
+See the [worktree procedure](docs/development/codex-github-workflow.md).
 
 ## IVAC project dispatch
 

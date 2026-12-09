@@ -44,19 +44,17 @@ Project the source roster with `cue export ./monitoring/montreal-maker-resources
 
 ## Local development
 
-After the profile lands on main, start a new issue worktree from the full
-Factory checkout. Use the actual issue number and a cached canonical baseline
-that includes the profile and lock. Do not create a second worktree for an
-existing issue.
+Reuse an existing issue worktree. For a new leaf task, run this from the full
+Factory checkout with the actual issue number. The default is a sparse checkout
+at the cached canonical tip, which must include the profile and lock.
 
 ```bash
-baseline=$(git rev-parse refs/remotes/origin/main)
-bash scripts/create-task-worktree.sh --project monitoring --baseline "$baseline" --sparse feat 123 maker-example
+bash scripts/create-task-worktree.sh --project monitoring feat 123 maker-example
 ```
 
-Omit `--sparse` for a full checkout. The helper verifies tracked inputs but
-does not fetch, build or sync. A sparse checkout is a filesystem convenience,
-not an access boundary. Keep repository-wide catalog validation in a full
+Add `--full` before the task type for a full checkout at the same pin.
+The helper verifies tracked inputs without fetching, building or syncing.
+Sparse checkout only limits visible files. Run catalog validation in a full
 checkout. For publication, follow the [pinned task branch
 procedure](../../docs/development/codex-github-workflow.md#publish-a-pinned-task-branch).
 
