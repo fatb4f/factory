@@ -32,7 +32,7 @@ def audit(ref):
     names = retained_git("ls-tree", "--name-only", revision + ":world/industrial-signals/runs").decode().splitlines()
     rows = []
     for run_id in names:
-        manifest, artifact = retained_manifest("industrial-signals", run_id, revision)
+        manifest, artifact, _, _ = retained_manifest("industrial-signals", run_id, revision)
         reasons = disposition(manifest, artifact)
         rows.append({"runID": run_id, "status": "rejected" if reasons else "admitted",
                      "reasons": reasons, "events": len(manifest["events"]), "artifact": artifact})

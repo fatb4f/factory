@@ -49,32 +49,67 @@ def retained_git(*args):
     return subprocess.check_output(["git", "-c", "advice.graftFileDeprecated=false", *args], cwd=ROOT, env=env)
 
 
+def constraints_run(manifest, artifact, commit, directory):
+    from scripts.artifact_integrity import verified_artifacts
+    from scripts.industrial_constraints_authority import verify_contract_revision
+
+    if cue_export("#ConstraintsManifest", manifest) != manifest:
+        raise ValueError("incomplete upstream manifest")
+    def read(name):
+        return retained_file(commit, f"{directory}/{name}")
+    files = verified_artifacts(manifest, read)
+    verify_contract_revision(ROOT, manifest, commit, retained=True)
+    bundle = {"manifest": manifest, "evidence": decode(files["evidence"])}
+    url = artifact["uri"].rsplit("/", 1)[0] + "/" + manifest["artifacts"]["evidence"]
+    payload = {"target": "industrial-constraints", "bundle": bundle, "artifact": artifact, "evidenceURI": url}
+    return map_constraints(payload)
+
+
+def map_constraints(payload):
+    qualified = cue_export("#ConstraintsWatch", payload)
+    if qualified["bundle"] != payload["bundle"]:
+        raise ValueError("incomplete native bundle")
+    return qualified["run"]
+
+
+def retained_file(commit, path):
+    entry = retained_git("ls-tree", "-z", commit, "--", path)
+    if not entry.startswith(b"100644 blob "):
+        raise ValueError(f"missing or non-regular retained artifact: {path}")
+    return retained_git("cat-file", "blob", f"{commit}:{path}")
+
+
 def retained_manifest(target, run_id, revision="HEAD"):
     if not re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", target) or not re.fullmatch("[0-9]{8}T[0-9]{6}Z", run_id):
         raise ValueError("invalid target or run identifier")
     shallow = retained_git("rev-parse", "--is-shallow-repository")
     if shallow.strip() != b"false":
         raise ValueError("source provenance requires complete Git history")
-    path = f"world/{target}/runs/{run_id}/manifest.json"
-    commit = retained_git("log", "-1", "--format=%H", revision, "--", path).decode().strip()
+    directory = f"world/{target}/runs/{run_id}"
+    path = directory + "/manifest.json"
+    history = directory if target == "industrial-constraints" else path
+    commit = retained_git("log", "-1", "--format=%H", revision, "--", history).decode().strip()
     if not commit:
         raise ValueError(f"no retained manifest for {target}/{run_id}")
     # Read from the committed tree, independently of working-copy contents.
-    raw = retained_git("cat-file", "blob", f"{commit}:{path}")
+    raw = retained_file(commit, path)
     manifest = decode(raw)
     if manifest.get("runID") != run_id:
         raise ValueError("manifest run ID differs from its storage path")
     artifact = {"uri": f"https://github.com/fatb4f/factory/blob/{commit}/{path}", "sha256": sha256(raw).hexdigest()}
-    return manifest, artifact
+    return manifest, artifact, commit, directory
 
 
 def project(target, run_id) -> Run:
-    manifest, artifact = retained_manifest(target, run_id)
-    definition = "#IndustrialSignals" if target == "industrial-signals" else "#Watch"
-    constrained = cue_export(definition, {"target": target, "manifest": manifest, "artifact": artifact})
-    if constrained["manifest"] != manifest:
-        raise ValueError("incomplete upstream manifest")
-    run = constrained["run"]
+    manifest, artifact, commit, directory = retained_manifest(target, run_id)
+    if target == "industrial-constraints":
+        run = constraints_run(manifest, artifact, commit, directory)
+    else:
+        definition = "#IndustrialSignals" if target == "industrial-signals" else "#Watch"
+        constrained = cue_export(definition, {"target": target, "manifest": manifest, "artifact": artifact})
+        if constrained["manifest"] != manifest:
+            raise ValueError("incomplete upstream manifest")
+        run = constrained["run"]
     run["results"].sort(key=lambda item: item["itemID"])
     run["gaps"].sort()
     return run

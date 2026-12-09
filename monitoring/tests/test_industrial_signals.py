@@ -15,7 +15,7 @@ RUN = "20261127T153805Z"
 
 class IndustrialSignals(unittest.TestCase):
     def setUp(self):
-        self.manifest, self.artifact = p.retained_manifest(TARGET, RUN)
+        self.manifest, self.artifact, _, _ = p.retained_manifest(TARGET, RUN)
         self.event = self.manifest["events"][0]
         self.attempt = self.manifest["acquisition"][0]
 

@@ -209,7 +209,7 @@ python3 scripts/project_monitoring_catalog.py --check
 python3 monitoring/tests/check_catalog.py
 cue vet -c=false ./monitoring/results
 python3 monitoring/results/generate_types.py --check
-python3 -m unittest monitoring.tests.test_results monitoring.tests.test_industrial_signals
+python3 -m unittest monitoring.tests.test_results monitoring.tests.test_constraints_results monitoring.tests.test_industrial_signals
 cue vet -c ./monitoring/montreal-maker-resources
 cue export ./monitoring -e worktreeProfile >/dev/null
 python3 python-stack/project_to_toml.py check monitoring/montreal-maker-resources
@@ -298,6 +298,7 @@ validate_epistemic_template
 
 section "industrial constraints fixtures"
 cue vet -c=false ./world/industrial-constraints/fixtures:qualification
+python3 scripts/test_industrial_constraints_seal.py
 if [[ -x world/industrial-constraints/fixtures/negative/run.sh ]]; then
   bash world/industrial-constraints/fixtures/negative/run.sh
 fi
