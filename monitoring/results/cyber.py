@@ -1,15 +1,11 @@
 """Read sealed Cyber evidence from a single committed publication history."""
 from hashlib import sha1, sha256
-import subprocess
+from importlib import import_module
 
-from .project import ROOT, cue_export, decode
+from .project import cue_export, decode, retained_git
 
-HOME = "projects/cyber-incidents/upstream-monitor"
+PUBLICATION = "projects/cyber-incidents/upstream-monitor"
 STREAMS = {"global-cyber-incidents", "canadian-surveillance"}
-
-
-def git(*args):
-    return subprocess.check_output(["git", *args], cwd=ROOT)
 
 
 def exact_schema(definition, obj):
@@ -18,19 +14,27 @@ def exact_schema(definition, obj):
 
 
 def verified_bundle(revision, run_id):
-    directory = f"{HOME}/runs/{run_id}"
+    directory = f"{PUBLICATION}/runs/{run_id}"
     path = f"{directory}/manifest.json"
-    commit = git("log", "-1", "--format=%H", revision, "--", directory).decode().strip()
-    if not commit:
-        raise ValueError("missing sealed Cyber manifest")
-    raw = git("show", f"{commit}:{path}")
+    additions = retained_git("log", "--diff-filter=A", "--format=%H", revision, "--", path).decode().splitlines()
+    if len(additions) != 1:
+        raise ValueError("expected one originating Cyber publication")
+    commit = additions[0]
+    if retained_git("diff", "--name-only", commit, revision, "--", directory):
+        raise ValueError("sealed Cyber publication was modified")
+    raw = retained_git("cat-file", "blob", f"{commit}:{path}")
     manifest = decode(raw)
     exact_schema("#CyberManifest", manifest)
     if manifest["run_id"] != run_id:
         raise ValueError("Cyber manifest run differs from path")
+    at_seal = decode(retained_git("cat-file", "blob", f"{commit}:{PUBLICATION}/latest.json"))
+    exact_schema("#CyberPointer", at_seal)
+    if at_seal["run_id"] != run_id or at_seal["authority_revision"] != manifest["authority_revision"]:
+        raise ValueError("Cyber bundle lacks its native publication pointer")
+    retained_git("merge-base", "--is-ancestor", manifest["authority_revision"], commit)
     evidence = None
     for ref in manifest["artifacts"]:
-        data = git("show", f"{commit}:{directory}/{ref['filename']}")
+        data = retained_git("cat-file", "blob", f"{commit}:{directory}/{ref['filename']}")
         header = f"blob {len(data)}\0".encode("ascii")
         if sha1(header + data).hexdigest() != ref["gitBlobSHA"]:
             raise ValueError(f"Cyber artifact digest mismatch: {ref['filename']}")
@@ -43,6 +47,26 @@ def verified_bundle(revision, run_id):
     previous = evidence["previous_run"]
     if previous is not None and previous >= run_id:
         raise ValueError("invalid Cyber predecessor order")
+    pointer_path = f"{PUBLICATION}/latest.json"
+    parent = commit + "^"
+    predecessor = None
+    if retained_git("ls-tree", parent, "--", pointer_path):
+        prior = decode(retained_git("cat-file", "blob", f"{parent}:{pointer_path}"))
+        exact_schema("#CyberPointer", prior)
+        predecessor = prior["run_id"]
+    if previous != predecessor:
+        raise ValueError("Cyber predecessor differs from the prior publication pointer")
+
+    # The native publisher owns all rendered reports and stream views. First
+    # verify declared byte digests above, then independently reproduce its seal.
+    publisher = import_module("projects.cyber-incidents.upstream-monitor.publish")
+    template = retained_git("cat-file", "blob", f"{commit}:projects/cyber-incidents/.agents/report-template.md")
+    files, expected_pointer = publisher.checked_run(evidence, template=template.decode())
+    if expected_pointer != at_seal:
+        raise ValueError("native Cyber publication pointer differs")
+    for filename, expected in files.items():
+        if retained_git("cat-file", "blob", f"{revision}:{filename}") != expected:
+            raise ValueError(f"native Cyber projection differs: {filename}")
     prefix = f"https://github.com/fatb4f/factory/blob/{commit}/{directory}/"
     return {
         "manifest": manifest, "evidence": evidence, "evidenceURI": prefix + "evidence.json",
@@ -50,20 +74,25 @@ def verified_bundle(revision, run_id):
     }
 
 
-def project_daily(target, requested):
-    revision = git("rev-parse", "HEAD").decode().strip()
-    pointer = decode(git("show", f"{revision}:{HOME}/latest.json"))
+def sealed_bundles():
+    revision = retained_git("rev-parse", "HEAD").decode().strip()
+    pointer = decode(retained_git("cat-file", "blob", f"{revision}:{PUBLICATION}/latest.json"))
     exact_schema("#CyberPointer", pointer)
     run_id = pointer["run_id"]
     while run_id is not None:
         bundle = verified_bundle(revision, run_id)
         if run_id == pointer["run_id"] and pointer["authority_revision"] != bundle["manifest"]["authority_revision"]:
             raise ValueError("Cyber pointer authority differs from its manifest")
-        if run_id == requested:
+        yield bundle
+        run_id = bundle["evidence"]["previous_run"]
+
+
+def project_daily(target, requested):
+    for bundle in sealed_bundles():
+        if bundle["manifest"]["run_id"] == requested:
             candidate = {"target": target, **bundle}
             exported = cue_export("#CyberDaily", candidate)
             if any(exported[k] != v for k, v in candidate.items()):
                 raise ValueError("incomplete Cyber publication")
             return exported["run"]
-        run_id = bundle["evidence"]["previous_run"]
     raise ValueError("Cyber run is outside the sealed publication chain")

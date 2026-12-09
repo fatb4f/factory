@@ -12,6 +12,7 @@ import (
 #Text:  string & =~"[^[:space:]]"
 #URL:   string & =~"^https?://[A-Za-z0-9.-]+(:[0-9]+)?([/?#][^[:space:]<>]*)?$"
 #RunID: string & =~"^[0-9]{8}T[0-9]{6}Z$"
+#Day:   string & =~"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
 #Source: {
 	publisher:    #Text
 	channel:      #Text
@@ -42,6 +43,7 @@ import (
 		unknowns!: [...#Text]
 		next: #Text
 		fact: daily.#Fact
+		channels!: [daily.#Channel, ...daily.#Channel]
 	}
 	source: #Source
 	evidence: [#Evidence, ...#Evidence]
@@ -54,6 +56,7 @@ import (
 #Result: Item={
 	#ResultFields
 	if Item.schemaVersion == "factory.monitoring-result/v1" {
+		taskID:      !=daily.profile.task & !=daily.weeklyTask
 		observedAt!: time.Time
 		source: acquiredAt!: time.Time
 		cyber?: _|_
@@ -96,6 +99,7 @@ import (
 #Run: R={
 	#RunFields
 	if R.schemaVersion == "factory.monitoring-run/v1" {
+		taskID:       !=daily.profile.task & !=daily.weeklyTask
 		generatedAt!: time.Time
 		checkedAt?:   _|_
 		results: [...{schemaVersion: "factory.monitoring-result/v1"}]

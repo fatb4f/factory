@@ -34,6 +34,11 @@ class Artifact(TypedDict):
     uri: URL
 
 
+class Channel(TypedDict):
+    role: Literal['primary', 'reporting', 'community']
+    url: URL
+
+
 class Citation(TypedDict):
     channel: ID
     record: Text
@@ -62,6 +67,7 @@ class Fact(TypedDict):
 
 
 class Cyber(TypedDict):
+    channels: list[Channel]
     delta: Text
     disposition: Disposition
     fact: Fact
