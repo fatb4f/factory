@@ -27,6 +27,10 @@ import (
 		agent:     "world/industrial-signals/.agents/AGENTS.md"
 	}
 	let m = W.manifest
+	_recordPublishers: {for event in m.events {
+		let p = event.provenance
+		(p.source): (p.channel): (p.recordID): (p.revision): p.publisher & #Text
+	}}
 	_attempts: [for a in m.acquisition {
 		let source = signals.industrialSources[a.source]
 		channel: true & list.Contains([for key, _ in source.channels {key}], a.channel)

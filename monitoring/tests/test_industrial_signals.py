@@ -61,6 +61,13 @@ class IndustrialSignals(unittest.TestCase):
             self.event["detail"] = detail
             self.assertEqual(self.project()["results"][0]["industrialDetail"], detail)
 
+    def test_conflicting_publishers_for_one_revision(self):
+        other = deepcopy(self.event)
+        other["id"] += "-other"
+        other["provenance"]["publisher"] = "Conflicting publisher"
+        self.manifest["events"].append(other)
+        self.reject()
+
     def test_acquisition_time_conflict(self):
         self.attempt["acquiredAt"] = "2026-11-26T15:38:05Z"
         self.reject()
