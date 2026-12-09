@@ -2,16 +2,9 @@ package results
 
 import (
 	"list"
-	"time"
 	catalog "github.com/fatb4f/factory:factory"
 	signals "github.com/fatb4f/factory/contracts/world/industrial-signals:industrialsignals"
 )
-
-// Fixed-width UTC strings compare chronologically even across offsets and fractional seconds.
-#UTCOrder: {
-	input: time.Time
-	value: time.FormatString("2006-01-02T15:04:05.000000000Z", time.Parse(time.RFC3339Nano, input))
-}
 
 #OutcomeGap: {
 	"source-unavailable":                    "source-unavailable"
@@ -91,13 +84,7 @@ import (
 			_use: ch.admissionUse & "source-qualified-candidate"
 			if ch.expectedDetails != _|_ {_detailAllowed: true & list.Contains(ch.expectedDetails, event.detail.kind)}
 
-			// Day precision carries no timezone. Reject a day only when its earliest
-			// civil instant (+14:00) is later than the actual record acquisition.
-			_observation: {
-				if len(p.observedAt) == 10 {input: "\(p.observedAt)T00:00:00+14:00"}
-				if len(p.observedAt) != 10 {input: p.observedAt}
-			} & #UTCOrder
-			_inTime: true & (_observation.value <= (#UTCOrder & {input: p.acquiredAt}).value)
+			_inTime: true & ((#EarliestObservationOrder & {input: p.observedAt}).value <= (#UTCOrder & {input: p.acquiredAt}).value)
 			let matching = [
 				for a in successful
 				if a.source == p.source && a.channel == p.channel
