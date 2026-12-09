@@ -109,15 +109,20 @@ def advance(prior, evidence):
 
 def publications(tip):
     """Recover pointer transitions, including publications integrated on side branches."""
-    directories = {name.decode() for name in git('ls-tree', '-z', '--name-only',
-                                                  tip + ':' + STORE + '/runs').split(b'\0') if name} if git(
-        'ls-tree', tip, '--', STORE + '/runs') else set()
+    runs_path = STORE + '/runs'
+    directories = set()
+    if git('ls-tree', tip, '--', runs_path):
+        listing = git('ls-tree', '-z', '--name-only', f'{tip}:{runs_path}')
+        directories = {name.decode() for name in listing.split(b'\0') if name}
     commits = git('log', '--full-history', '--reverse', '--topo-order', '--format=%H',
                   tip, '--', POINTER).decode().split()
     by_run = {}
     for commit in commits:
         raw = read(commit, POINTER)
         run = decode(raw)['run_id']
+        for parent in git('rev-list', '--parents', '-n', '1', commit).decode().split()[1:]:
+            if git('ls-tree', parent, '--', POINTER) and decode(read(parent, POINTER))['run_id'] > run:
+                raise ValueError(f'publication pointer rolled back: {run}')
         if run in by_run:
             origin, first = by_run[run]
             if raw != first or git('rev-parse', f'{commit}:{STORE}/runs/{run}') != git(

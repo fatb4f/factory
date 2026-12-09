@@ -48,6 +48,13 @@ class ScopeHistory(unittest.TestCase):
             git('switch', '-q', 'main')
             git('merge', '--no-ff', '-qm', 'integrate', 'acquisition')
             self.assertEqual(len(reader.publications('HEAD')), 2)
+            git('switch', '-qc', 'rollback')
+            git('checkout', 'acquisition~1', '--', reader.POINTER)
+            git('commit', '-qm', 'rollback')
+            record('20261103T000000Z', True)
+            with self.assertRaisesRegex(ValueError, 'rolled back'):
+                reader.publications('HEAD')
+            git('switch', '-q', 'main')
             record('20261103T000000Z', False)
             with self.assertRaisesRegex(ValueError, 'inventory differs'):
                 reader.publications('HEAD')
