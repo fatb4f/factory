@@ -80,15 +80,30 @@ def sealed_bundles():
     if retained_git("rev-parse", "--is-shallow-repository").strip() != b"false":
         raise ValueError("Cyber seal provenance requires complete Git history")
     revision = retained_git("rev-parse", "HEAD").decode().strip()
-    pointer = decode(retained_file(revision, f"{PUBLICATION}/latest.json"))
+    pointer_path = f"{PUBLICATION}/latest.json"
+    raw_pointer = retained_file(revision, pointer_path)
+    runs = retained_git("ls-tree", "--name-only", f"{revision}:{PUBLICATION}/runs").decode().splitlines()
+    pointer = decode(raw_pointer)
     exact_schema("#CyberPointer", pointer)
     run_id = pointer["run_id"]
-    while run_id is not None:
+    if not runs or run_id != max(runs):
+        raise ValueError("Cyber pointer does not select the newest retained run")
+    seals = retained_git("log", "--diff-filter=A", "--format=%H", revision, "--",
+                         f"{PUBLICATION}/runs/{run_id}/manifest.json").decode().splitlines()
+    if len(seals) != 1 or raw_pointer != retained_file(seals[0], pointer_path):
+        raise ValueError("Cyber pointer differs from its original seal")
+    bundles = []
+    for expected in sorted(runs, reverse=True):
+        if run_id != expected:
+            raise ValueError("Cyber predecessor chain omits a retained run")
         bundle = verified_bundle(revision, run_id)
         if run_id == pointer["run_id"] and pointer["authority_revision"] != bundle["manifest"]["authority_revision"]:
             raise ValueError("Cyber pointer authority differs from its manifest")
-        yield bundle
+        bundles.append(bundle)
         run_id = bundle["evidence"]["previous_run"]
+    if run_id is not None:
+        raise ValueError("Cyber predecessor is outside the retained inventory")
+    yield from bundles
 
 
 def project_daily(target, requested):
