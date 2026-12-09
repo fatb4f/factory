@@ -10,7 +10,8 @@ import stat
 import subprocess
 from tempfile import TemporaryDirectory
 
-from artifact_integrity import digest, verified_artifacts, verify_contract_revision
+from artifact_integrity import digest, verified_artifacts
+from industrial_constraints_authority import verify_contract_revision
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY = "./contracts/world/industrial-constraints:industrialconstraints"
