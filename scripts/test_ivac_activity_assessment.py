@@ -80,6 +80,29 @@ class AssessmentTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'missing or changed blob'):
             project(index, baseline, blobs, assessment)
 
+    def test_task_cannot_cite_its_own_observation_as_contrary(self):
+        index, assessment = sample()
+        assessment['tasks']['task']['related'] = {'obs': 'contrary'}
+        with self.assertRaises(subprocess.CalledProcessError) as rejected:
+            _compute(index, self.corpus, assessment)
+        self.assertIn(b'distinctFromObservation', rejected.exception.stderr)
+
+        assessment['tasks']['task']['related'] = {'note': 'contrary'}
+        result = _compute(index, self.corpus, assessment)
+        self.assertEqual(result['paths']['byFinding']['note']['relatedTasks']['task'], 'contrary')
+
+    def test_comparison_identity_is_independent_of_map_key(self):
+        index, assessment = sample()
+        comparisons = assessment['comparisons']
+        comparisons['copy'] = dict(comparisons['change'])
+        with self.assertRaises(subprocess.CalledProcessError) as rejected:
+            _compute(index, self.corpus, assessment)
+        self.assertIn(b'_uniqueComparisons', rejected.exception.stderr)
+
+        comparisons['copy']['question'] = 'Did the instructions change?'
+        result = _compute(index, self.corpus, assessment)
+        self.assertEqual(result['paths']['byTask']['task']['comparisons'], comparisons)
+
     def test_unrelated_tasks_cannot_be_compared(self):
         index, assessment = sample()
         assessment['tasks']['new'] = dict(title='Other', exampleIDs=[], prompts=['observe'], gaps=[])

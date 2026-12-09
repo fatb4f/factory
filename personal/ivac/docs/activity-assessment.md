@@ -8,6 +8,8 @@ Consumers can read a task, compare two periods or audit the underlying evidence 
 - `activity_references.cue` contains published examples, source URLs and locators. Their scope identifies the regulatory unit, temporary provisions, separate assistance and relocation measures, or external instruments. Annex II offsets are pinned to the text digest. References can prompt a question. They cannot supply a case observation or select a class.
 - `activity_links.cue` unifies the transport with the [longitudinal index](longitudinal-index.md). The task and observation sets must cover the original activity IDs exactly once. Related findings identify context or contrary material separately. An earlier/later comparison requires distinct findings for the same task, a question and an alternative reading. Periods may be textual. The author is responsible for checking chronology and comparability.
 
+A task cannot cite a finding behind one of its own observations as contrary evidence. Different questions may compare the same two observations. Repeating an identical comparison under another ID is invalid.
+
 An empty list means no item was encoded. An unknown outcome does not imply independence, failure or zero help. Keep achieved performance separate from assistance that was needed, offered, recommended or actually received. A frequency requires a positive number of comparable opportunities in its observation window. Never count entries, scheduled appointments or copied reports as independent events. Do not convert test percentiles into impairment percentages.
 
 ## Reproduction
