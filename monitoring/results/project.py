@@ -58,8 +58,9 @@ def constraints_run(manifest, artifact, commit, directory):
     def read(name):
         return retained_file(commit, f"{directory}/{name}")
     files = verified_artifacts(manifest, read)
-    verify_contract_revision(ROOT, manifest, commit, retained=True)
-    bundle = {"manifest": manifest, "evidence": decode(files["evidence"])}
+    evidence = decode(files["evidence"])
+    verify_contract_revision(ROOT, manifest, commit, evidence, retained=True)
+    bundle = {"manifest": manifest, "evidence": evidence}
     url = artifact["uri"].rsplit("/", 1)[0] + "/" + manifest["artifacts"]["evidence"]
     payload = {"target": "industrial-constraints", "bundle": bundle, "artifact": artifact, "evidenceURI": url}
     return map_constraints(payload)

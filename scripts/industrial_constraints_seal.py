@@ -77,7 +77,7 @@ def _seal(candidate_fd, manifest, runs):
         )
         if json.loads(qualified) != payload:
             raise ValueError("incomplete native evidence or decision")
-        verify_contract_revision(ROOT, manifest, "HEAD")
+        verify_contract_revision(ROOT, manifest, "HEAD", evidence)
         persist(stage / "manifest.json", (json.dumps(manifest, indent=2) + "\n").encode())
         stage_fd = os.open(stage, os.O_DIRECTORY)
         try:
