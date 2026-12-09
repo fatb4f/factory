@@ -153,6 +153,19 @@ class CyberResults(unittest.TestCase):
             with self.assertRaises(subprocess.CalledProcessError):
                 cyber_weekly.qualify(path, None)
 
+    def test_weekly_gap_substitution_without_assessments(self):
+        bundles = list(cyber.sealed_bundles())
+        review = dict(task="projects.cyber-incidents.ttp-review", monday="2026-11-30",
+                      runs=[b["manifest"]["run_id"] for b in bundles], assessments=[],
+                      sources={k: {"status": "gap", "reason": "fixture"} for k in ("misp", "stix")},
+                      gaps=["uncommitted replacement"])
+        # The working-copy native checker returned this altered coverage-only
+        # result. Independent admission still compares the complete committed gaps.
+        with patch.object(cyber_weekly.subprocess, "check_output", return_value=p.encode({"review": review, "findings": []})), \
+             patch.object(cyber_weekly, "sealed_bundles", return_value=iter(bundles)), \
+             self.assertRaisesRegex(ValueError, "weekly coverage gaps"):
+            cyber_weekly.qualify(Path("fixture.json"), None)
+
     def test_disputed_weekly_retains_counterevidence(self):
         ref = dict(source="example", channel="official", url="https://example.org/1",
                    record="record", revision="v1", selector="passage", sourceDate="2026-11-25")

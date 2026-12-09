@@ -1,10 +1,10 @@
 """Project a separately checked native weekly review. No publication or scheduler mutation."""
 import argparse
-from datetime import date, datetime, timedelta
+from datetime import datetime
+from importlib import import_module
 from pathlib import Path
 import subprocess
 import sys
-from zoneinfo import ZoneInfo
 
 from .cyber import sealed_bundles
 
@@ -17,18 +17,23 @@ def qualify(path: Path, repos: Path | None):
         command.extend(["--repos", str(repos.resolve())])
     findings = decode(subprocess.check_output(command, cwd=ROOT))
     review = findings["review"]
-    end = date.fromisoformat(review["monday"])
-    start = end - timedelta(days=7)
+    native = import_module("projects.cyber-incidents.upstream-monitor.ttp")
+    start, end = native.window(review["monday"])
     selected = {}
     for bundle in sealed_bundles():
         evidence = bundle["evidence"]
-        day = datetime.fromisoformat(evidence["checkedAt"]).astimezone(ZoneInfo("America/Toronto")).date()
+        day = datetime.fromisoformat(evidence["checkedAt"]).astimezone(native.TORONTO).date()
         if day < start:
             break
         if day < end:
             selected[evidence["run_id"]] = bundle
     if list(selected) != review["runs"]:
         raise ValueError("weekly review differs from committed daily history")
+    expected_gaps = native.coverage_gaps([bundle["evidence"] for bundle in selected.values()])
+    expected_gaps.extend(f"{kind}: {source['reason']}" for kind, source in review["sources"].items()
+                         if source["status"] == "gap")
+    if expected_gaps != review["gaps"]:
+        raise ValueError("weekly coverage gaps differ from committed daily evidence")
     for finding in findings["findings"]:
         assessment = finding["assessment"]
         bundle = selected[assessment["run"]]

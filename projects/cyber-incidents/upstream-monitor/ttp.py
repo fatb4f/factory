@@ -10,7 +10,10 @@ import subprocess
 from urllib.request import urlopen
 from zoneinfo import ZoneInfo
 
-import publish
+if __package__:
+    from . import publish
+else:
+    import publish
 
 TORONTO = ZoneInfo("America/Toronto")
 
@@ -45,15 +48,16 @@ def sealed_runs(monday):
         run = evidence["previous_run"]
 
 
+def coverage_gaps(evidence_runs):
+    if not evidence_runs:
+        return ["No sealed publication in this week. Daily coverage is unknown."]
+    return [f"{e['run_id']} {g['source']}/{g['channel']} {g['reason']}"
+            for e in evidence_runs for g in e["coverageGaps"]]
+
+
 def observations(monday):
-    runs, gaps = {}, []
-    for evidence in sealed_runs(monday):
-        run = evidence["run_id"]
-        runs[run] = evidence["items"]
-        gaps.extend(f"{run} {g['source']}/{g['channel']} {g['reason']}" for g in evidence["coverageGaps"])
-    if not runs:
-        gaps.append("No sealed publication in this week. Daily coverage is unknown.")
-    return runs, gaps
+    evidence_runs = list(sealed_runs(monday))
+    return {e["run_id"]: e["items"] for e in evidence_runs}, coverage_gaps(evidence_runs)
 
 
 def fetch(url):
