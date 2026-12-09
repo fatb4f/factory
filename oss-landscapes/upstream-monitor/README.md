@@ -32,14 +32,14 @@ original evidence in a separate checkout.
 ```sh
 git checkout --detach 6703a21374a9ab44c55ada16ab77c5a4bd87593a
 git restore --source=7fa8817 --worktree monitoring/defensive
-uv run --no-project --python 3.12 \
+uv run --no-project --python 3.15.3 \
   --with-requirements projects/cyber-incidents/upstream-monitor/requirements-weekly.txt \
   python projects/cyber-incidents/upstream-monitor/weekly.py "$EVIDENCE_PATH"
 ```
 
 ## Repeating the bounded acquisition
 
-From the repository root, use CUE 0.16.1, Python 3.12 and the GitHub CLI.
+From the repository root, use CUE 0.18.0, Python 3.15.3 and the GitHub CLI.
 The collector checks the CUE schedule against its registration folders,
 queries each distinct public GitHub origin once per channel sample, and
 records reachability and gaps for other hosts. It emits source metadata to

@@ -16,11 +16,11 @@ def inspect():
             record={'definition':definition,'status':'export-failed','diagnostic':result.stderr.strip().splitlines()[0]}
         else:
             schema=json.loads(result.stdout)
-            meaningful=any(schema.get(k) for k in ('properties','$defs','oneOf','anyOf','allOf'))
+            meaningful=any(schema.get(k) for k in ('properties','$ref','oneOf','anyOf','allOf'))
             record={'definition':definition,'status':'requires-loss-audit' if meaningful else 'unconstrained-schema-rejected',
                     'schemaKeywords':sorted(schema)}
         results.append(record)
-    return {'format':'ivac.canonical-projection-gaps/v1','cueVersion':'v0.16.1',
+    return {'format':'ivac.canonical-projection-gaps/v1','cueVersion':subprocess.check_output(['cue','version'],text=True).splitlines()[0].split()[-1],
             'admission':'blocked-pending-qualified-projection','results':results}
 
 

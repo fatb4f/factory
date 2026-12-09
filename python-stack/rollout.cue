@@ -15,20 +15,13 @@ factoryRoot: #Pyproject & {
 	source: {
 		name:           "factory-validation"
 		version:        "0.1.0"
-		requiresPython: ">=3.12"
+		requiresPython: #ValidationPython
 		build:          null
-		dependencies: [{
-			name: "pytest", version: "8.4.2"
-			selection: {
-				kind:      "exception"
-				rationale: "Preserve the existing admission test runner across the two Python jobs."
-				evidence:  "f49f3ac:.github/workflows/contract-validation.yml"
-			}
-		}]
-		extras: {}
-		groups: {}
-		scripts: {}
-		entryPoints: {}
+		dependencies:   [{name: "pytest", version: "9.2.0", selection: kind: "latest-qualified"}]
+		extras:         {}
+		groups:         {}
+		scripts:        {}
+		entryPoints:    {}
 	}
 	resolution: {mode: "workspace-root", workspace: factoryWorkspace}
 }

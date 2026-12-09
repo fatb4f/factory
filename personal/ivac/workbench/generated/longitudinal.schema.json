@@ -1,23 +1,23 @@
 {
   "$defs": {
-    "#ID": {
+    "ID": {
       "minLength": 1,
       "type": "string"
     },
-    "#IndexActivity": {
+    "IndexActivity": {
       "additionalProperties": false,
       "properties": {
         "degree": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "domain": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "findingID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "frequency": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "function": {
           "enum": [
@@ -29,10 +29,10 @@
           ]
         },
         "help": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "task": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         }
       },
       "required": [
@@ -46,14 +46,14 @@
       ],
       "type": "object"
     },
-    "#IndexAnchor": {
+    "IndexAnchor": {
       "additionalProperties": false,
       "properties": {
         "documentID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "elementID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         }
       },
       "required": [
@@ -62,19 +62,20 @@
       ],
       "type": "object"
     },
-    "#IndexDigest": {
+    "IndexDigest": {
+      "description": "IDs are local to a pinned export. Blobs are resolved only by the private adapter.",
       "pattern": "^[a-f0-9]{64}$",
       "type": "string"
     },
-    "#IndexDocument": {
+    "IndexDocument": {
       "additionalProperties": false,
       "properties": {
         "digest": {
-          "$ref": "#/$defs/%23IndexDigest"
+          "$ref": "#/$defs/IndexDigest"
         },
         "elements": {
           "additionalProperties": {
-            "$ref": "#/$defs/%23IndexElement"
+            "$ref": "#/$defs/IndexElement"
           },
           "type": "object"
         },
@@ -89,7 +90,7 @@
           ]
         },
         "locator": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "representation": {
           "enum": [
@@ -106,11 +107,11 @@
       ],
       "type": "object"
     },
-    "#IndexElement": {
+    "IndexElement": {
       "additionalProperties": false,
       "properties": {
         "digest": {
-          "$ref": "#/$defs/%23IndexDigest"
+          "$ref": "#/$defs/IndexDigest"
         },
         "extraction": {
           "enum": [
@@ -121,7 +122,7 @@
           ]
         },
         "locator": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         }
       },
       "required": [
@@ -131,17 +132,17 @@
       ],
       "type": "object"
     },
-    "#IndexFinding": {
+    "IndexFinding": {
       "additionalProperties": false,
       "properties": {
         "anchors": {
           "items": {
-            "$ref": "#/$defs/%23IndexAnchor"
+            "$ref": "#/$defs/IndexAnchor"
           },
-          "minLength": 1,
+          "minItems": 1,
           "prefixItems": [
             {
-              "$ref": "#/$defs/%23IndexAnchor"
+              "$ref": "#/$defs/IndexAnchor"
             }
           ],
           "type": "array"
@@ -158,13 +159,13 @@
           ]
         },
         "limits": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "period": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "statement": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         }
       },
       "required": [
@@ -176,17 +177,17 @@
       ],
       "type": "object"
     },
-    "#IndexMarkRef": {
+    "IndexMarkRef": {
       "additionalProperties": false,
       "properties": {
         "block": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "mark": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "passage": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         }
       },
       "required": [
@@ -196,42 +197,42 @@
       ],
       "type": "object"
     },
-    "#IndexQuestion": {
+    "IndexQuestion": {
       "additionalProperties": false,
       "properties": {
         "contrary": {
           "items": {
-            "$ref": "#/$defs/%23ID"
+            "$ref": "#/$defs/ID"
           },
           "type": "array"
         },
         "evidence": {
           "items": {
-            "$ref": "#/$defs/%23ID"
+            "$ref": "#/$defs/ID"
           },
-          "minLength": 1,
+          "minItems": 1,
           "prefixItems": [
             {
-              "$ref": "#/$defs/%23ID"
+              "$ref": "#/$defs/ID"
             }
           ],
           "type": "array"
         },
         "gaps": {
           "items": {
-            "$ref": "#/$defs/%23ID"
+            "$ref": "#/$defs/ID"
           },
-          "minLength": 1,
+          "minItems": 1,
           "prefixItems": [
             {
-              "$ref": "#/$defs/%23ID"
+              "$ref": "#/$defs/ID"
             }
           ],
           "type": "array"
         },
         "targets": {
           "items": {
-            "$ref": "#/$defs/%23IndexTarget"
+            "$ref": "#/$defs/IndexTarget"
           },
           "type": "array"
         }
@@ -242,7 +243,7 @@
       ],
       "type": "object"
     },
-    "#IndexTarget": {
+    "IndexTarget": {
       "additionalProperties": false,
       "properties": {
         "annex": {
@@ -252,13 +253,13 @@
           ]
         },
         "elementID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "focus": {
-          "$ref": "#/$defs/%23IndexMarkRef"
+          "$ref": "#/$defs/IndexMarkRef"
         },
         "rationale": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "state": {
           "const": "candidate"
@@ -271,17 +272,17 @@
       ],
       "type": "object"
     },
-    "#IndexTransition": {
+    "IndexTransition": {
       "additionalProperties": false,
       "properties": {
         "alternatives": {
           "items": {
-            "$ref": "#/$defs/%23ID"
+            "$ref": "#/$defs/ID"
           },
-          "minLength": 1,
+          "minItems": 1,
           "prefixItems": [
             {
-              "$ref": "#/$defs/%23ID"
+              "$ref": "#/$defs/ID"
             }
           ],
           "type": "array"
@@ -294,13 +295,13 @@
           ]
         },
         "prior": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "subsequent": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "test": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         }
       },
       "required": [
@@ -312,12 +313,12 @@
       ],
       "type": "object"
     },
-    "#LongitudinalTransport": {
+    "LongitudinalTransport": {
       "additionalProperties": false,
       "properties": {
         "activities": {
           "additionalProperties": {
-            "$ref": "#/$defs/%23IndexActivity"
+            "$ref": "#/$defs/IndexActivity"
           },
           "type": "object"
         },
@@ -326,22 +327,22 @@
         },
         "appointments": {
           "additionalProperties": {
-            "$ref": "#/$defs/%23PlannedContact"
+            "$ref": "#/$defs/PlannedContact"
           },
           "type": "object"
         },
         "baseline": {
-          "$ref": "#/$defs/%23IndexDigest"
+          "$ref": "#/$defs/IndexDigest"
         },
         "chains": {
           "additionalProperties": {
             "items": {
-              "$ref": "#/$defs/%23ID"
+              "$ref": "#/$defs/ID"
             },
-            "minLength": 1,
+            "minItems": 1,
             "prefixItems": [
               {
-                "$ref": "#/$defs/%23ID"
+                "$ref": "#/$defs/ID"
               }
             ],
             "type": "array"
@@ -350,25 +351,25 @@
         },
         "documents": {
           "additionalProperties": {
-            "$ref": "#/$defs/%23IndexDocument"
+            "$ref": "#/$defs/IndexDocument"
           },
           "type": "object"
         },
         "findings": {
           "additionalProperties": {
-            "$ref": "#/$defs/%23IndexFinding"
+            "$ref": "#/$defs/IndexFinding"
           },
           "type": "object"
         },
         "questions": {
           "additionalProperties": {
-            "$ref": "#/$defs/%23IndexQuestion"
+            "$ref": "#/$defs/IndexQuestion"
           },
           "type": "object"
         },
         "transitions": {
           "additionalProperties": {
-            "$ref": "#/$defs/%23IndexTransition"
+            "$ref": "#/$defs/IndexTransition"
           },
           "type": "object"
         },
@@ -381,7 +382,7 @@
       ],
       "type": "object"
     },
-    "#PlannedContact": {
+    "PlannedContact": {
       "additionalProperties": false,
       "properties": {
         "attendance": {
@@ -392,10 +393,10 @@
           "type": "string"
         },
         "findingID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "service": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "start": {
           "$ref": "#/$defs/Time",
@@ -405,7 +406,7 @@
           "const": "scheduled"
         },
         "zone": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         }
       },
       "required": [
@@ -421,6 +422,6 @@
       "type": "string"
     }
   },
-  "$ref": "#/$defs/%23LongitudinalTransport",
+  "$ref": "#/$defs/LongitudinalTransport",
   "$schema": "https://json-schema.org/draft/2020-12/schema"
 }

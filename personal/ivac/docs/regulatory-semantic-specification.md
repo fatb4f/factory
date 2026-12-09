@@ -394,7 +394,7 @@ unimplemented calculation families. Issue#226 remains open for those gates.
 
 ## Reproduction and deliverables
 
-From repository root, with CUE v0.16.1 and the pinned integration requirements:
+From repository root, with CUE v0.18.0 and the pinned integration requirements:
 
 ```sh
 python3 scripts/ivac_regulatory_interpretation.py verify

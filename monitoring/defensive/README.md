@@ -8,12 +8,12 @@ as the independent Monday TTP review. Both use the [Cyber publisher](../../proje
 The [contract](contract.cue) constrains the shared metadata rows. Domain
 admission, publication, baselines and notification stay with the owning tasks.
 
-Run from a pinned Factory checkout with CUE 0.16.1. The default
+Run from a pinned Factory checkout with CUE 0.18.0. The default
 [weekly command](../security-standards/README.md) requires only Pydantic.
-For the full stack use Python 3.12 and the adapter's [locked environment](profile.cue).
+For the full stack use Python 3.15.3 and the adapter's [locked environment](profile.cue).
 
 ```sh
-uv run --locked --project monitoring/defensive --python 3.12 \
+uv run --locked --project monitoring/defensive --python 3.15.3 \
   xonsh --no-rc -D SHELL_TYPE=none monitoring/defensive/weekly.xsh /path/to/oss-evidence.json
 ```
 
@@ -38,7 +38,7 @@ OpenTelemetry API. It installs no exporter. Additional inputs are opt-in.
 Compare explicit local snapshots with the same environment.
 
 ```sh
-uv run --locked --project monitoring/defensive --python 3.12 \
+uv run --locked --project monitoring/defensive --python 3.15.3 \
   python -m monitoring.defensive.observations /path/to/first.parquet /path/to/second.parquet
 ```
 
@@ -51,7 +51,7 @@ Public release and report versions retain their source labels.
 ## Offline checks
 
 ```sh
-uv run --locked --project monitoring/defensive --python 3.12 \
+uv run --locked --project monitoring/defensive --python 3.15.3 \
   python -m monitoring.defensive.test_interop
 weaver registry check -r monitoring/defensive/telemetry
 ```

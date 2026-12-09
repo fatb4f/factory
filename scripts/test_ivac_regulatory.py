@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synthetic boundary and provenance regressions; requires CUE v0.16.1."""
+"""Synthetic boundary and provenance regressions; requires CUE v0.18.0."""
 import copy
 import json
 from pathlib import Path

@@ -1,6 +1,6 @@
 {
   "$defs": {
-    "#AnnexBlock": {
+    "AnnexBlock": {
       "additionalProperties": false,
       "properties": {
         "annex": {
@@ -10,29 +10,29 @@
           ]
         },
         "id": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "owners": {
           "items": {
-            "$ref": "#/$defs/%23ID"
+            "$ref": "#/$defs/ID"
           },
           "type": "array"
         },
         "passages": {
           "items": {
-            "$ref": "#/$defs/%23AnnexPassage"
+            "$ref": "#/$defs/AnnexPassage"
           },
-          "minLength": 1,
+          "minItems": 1,
           "prefixItems": [
             {
-              "$ref": "#/$defs/%23AnnexPassage"
+              "$ref": "#/$defs/AnnexPassage"
             }
           ],
           "type": "array"
         },
         "ratings": {
           "items": {
-            "$ref": "#/$defs/%23InjuryRating"
+            "$ref": "#/$defs/InjuryRating"
           },
           "type": "array"
         }
@@ -44,7 +44,7 @@
       ],
       "type": "object"
     },
-    "#AnnexCorpus": {
+    "AnnexCorpus": {
       "additionalProperties": false,
       "properties": {
         "applicability": {
@@ -52,12 +52,12 @@
         },
         "blocks": {
           "items": {
-            "$ref": "#/$defs/%23AnnexBlock"
+            "$ref": "#/$defs/AnnexBlock"
           },
-          "minLength": 1,
+          "minItems": 1,
           "prefixItems": [
             {
-              "$ref": "#/$defs/%23AnnexBlock"
+              "$ref": "#/$defs/AnnexBlock"
             }
           ],
           "type": "array"
@@ -72,16 +72,16 @@
           "const": "gazette-2021-39"
         },
         "textDigest": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "units": {
           "items": {
-            "$ref": "#/$defs/%23ScheduleLeaf"
+            "$ref": "#/$defs/ScheduleLeaf"
           },
-          "minLength": 1,
+          "minItems": 1,
           "prefixItems": [
             {
-              "$ref": "#/$defs/%23ScheduleLeaf"
+              "$ref": "#/$defs/ScheduleLeaf"
             }
           ],
           "type": "array"
@@ -94,11 +94,12 @@
       ],
       "type": "object"
     },
-    "#AnnexMark": {
+    "AnnexMark": {
       "additionalProperties": false,
+      "description": "Source candidates only. A text block may contain several criteria, or\ncontinue another block. Never infer row alignment from PDF reading order.",
       "properties": {
         "citation": {
-          "$ref": "#/$defs/%23CitationTransport"
+          "$ref": "#/$defs/CitationTransport"
         },
         "kind": {
           "enum": [
@@ -125,12 +126,12 @@
         },
         "titleTargets": {
           "items": {
-            "$ref": "#/$defs/%23ID"
+            "$ref": "#/$defs/ID"
           },
-          "minLength": 1,
+          "minItems": 1,
           "prefixItems": [
             {
-              "$ref": "#/$defs/%23ID"
+              "$ref": "#/$defs/ID"
             }
           ],
           "type": "array"
@@ -142,15 +143,15 @@
       ],
       "type": "object"
     },
-    "#AnnexPassage": {
+    "AnnexPassage": {
       "additionalProperties": false,
       "properties": {
         "citation": {
-          "$ref": "#/$defs/%23CitationTransport"
+          "$ref": "#/$defs/CitationTransport"
         },
         "marks": {
           "items": {
-            "$ref": "#/$defs/%23AnnexMark"
+            "$ref": "#/$defs/AnnexMark"
           },
           "type": "array"
         }
@@ -160,8 +161,9 @@
       ],
       "type": "object"
     },
-    "#CitationTransport": {
+    "CitationTransport": {
       "additionalProperties": false,
+      "description": "JSON Schema cannot express the cross-field offset constraint.",
       "properties": {
         "end": {
           "minimum": 1,
@@ -176,9 +178,10 @@
           "type": "string"
         },
         "sourceVersion": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "start": {
+          "description": "Half-open Unicode code-point offsets in the pinned UTF-8 snapshot.",
           "minimum": 0,
           "type": "integer"
         }
@@ -192,15 +195,15 @@
       ],
       "type": "object"
     },
-    "#ID": {
+    "ID": {
       "minLength": 1,
       "type": "string"
     },
-    "#InjuryRating": {
+    "InjuryRating": {
       "additionalProperties": false,
       "properties": {
         "citation": {
-          "$ref": "#/$defs/%23CitationTransport"
+          "$ref": "#/$defs/CitationTransport"
         },
         "score": {
           "maximum": 6,
@@ -214,7 +217,7 @@
       ],
       "type": "object"
     },
-    "#ScheduleLeaf": {
+    "ScheduleLeaf": {
       "additionalProperties": false,
       "properties": {
         "kind": {
@@ -224,7 +227,7 @@
           ]
         },
         "label": {
-          "$ref": "#/$defs/%23CitationTransport"
+          "$ref": "#/$defs/CitationTransport"
         },
         "number": {
           "minLength": 1,
@@ -232,12 +235,12 @@
         },
         "pieceIDs": {
           "items": {
-            "$ref": "#/$defs/%23ID"
+            "$ref": "#/$defs/ID"
           },
-          "minLength": 1,
+          "minItems": 1,
           "prefixItems": [
             {
-              "$ref": "#/$defs/%23ID"
+              "$ref": "#/$defs/ID"
             }
           ],
           "type": "array"
@@ -257,6 +260,6 @@
       "type": "object"
     }
   },
-  "$ref": "#/$defs/%23AnnexCorpus",
+  "$ref": "#/$defs/AnnexCorpus",
   "$schema": "https://json-schema.org/draft/2020-12/schema"
 }

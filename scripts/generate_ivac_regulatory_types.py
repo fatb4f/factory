@@ -13,10 +13,13 @@ TARGET = ROOT / 'personal/ivac/regulatory/generated'
 
 
 def generate(expression='regulatoryRowSchemas', package='./contracts/personal/ivac:ivac'):
+    # A more capable exporter cannot itself authorize canonical model generation.
+    if expression in {'#RegulatoryCompendium', '#RegulatoryExtraction', '#RegulatoryQualification'}:
+        raise ValueError('canonical export requires a loss audit before generation')
     schema = json.loads(subprocess.check_output([
         'cue', 'export', package, '-e', expression,
         '--out', 'jsonschema'], cwd=ROOT))
-    if not any(schema.get(key) for key in ('properties', '$defs', 'oneOf', 'anyOf', 'allOf')):
+    if not any(schema.get(key) for key in ('properties', '$ref', 'oneOf', 'anyOf', 'allOf')):
         raise ValueError('CUE exporter produced an unconstrained schema; refuse native type generation')
     # Normalize equivalent scalar intersections emitted by CUE for this generator.
     # Keep the raw CUE authority and fail closed on any unsupported intersection.
@@ -40,9 +43,10 @@ def generate(expression='regulatoryRowSchemas', package='./contracts/personal/iv
         source.write_bytes(encoded(schema))
         subprocess.run([sys.executable, '-m', 'datamodel_code_generator', '--input', str(source),
                         '--input-file-type', 'jsonschema', '--output-model-type', 'pydantic_v2.BaseModel',
-                        '--output', str(output), '--disable-timestamp', '--use-standard-collections',
+                        '--target-python-version', '3.15', '--output', str(output), '--disable-timestamp', '--use-standard-collections',
                         '--use-union-operator', '--use-annotated', '--field-constraints',
-                        '--use-schema-description', '--extra-fields', 'forbid', '--use-subclass-enum'], check=True)
+                        '--use-schema-description', '--extra-fields', 'forbid', '--use-subclass-enum',
+                        '--formatters', 'black', 'isort'], check=True)
         code = output.read_text().replace('#   filename:  rows.json', '#   filename:  rows.json (CUE regulatoryRowSchemas)')
         # The codegen extension is not honored by every generator version. Reject
         # float output rather than silently degrading percentage fidelity.

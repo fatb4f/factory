@@ -1,6 +1,6 @@
 {
   "$defs": {
-    "#CorpusAnchorRow": {
+    "CorpusAnchorRow": {
       "additionalProperties": false,
       "properties": {
         "corpusID": {
@@ -38,8 +38,9 @@
       ],
       "type": "object"
     },
-    "#CorpusSourceRow": {
+    "CorpusSourceRow": {
       "additionalProperties": false,
+      "description": "Exportable flat transport shape. Cross-field and byte constraints are checked\nagainst #CorpusManifest and by the verifier, not by row types alone.",
       "properties": {
         "applicability": {
           "const": "unresolved"
@@ -58,7 +59,7 @@
         "artifactDigest": {
           "anyOf": [
             {
-              "$ref": "#/$defs/%23RegulatoryDigest"
+              "$ref": "#/$defs/RegulatoryDigest"
             },
             {
               "type": "null"
@@ -82,7 +83,7 @@
         "consolidatedAsOf": {
           "anyOf": [
             {
-              "$ref": "#/$defs/%23RegulatoryDate"
+              "$ref": "#/$defs/RegulatoryDate"
             },
             {
               "type": "null"
@@ -92,7 +93,7 @@
         "containerDigest": {
           "anyOf": [
             {
-              "$ref": "#/$defs/%23RegulatoryDigest"
+              "$ref": "#/$defs/RegulatoryDigest"
             },
             {
               "type": "null"
@@ -139,7 +140,7 @@
         "effectiveFrom": {
           "anyOf": [
             {
-              "$ref": "#/$defs/%23RegulatoryDate"
+              "$ref": "#/$defs/RegulatoryDate"
             },
             {
               "type": "null"
@@ -159,7 +160,7 @@
         "finalURL": {
           "anyOf": [
             {
-              "$ref": "#/$defs/%23OfficialURL"
+              "$ref": "#/$defs/OfficialURL"
             },
             {
               "type": "null"
@@ -189,7 +190,7 @@
         "publicationDate": {
           "anyOf": [
             {
-              "$ref": "#/$defs/%23RegulatoryDate"
+              "$ref": "#/$defs/RegulatoryDate"
             },
             {
               "type": "null"
@@ -197,7 +198,7 @@
           ]
         },
         "requestedURL": {
-          "$ref": "#/$defs/%23OfficialURL"
+          "$ref": "#/$defs/OfficialURL"
         },
         "retrievedAt": {
           "minLength": 1,
@@ -211,7 +212,7 @@
           "type": "string"
         },
         "sourceKind": {
-          "$ref": "#/$defs/%23SourceKind"
+          "$ref": "#/$defs/SourceKind"
         },
         "status": {
           "enum": [
@@ -222,7 +223,7 @@
         "textDigest": {
           "anyOf": [
             {
-              "$ref": "#/$defs/%23RegulatoryDigest"
+              "$ref": "#/$defs/RegulatoryDigest"
             },
             {
               "type": "null"
@@ -272,7 +273,7 @@
       ],
       "type": "object"
     },
-    "#CorpusTextRow": {
+    "CorpusTextRow": {
       "additionalProperties": false,
       "properties": {
         "corpusID": {
@@ -287,7 +288,7 @@
           "type": "string"
         },
         "textDigest": {
-          "$ref": "#/$defs/%23RegulatoryDigest"
+          "$ref": "#/$defs/RegulatoryDigest"
         }
       },
       "required": [
@@ -298,19 +299,20 @@
       ],
       "type": "object"
     },
-    "#OfficialURL": {
+    "OfficialURL": {
       "pattern": "^https://(www\\.)?(ivac\\.qc\\.ca|cnesst\\.gouv\\.qc\\.ca|legisquebec\\.gouv\\.qc\\.ca|publicationsduquebec\\.gouv\\.qc\\.ca|donneesquebec\\.ca|laws-lois\\.justice\\.gc\\.ca|quebec\\.ca)/",
       "type": "string"
     },
-    "#RegulatoryDate": {
+    "RegulatoryDate": {
       "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
       "type": "string"
     },
-    "#RegulatoryDigest": {
+    "RegulatoryDigest": {
       "pattern": "^sha256:[0-9a-f]{64}$",
       "type": "string"
     },
-    "#SourceKind": {
+    "SourceKind": {
+      "description": "Acquisition observations are not admitted regulatory versions or legal findings.",
       "enum": [
         "statute",
         "regulation",
@@ -325,13 +327,13 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "properties": {
     "anchor": {
-      "$ref": "#/$defs/%23CorpusAnchorRow"
+      "$ref": "#/$defs/CorpusAnchorRow"
     },
     "source": {
-      "$ref": "#/$defs/%23CorpusSourceRow"
+      "$ref": "#/$defs/CorpusSourceRow"
     },
     "text": {
-      "$ref": "#/$defs/%23CorpusTextRow"
+      "$ref": "#/$defs/CorpusTextRow"
     }
   },
   "required": [

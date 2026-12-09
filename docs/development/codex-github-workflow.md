@@ -49,7 +49,7 @@ another one. When opening a new task, follow the tracker procedure once for
 the issue and choose a commit from locally known canonical history.
 
 From a checkout containing this helper and the [IVAC worktree profile](../../ivac/worktree.cue),
-with CUE 0.16.1 and Python 3 on PATH:
+with CUE 0.18.0 and Python 3.15.3 on PATH:
 
 ```bash
 baseline=$(git rev-parse refs/remotes/origin/main)
@@ -90,11 +90,11 @@ and `git branch --list` before retrying. The helper leaves existing and
 partially created worktrees alone.
 
 For IVAC validation in a full or sparse checkout, use the workspace lock with
-CUE 0.16.1, uv 0.13.13 and Poppler `pdftotext` 24.02.0 on PATH.
+CUE 0.18.0, uv 0.13.13 and Poppler `pdftotext` 24.02.0 on PATH.
 
 ```bash
 python3 python-stack/project_to_toml.py check .
-uv sync --locked --all-packages --python 3.12
+uv sync --locked --all-packages --python 3.15.3
 . .venv/bin/activate
 bash scripts/validate-ivac-regulatory.sh
 bash scripts/validate-ivac-regulatory-integration.sh

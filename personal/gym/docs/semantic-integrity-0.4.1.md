@@ -119,7 +119,7 @@ The negative suite currently proves rejection of:
 - unknown movement phase references;
 - unresolved evidence references.
 
-`.github/workflows/gym-cue.yml` pins CUE v0.16.1 and runs the contract, positive-fixture and expected-failure suites on relevant pull requests and pushes to `main`.
+`.github/workflows/gym-cue.yml` pins CUE v0.18.0 and runs the contract, positive-fixture and expected-failure suites on relevant pull requests and pushes to `main`.
 
 ## Migration gate
 

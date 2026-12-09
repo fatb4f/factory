@@ -11,7 +11,7 @@ from runtime.semantic_metadata import semantic_type
 PROJECTION_PLAN = {'id': 'semantic-context-native-v1',
  'apiSource': {'repository': 'https://github.com/python/typeshed',
                'revision': 'e75a39fec6f375f5002d54c5607b44bedc025a4b',
-               'targetPython': {'major': 3, 'minor': 12},
+               'targetPython': {'major': 3, 'minor': 15},
                'files': {'builtins': {'path': 'state/python-api/typeshed/stdlib/builtins.pyi',
                                       'digest': 'sha256:115e4ecfbbc94d11e8d602ed26efc4cb1994add4994277a2cb9634340e477703'},
                          'dataclasses': {'path': 'state/python-api/typeshed/stdlib/dataclasses.pyi',
@@ -144,8 +144,8 @@ PROJECTION_PLAN = {'id': 'semantic-context-native-v1',
             'cueRequired': ['nonempty subjects',
                             'nonempty identity and role',
                             'context-only plane; no semantic admission']}]}
-PLAN_DIGEST = 'sha256:042ce0d74d011a5a0862e7ce4eca4fec358650925016bda24e1e1e63a7605d12'
-API_FACTS_DIGEST = 'sha256:e61600867baa2eec841787848a63c491f367caf5f61b792e2a03661ef8b91996'
+PLAN_DIGEST = 'sha256:ad85aa2b02cb2329658ebffc7e4ee1d171168c0bab9fa94d04eef90631906dd1'
+API_FACTS_DIGEST = 'sha256:26dbadeb86e2e973fddd1217764808eae42d67657b30760fbfbb33b80ba68355'
 
 @semantic_type(cue_package='state', cue_type='#SemanticAuthorityRef', space='semantic', source='contracts/state/semantic-context.cue')
 @dataclasses.dataclass(frozen=True, kw_only=True, slots=True)

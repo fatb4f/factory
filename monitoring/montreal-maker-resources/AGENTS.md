@@ -60,7 +60,7 @@ not an access boundary. Keep repository-wide catalog validation in a full
 checkout. For publication, follow the [pinned task branch
 procedure](../../docs/development/codex-github-workflow.md#publish-a-pinned-task-branch).
 
-From the issue worktree root, with CUE, uv and Python 3.12+ installed:
+From the issue worktree root, with CUE 0.18.0, uv 0.13.13 and Python 3.15.3 installed:
 
 ```bash
 leaf=monitoring/montreal-maker-resources

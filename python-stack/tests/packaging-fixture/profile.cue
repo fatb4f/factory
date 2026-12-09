@@ -7,7 +7,7 @@ profile: stack.#IndependentPyproject & {
 		name:           "factory-packaging-fixture"
 		version:        "0.1.0"
 		description:    "Synthetic Factory packaging qualification"
-		requiresPython: ">=3.14"
+		requiresPython: stack.#ValidationPython
 		build: {
 			backend:  "flit_core.buildapi"
 			requires: [{name: "flit-core", version: "4.2.0", selection: kind: "latest-qualified"}]

@@ -101,7 +101,7 @@ def main():
             ('version: "3.21"', 'version: "3.21oops"', "source.dependencies.0.version"),
             ('version: "3.21"', 'version: "3..21"', "source.dependencies.0.version"),
             ('"latest-qualified"', '"exception"', "incomplete value"),
-            ('requiresPython: ">=3.14"', 'requiresPython: string', "incomplete value"),
+            ('requiresPython: stack.#ValidationPython', 'requiresPython: string', "incomplete value"),
         ):
             assert before in source, before
             profile.write_text(source.replace(before, after, 1))
@@ -151,7 +151,7 @@ def main():
             assert execute(str(local / "bin/python"), "-c", "import sys; print(sys.prefix)",
                            cwd=base).strip() == str(local)
         other_before = fingerprint(env_b)
-        profile.write_text(source.replace('requiresPython: ">=3.14"', 'requiresPython: ">=3.15"'))
+        profile.write_text(source.replace('requiresPython: stack.#ValidationPython', 'requiresPython: ">=3.15.0"'))
         project(a, "generate")
         uv(a, "lock", "--check", error="needs to be updated")
         uv(a, "sync", "--locked", error="needs to be updated")

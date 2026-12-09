@@ -1,24 +1,24 @@
 {
   "$defs": {
-    "#EpisodeID": {
-      "$ref": "#/$defs/%23ID"
+    "EpisodeID": {
+      "$ref": "#/$defs/ID"
     },
-    "#ID": {
+    "ID": {
       "minLength": 1,
       "type": "string"
     },
-    "#ObservationID": {
-      "$ref": "#/$defs/%23ID"
+    "ObservationID": {
+      "$ref": "#/$defs/ID"
     },
-    "#RegulatoryDigest": {
+    "RegulatoryDigest": {
       "pattern": "^sha256:[0-9a-f]{64}$",
       "type": "string"
     },
-    "#TemporalPosition": {
+    "TemporalPosition": {
       "additionalProperties": false,
       "properties": {
         "precision": {
-          "$ref": "#/$defs/%23TemporalPrecision"
+          "$ref": "#/$defs/TemporalPrecision"
         },
         "value": {
           "minLength": 1,
@@ -31,7 +31,7 @@
       ],
       "type": "object"
     },
-    "#TemporalPrecision": {
+    "TemporalPrecision": {
       "enum": [
         "exact",
         "minute",
@@ -43,8 +43,9 @@
         "unknown"
       ]
     },
-    "#TransitionReport": {
+    "TransitionReport": {
       "additionalProperties": false,
+      "description": "One independently attributed acquisition statement, never a clinical finding.\nNull is an explicitly unknown time. No fallback between clocks.",
       "properties": {
         "anchorID": {
           "anyOf": [
@@ -52,7 +53,7 @@
               "type": "null"
             },
             {
-              "$ref": "#/$defs/%23ID"
+              "$ref": "#/$defs/ID"
             }
           ]
         },
@@ -62,13 +63,13 @@
               "type": "null"
             },
             {
-              "$ref": "#/$defs/%23ID"
+              "$ref": "#/$defs/ID"
             }
           ]
         },
         "conflicts": {
           "items": {
-            "$ref": "#/$defs/%23ObservationID"
+            "$ref": "#/$defs/ObservationID"
           },
           "type": "array"
         },
@@ -77,7 +78,7 @@
           "type": "string"
         },
         "episodeID": {
-          "$ref": "#/$defs/%23EpisodeID"
+          "$ref": "#/$defs/EpisodeID"
         },
         "eventTime": {
           "anyOf": [
@@ -85,7 +86,8 @@
               "type": "null"
             },
             {
-              "$ref": "#/$defs/%23TemporalPosition",
+              "$ref": "#/$defs/TemporalPosition",
+              "additionalProperties": false,
               "properties": {
                 "precision": {
                   "not": {
@@ -108,7 +110,7 @@
           "type": "array"
         },
         "id": {
-          "$ref": "#/$defs/%23ObservationID"
+          "$ref": "#/$defs/ObservationID"
         },
         "instructions": {
           "anyOf": [
@@ -160,7 +162,8 @@
               "type": "null"
             },
             {
-              "$ref": "#/$defs/%23TemporalPosition",
+              "$ref": "#/$defs/TemporalPosition",
+              "additionalProperties": false,
               "properties": {
                 "precision": {
                   "not": {
@@ -200,18 +203,18 @@
       ],
       "type": "object"
     },
-    "#TransitionRow": {
+    "TransitionRow": {
       "additionalProperties": false,
       "properties": {
         "episodeID": {
-          "$ref": "#/$defs/%23EpisodeID"
+          "$ref": "#/$defs/EpisodeID"
         },
         "position": {
           "minimum": 0,
           "type": "integer"
         },
         "reportID": {
-          "$ref": "#/$defs/%23ObservationID"
+          "$ref": "#/$defs/ObservationID"
         },
         "reportJSON": {
           "minLength": 1,
@@ -221,10 +224,10 @@
           "const": "none"
         },
         "snapshotDigest": {
-          "$ref": "#/$defs/%23RegulatoryDigest"
+          "$ref": "#/$defs/RegulatoryDigest"
         },
         "snapshotID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         }
       },
       "required": [
@@ -241,10 +244,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "properties": {
     "report": {
-      "$ref": "#/$defs/%23TransitionReport"
+      "$ref": "#/$defs/TransitionReport"
     },
     "row": {
-      "$ref": "#/$defs/%23TransitionRow"
+      "$ref": "#/$defs/TransitionRow"
     }
   },
   "required": [

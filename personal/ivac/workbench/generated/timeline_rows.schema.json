@@ -1,18 +1,18 @@
 {
   "$defs": {
-    "#ID": {
+    "ID": {
       "minLength": 1,
       "type": "string"
     },
-    "#RegulatoryDigest": {
+    "RegulatoryDigest": {
       "pattern": "^sha256:[0-9a-f]{64}$",
       "type": "string"
     },
-    "#TimelineAliasRow": {
+    "TimelineAliasRow": {
       "additionalProperties": false,
       "properties": {
         "alias_id": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "basis": {
           "enum": [
@@ -21,10 +21,10 @@
           ]
         },
         "dataset_id": {
-          "$ref": "#/$defs/%23RegulatoryDigest"
+          "$ref": "#/$defs/RegulatoryDigest"
         },
         "source_id": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         }
       },
       "required": [
@@ -35,17 +35,17 @@
       ],
       "type": "object"
     },
-    "#TimelineAnchorRow": {
+    "TimelineAnchorRow": {
       "additionalProperties": false,
       "properties": {
         "anchor_id": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "content_json": {
           "type": "string"
         },
         "dataset_id": {
-          "$ref": "#/$defs/%23RegulatoryDigest"
+          "$ref": "#/$defs/RegulatoryDigest"
         },
         "end": {
           "anyOf": [
@@ -75,7 +75,7 @@
           ]
         },
         "owner_id": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "owner_kind": {
           "enum": [
@@ -173,7 +173,7 @@
       ],
       "type": "object"
     },
-    "#TimelineAssessmentRow": {
+    "TimelineAssessmentRow": {
       "additionalProperties": false,
       "properties": {
         "assessment_date": {
@@ -187,7 +187,7 @@
           ]
         },
         "assessment_id": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "assessor": {
           "anyOf": [
@@ -213,7 +213,7 @@
           "type": "string"
         },
         "dataset_id": {
-          "$ref": "#/$defs/%23RegulatoryDigest"
+          "$ref": "#/$defs/RegulatoryDigest"
         },
         "kind": {
           "type": "string"
@@ -273,17 +273,17 @@
       ],
       "type": "object"
     },
-    "#TimelineComparisonRow": {
+    "TimelineComparisonRow": {
       "additionalProperties": false,
       "properties": {
         "automatic_selection": {
           "const": false
         },
         "comparison_id": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "dataset_id": {
-          "$ref": "#/$defs/%23RegulatoryDigest"
+          "$ref": "#/$defs/RegulatoryDigest"
         },
         "difference": {
           "type": "string"
@@ -315,7 +315,7 @@
       ],
       "type": "object"
     },
-    "#TimelineDatasetRow": {
+    "TimelineDatasetRow": {
       "additionalProperties": false,
       "properties": {
         "authority": {
@@ -325,10 +325,10 @@
           "type": "string"
         },
         "dataset_id": {
-          "$ref": "#/$defs/%23RegulatoryDigest"
+          "$ref": "#/$defs/RegulatoryDigest"
         },
         "exchange_sha256": {
-          "$ref": "#/$defs/%23RegulatoryDigest"
+          "$ref": "#/$defs/RegulatoryDigest"
         },
         "format": {
           "type": "string"
@@ -354,20 +354,20 @@
       ],
       "type": "object"
     },
-    "#TimelineEventRow": {
+    "TimelineEventRow": {
       "additionalProperties": false,
       "properties": {
         "content_json": {
           "type": "string"
         },
         "dataset_id": {
-          "$ref": "#/$defs/%23RegulatoryDigest"
+          "$ref": "#/$defs/RegulatoryDigest"
         },
         "date_label": {
           "type": "string"
         },
         "event_id": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "evidence_status": {
           "type": "string"
@@ -397,7 +397,7 @@
       ],
       "type": "object"
     },
-    "#TimelinePageRow": {
+    "TimelinePageRow": {
       "additionalProperties": false,
       "properties": {
         "character_count": {
@@ -405,7 +405,7 @@
           "type": "integer"
         },
         "dataset_id": {
-          "$ref": "#/$defs/%23RegulatoryDigest"
+          "$ref": "#/$defs/RegulatoryDigest"
         },
         "page": {
           "anyOf": [
@@ -418,10 +418,10 @@
           ]
         },
         "page_id": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "source_id": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "text": {
           "type": "string"
@@ -430,7 +430,7 @@
           "type": "string"
         },
         "text_sha256": {
-          "$ref": "#/$defs/%23RegulatoryDigest"
+          "$ref": "#/$defs/RegulatoryDigest"
         }
       },
       "required": [
@@ -445,7 +445,7 @@
       ],
       "type": "object"
     },
-    "#TimelinePayloadRow": {
+    "TimelinePayloadRow": {
       "additionalProperties": false,
       "properties": {
         "character_count": {
@@ -453,13 +453,13 @@
           "type": "integer"
         },
         "dataset_id": {
-          "$ref": "#/$defs/%23RegulatoryDigest"
+          "$ref": "#/$defs/RegulatoryDigest"
         },
         "payload_id": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "source_id": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "text": {
           "type": "string"
@@ -468,7 +468,7 @@
           "type": "string"
         },
         "text_sha256": {
-          "$ref": "#/$defs/%23RegulatoryDigest"
+          "$ref": "#/$defs/RegulatoryDigest"
         }
       },
       "required": [
@@ -482,7 +482,7 @@
       ],
       "type": "object"
     },
-    "#TimelineSourceRow": {
+    "TimelineSourceRow": {
       "additionalProperties": false,
       "properties": {
         "byte_verification": {
@@ -495,7 +495,7 @@
           "type": "string"
         },
         "dataset_id": {
-          "$ref": "#/$defs/%23RegulatoryDigest"
+          "$ref": "#/$defs/RegulatoryDigest"
         },
         "extraction_status": {
           "type": "string"
@@ -540,7 +540,7 @@
           "type": "string"
         },
         "source_id": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "source_url": {
           "anyOf": [
@@ -573,7 +573,7 @@
       ],
       "type": "object"
     },
-    "#TimelineVectorRow": {
+    "TimelineVectorRow": {
       "additionalProperties": false,
       "properties": {
         "candidate": {
@@ -610,7 +610,7 @@
           "type": "string"
         },
         "dataset_id": {
-          "$ref": "#/$defs/%23RegulatoryDigest"
+          "$ref": "#/$defs/RegulatoryDigest"
         },
         "domain": {
           "anyOf": [
@@ -675,7 +675,7 @@
           ]
         },
         "vector_id": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         }
       },
       "required": [
@@ -697,36 +697,37 @@
     }
   },
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Transport schemas generate Python/Arrow; source text never becomes semantics.",
   "properties": {
     "assessment_comparisons": {
-      "$ref": "#/$defs/%23TimelineComparisonRow"
+      "$ref": "#/$defs/TimelineComparisonRow"
     },
     "assessments": {
-      "$ref": "#/$defs/%23TimelineAssessmentRow"
+      "$ref": "#/$defs/TimelineAssessmentRow"
     },
     "datasets": {
-      "$ref": "#/$defs/%23TimelineDatasetRow"
+      "$ref": "#/$defs/TimelineDatasetRow"
     },
     "document_pages": {
-      "$ref": "#/$defs/%23TimelinePageRow"
+      "$ref": "#/$defs/TimelinePageRow"
     },
     "events": {
-      "$ref": "#/$defs/%23TimelineEventRow"
+      "$ref": "#/$defs/TimelineEventRow"
     },
     "evidence_anchors": {
-      "$ref": "#/$defs/%23TimelineAnchorRow"
+      "$ref": "#/$defs/TimelineAnchorRow"
     },
     "sequela_vectors": {
-      "$ref": "#/$defs/%23TimelineVectorRow"
+      "$ref": "#/$defs/TimelineVectorRow"
     },
     "source_aliases": {
-      "$ref": "#/$defs/%23TimelineAliasRow"
+      "$ref": "#/$defs/TimelineAliasRow"
     },
     "source_payloads": {
-      "$ref": "#/$defs/%23TimelinePayloadRow"
+      "$ref": "#/$defs/TimelinePayloadRow"
     },
     "sources": {
-      "$ref": "#/$defs/%23TimelineSourceRow"
+      "$ref": "#/$defs/TimelineSourceRow"
     }
   },
   "required": [

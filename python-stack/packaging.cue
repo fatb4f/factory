@@ -117,3 +117,11 @@ import (
 		if resolution.indexes != _|_ {tool: uv: index: resolution.indexes}
 	}
 }
+
+// Exact release selection shared by full, standalone and sparse validation.
+toolchain: {
+	cue:    "0.18.0"
+	python: "3.15.3"
+	uv:     "0.13.13"
+}
+#ValidationPython: "==\(toolchain.python)"

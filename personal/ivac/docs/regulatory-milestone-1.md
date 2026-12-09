@@ -69,7 +69,7 @@ This table is a discovery index. The future transcription retains exact French l
 
 ## Reproducible pipeline
 
-Use CUE v0.16.1 and Python 3. No Python domain model or package installation is required.
+Use CUE v0.18.0 and Python 3.15.3. No Python domain model or package installation is required.
 
 1. Acquire an official HTML/PDF artifact and preserve its original bytes. Record SHA-256, official URL, publisher, consolidation date, provision interval and acquisition timestamp in a source-version record. For PDF/HTML, retain the exact conversion command and tool version plus resulting UTF-8 bytes. Conversion is currently operator-controlled; OCR/table reconstruction is not implemented.
 2. Create a reviewed span plan with locator, `start`, `end` and `exactText`. The adapter verifies the supplied offsets instead of searching for an ambiguous matching occurrence.

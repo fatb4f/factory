@@ -6,7 +6,7 @@ pythonAPISource: #PythonAPISource & {
 	"revision":   "e75a39fec6f375f5002d54c5607b44bedc025a4b"
 	"targetPython": {
 		"major": 3
-		"minor": 12
+		"minor": 15
 	}
 	"files": {
 		"builtins": {

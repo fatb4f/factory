@@ -19,8 +19,9 @@ def generate():
     return subprocess.check_output(
         [sys.executable, "-m", "datamodel_code_generator", "--input-file-type", "jsonschema",
          "--output-model-type", "typing.TypedDict", "--class-name", "Run",
-         "--target-python-version", "3.12", "--disable-timestamp", "--use-union-operator",
-         "--use-standard-collections"],
+         "--target-python-version", "3.15", "--disable-timestamp", "--use-union-operator",
+         "--use-standard-collections", "--no-treat-dot-as-module", "--fail-on-multi-module-stdout",
+         "--formatters", "black", "isort"],
         input=json.dumps(canonicalize(json.loads(schema)), sort_keys=True).encode(),
     )
 

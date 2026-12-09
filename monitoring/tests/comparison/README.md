@@ -4,10 +4,13 @@
 
 ## Reproduction
 
-From a full Linux checkout with CUE 0.16.1 and Python 3.12, use the existing defensive environment. The historical checkout supplies the inputs. Run the test from a revision containing this directory.
+The commands below exercise the current lock. The retained measurements use
+the original environment recorded below.
+
+From a full Linux checkout with CUE 0.18.0 and Python 3.15.3, use the existing defensive environment. The historical checkout supplies the inputs. Run the test from a revision containing this directory.
 
 ```sh
-uv sync --locked --project monitoring/defensive --python 3.12
+uv sync --locked --project monitoring/defensive --python 3.15.3
 . monitoring/defensive/.venv/bin/activate
 export PYTHONPATH=.:scripts PYTHONDONTWRITEBYTECODE=1 TZ=UTC
 python monitoring/tests/comparison/replay.py

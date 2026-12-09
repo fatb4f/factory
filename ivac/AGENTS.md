@@ -17,11 +17,11 @@ tracking procedure.
 
 ## Validation environment
 
-From the worktree root, use CUE 0.16.1, uv 0.13.13 and Poppler 24.02.0.
+From the worktree root, use CUE 0.18.0, uv 0.13.13 and Poppler 24.02.0.
 
 ```sh
 python3 python-stack/project_to_toml.py check .
-uv sync --locked --all-packages --python 3.12
+uv sync --locked --all-packages --python 3.15.3
 . .venv/bin/activate
 bash scripts/validate-ivac-regulatory.sh
 bash scripts/validate-ivac-regulatory-integration.sh

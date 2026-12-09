@@ -64,8 +64,9 @@ def main():
                 "--use-annotated",
                 "--snake-case-field",
                 "--target-python-version",
-                "3.12",
+                "3.15",
                 "--collapse-root-models",
+                "--formatters", "black", "isort",
             ],
             text=True,
         )

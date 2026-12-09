@@ -91,7 +91,7 @@ selection is claimed.
 
 ## Reproduce and verify
 
-From the repository root, with CUE v0.16.1, Python 3.12 and Poppler 24.02.0:
+From the repository root, with CUE v0.18.0, Python 3.15.3 and Poppler 24.02.0:
 
 ```sh
 python3 scripts/ivac_regulatory_sources.py build \
@@ -186,7 +186,7 @@ remain open. Existing Gazette PDFs/text remain unchanged.
 Reproduce (network acquisition is opt-in; use a new directory):
 
 ```sh
-uv sync --locked --all-packages --python 3.12
+uv sync --locked --all-packages --python 3.15.3
 . .venv/bin/activate
 python3 scripts/ivac_regulatory_bulk.py acquire /tmp/ivac-official-new
 python3 scripts/ivac_regulatory_bulk.py verify /tmp/ivac-official-new
@@ -218,6 +218,9 @@ equivalent exporter compatibility transformations. Generated rows forbid extras;
 identifiers, source-version keys, alternative order, unknown percentage kinds
 and exact zero are preserved. Decimal is emitted as JSON numeric tokens for CUE
 round-trip checks, not strings or binary floats.
+
+CUE v0.18.0 exports schemas for all three canonical definitions. They still
+require a loss audit before admission. The generator rejects all three.
 
 **Partial:** these are native row types, not a generated canonical compendium or
 qualification model. Direct CUE v0.16.1 export of `#RegulatoryCompendium` and

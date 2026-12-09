@@ -1,14 +1,14 @@
 {
   "$defs": {
-    "#ID": {
+    "ID": {
       "minLength": 1,
       "type": "string"
     },
-    "#RegulatoryDate": {
+    "RegulatoryDate": {
       "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
       "type": "string"
     },
-    "#TimelineEvent": {
+    "TimelineEvent": {
       "additionalProperties": false,
       "properties": {
         "content": {
@@ -20,7 +20,7 @@
         },
         "evidence": {
           "items": {
-            "$ref": "#/$defs/%23TimelineEvidence"
+            "$ref": "#/$defs/TimelineEvidence"
           },
           "type": "array"
         },
@@ -29,7 +29,7 @@
           "type": "string"
         },
         "id": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "normalized_start": {
           "anyOf": [
@@ -37,7 +37,7 @@
               "type": "null"
             },
             {
-              "$ref": "#/$defs/%23RegulatoryDate"
+              "$ref": "#/$defs/RegulatoryDate"
             }
           ]
         },
@@ -54,8 +54,9 @@
       ],
       "type": "object"
     },
-    "#TimelineEvidence": {
+    "TimelineEvidence": {
       "additionalProperties": false,
+      "description": "Narrow acquisition compatibility envelope. Provider content is opaque JSON,\nnot another clinical/legal model and never admitted by successful ingestion.",
       "properties": {
         "end": {
           "anyOf": [
@@ -98,7 +99,7 @@
           ]
         },
         "source_id": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "start": {
           "anyOf": [
@@ -127,7 +128,7 @@
       ],
       "type": "object"
     },
-    "#TimelineRecord": {
+    "TimelineRecord": {
       "additionalProperties": false,
       "properties": {
         "content": {
@@ -135,7 +136,7 @@
           "type": "object"
         },
         "id": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "kind": {
           "minLength": 1,
@@ -148,7 +149,7 @@
       ],
       "type": "object"
     },
-    "#TimelineSource": {
+    "TimelineSource": {
       "additionalProperties": false,
       "properties": {
         "details": {
@@ -160,7 +161,7 @@
           "type": "string"
         },
         "id": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "mime_type": {
           "minLength": 1,
@@ -249,16 +250,16 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "properties": {
     "event": {
-      "$ref": "#/$defs/%23TimelineEvent"
+      "$ref": "#/$defs/TimelineEvent"
     },
     "evidence": {
-      "$ref": "#/$defs/%23TimelineEvidence"
+      "$ref": "#/$defs/TimelineEvidence"
     },
     "record": {
-      "$ref": "#/$defs/%23TimelineRecord"
+      "$ref": "#/$defs/TimelineRecord"
     },
     "source": {
-      "$ref": "#/$defs/%23TimelineSource"
+      "$ref": "#/$defs/TimelineSource"
     }
   },
   "required": [

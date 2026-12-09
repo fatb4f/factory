@@ -1,29 +1,29 @@
 {
   "$defs": {
-    "#ActivityAssessmentTransport": {
+    "ActivityAssessmentTransport": {
       "additionalProperties": false,
       "properties": {
         "adjudication": {
           "const": "not-determined"
         },
         "baseline": {
-          "$ref": "#/$defs/%23IndexDigest"
+          "$ref": "#/$defs/IndexDigest"
         },
         "comparisons": {
           "additionalProperties": {
-            "$ref": "#/$defs/%23ActivityComparison"
+            "$ref": "#/$defs/ActivityComparison"
           },
           "type": "object"
         },
         "observations": {
           "additionalProperties": {
-            "$ref": "#/$defs/%23ActivityObservation"
+            "$ref": "#/$defs/ActivityObservation"
           },
           "type": "object"
         },
         "tasks": {
           "additionalProperties": {
-            "$ref": "#/$defs/%23AssessmentTask"
+            "$ref": "#/$defs/AssessmentTask"
           },
           "type": "object"
         },
@@ -36,29 +36,29 @@
       ],
       "type": "object"
     },
-    "#ActivityComparison": {
+    "ActivityComparison": {
       "additionalProperties": false,
       "properties": {
         "alternatives": {
           "items": {
-            "$ref": "#/$defs/%23ID"
+            "$ref": "#/$defs/ID"
           },
-          "minLength": 1,
+          "minItems": 1,
           "prefixItems": [
             {
-              "$ref": "#/$defs/%23ID"
+              "$ref": "#/$defs/ID"
             }
           ],
           "type": "array"
         },
         "earlier": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "later": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "question": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "status": {
           "const": "requires-review"
@@ -72,14 +72,14 @@
       ],
       "type": "object"
     },
-    "#ActivityMeasure": {
+    "ActivityMeasure": {
       "additionalProperties": false,
       "properties": {
         "context": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "metric": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "qualifier": {
           "enum": [
@@ -117,14 +117,15 @@
       ],
       "type": "object"
     },
-    "#ActivityObservation": {
+    "ActivityObservation": {
       "additionalProperties": false,
+      "description": "The map key is the immutable activity ID. Date/period, attribution, degree,\nfrequency narrative, assistance narrative and limits resolve from the index.\nAbsent quantities are unknown. Do not impute a zero or an unaided outcome.",
       "properties": {
         "consequence": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "context": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "frequency": {
           "additionalProperties": false,
@@ -147,7 +148,7 @@
               ]
             },
             "window": {
-              "$ref": "#/$defs/%23ID"
+              "$ref": "#/$defs/ID"
             }
           },
           "required": [
@@ -160,7 +161,7 @@
         },
         "measures": {
           "items": {
-            "$ref": "#/$defs/%23ActivityMeasure"
+            "$ref": "#/$defs/ActivityMeasure"
           },
           "type": "array"
         },
@@ -186,12 +187,12 @@
         },
         "supports": {
           "items": {
-            "$ref": "#/$defs/%23ActivitySupport"
+            "$ref": "#/$defs/ActivitySupport"
           },
           "type": "array"
         },
         "taskID": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         }
       },
       "required": [
@@ -200,7 +201,7 @@
       ],
       "type": "object"
     },
-    "#ActivitySupport": {
+    "ActivitySupport": {
       "additionalProperties": false,
       "properties": {
         "action": {
@@ -217,7 +218,7 @@
           ]
         },
         "detail": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         },
         "minutes": {
           "minimum": 0,
@@ -254,29 +255,29 @@
       ],
       "type": "object"
     },
-    "#AssessmentTask": {
+    "AssessmentTask": {
       "additionalProperties": false,
       "properties": {
         "exampleIDs": {
           "items": {
-            "$ref": "#/$defs/%23ID"
+            "$ref": "#/$defs/ID"
           },
           "type": "array"
         },
         "gaps": {
           "items": {
-            "$ref": "#/$defs/%23ID"
+            "$ref": "#/$defs/ID"
           },
           "type": "array"
         },
         "prompts": {
           "items": {
-            "$ref": "#/$defs/%23ID"
+            "$ref": "#/$defs/ID"
           },
-          "minLength": 1,
+          "minItems": 1,
           "prefixItems": [
             {
-              "$ref": "#/$defs/%23ID"
+              "$ref": "#/$defs/ID"
             }
           ],
           "type": "array"
@@ -291,7 +292,7 @@
           "type": "object"
         },
         "title": {
-          "$ref": "#/$defs/%23ID"
+          "$ref": "#/$defs/ID"
         }
       },
       "required": [
@@ -300,15 +301,16 @@
       ],
       "type": "object"
     },
-    "#ID": {
+    "ID": {
       "minLength": 1,
       "type": "string"
     },
-    "#IndexDigest": {
+    "IndexDigest": {
+      "description": "IDs are local to a pinned export. Blobs are resolved only by the private adapter.",
       "pattern": "^[a-f0-9]{64}$",
       "type": "string"
     }
   },
-  "$ref": "#/$defs/%23ActivityAssessmentTransport",
+  "$ref": "#/$defs/ActivityAssessmentTransport",
   "$schema": "https://json-schema.org/draft/2020-12/schema"
 }
