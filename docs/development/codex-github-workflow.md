@@ -89,11 +89,18 @@ inspect the reported path and branch with `git worktree list --porcelain`
 and `git branch --list` before retrying. The helper leaves existing and
 partially created worktrees alone.
 
-### Provision and validate IVAC
+For IVAC validation, prepare an independent environment in the worktree
+using the repository workflow's Python version:
+
+```bash
+python3 -I scripts/worktree_environment.py provision --project ivac
+```
+
+#### Provision and validate IVAC
 
 Checkout alone does not install packages. To prepare a new IVAC worktree
 in the same operation, add `--provision` before the task type. Add `--offline`
-to require a cached interpreter, resolution metadata and wheels. For example:
+to require a cached interpreter, resolution metadata and wheels. This example uses a recorded baseline.
 
 ```bash
 bash scripts/create-task-worktree.sh --project ivac --baseline "$baseline" --sparse --provision --offline feat 123 example
@@ -107,10 +114,9 @@ Use Linux x86-64 with uv 0.13.13, CUE 0.16.1 and Poppler `pdftotext` 24.02.0
 on PATH, matching the hosted Gazette extraction baseline. The adapter uses
 the checked-out CUE profile to select Python 3.12 and worktree-local `.venv`.
 The bootstrap Python needs only the standard library. There is no activation
-step. In an existing worktree run:
+step. After provisioning, run both IVAC suites.
 
 ```bash
-python3 -I scripts/worktree_environment.py provision --project ivac
 bash scripts/validate-ivac-regulatory.sh
 bash scripts/validate-ivac-regulatory-integration.sh
 ```

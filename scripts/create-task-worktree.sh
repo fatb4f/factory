@@ -3,8 +3,9 @@ set -euo pipefail
 
 usage() {
   echo "usage: $0 <type> <issue-number> <slug>" >&2
-  echo "       $0 --project <profile> --baseline <full-commit> [--sparse] [--provision [--offline]] <type> <issue-number> <slug>" >&2
+  echo "       $0 --project <profile> --baseline <full-commit> [--sparse] <type> <issue-number> <slug>" >&2
   echo "types: feat fix docs chore contracts test" >&2
+  echo "IVAC options before the type: --provision [--offline]" >&2
 }
 
 die() {
@@ -12,18 +13,18 @@ die() {
   exit 1
 }
 
+provision=false
+offline=false
 project=""
 baseline=""
 sparse=false
-provision=false
-offline=false
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    --provision) provision=true; shift ;;
+    --offline) offline=true; shift ;;
     --project) [[ $# -ge 2 && -z "$project" && -n "${2:-}" ]] || die "supply one project profile"; project="$2"; shift 2 ;;
     --baseline) [[ $# -ge 2 && -z "$baseline" && -n "${2:-}" ]] || die "supply one baseline"; baseline="$2"; shift 2 ;;
     --sparse) [[ "$sparse" == false ]] || die "supply --sparse only once"; sparse=true; shift ;;
-    --provision) provision=true; shift ;;
-    --offline) offline=true; shift ;;
     --*) die "unknown option: $1" ;;
     *) break ;;
   esac
@@ -189,7 +190,7 @@ fi
 # Relative overrides are relative to the caller, not to Git's -C directory.
 # Resolve parent symlinks before comparing with Git's worktree registrations.
 mkdir -p -- "$worktree_root" || die "could not create worktree root: $worktree_root"
-worktree_root="$(CDPATH='' cd -- "$worktree_root" && pwd -P)" || die "could not resolve worktree root: $worktree_root"
+worktree_root="$(CDPATH="" cd -- "$worktree_root" && pwd -P)" || die "could not resolve worktree root: $worktree_root"
 worktree_path="$worktree_root/$worktree_name"
 [[ ! -e "$worktree_path" && ! -L "$worktree_path" ]] || die "worktree path already exists: $worktree_path"
 
