@@ -1,4 +1,4 @@
-# Optional projection/acquisition integration suite; core IVAC tests stay stdlib.
+# Direct requirements for the IVAC validation environment and repository contract suite.
 defusedxml==0.7.1
 datamodel-code-generator==0.35.0
 pydantic==2.14.0
@@ -6,3 +6,4 @@ ibis-framework[duckdb]==11.0.0
 duckdb==1.5.6
 pyarrow==26.0.0
 hypothesis==6.151.9
+pytest==8.4.2

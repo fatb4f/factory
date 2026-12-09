@@ -1,0 +1,203 @@
+{
+  "$defs": {
+    "#ProjectWorktreePath": {
+      "pattern": "^[.]?[a-zA-Z0-9_][a-zA-Z0-9_.-]*(/[.]?[a-zA-Z0-9_][a-zA-Z0-9_.-]*)*$",
+      "type": "string"
+    },
+    "#Slug": {
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "type": "string"
+    },
+    "#WorktreeEnvironmentPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "apiVersion": {
+          "const": "factory.worktree-environment/v1"
+        },
+        "location": {
+          "const": ".venv"
+        },
+        "manager": {
+          "const": "uv"
+        },
+        "project": {
+          "$ref": "#/$defs/%23Slug"
+        },
+        "qualification": {
+          "$ref": "#/$defs/%23WorktreeQualification"
+        },
+        "requirements": {
+          "$ref": "#/$defs/%23ProjectWorktreePath"
+        }
+      },
+      "required": [
+        "project",
+        "qualification",
+        "requirements"
+      ],
+      "type": "object"
+    },
+    "#WorktreeQualification": {
+      "additionalProperties": false,
+      "properties": {
+        "closure": {
+          "$ref": "#/$defs/%23ProjectWorktreePath"
+        },
+        "imports": {
+          "items": {
+            "type": "string"
+          },
+          "minLength": 1,
+          "prefixItems": [
+            {
+              "type": "string"
+            }
+          ],
+          "type": "array"
+        },
+        "pydanticMajor": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "python": {
+          "pattern": "^[0-9]+[.][0-9]+$",
+          "type": "string"
+        },
+        "requiredFiles": {
+          "items": {
+            "$ref": "#/$defs/%23ProjectWorktreePath"
+          },
+          "minLength": 1,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/%23ProjectWorktreePath"
+            }
+          ],
+          "type": "array"
+        },
+        "suites": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "tools": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      "required": [
+        "closure",
+        "imports",
+        "pydanticMajor",
+        "python",
+        "requiredFiles"
+      ],
+      "type": "object"
+    },
+    "#WorktreeReceiptFields": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "provision",
+            "qualify",
+            "validate"
+          ]
+        },
+        "apiVersion": {
+          "const": "factory.worktree-receipt/v1"
+        },
+        "execution": {
+          "enum": [
+            "blocked",
+            "not-requested",
+            "passed",
+            "failed"
+          ]
+        },
+        "failure": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "inputs": {
+          "additionalProperties": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "interpreter": {
+          "$ref": "#/$defs/%23ProjectWorktreePath"
+        },
+        "offline": {
+          "type": "boolean"
+        },
+        "packages": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "project": {
+          "$ref": "#/$defs/%23Slug"
+        },
+        "provisioning": {
+          "enum": [
+            "pending",
+            "failed",
+            "ready"
+          ]
+        },
+        "python": {
+          "type": "string"
+        },
+        "qualification": {
+          "enum": [
+            "blocked",
+            "failed",
+            "passed"
+          ]
+        },
+        "revision": {
+          "pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$",
+          "type": "string"
+        },
+        "suites": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "tools": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "action",
+        "execution",
+        "offline",
+        "project",
+        "provisioning",
+        "qualification"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "plan": {
+      "$ref": "#/$defs/%23WorktreeEnvironmentPlan"
+    },
+    "receipt": {
+      "$ref": "#/$defs/%23WorktreeReceiptFields"
+    }
+  },
+  "required": [
+    "plan",
+    "receipt"
+  ],
+  "type": "object"
+}

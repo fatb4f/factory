@@ -3,7 +3,7 @@ set -euo pipefail
 
 usage() {
   echo "usage: $0 <type> <issue-number> <slug>" >&2
-  echo "       $0 --project <profile> --baseline <full-commit> [--sparse] <type> <issue-number> <slug>" >&2
+  echo "       $0 --project <profile> --baseline <full-commit> [--sparse] [--provision [--offline]] <type> <issue-number> <slug>" >&2
   echo "types: feat fix docs chore contracts test" >&2
 }
 
@@ -15,11 +15,15 @@ die() {
 project=""
 baseline=""
 sparse=false
+provision=false
+offline=false
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --project) [[ $# -ge 2 && -z "$project" && -n "${2:-}" ]] || die "supply one project profile"; project="$2"; shift 2 ;;
     --baseline) [[ $# -ge 2 && -z "$baseline" && -n "${2:-}" ]] || die "supply one baseline"; baseline="$2"; shift 2 ;;
     --sparse) [[ "$sparse" == false ]] || die "supply --sparse only once"; sparse=true; shift ;;
+    --provision) provision=true; shift ;;
+    --offline) offline=true; shift ;;
     --*) die "unknown option: $1" ;;
     *) break ;;
   esac
@@ -28,6 +32,9 @@ done
   usage
   exit 2
 }
+
+[[ "$provision" == false || "$project" == ivac ]] || die "--provision requires --project ivac"
+[[ "$offline" == false || "$provision" == true ]] || die "--offline requires --provision"
 
 task_type="$1"
 issue_number="$2"
@@ -87,13 +94,16 @@ for directory in p["checkout"]["sparseDirs"]:
 env = p["environment"]
 if "requirements" in env and "pyproject" not in env and "lockfile" not in env:
     inputs = (env["requirements"],)
+    if sys.argv[2] == "true":
+        q = env["qualification"]
+        inputs += (q["closure"], *q["requiredFiles"])
 elif "requirements" not in env and "pyproject" in env and "lockfile" in env:
     inputs = (env["pyproject"], env["lockfile"])
 else:
     sys.exit("unsupported uv environment inputs")
 for file in dict.fromkeys([*p["checkout"]["requiredFiles"], *inputs]):
     print("file", file)
-' "$project" <<<"$projected")" || die "invalid projected worktree profile"
+' "$project" "$provision" <<<"$projected")" || die "invalid projected worktree profile"
   while read -r kind path; do
     # Only relative literal paths are sent to Git, even if a profile is
     # malformed or does not use the shared schema.
@@ -179,7 +189,7 @@ fi
 # Relative overrides are relative to the caller, not to Git's -C directory.
 # Resolve parent symlinks before comparing with Git's worktree registrations.
 mkdir -p -- "$worktree_root" || die "could not create worktree root: $worktree_root"
-worktree_root="$(CDPATH= cd -- "$worktree_root" && pwd -P)" || die "could not resolve worktree root: $worktree_root"
+worktree_root="$(CDPATH='' cd -- "$worktree_root" && pwd -P)" || die "could not resolve worktree root: $worktree_root"
 worktree_path="$worktree_root/$worktree_name"
 [[ ! -e "$worktree_path" && ! -L "$worktree_path" ]] || die "worktree path already exists: $worktree_path"
 
@@ -222,4 +232,11 @@ if [[ -n "$project" ]]; then
   echo "project: $project"
   echo "baseline: $baseline"
   echo "remote branch availability: deferred to create-only first push"
+fi
+
+if [[ "$provision" == true ]]; then
+  options=(provision --project "$project")
+  if [[ "$offline" == true ]]; then options+=(--offline); fi
+  (cd "$worktree_path" && python3 -I scripts/worktree_environment.py "${options[@]}") ||
+    creation_failed "environment provisioning failed; rerun provision in the retained worktree"
 fi
