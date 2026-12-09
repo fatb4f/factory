@@ -5,7 +5,7 @@ import state "github.com/fatb4f/factory/contracts/state"
 worktreeProfile: state.#ProjectWorktreeProfile & {
 	project: "ivac"
 	checkout: {
-		sparseDirs: ["ivac", "cue.mod", "contracts", "personal/ivac", "runtime", "scripts", "state", ".github/ISSUES", "docs/development"]
+		sparseDirs: ["ivac", "python-stack", "cue.mod", "contracts", "personal/ivac", "runtime", "scripts", "state", ".github/ISSUES", "docs/development"]
 		requiredFiles: [
 			"AGENTS.md",
 			"ivac/AGENTS.md",
@@ -18,9 +18,12 @@ worktreeProfile: state.#ProjectWorktreeProfile & {
 			"personal/ivac/AGENTS.md",
 			"personal/ivac/.agents/AGENTS.md",
 			"runtime/ibis_adapter.py",
-			"scripts/requirements-ivac-regulatory.txt",
+			"ivac/profile.cue",
+			"python-stack/project_to_toml.py",
+			"python-stack/packaging.cue",
+			"python-stack/rollout.cue",
 			"scripts/validate-ivac-regulatory.sh",
 		]
 	}
-	environment: requirements: "scripts/requirements-ivac-regulatory.txt"
+	environment: workspaceMember: "ivac"
 }

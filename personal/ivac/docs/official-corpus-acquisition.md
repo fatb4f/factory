@@ -33,8 +33,7 @@ they are not automatically a consolidation date or a case-specific interval.
 
 ## Reproduce
 
-With CUE 0.16.1, the pinned requirements in
-`scripts/requirements-ivac-regulatory.txt`, and Poppler:
+With the [locked IVAC environment](../../../ivac/AGENTS.md#validation-environment) active, CUE 0.16.1 and Poppler 24.02.0:
 
 ```bash
 python scripts/generate_ivac_corpus_types.py --check

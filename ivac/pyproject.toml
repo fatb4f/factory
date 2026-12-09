@@ -1,0 +1,9 @@
+[project]
+dependencies = ['defusedxml==0.7.1', 'datamodel-code-generator==0.35.0', 'pydantic==2.14.0', 'ibis-framework[duckdb]==11.0.0', 'duckdb==1.5.6', 'pyarrow==26.0.0', 'hypothesis==6.151.9']
+name = 'factory-ivac'
+requires-python = '>=3.12'
+version = '0.1.0'
+
+[tool]
+[tool.uv]
+package = false

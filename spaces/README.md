@@ -33,9 +33,9 @@ retain their own current locations and authority.
 Use Python 3.12, Git, and CUE v0.16.1 (matching Factory CI). From the checkout:
 
 ```sh
-python3 -m venv .venv-spaces
-. .venv-spaces/bin/activate
-python3 -m pip install -r scripts/requirements-chatgpt-spaces.txt
+python3 python-stack/project_to_toml.py check spaces
+uv sync --locked --project spaces --python 3.12
+. spaces/.venv/bin/activate
 
 xonsh --no-rc -D SHELL_TYPE=none scripts/spaces.xsh discover \
   --probe spaces/fixtures/probe.json

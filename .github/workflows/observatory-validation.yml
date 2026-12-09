@@ -28,6 +28,7 @@ on:
       - "scripts/validate-observatory-v1.sh"
       - "scripts/validate-property-graph.sh"
       - ".github/workflows/observatory-validation.yml"
+      - "python-stack/**"
       - "runtime/**"
       - "world/industrial-signals/**"
   pull_request:
@@ -54,6 +55,7 @@ on:
       - "scripts/validate-industrial-workbook.sh"
       - "scripts/validate-observatory-v1.sh"
       - "scripts/validate-property-graph.sh"
+      - "python-stack/**"
       - "runtime/**"
       - "world/industrial-signals/**"
 
@@ -83,8 +85,15 @@ jobs:
         run: bash scripts/validate-industrial-inspector.sh
       - name: Validate Analytics IR to Ibis introspection
         run: bash scripts/validate-ibis-introspection.sh
-      - name: Install render validation Python runtimes
-        run: python3 -m pip install --disable-pip-version-check "ibis-framework==12.0.0" "rich==15.0.0"
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - name: Prepare locked render validation runtimes
+        run: |
+          python3 python-stack/project_to_toml.py check runtime/observatory
+          uv sync --project runtime/observatory --locked --python "$(command -v python)"
+          echo "$PWD/runtime/observatory/.venv/bin" >> "$GITHUB_PATH"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin

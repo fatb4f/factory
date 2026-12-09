@@ -40,11 +40,11 @@ jobs:
           converter_version=$(pdftotext -v 2>&1 | head -n 1)
           test "$converter_version" = "pdftotext version 24.02.0"
 
-      - name: Install IVAC validation dependencies
-        run: python3 -m pip install -r scripts/requirements-ivac-regulatory.txt
-
-      - name: Install admission regression test runner
-        run: python3 -m pip install pytest==8.4.2
+      - name: Check Factory packaging and sync the validation workspace
+        run: |
+          python3 python-stack/project_to_toml.py check --all
+          uv sync --locked --all-packages --python "$(command -v python)"
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
 
       - name: Validate contracts, fixtures, and admitted artifacts
         run: bash scripts/validate-contracts.sh
@@ -69,13 +69,17 @@ jobs:
           check-latest: true
           allow-prereleases: false
 
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.13"
+          enable-cache: false
       - name: Qualify Compute admission on latest stable CPython
         run: |
           python -VV
           cue version
-          python -m pip install pytest==8.4.2
+          python python-stack/project_to_toml.py check .
           cue vet -c ./compute
-          python -m pytest -q compute/tests
+          uv run --locked --python "$(command -v python)" --package factory-validation python -m pytest -q compute/tests
 
   validate-chatgpt-spaces:
     runs-on: ubuntu-24.04
@@ -90,11 +94,15 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Spaces validation dependencies
-        run: python3 -m pip install -r scripts/requirements-chatgpt-spaces.txt
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - name: Check Spaces packaging
+        run: python3 python-stack/project_to_toml.py check spaces
 
       - name: Check generated types and test offline projection
-        run: xonsh --no-rc -D SHELL_TYPE=none scripts/validate-chatgpt-spaces.xsh
+        run: uv run --locked --project spaces --python "$(command -v python)" xonsh --no-rc -D SHELL_TYPE=none scripts/validate-chatgpt-spaces.xsh
 
   validate-monitoring-interop:
     runs-on: ubuntu-24.04
@@ -106,12 +114,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install defensive monitoring adapters
-        run: python3 -m pip install -r monitoring/defensive/requirements.txt
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - name: Check independent monitoring and Cyber environments
+        run: |
+          python3 python-stack/project_to_toml.py check monitoring/defensive
+          python3 python-stack/project_to_toml.py check cyber-incidents
       - name: Qualify public reference adapters offline
         run: |
-          python3 -m monitoring.defensive.test_interop
-          python3 projects/cyber-incidents/upstream-monitor/test_weekly.py
+          uv run --locked --project monitoring/defensive --python "$(command -v python)" python -m monitoring.defensive.test_interop
+          uv run --locked --project cyber-incidents --python "$(command -v python)" python projects/cyber-incidents/upstream-monitor/test_weekly.py
 
   qualify-python-packaging-fixture:
     runs-on: ubuntu-24.04

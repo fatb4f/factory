@@ -1,0 +1,9 @@
+[project]
+dependencies = ['pydantic==2.14.0']
+name = 'factory-cyber-incidents'
+requires-python = '>=3.12,<3.13'
+version = '0.1.0'
+
+[tool]
+[tool.uv]
+package = false

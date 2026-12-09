@@ -77,5 +77,4 @@ python3 python-stack/project_to_toml.py check "$leaf"
 Edit `profile.cue` to change the Python profile, run the same projector with
 `generate`, then use `uv lock` to update the lock. Commit the generated files
 together. Dependencies are currently empty. The leaf is a standalone tooling
-environment, not an installable distribution or a workspace member. Nothing
-here starts the monitor or changes IVAC's requirements-based environment.
+environment, not an installable distribution or a workspace member. These checks leave the monitor idle and the root IVAC environment unchanged.

@@ -186,7 +186,8 @@ remain open. Existing Gazette PDFs/text remain unchanged.
 Reproduce (network acquisition is opt-in; use a new directory):
 
 ```sh
-python3 -m pip install -r scripts/requirements-ivac-regulatory.txt
+uv sync --locked --all-packages --python 3.12
+. .venv/bin/activate
 python3 scripts/ivac_regulatory_bulk.py acquire /tmp/ivac-official-new
 python3 scripts/ivac_regulatory_bulk.py verify /tmp/ivac-official-new
 python3 scripts/ivac_regulatory_coverage.py /tmp/ivac-official-new
