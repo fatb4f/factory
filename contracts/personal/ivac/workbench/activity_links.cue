@@ -37,9 +37,13 @@ import (
 			present: [for _, o in a.observations if o.taskID == k {true}] & [_, ...]
 			unique: true & list.UniqueItems(t.exampleIDs)
 			if t.related != _|_ {
-				related: [for id, _ in t.related {
+				let observed = [for oid, o in a.observations if o.taskID == k {d.activities[oid].findingID}]
+				related: [for id, role in t.related {
 					exists: true & (d.findings[id] != _|_)
 					basis:  d.findings[id].basis & !="schedule" & !="research"
+					if role == "contrary" {
+						distinctFromObservation: true & !list.Contains(observed, id)
+					}
 				}]
 			}
 			examples: [for id in t.exampleIDs {true & (refs.examples[id] != _|_)}]
@@ -53,6 +57,9 @@ import (
 			if o.performance == "independent" {unaided: true & (len(help) == 0)}
 			percentiles: [for m in o.measures if m.unit == "percentile" {m.value & <=100}]
 		}]
+		// Different questions may compare the same observations. A new ID alone
+		// does not make an identical comparison distinct.
+		_uniqueComparisons: true & list.UniqueItems([for _, pair in a.comparisons {pair}])
 		_comparisons: [for _, pair in a.comparisons {
 			earlierPresent: true & (a.observations[pair.earlier] != _|_)
 			laterPresent:   true & (a.observations[pair.later] != _|_)
