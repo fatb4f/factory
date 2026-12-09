@@ -47,6 +47,12 @@ def project(target, run_id) -> Run:
     shallow = subprocess.check_output(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT)
     if shallow.strip() != b"false":
         raise ValueError("source provenance requires complete Git history")
+    from .cyber import STREAMS, project_daily
+    if target in STREAMS:
+        run = project_daily(target, run_id)
+        run["results"].sort(key=lambda item: item["itemID"])
+        run["gaps"].sort()
+        return run
     path = f"world/{target}/runs/{run_id}/manifest.json"
     commit = subprocess.check_output(["git", "log", "-1", "--format=%H", "HEAD", "--", path], cwd=ROOT).decode().strip()
     if not commit:
@@ -73,8 +79,10 @@ def literal(text):
 
 
 def markdown(run: Run):
+    time_label = ("Checked", run["checkedAt"]) if "checkedAt" in run else ("", run["generatedAt"])
+    display_time = " ".join(part for part in time_label if part)
     lines = [f"# {run['targetID']} · {run['runID']}", "",
-             f"Task `{run['taskID']}` · {run['generatedAt']}",
+             f"Task `{run['taskID']}` · {display_time}",
              "", f"Publication **{run['publication']}** · Coverage **{run['coverage']}**",
              "", "Upstream outcome", "", literal(run["upstreamOutcome"]),
              "", f"Upstream artifact <{run['artifact']['uri']}>", "", f"SHA-256 `{run['artifact']['sha256']}`"]
@@ -83,8 +91,10 @@ def markdown(run: Run):
     for item in run["results"]:
         source = item["source"]
         lines.extend(["", "## " + item["kind"], "", literal(item["title"]), "",
-                      literal(item["summary"]), "", f"Assessment **{item['assessment']}** · {item['observedAt']}",
+                      literal(item["summary"]), "", f"Assessment **{item['assessment']}**" + (f" · {item['observedAt']}" if "observedAt" in item else ""),
                       "", f"Source <{source['uri']}>", "", literal(encode(source).decode().rstrip())])
+        if "cyber" in item:
+            lines.extend(["", "Native Cyber observation", "", literal(encode(item["cyber"]).decode().rstrip())])
         for evidence in item["evidence"]:
             lines.extend(["", f"{evidence['role']} <{evidence['uri']}>", "", literal(evidence["locator"])])
         if "decisionRef" in item:

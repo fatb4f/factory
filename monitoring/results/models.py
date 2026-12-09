@@ -5,6 +5,12 @@ from __future__ import annotations
 
 from typing import Literal, NotRequired, TypedDict
 
+Disposition = Literal['material', 'baseline', 'lead']
+
+
+ID = str
+
+
 Name = str
 
 
@@ -28,14 +34,46 @@ class Artifact(TypedDict):
     uri: URL
 
 
+class Citation(TypedDict):
+    channel: ID
+    record: Text
+    revision: Text
+    selector: Text
+    source: ID
+    sourceDate: NotRequired[str]
+    url: URL
+
+
 class Evidence(TypedDict):
     locator: Text
     role: Literal['basis', 'counterevidence']
     uri: URL
 
 
+class Fact(TypedDict):
+    basis: Literal['primary', 'attributed']
+    citations: list[Citation]
+    eventAt: NotRequired[Time]
+    eventDate: NotRequired[str]
+    evidenceKind: NotRequired[
+        Literal['documented-behavior', 'policy', 'procurement', 'other']
+    ]
+    statement: Text
+
+
+class Cyber(TypedDict):
+    delta: Text
+    disposition: Disposition
+    fact: Fact
+    item: ID
+    jurisdiction: Text
+    next: Text
+    status: Text
+    unknowns: list[Text]
+
+
 class Source(TypedDict):
-    acquiredAt: Time
+    acquiredAt: NotRequired[Time]
     channel: Text
     publishedAt: NotRequired[Text]
     publisher: Text
@@ -48,15 +86,18 @@ class ResultFields(TypedDict):
     assessment: Literal[
         'unassessed', 'supported', 'contradicted', 'insufficient-evidence'
     ]
+    cyber: NotRequired[Cyber]
     decisionRef: NotRequired[URL]
     evidence: list[Evidence]
     itemID: Text
     kind: Literal[
         'observation', 'assessment', 'inferred-relationship', 'supported-claim'
     ]
-    observedAt: Time
+    observedAt: NotRequired[Time]
     runID: RunID
-    schemaVersion: Literal['factory.monitoring-result/v1']
+    schemaVersion: Literal[
+        'factory.monitoring-result/v1', 'factory.monitoring-result/v2'
+    ]
     source: Source
     summary: Text
     targetID: Name
@@ -66,13 +107,14 @@ class ResultFields(TypedDict):
 
 class Run(TypedDict):
     artifact: Artifact
+    checkedAt: NotRequired[Time]
     coverage: Literal['complete', 'partial', 'blocked']
     gaps: list[Text]
-    generatedAt: Time
+    generatedAt: NotRequired[Time]
     publication: Literal['candidate', 'admitted']
     results: list[ResultFields]
     runID: RunID
-    schemaVersion: Literal['factory.monitoring-run/v1']
+    schemaVersion: Literal['factory.monitoring-run/v1', 'factory.monitoring-run/v2']
     targetID: Name
     taskID: TaskID
     upstreamOutcome: Text

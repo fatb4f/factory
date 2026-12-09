@@ -3,6 +3,7 @@ package results
 import (
 	"list"
 	"time"
+	daily "github.com/fatb4f/factory/contracts/workers/upstream-monitor/profiles_cyber_incidents:cyberwatch"
 	unit "github.com/fatb4f/factory/contracts:unit"
 )
 
@@ -18,7 +19,7 @@ import (
 	uri:          #URL
 	revision?:    #Text
 	publishedAt?: #Text
-	acquiredAt:   time.Time
+	acquiredAt?:  time.Time
 }
 #Evidence: {
 	uri:     #URL
@@ -29,10 +30,20 @@ import (
 	taskID:         unit.#TaskID
 	targetID:       unit.#Name
 	runID:          #RunID
-	schemaVersion!: "factory.monitoring-result/v1"
+	schemaVersion!: "factory.monitoring-result/v1" | "factory.monitoring-result/v2"
 	itemID:         #Text
-	observedAt:     time.Time
-	source:         #Source
+	observedAt?:    time.Time
+	cyber?: {
+		item:         daily.#ID
+		jurisdiction: #Text
+		status:       #Text
+		disposition:  daily.#Disposition
+		delta:        #Text
+		unknowns!: [...#Text]
+		next: #Text
+		fact: daily.#Fact
+	}
+	source: #Source
 	evidence: [#Evidence, ...#Evidence]
 	kind:         "observation" | "assessment" | "inferred-relationship" | "supported-claim"
 	assessment:   "unassessed" | "supported" | "contradicted" | "insufficient-evidence"
@@ -42,6 +53,18 @@ import (
 }
 #Result: Item={
 	#ResultFields
+	if Item.schemaVersion == "factory.monitoring-result/v1" {
+		observedAt!: time.Time
+		source: acquiredAt!: time.Time
+		cyber?: _|_
+	}
+	if Item.schemaVersion == "factory.monitoring-result/v2" {
+		taskID:      daily.profile.task
+		cyber!:      _
+		kind:        "observation"
+		observedAt?: _|_
+		source: {acquiredAt?: _|_, publishedAt?: _|_}
+	}
 	if Item.source.recordID =~ "^https?://" {source: uri: Item.source.recordID}
 	let counter = [for e in Item.evidence if e.role == "counterevidence" {e}]
 	evidence: [#Evidence & {role: "basis"}, ...#Evidence]
@@ -57,9 +80,10 @@ import (
 	taskID:          unit.#TaskID
 	targetID:        unit.#Name
 	runID:           #RunID
-	schemaVersion!:  "factory.monitoring-run/v1"
+	schemaVersion!:  "factory.monitoring-run/v1" | "factory.monitoring-run/v2"
 	upstreamOutcome: #Text
-	generatedAt:     time.Time
+	generatedAt?:    time.Time
+	checkedAt?:      time.Time
 	artifact: {
 		uri:    #URL
 		sha256: string & =~"^[a-f0-9]{64}$"
@@ -71,6 +95,17 @@ import (
 }
 #Run: R={
 	#RunFields
+	if R.schemaVersion == "factory.monitoring-run/v1" {
+		generatedAt!: time.Time
+		checkedAt?:   _|_
+		results: [...{schemaVersion: "factory.monitoring-result/v1"}]
+	}
+	if R.schemaVersion == "factory.monitoring-run/v2" {
+		taskID:       daily.profile.task
+		checkedAt!:   time.Time
+		generatedAt?: _|_
+		results: [...{schemaVersion: "factory.monitoring-result/v2"}]
+	}
 	_validRunID: time.Parse("20060102T150405Z", R.runID)
 	results: [...#Result & {taskID: R.taskID, targetID: R.targetID, runID: R.runID}]
 	if R.coverage == "complete" {gaps: []}
