@@ -38,3 +38,14 @@ The last command checks the generated Python transport types using the existing 
 git fetch origin refs/pull/364/head
 uv run --no-project --python 3.12 python -m monitoring.tests.check_results_desk
 ```
+
+## Industrial Signals
+
+The event-watch reader requires an admitted source channel, record URL, native observation date or timestamp, and one matching successful acquisition attempt per event. The JSON preserves industrial event details, typed acquisition attempts, source provider bindings, and follow-through gaps. Run the historical audit from the repository root.
+
+```sh
+python -m monitoring.results.industrial_audit
+python -m monitoring.results.project industrial-signals 20261127T153805Z
+```
+
+The audit accepts `--revision <commit>` to examine a candidate history separately. Its disposition concerns publication eligibility at the selected revision. Publishing a normalized run is a separate operation.

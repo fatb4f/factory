@@ -32,10 +32,14 @@ def collections(runs):
                        ["SHA-256", run["artifact"]["sha256"]], *[["Gap", g] for g in run["gaps"]]],
             "urls": [["Upstream artifact", run["artifact"]["uri"]]], "links": links,
         })
+        if "industrial" in run:
+            history[-1]["fields"].append(["Industrial acquisition", encode(run["industrial"]).decode().rstrip()])
         for item in run["results"]:
             rid = f"Records/{run['runID']}/{item['itemID']}"
             links.append(rid)
             fields = sorted(item["source"].items())
+            if "industrialDetail" in item:
+                fields.append(("Industrial observation", encode(item["industrialDetail"]).decode().rstrip()))
             urls = [["Source", item["source"]["uri"]]]
             for ref in item["evidence"]:
                 urls.append([f"{ref['role']} · {ref['locator']}", ref["uri"]])

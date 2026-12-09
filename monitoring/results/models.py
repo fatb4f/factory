@@ -5,10 +5,226 @@ from __future__ import annotations
 
 from typing import Literal, NotRequired, TypedDict
 
+ActionKind = Literal[
+    'capacity-expansion',
+    'new-facility',
+    'facility-upgrade',
+    'retooling',
+    'technology-adoption',
+    'technology-pilot',
+    'supplier-qualification',
+    'supplier-diversification',
+    'vertical-integration',
+    'localization',
+    'inventory-build',
+    'procurement-change',
+    'partnership',
+    'joint-venture',
+    'licensing',
+    'acquisition',
+    'workforce-expansion',
+    'process-change',
+    'product-redesign',
+    'substitution',
+    'curtailment',
+    'shutdown',
+]
+
+
+AdoptionState = Literal[
+    'observing',
+    'evaluating',
+    'testing',
+    'piloting',
+    'qualifying',
+    'adopting',
+    'deploying',
+    'scaling',
+    'mature',
+    'abandoned',
+]
+
+
+Day = str
+
+
+Digest = str
+
+
+FundingEvidenceBasis = Literal[
+    'funder-record',
+    'recipient-report',
+    'audited-report',
+    'procurement-record',
+    'regulatory-filing',
+    'other-primary',
+]
+
+
+FundingFlowKind = Literal[
+    'commitment',
+    'disbursement',
+    'recipient-reported-expenditure',
+    'audited-expenditure',
+    'recovery',
+    'cancellation',
+]
+
+
+FundingInstrument = Literal[
+    'grant',
+    'contribution',
+    'tax-credit',
+    'loan',
+    'loan-guarantee',
+    'equity',
+    'procurement',
+    'other-public-support',
+]
+
+
+IndustrialAcquisitionMode = Literal[
+    'browser', 'bigquery', 'http', 'bulk', 'api', 'request', 'released-package'
+]
+
+
+IndustrialAcquisitionOutcome = Literal[
+    'record-acquired',
+    'record-acquired-identity-unresolved',
+    'record-acquired-evidence-insufficient',
+    'source-unavailable',
+    'source-inaccessible',
+    'source-machine-unreadable',
+    'expected-follow-through-unavailable',
+]
+
+
+IndustrialCoverageGapKind = Literal[
+    'source-unavailable',
+    'source-inaccessible',
+    'machine-unreadable',
+    'identity-unresolved',
+    'relationship-unresolved',
+    'follow-through-missing',
+    'historically-incomplete',
+    'other',
+]
+
+
+IndustrialFollowThroughStage = Literal[
+    'award',
+    'disbursement',
+    'expenditure',
+    'milestone',
+    'commissioning-production',
+    'outcome',
+    'commercialization',
+    'pilot',
+    'qualification',
+    'deployment',
+    'other',
+]
+
+
+IndustrialSourceID = Literal[
+    'gdelt',
+    'google-bigquery',
+    'gc-grants',
+    'canadabuys',
+    'statcan',
+    'quebec-enterprise-register',
+    'hydro-quebec',
+    'nserc',
+    'openalex',
+    'ror',
+    'cipo',
+    'ati-atip',
+    'institutional-web',
+    'operator-supplier-web',
+    'regulatory-standards-web',
+]
+
+
+MilestoneKind = Literal[
+    'site-selected',
+    'construction-started',
+    'equipment-ordered',
+    'equipment-installed',
+    'commissioned',
+    'production-started',
+    'capacity-target',
+    'hiring-target',
+    'technology-qualified',
+    'other',
+]
+
+
+MilestoneState = Literal['announced', 'started', 'completed', 'delayed', 'cancelled']
+
+
+class Money(TypedDict):
+    amount: float
+    currency: str
+
+
 Name = str
 
 
+OutcomeDimension = Literal[
+    'capacity',
+    'throughput',
+    'yield',
+    'cost',
+    'lead-time',
+    'reliability',
+    'energy-use',
+    'material-use',
+    'workforce',
+    'quality',
+    'schedule',
+    'utilization',
+    'availability',
+    'revenue-capacity',
+]
+
+
+OutcomeDirection = Literal['improved', 'degraded', 'unchanged', 'mixed', 'unknown']
+
+
 RunID = str
+
+
+SignalClass = Literal[
+    'demand',
+    'capacity',
+    'supply',
+    'technology',
+    'innovation',
+    'procurement',
+    'investment',
+    'workforce',
+    'pricing',
+    'lead-time',
+    'failure',
+    'quality',
+    'logistics',
+    'strategic-intent',
+    'localization',
+    'regulatory-response',
+]
+
+
+SpendCategory = Literal[
+    'capital-equipment',
+    'facility-construction',
+    'research-development',
+    'workforce',
+    'materials',
+    'energy-infrastructure',
+    'supplier-development',
+    'operations',
+    'other',
+]
 
 
 TaskID = str
@@ -20,12 +236,103 @@ Text = str
 Time = str
 
 
+Timestamp = str
+
+
+class TypedValue1(TypedDict):
+    kind: NotRequired[Literal['string']]
+    value: str
+
+
+class TypedValue2(TypedDict):
+    kind: NotRequired[Literal['number']]
+    value: float
+
+
+class TypedValue3(TypedDict):
+    kind: NotRequired[Literal['boolean']]
+    value: bool
+
+
+class TypedValue4(TypedDict):
+    kind: NotRequired[Literal['timestamp']]
+    value: Timestamp
+
+
+TypedValue = TypedValue1 | TypedValue2 | TypedValue3 | TypedValue4
+
+
 URL = str
+
+
+class WatchDetail1(TypedDict):
+    kind: NotRequired[Literal['signal']]
+    signalClass: SignalClass
+
+
+class WatchDetail2(TypedDict):
+    actionKind: ActionKind
+    kind: NotRequired[Literal['action']]
+
+
+class WatchDetail3(TypedDict):
+    amount: NotRequired[Money]
+    instrument: FundingInstrument
+    kind: NotRequired[Literal['funding-award']]
+    program: NotRequired[str]
+
+
+class WatchDetail4(TypedDict):
+    amount: NotRequired[Money]
+    awardExternalID: NotRequired[str]
+    basis: FundingEvidenceBasis
+    flowKind: FundingFlowKind
+    kind: NotRequired[Literal['funding-flow']]
+    spendCategory: NotRequired[SpendCategory]
+
+
+class WatchDetail5(TypedDict):
+    kind: NotRequired[Literal['project-milestone']]
+    milestoneKind: MilestoneKind
+    state: MilestoneState
+
+
+class WatchDetail6(TypedDict):
+    kind: NotRequired[Literal['innovation-exposure']]
+    state: AdoptionState
+    technology: str
+
+
+class WatchDetail7(TypedDict):
+    dimension: OutcomeDimension
+    direction: OutcomeDirection
+    kind: NotRequired[Literal['outcome']]
+    value: NotRequired[TypedValue]
+
+
+WatchDetail = (
+    WatchDetail1
+    | WatchDetail2
+    | WatchDetail3
+    | WatchDetail4
+    | WatchDetail5
+    | WatchDetail6
+    | WatchDetail7
+)
 
 
 class Artifact(TypedDict):
     sha256: str
     uri: URL
+
+
+class CoverageGap(TypedDict):
+    channel: NotRequired[str]
+    description: str
+    followThroughStage: NotRequired[IndustrialFollowThroughStage]
+    gapKind: NotRequired[IndustrialCoverageGapKind]
+    id: str
+    source: NotRequired[str]
 
 
 class Evidence(TypedDict):
@@ -34,14 +341,36 @@ class Evidence(TypedDict):
     uri: URL
 
 
+class IndustrialAcquisitionAttempt(TypedDict):
+    acquiredAt: Timestamp
+    channel: str
+    followThroughStage: NotRequired[IndustrialFollowThroughStage]
+    gapKind: NotRequired[IndustrialCoverageGapKind]
+    mode: IndustrialAcquisitionMode
+    note: NotRequired[str]
+    observedSurface: NotRequired[str]
+    outcome: IndustrialAcquisitionOutcome
+    payloadDigest: NotRequired[Digest]
+    recordID: NotRequired[str]
+    revision: NotRequired[str]
+    source: IndustrialSourceID
+
+
 class Source(TypedDict):
     acquiredAt: Time
     channel: Text
+    family: NotRequired[Text]
     publishedAt: NotRequired[Text]
     publisher: Text
     recordID: Text
     revision: NotRequired[Text]
     uri: URL
+
+
+class Industrial(TypedDict):
+    acquisition: list[IndustrialAcquisitionAttempt]
+    coverageGaps: list[CoverageGap]
+    providers: dict[str, Text]
 
 
 class ResultFields(TypedDict):
@@ -50,11 +379,12 @@ class ResultFields(TypedDict):
     ]
     decisionRef: NotRequired[URL]
     evidence: list[Evidence]
+    industrialDetail: NotRequired[WatchDetail]
     itemID: Text
     kind: Literal[
         'observation', 'assessment', 'inferred-relationship', 'supported-claim'
     ]
-    observedAt: Time
+    observedAt: Time | Day
     runID: RunID
     schemaVersion: Literal['factory.monitoring-result/v1']
     source: Source
@@ -69,6 +399,7 @@ class Run(TypedDict):
     coverage: Literal['complete', 'partial', 'blocked']
     gaps: list[Text]
     generatedAt: Time
+    industrial: NotRequired[Industrial]
     publication: Literal['candidate', 'admitted']
     results: list[ResultFields]
     runID: RunID

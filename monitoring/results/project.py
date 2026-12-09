@@ -41,14 +41,14 @@ def check_run(run):
         raise ValueError("incomplete normalized envelope")
 
 
-def project(target, run_id) -> Run:
+def retained_manifest(target, run_id, revision="HEAD"):
     if not re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", target) or not re.fullmatch("[0-9]{8}T[0-9]{6}Z", run_id):
         raise ValueError("invalid target or run identifier")
     shallow = subprocess.check_output(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT)
     if shallow.strip() != b"false":
         raise ValueError("source provenance requires complete Git history")
     path = f"world/{target}/runs/{run_id}/manifest.json"
-    commit = subprocess.check_output(["git", "log", "-1", "--format=%H", "HEAD", "--", path], cwd=ROOT).decode().strip()
+    commit = subprocess.check_output(["git", "log", "-1", "--format=%H", revision, "--", path], cwd=ROOT).decode().strip()
     if not commit:
         raise ValueError(f"no retained manifest for {target}/{run_id}")
     # Read from the committed tree, independently of working-copy contents.
@@ -57,7 +57,13 @@ def project(target, run_id) -> Run:
     if manifest.get("runID") != run_id:
         raise ValueError("manifest run ID differs from its storage path")
     artifact = {"uri": f"https://github.com/fatb4f/factory/blob/{commit}/{path}", "sha256": sha256(raw).hexdigest()}
-    constrained = cue_export("#Watch", {"target": target, "manifest": manifest, "artifact": artifact})
+    return manifest, artifact
+
+
+def project(target, run_id) -> Run:
+    manifest, artifact = retained_manifest(target, run_id)
+    definition = "#IndustrialSignals" if target == "industrial-signals" else "#Watch"
+    constrained = cue_export(definition, {"target": target, "manifest": manifest, "artifact": artifact})
     if constrained["manifest"] != manifest:
         raise ValueError("incomplete upstream manifest")
     run = constrained["run"]
@@ -80,11 +86,15 @@ def markdown(run: Run):
              "", f"Upstream artifact <{run['artifact']['uri']}>", "", f"SHA-256 `{run['artifact']['sha256']}`"]
     if run["gaps"]:
         lines.extend(["", "## Coverage gaps", "", literal("\n".join(run["gaps"]))])
+    if "industrial" in run:
+        lines.extend(["", "## Industrial acquisition", "", literal(encode(run["industrial"]).decode().rstrip())])
     for item in run["results"]:
         source = item["source"]
         lines.extend(["", "## " + item["kind"], "", literal(item["title"]), "",
                       literal(item["summary"]), "", f"Assessment **{item['assessment']}** · {item['observedAt']}",
                       "", f"Source <{source['uri']}>", "", literal(encode(source).decode().rstrip())])
+        if "industrialDetail" in item:
+            lines.extend(["", "Industrial observation", "", literal(encode(item["industrialDetail"]).decode().rstrip())])
         for evidence in item["evidence"]:
             lines.extend(["", f"{evidence['role']} <{evidence['uri']}>", "", literal(evidence["locator"])])
         if "decisionRef" in item:
