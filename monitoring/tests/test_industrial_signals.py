@@ -99,6 +99,33 @@ class IndustrialSignals(unittest.TestCase):
         self.event["detail"]["causedBy"] = "prior-signal"
         self.reject()
 
+    def test_channel_detail(self):
+        self.event["provenance"].update(source="google-bigquery", channel="google-patents")
+        self.attempt.update(source="google-bigquery", channel="google-patents", mode="bigquery")
+        self.reject()
+
+    def test_future_acquisition(self):
+        self.event["provenance"]["acquiredAt"] = self.attempt["acquiredAt"] = "2028-01-01T00:00:00Z"
+        self.reject()
+
+    def test_future_observation(self):
+        self.event["provenance"]["observedAt"] = "2026-12-01"
+        self.reject()
+        self.event["provenance"]["observedAt"] = "2026-11-27T18:00:00+01:00"
+        self.reject()
+        self.event["provenance"]["observedAt"] = "2026-11-27T16:38:05+01:00"
+        self.assertEqual(self.project()["coverage"], "partial")
+
+    def test_failed_acquisition_gap(self):
+        self.manifest["acquisition"].append(dict(self.attempt, source="gdelt", channel="events",
+            mode="bigquery", outcome="source-unavailable"))
+        self.reject()
+
+    def test_contradictory_gap(self):
+        self.manifest["acquisition"].append(dict(self.attempt, outcome="expected-follow-through-unavailable",
+            gapKind="follow-through-missing", followThroughStage="disbursement"))
+        self.reject()
+
     def test_channel_not_registered(self):
         self.event["provenance"]["channel"] = "invented"
         self.attempt["channel"] = "invented"

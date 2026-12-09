@@ -7,6 +7,21 @@ import (
 	signals "github.com/fatb4f/factory/contracts/world/industrial-signals:industrialsignals"
 )
 
+// Fixed-width UTC strings compare chronologically even across offsets and fractional seconds.
+#UTCOrder: {
+	input: time.Time
+	value: time.FormatString("2006-01-02T15:04:05.000000000Z", time.Parse(time.RFC3339Nano, input))
+}
+
+#OutcomeGap: {
+	"source-unavailable":                    "source-unavailable"
+	"source-inaccessible":                   "source-inaccessible"
+	"source-machine-unreadable":             "machine-unreadable"
+	"record-acquired-identity-unresolved":   "identity-unresolved"
+	"record-acquired-evidence-insufficient": "other" | "relationship-unresolved"
+	"expected-follow-through-unavailable":   "follow-through-missing"
+}
+
 // An event-watch manifest is the domain's admitted record. An applicable
 // channel and its acquisition outcome still have to support each observation.
 #IndustrialSignals: W={
@@ -22,8 +37,17 @@ import (
 	_attempts: [for a in m.acquisition {
 		let source = signals.industrialSources[a.source]
 		channel: true & list.Contains([for key, _ in source.channels {key}], a.channel)
-		mode:    true & list.Contains(source.acquisition.modes, a.mode)
-		instant: a.acquiredAt & time.Time
+		mode: true & list.Contains(source.acquisition.modes, a.mode)
+		beforeGeneration: true & ((#UTCOrder & {input: a.acquiredAt}).value <= (#UTCOrder & {input: m.generatedAt}).value)
+		if a.outcome != "record-acquired" {
+			let gaps = [for g in m.coverageGaps
+				if g.source != _|_ && g.channel != _|_ && g.gapKind != _|_
+				if g.source == a.source && g.channel == a.channel
+				if (g.gapKind & #OutcomeGap[a.outcome]) != _|_
+				if (a.gapKind & g.gapKind) != _|_ || a.gapKind == _|_
+				if a.followThroughStage == _|_ || (a.followThroughStage & g.followThroughStage) != _|_ {g}]
+			gapRecorded: true & (len(gaps) > 0)
+		}
 	}]
 	_gaps: [for g in m.coverageGaps {
 		id:          g.id & #Text
@@ -65,6 +89,15 @@ import (
 			let p = event.provenance
 			let ch = signals.industrialSources[p.source].channels[p.channel]
 			_use: ch.admissionUse & "source-qualified-candidate"
+			if ch.expectedDetails != _|_ {_detailAllowed: true & list.Contains(ch.expectedDetails, event.detail.kind)}
+
+			// Day precision carries no timezone. Reject a day only when its earliest
+			// civil instant (+14:00) is later than the actual record acquisition.
+			_observation: {
+				if len(p.observedAt) == 10 {input: "\(p.observedAt)T00:00:00+14:00"}
+				if len(p.observedAt) != 10 {input: p.observedAt}
+			} & #UTCOrder
+			_inTime: true & (_observation.value <= (#UTCOrder & {input: p.acquiredAt}).value)
 			let matching = [
 				for a in successful
 				if a.source == p.source && a.channel == p.channel
