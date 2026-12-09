@@ -96,6 +96,38 @@ class ConstraintsResults(unittest.TestCase):
             self.records[index]["provenance"]["observedAt"] = "2026-02-30"
         self.rejected()
 
+    def test_acquisition_and_observation_order(self):
+        def times(observed, acquired):
+            for index in (0, 4):
+                self.records[index]["provenance"].update(observedAt=observed, acquiredAt=acquired)
+
+        # The acquisition instant equals the generation instant at a different offset.
+        times("2026-09-05T10:16:20-07:00", "2026-09-05T13:16:20-04:00")
+        p.map_constraints(self.payload)
+        times("2026-09-05T17:16:20.000000001Z", "2026-09-05T13:16:20-04:00")
+        self.rejected()
+        times("2026-09-05", "2026-09-05T13:16:20.000000001-04:00")
+        self.rejected()
+        # September 6 is possible in UTC+14 while UTC is still September 5.
+        times("2026-09-06", "2026-09-05T10:00:00Z")
+        self.assertEqual(p.map_constraints(self.payload)["results"][0]["observedAt"], "2026-09-06")
+        times("2026-09-06", "2026-09-05T09:59:59.999999999Z")
+        self.rejected()
+
+    def test_supporting_doc_source_and_channel(self):
+        supporting = copy.deepcopy(self.records[0])
+        supporting["id"] = "second-document"
+        provenance = supporting["provenance"]
+        provenance.update(source="gdelt", channel="events", recordID="other-record")
+        self.records.append(supporting)
+        self.records[4]["evidence"].append({"kind": "document", "id": supporting["id"]})
+        self.rejected()
+        provenance.update(source="institutional-web", channel="invented-channel")
+        self.rejected()
+        provenance["channel"] = "official-publication"
+        del provenance["publisher"]
+        self.rejected()
+
     def test_all_historical_dispositions(self):
         with self.assertRaisesRegex(ValueError, "artifact_digest_mismatch: evidence.json"):
             p.project(TARGET, "20260907T121304Z")

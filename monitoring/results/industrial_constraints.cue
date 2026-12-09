@@ -27,11 +27,26 @@ import (
 	_gapFields: [for g in m.publication.coverageGaps {id: g.id & #Text, description: g.description & #Text}]
 	_uniqueGaps: true & list.UniqueItems([for g in m.publication.coverageGaps {g.id}])
 	_documents: {for i, r in records if r.kind == "document" {(r.id): {doc: r, index: i}}}
+	_timing: [for record in records {
+		let p = record.provenance
+		let acquisition = (#UTCOrder & {input: p.acquiredAt}).value
+		_byGeneration: true & (acquisition <= (#UTCOrder & {input: m.generatedAt}).value)
+		if p.observedAt != _|_ {
+			_byAcquisition: true & ((#EarliestObservationOrder & {input: p.observedAt}).value <= acquisition)
+		}
+	}]
 	_sources: {for record in records if record.kind == "document" {
 		let p = record.provenance
+		let available = native.sources[p.source].channels
+		let channel = available[p.channel]
 		(p.source): (p.channel): (p.recordID): (p.revision): {
 			uri:       record.uri & #URL
 			publisher: p.publisher & #Text
+			_declaredChannel: true & list.Contains([for k, _ in available {k}], p.channel)
+			_namedPublisher:  true & (p.publisher != _|_)
+			_hasURI:          true & (record.uri != _|_)
+			_channel:         channel.id & p.channel
+			_expectsDocument: true & list.Contains(channel.expectedRecords, "document")
 			if p.recordID =~ "^https?://" {uri: p.recordID}
 		}
 	}}
@@ -54,6 +69,10 @@ import (
 		results: [for i, event in records if event.kind == "event-observation" {
 			let p = event.provenance
 			let docs = [for ref in event.evidence {W._documents[ref.id]}]
+			_basisRoles: [for ref in docs {
+				let provenance = ref.doc.provenance
+				native.sources[provenance.source].channels[provenance.channel].authorityRole & ("primary-record" | "measurement" | "asserted-event")
+			}]
 			let primary = [for d in docs if d.doc.provenance.source == p.source && d.doc.provenance.channel == p.channel && d.doc.provenance.recordID == p.recordID {d}]
 			_onePrimary: true & (len(primary) == 1)
 			let primaryDoc = primary[0].doc
