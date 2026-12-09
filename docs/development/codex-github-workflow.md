@@ -20,74 +20,85 @@ Conversation synchronization does not copy a repository. A Codex-managed
 worktree remains on its host and may be removed when its task is archived.
 Commit and push work that must survive cleanup.
 
-## Start a task on the refreshed default
+## Choose a task worktree
 
-1. Fetch current GitHub state and inspect `main`, open pull requests, registered
-   worktrees, and the working tree.
-2. Read `AGENTS.md`, then the narrow contract and procedure that own the work.
-3. For durable work, reconcile an existing `factory-issue-key` or create a
-   tracker-compliant issue before branching.
-4. Start from `origin/main` in one of two ways:
-   - In the Codex app, select **Worktree**, base it on `main`, and use **Create
-     branch here** when the change is ready to retain.
-   - From a checkout, run:
+Read the root and project instructions and the owning contract. Reconcile the
+`factory-issue-key` once and reuse its existing task worktree across sessions.
+For a new issue, select the procedure by the scope of the change. Replace the
+example numbers and slugs with the actual issue and task.
 
-     ```text
-     bash scripts/create-task-worktree.sh <type> <issue-number> <slug>
-     ```
+### Project-local default
 
-The helper refuses a dirty or divergent primary `main`, existing local or
-remote branches, invalid names, and worktree path collisions. Its default root
-is a `factory-worktrees` directory beside the primary checkout. Override it for
-a different local location with `FACTORY_WORKTREE_ROOT`.
-
-## Start an IVAC task from a pinned baseline
-
-Use the refreshed default for repository-wide and shared-contract changes.
-For existing IVAC tasks, reuse the issue worktree rather than provisioning
-another one. When opening a new task, follow the tracker procedure once for
-the issue and choose a commit from locally known canonical history.
-
-From a checkout containing this helper and the [IVAC worktree profile](../../ivac/worktree.cue),
-with CUE 0.16.1 and Python 3 on PATH:
+For work covered by a project profile, run the helper from a checkout containing
+the profile and its CUE imports, with CUE 0.16.1 and Python 3 on PATH. Choose
+one command:
 
 ```bash
-baseline=$(git rev-parse refs/remotes/origin/main)
-bash scripts/create-task-worktree.sh --project ivac --baseline "$baseline" feat 123 example
+# IVAC
+bash scripts/create-task-worktree.sh --project ivac feat 123 example
+# Monitoring, Montréal maker resources only
+bash scripts/create-task-worktree.sh --project monitoring feat 124 maker-example
 ```
 
-Use the actual issue number. Record the full baseline SHA from the helper output
-with the task so it can be reused. To start from a previously recorded baseline,
-pass that SHA instead of resolving the cached tip again. The helper verifies
-the commit and required paths against cached `origin/main` history, with no
-fetch, live branch lookup, or changes to the primary checkout. Verification
-and checkout ignore local Git replacements and grafts. A dirty primary
-checkout does not block this mode. A shallow clone that cannot establish
-ancestry, an unknown commit, or a missing project dependency fails before
-branch creation. Fetch or deepen explicitly if needed.
+The helper pins the cached `refs/remotes/origin/main` tip once and applies the
+profile's sparse cone. Record the reported project, full SHA and checkout mode
+with the task. Work in the reported directory. Options go before the task type:
 
-The helper reads the CUE profile at the invoking checkout. The worktree itself
-uses the requested baseline, which may predate the helper. GitHub and the
-integration target remain authoritative for current upstream state. The issue
-worktree may persist across sessions on its host. Keep one worktree per task
-branch and no long-lived project integration branch.
+- `--baseline <full-sha>` selects a recorded commit in cached `origin/main`
+  history. It can predate the helper.
+- `--full` includes the whole tree at the same pin. `--sparse` remains accepted.
+  To widen an existing checkout, run `git sparse-checkout disable` there.
 
-### Checkout and environment
+The helper verifies paths and environment inputs against the pin without a
+fetch, live branch lookup or primary checkout update. A dirty primary checkout
+is allowed. Verification and checkout ignore local replacements and grafts.
+A missing cache, unverifiable commit, invalid profile or missing input stops
+creation. Inspect the profile or explicitly fetch or deepen history as needed.
+Sparse checkout limits visible files. It grants no access to private evidence
+and shares Git objects with other worktrees.
 
-A full checkout is the default. Add `--sparse` before the task type for the
-admitted IVAC paths and shared inputs. This reduces filesystem context only.
-It does not isolate the Git object store or grant access to case evidence.
-Use `git sparse-checkout disable` in that worktree if broader documentation,
-cross-project dependencies or repository-wide validation are needed. The
-switch does not change the pinned commit. A pinned full checkout does not
-inherit the invoking worktree's sparse settings.
+### Shared and unprofiled work
 
+For shared contracts, cross-project work, repository-wide changes and tasks
+without a qualified profile, inspect current main, open pull requests, worktrees
+and local changes. Start from refreshed `origin/main`:
+
+```bash
+bash scripts/create-task-worktree.sh chore 125 shared-example
+```
+
+This form fetches, fast-forwards a clean primary main and creates a full
+checkout. It refuses divergence and checks the live remote branch name.
+Alternatively, use the Codex **Worktree** action from refreshed main and
+**Create branch here** to retain the task. If a pinned task expands into
+shared work, review the current target and affected consumers before continuing.
+Keep the existing issue worktree and widen it as needed.
+
+### Adding a project profile
+
+Define `worktreeProfile` in `<profile>/worktree.cue` using the shared
+[`#ProjectWorktreeProfile`](../../contracts/state/project-worktree.cue).
+List the project and shared directories, required regular files and independent
+environment inputs. See [IVAC](../../ivac/worktree.cue) for requirements and
+[Monitoring](../../monitoring/worktree.cue) for a locked uv project. Document
+the qualified scope and local checks in the project instructions. Exercise
+the default in a disposable checkout, verify the required files and exclusions,
+and run those checks before routing tasks to the profile. Directory placement
+alone does not qualify a project.
+
+### Location and recovery
+
+The default root is `factory-worktrees` beside the primary checkout. Override
+it with `FACTORY_WORKTREE_ROOT`. Both modes reject existing local branches and
+worktree path collisions. Pinned mode checks cached remote names.
 Relative `FACTORY_WORKTREE_ROOT` overrides are resolved from the caller's
 directory. Locked or otherwise registered destinations are refused even if
 their directories are missing. If Git fails after worktree creation starts,
 inspect the reported path and branch with `git worktree list --porcelain`
 and `git branch --list` before retrying. The helper leaves existing and
 partially created worktrees alone.
+
+### IVAC environment
 
 For IVAC validation, prepare an independent environment in the worktree
 using the repository workflow's Python version:
@@ -129,8 +140,8 @@ lease. After the first push, use normal non-forced pushes.
 Offline success is not integration approval. Fetch the current target when
 ready to integrate, inspect the task diff for overlapping changes, and qualify
 affected shared-contract consumers. Bring in the target only when needed for
-compatibility or conflict resolution. Use the refreshed workflow if the task
-expands into shared changes.
+compatibility or conflict resolution. Record the integration check separately
+from the starting pin.
 
 ## Branch names
 
