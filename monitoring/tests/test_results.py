@@ -197,6 +197,32 @@ class Results(unittest.TestCase):
         self.publish()
         self.assertEqual(NEW, p.decode((self.target / "index.json").read_bytes())["latest"])
 
+    def test_readback_before_index_advancement(self):
+        self.publish(OLD)
+        pointer = self.target / "index.json"
+        prior = pointer.read_bytes()
+        write = storage.write
+
+        def changed_bytes(fd, name, data, **kwargs):
+            if name == f"{NEW}.md":
+                data += b" "
+            write(fd, name, data, **kwargs)
+
+        with patch.object(storage, "write", changed_bytes), self.assertRaisesRegex(ValueError, "installed artifact"):
+            self.publish()
+        self.assertEqual(pointer.read_bytes(), prior)
+        with self.assertRaisesRegex(ValueError, "conflicting unindexed"):
+            self.publish()
+        self.assertEqual(pointer.read_bytes(), prior)
+
+    def test_recovered_index_hashes_installed_files(self):
+        with patch.object(storage.os, "replace", side_effect=OSError), self.assertRaises(OSError):
+            self.publish()
+        self.publish()
+        entry = p.decode((self.target / "index.json").read_bytes())["runs"][NEW]
+        self.assertEqual(entry, {ext: sha256((self.target / f"{NEW}.{ext}").read_bytes()).hexdigest()
+                                 for ext in ("md", "json")})
+
     def test_competing_writers(self):
         with ThreadPoolExecutor(2) as pool:
             futures = [pool.submit(self.publish) for _ in range(2)]

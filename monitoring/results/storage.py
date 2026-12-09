@@ -100,10 +100,15 @@ def publish(root: Path, target_id, run_id):
         runs = verify_index(fd, products)
         if run_id in runs:
             raise ValueError(f"duplicate run: {run_id}")
+        digests = {}
         for name, data in products.items():
             if name not in os.listdir(fd):
                 write(fd, name, data)
+            persisted = read(fd, name)
+            if persisted != data:
+                raise ValueError(f"installed artifact differs from the admitted projection: {name}")
+            digests[name.rsplit(".", 1)[1]] = sha256(persisted).hexdigest()
         os.fsync(fd)
-        runs[run_id] = {name.rsplit(".", 1)[1]: sha256(data).hexdigest() for name, data in products.items()}
+        runs[run_id] = digests
         write(fd, "index.json", encode(index_for(runs)), replace=True)
         os.fsync(fd)

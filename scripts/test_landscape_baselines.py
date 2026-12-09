@@ -64,6 +64,10 @@ class ScopeHistory(unittest.TestCase):
             git('commit', '-qm', 'advance pointer with altered bundle')
             with self.assertRaisesRegex(ValueError, 'historical bundle changed'):
                 reader.verify('HEAD', 'HEAD')
+            git('rm', str(directory / 'report.md'))
+            git('commit', '-qm', 'restore original bundle')
+            with self.assertRaisesRegex(ValueError, 'historical bundle changed'):
+                reader.verify('HEAD', 'HEAD')
             git('switch', '-q', 'main')
             record('20261103T000000Z', False)
             with self.assertRaisesRegex(ValueError, 'inventory differs'):
