@@ -1,0 +1,426 @@
+{
+  "$defs": {
+    "#ID": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "#IndexActivity": {
+      "additionalProperties": false,
+      "properties": {
+        "degree": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "domain": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "findingID": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "frequency": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "function": {
+          "enum": [
+            "limitation",
+            "preserved",
+            "conditional-capacity",
+            "context",
+            "unknown"
+          ]
+        },
+        "help": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "task": {
+          "$ref": "#/$defs/%23ID"
+        }
+      },
+      "required": [
+        "degree",
+        "domain",
+        "findingID",
+        "frequency",
+        "function",
+        "help",
+        "task"
+      ],
+      "type": "object"
+    },
+    "#IndexAnchor": {
+      "additionalProperties": false,
+      "properties": {
+        "documentID": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "elementID": {
+          "$ref": "#/$defs/%23ID"
+        }
+      },
+      "required": [
+        "documentID",
+        "elementID"
+      ],
+      "type": "object"
+    },
+    "#IndexDigest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "#IndexDocument": {
+      "additionalProperties": false,
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/%23IndexDigest"
+        },
+        "elements": {
+          "additionalProperties": {
+            "$ref": "#/$defs/%23IndexElement"
+          },
+          "type": "object"
+        },
+        "kind": {
+          "enum": [
+            "archive",
+            "assessment",
+            "snapshot",
+            "declaration",
+            "schedule",
+            "literature"
+          ]
+        },
+        "locator": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "representation": {
+          "enum": [
+            "original",
+            "projection"
+          ]
+        }
+      },
+      "required": [
+        "digest",
+        "kind",
+        "locator",
+        "representation"
+      ],
+      "type": "object"
+    },
+    "#IndexElement": {
+      "additionalProperties": false,
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/%23IndexDigest"
+        },
+        "extraction": {
+          "enum": [
+            "text",
+            "ocr",
+            "record",
+            "unreadable"
+          ]
+        },
+        "locator": {
+          "$ref": "#/$defs/%23ID"
+        }
+      },
+      "required": [
+        "digest",
+        "extraction",
+        "locator"
+      ],
+      "type": "object"
+    },
+    "#IndexFinding": {
+      "additionalProperties": false,
+      "properties": {
+        "anchors": {
+          "items": {
+            "$ref": "#/$defs/%23IndexAnchor"
+          },
+          "minLength": 1,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/%23IndexAnchor"
+            }
+          ],
+          "type": "array"
+        },
+        "basis": {
+          "enum": [
+            "patient",
+            "history",
+            "clinical",
+            "administrative",
+            "derived",
+            "research",
+            "schedule"
+          ]
+        },
+        "limits": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "period": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "statement": {
+          "$ref": "#/$defs/%23ID"
+        }
+      },
+      "required": [
+        "anchors",
+        "basis",
+        "limits",
+        "period",
+        "statement"
+      ],
+      "type": "object"
+    },
+    "#IndexMarkRef": {
+      "additionalProperties": false,
+      "properties": {
+        "block": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "mark": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "passage": {
+          "$ref": "#/$defs/%23ID"
+        }
+      },
+      "required": [
+        "block",
+        "mark",
+        "passage"
+      ],
+      "type": "object"
+    },
+    "#IndexQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "contrary": {
+          "items": {
+            "$ref": "#/$defs/%23ID"
+          },
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/%23ID"
+          },
+          "minLength": 1,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/%23ID"
+            }
+          ],
+          "type": "array"
+        },
+        "gaps": {
+          "items": {
+            "$ref": "#/$defs/%23ID"
+          },
+          "minLength": 1,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/%23ID"
+            }
+          ],
+          "type": "array"
+        },
+        "targets": {
+          "items": {
+            "$ref": "#/$defs/%23IndexTarget"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "evidence",
+        "gaps"
+      ],
+      "type": "object"
+    },
+    "#IndexTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "annex": {
+          "enum": [
+            "I",
+            "II"
+          ]
+        },
+        "elementID": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "focus": {
+          "$ref": "#/$defs/%23IndexMarkRef"
+        },
+        "rationale": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "state": {
+          "const": "candidate"
+        }
+      },
+      "required": [
+        "annex",
+        "elementID",
+        "rationale"
+      ],
+      "type": "object"
+    },
+    "#IndexTransition": {
+      "additionalProperties": false,
+      "properties": {
+        "alternatives": {
+          "items": {
+            "$ref": "#/$defs/%23ID"
+          },
+          "minLength": 1,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/%23ID"
+            }
+          ],
+          "type": "array"
+        },
+        "interpretation": {
+          "enum": [
+            "chronology",
+            "reported-association",
+            "hypothesis"
+          ]
+        },
+        "prior": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "subsequent": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "test": {
+          "$ref": "#/$defs/%23ID"
+        }
+      },
+      "required": [
+        "alternatives",
+        "interpretation",
+        "prior",
+        "subsequent",
+        "test"
+      ],
+      "type": "object"
+    },
+    "#LongitudinalTransport": {
+      "additionalProperties": false,
+      "properties": {
+        "activities": {
+          "additionalProperties": {
+            "$ref": "#/$defs/%23IndexActivity"
+          },
+          "type": "object"
+        },
+        "adjudication": {
+          "const": "not-determined"
+        },
+        "appointments": {
+          "additionalProperties": {
+            "$ref": "#/$defs/%23PlannedContact"
+          },
+          "type": "object"
+        },
+        "baseline": {
+          "$ref": "#/$defs/%23IndexDigest"
+        },
+        "chains": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/$defs/%23ID"
+            },
+            "minLength": 1,
+            "prefixItems": [
+              {
+                "$ref": "#/$defs/%23ID"
+              }
+            ],
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "documents": {
+          "additionalProperties": {
+            "$ref": "#/$defs/%23IndexDocument"
+          },
+          "type": "object"
+        },
+        "findings": {
+          "additionalProperties": {
+            "$ref": "#/$defs/%23IndexFinding"
+          },
+          "type": "object"
+        },
+        "questions": {
+          "additionalProperties": {
+            "$ref": "#/$defs/%23IndexQuestion"
+          },
+          "type": "object"
+        },
+        "transitions": {
+          "additionalProperties": {
+            "$ref": "#/$defs/%23IndexTransition"
+          },
+          "type": "object"
+        },
+        "version": {
+          "const": "ivac.longitudinal/v1"
+        }
+      },
+      "required": [
+        "baseline"
+      ],
+      "type": "object"
+    },
+    "#PlannedContact": {
+      "additionalProperties": false,
+      "properties": {
+        "attendance": {
+          "const": "unknown"
+        },
+        "end": {
+          "$ref": "#/$defs/Time",
+          "type": "string"
+        },
+        "findingID": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "service": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "start": {
+          "$ref": "#/$defs/Time",
+          "type": "string"
+        },
+        "status": {
+          "const": "scheduled"
+        },
+        "zone": {
+          "$ref": "#/$defs/%23ID"
+        }
+      },
+      "required": [
+        "end",
+        "findingID",
+        "service",
+        "start",
+        "zone"
+      ],
+      "type": "object"
+    },
+    "Time": {
+      "type": "string"
+    }
+  },
+  "$ref": "#/$defs/%23LongitudinalTransport",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
