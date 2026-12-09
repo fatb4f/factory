@@ -36,3 +36,16 @@ uv run --no-project --python 3.12 \
   --with-requirements projects/cyber-incidents/upstream-monitor/requirements-weekly.txt \
   python projects/cyber-incidents/upstream-monitor/weekly.py "$EVIDENCE_PATH"
 ```
+
+## Repeating the bounded acquisition
+
+From the repository root, use CUE 0.16.1, Python 3.12 and the GitHub CLI.
+The collector checks the CUE schedule against its registration folders,
+queries each distinct public GitHub origin once per channel sample, and
+records reachability and gaps for other hosts. It emits source metadata to
+stdout. Review those samples under the weekly procedure before assigning a
+scope disposition. Specialized training and PORTAL require additional evidence.
+
+```sh
+python3 scripts/landscape_source_sample.py > /tmp/oss-source-sample.json
+```
