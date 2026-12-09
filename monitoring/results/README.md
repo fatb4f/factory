@@ -85,3 +85,15 @@ python -m monitoring.results.project industrial-signals 20261127T153805Z
 ```
 
 The audit accepts `--revision <commit>` to examine a candidate history separately. Its disposition concerns publication eligibility at the selected revision. Publishing a normalized run is a separate operation.
+
+## Cyber Incident Watch
+
+The two stream views read the daily publisher's exact manifest, Git blobs, originating pointer and predecessor chain. Each native fact remains an unassessed observation, including attributed reports. The v2 daily transport has a run-scoped `checkedAt`. Record acquisition, observation, publication and run generation times have no corresponding field in daily v1 evidence. Native event dates, event timestamps and citation source dates retain their separate meanings and precision.
+
+```sh
+python -m monitoring.results.project global-cyber-incidents 20261127T153805Z
+python -m monitoring.results.project canadian-surveillance 20261127T153805Z
+python -m monitoring.results.cyber_weekly /path/to/native-weekly-review.json --repos /path/to/catalog-repos
+```
+
+The weekly command invokes the native weekly receipt checker, resolves assessments to their committed daily facts, and preserves assessed use and explicitly cited contradictions. It returns a review-date projection. Weekly publication requires a retained weekly result and a separately admitted publication identity. The December 7 candidate dispatcher ledger records `coverage_gap` and contains no weekly assessment artifact.

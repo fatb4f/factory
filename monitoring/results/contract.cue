@@ -3,6 +3,7 @@ package results
 import (
 	"list"
 	"time"
+	daily "github.com/fatb4f/factory/contracts/workers/upstream-monitor/profiles_cyber_incidents:cyberwatch"
 	signals "github.com/fatb4f/factory/contracts/world/industrial-signals:industrialsignals"
 	unit "github.com/fatb4f/factory/contracts:unit"
 )
@@ -21,7 +22,7 @@ import (
 	uri:          #URL
 	revision?:    #Text
 	publishedAt?: #Text
-	acquiredAt:   time.Time
+	acquiredAt?:  time.Time
 }
 #Evidence: {
 	uri:     #URL
@@ -32,11 +33,22 @@ import (
 	taskID:            unit.#TaskID
 	targetID:          unit.#Name
 	runID:             #RunID
-	schemaVersion!:    "factory.monitoring-result/v1"
+	schemaVersion!:    "factory.monitoring-result/v1" | "factory.monitoring-result/v2"
 	itemID:            #Text
-	observedAt:        time.Time | #Day
+	observedAt?:       time.Time | #Day
 	industrialDetail?: signals.#WatchDetail
-	source:            #Source
+	cyber?: {
+		item:         daily.#ID
+		jurisdiction: #Text
+		status:       #Text
+		disposition:  daily.#Disposition
+		delta:        #Text
+		unknowns!: [...#Text]
+		next: #Text
+		fact: daily.#Fact
+		channels!: [daily.#Channel, ...daily.#Channel]
+	}
+	source: #Source
 	evidence: [#Evidence, ...#Evidence]
 	kind:         "observation" | "assessment" | "inferred-relationship" | "supported-claim"
 	assessment:   "unassessed" | "supported" | "contradicted" | "insufficient-evidence"
@@ -46,8 +58,21 @@ import (
 }
 #Result: Item={
 	#ResultFields
-	if Item.targetID != "industrial-constraints" && Item.targetID != "industrial-signals" {observedAt: time.Time}
-	if len(Item.observedAt) == 10 {_calendarDate: time.Parse("2006-01-02", Item.observedAt)}
+	if Item.schemaVersion == "factory.monitoring-result/v1" {
+		taskID:      !=daily.profile.task & !=daily.weeklyTask
+		observedAt!: time.Time | #Day
+		if Item.targetID != "industrial-constraints" && Item.targetID != "industrial-signals" {observedAt: time.Time}
+		if len(Item.observedAt) == 10 {_calendarDate: time.Parse("2006-01-02", Item.observedAt)}
+		source: acquiredAt!: time.Time
+		cyber?: _|_
+	}
+	if Item.schemaVersion == "factory.monitoring-result/v2" {
+		taskID:      daily.profile.task
+		cyber!:      _
+		kind:        "observation"
+		observedAt?: _|_
+		source: {acquiredAt?: _|_, publishedAt?: _|_}
+	}
 	if Item.targetID != "industrial-signals" {industrialDetail?: _|_}
 	if Item.targetID == "industrial-signals" {
 		industrialDetail: signals.#WatchDetail
@@ -67,14 +92,15 @@ import (
 	taskID:         unit.#TaskID
 	targetID:       unit.#Name
 	runID:          #RunID
-	schemaVersion!: "factory.monitoring-run/v1"
+	schemaVersion!: "factory.monitoring-run/v1" | "factory.monitoring-run/v2"
 	industrial?: {
 		providers!: [string]: #Text
 		acquisition!: [...signals.#IndustrialAcquisitionAttempt]
 		coverageGaps!: [...signals.#CoverageGap]
 	}
 	upstreamOutcome: #Text
-	generatedAt:     time.Time
+	generatedAt?:    time.Time
+	checkedAt?:      time.Time
 	artifact: {
 		uri:    #URL
 		sha256: string & =~"^[a-f0-9]{64}$"
@@ -86,6 +112,18 @@ import (
 }
 #Run: R={
 	#RunFields
+	if R.schemaVersion == "factory.monitoring-run/v1" {
+		taskID:       !=daily.profile.task & !=daily.weeklyTask
+		generatedAt!: time.Time
+		checkedAt?:   _|_
+		results: [...{schemaVersion: "factory.monitoring-result/v1"}]
+	}
+	if R.schemaVersion == "factory.monitoring-run/v2" {
+		taskID:       daily.profile.task
+		checkedAt!:   time.Time
+		generatedAt?: _|_
+		results: [...{schemaVersion: "factory.monitoring-result/v2"}]
+	}
 	if R.targetID != "industrial-signals" {industrial?: _|_}
 	if R.targetID == "industrial-signals" {industrial!: _}
 	_validRunID: time.Parse("20060102T150405Z", R.runID)

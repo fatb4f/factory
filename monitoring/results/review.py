@@ -26,18 +26,22 @@ def collections(runs):
             links.append(history[-1]["id"])
             history[-1]["links"].append(key)
         history.append({
-            "id": key, "date": run["generatedAt"], "title": run["runID"],
+            "id": key, "date": run.get("checkedAt") or run["generatedAt"], "title": run["runID"],
             "status": run["coverage"], "description": run["upstreamOutcome"],
             "fields": [["Task", run["taskID"]], ["Publication", run["publication"]],
                        ["SHA-256", run["artifact"]["sha256"]], *[["Gap", g] for g in run["gaps"]]],
             "urls": [["Upstream artifact", run["artifact"]["uri"]]], "links": links,
         })
+        if "checkedAt" in run:
+            history[-1]["fields"].append(["Checked at (run)", run["checkedAt"]])
         if "industrial" in run:
             history[-1]["fields"].append(["Industrial acquisition", encode(run["industrial"]).decode().rstrip()])
         for item in run["results"]:
             rid = f"Records/{run['runID']}/{item['itemID']}"
             links.append(rid)
             fields = sorted(item["source"].items())
+            if "cyber" in item:
+                fields.append(("Native Cyber observation", encode(item["cyber"]).decode().rstrip()))
             if "industrialDetail" in item:
                 fields.append(("Industrial observation", encode(item["industrialDetail"]).decode().rstrip()))
             urls = [["Source", item["source"]["uri"]]]
@@ -47,7 +51,7 @@ def collections(runs):
                 urls.append(["Upstream decision", item["decisionRef"]])
             records.append({
                 "id": rid, "title": item["title"], "description": item["summary"],
-                "date": item["observedAt"], "status": item["assessment"],
+                **({"date": item["observedAt"]} if "observedAt" in item else {}), "status": item["assessment"],
                 "fields": [["Kind", item["kind"]], *fields], "urls": urls, "links": [key],
             })
     return {"format": "review-desk/1", "label": runs[0]["targetID"],

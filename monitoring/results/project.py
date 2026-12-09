@@ -80,12 +80,16 @@ def retained_file(commit, path):
     return retained_git("cat-file", "blob", f"{commit}:{path}")
 
 
-def retained_manifest(target, run_id, revision="HEAD"):
+def validate_selection(target, run_id):
     if not re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", target) or not re.fullmatch("[0-9]{8}T[0-9]{6}Z", run_id):
         raise ValueError("invalid target or run identifier")
     shallow = retained_git("rev-parse", "--is-shallow-repository")
     if shallow.strip() != b"false":
         raise ValueError("source provenance requires complete Git history")
+
+
+def retained_manifest(target, run_id, revision="HEAD"):
+    validate_selection(target, run_id)
     directory = f"world/{target}/runs/{run_id}"
     path = directory + "/manifest.json"
     history = directory if target == "industrial-constraints" else path
@@ -102,15 +106,20 @@ def retained_manifest(target, run_id, revision="HEAD"):
 
 
 def project(target, run_id) -> Run:
-    manifest, artifact, commit, directory = retained_manifest(target, run_id)
-    if target == "industrial-constraints":
-        run = constraints_run(manifest, artifact, commit, directory)
+    from .cyber import STREAMS, project_daily
+    if target in STREAMS:
+        validate_selection(target, run_id)
+        run = project_daily(target, run_id)
     else:
-        definition = "#IndustrialSignals" if target == "industrial-signals" else "#Watch"
-        constrained = cue_export(definition, {"target": target, "manifest": manifest, "artifact": artifact})
-        if constrained["manifest"] != manifest:
-            raise ValueError("incomplete upstream manifest")
-        run = constrained["run"]
+        manifest, artifact, commit, directory = retained_manifest(target, run_id)
+        if target == "industrial-constraints":
+            run = constraints_run(manifest, artifact, commit, directory)
+        else:
+            definition = "#IndustrialSignals" if target == "industrial-signals" else "#Watch"
+            constrained = cue_export(definition, {"target": target, "manifest": manifest, "artifact": artifact})
+            if constrained["manifest"] != manifest:
+                raise ValueError("incomplete upstream manifest")
+            run = constrained["run"]
     run["results"].sort(key=lambda item: item["itemID"])
     run["gaps"].sort()
     return run
@@ -123,8 +132,10 @@ def literal(text):
 
 
 def markdown(run: Run):
+    time_label = ("Checked", run["checkedAt"]) if "checkedAt" in run else ("", run["generatedAt"])
+    display_time = " ".join(part for part in time_label if part)
     lines = [f"# {run['targetID']} · {run['runID']}", "",
-             f"Task `{run['taskID']}` · {run['generatedAt']}",
+             f"Task `{run['taskID']}` · {display_time}",
              "", f"Publication **{run['publication']}** · Coverage **{run['coverage']}**",
              "", "Upstream outcome", "", literal(run["upstreamOutcome"]),
              "", f"Upstream artifact <{run['artifact']['uri']}>", "", f"SHA-256 `{run['artifact']['sha256']}`"]
@@ -135,8 +146,10 @@ def markdown(run: Run):
     for item in run["results"]:
         source = item["source"]
         lines.extend(["", "## " + item["kind"], "", literal(item["title"]), "",
-                      literal(item["summary"]), "", f"Assessment **{item['assessment']}** · {item['observedAt']}",
+                      literal(item["summary"]), "", f"Assessment **{item['assessment']}**" + (f" · {item['observedAt']}" if "observedAt" in item else ""),
                       "", f"Source <{source['uri']}>", "", literal(encode(source).decode().rstrip())])
+        if "cyber" in item:
+            lines.extend(["", "Native Cyber observation", "", literal(encode(item["cyber"]).decode().rstrip())])
         if "industrialDetail" in item:
             lines.extend(["", "Industrial observation", "", literal(encode(item["industrialDetail"]).decode().rstrip())])
         for evidence in item["evidence"]:

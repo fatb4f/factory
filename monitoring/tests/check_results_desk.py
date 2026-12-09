@@ -18,6 +18,7 @@ def asset(name):
 def trial_runs(target, run_ids, expected_gap):
     runs = [project(target, t) for t in run_ids]
     pack = json.dumps(collections(runs)).replace("<", "\\u003c")
+    daily = json.dumps(collections([project("canadian-surveillance", "20261127T153805Z")])).replace("<", "\\u003c")
     scripts = "\n".join(asset(name) for name in ("records.mjs", "public/matrix.js", "public/desk.js"))
     trial = """
     usePack(pack);
@@ -32,10 +33,16 @@ def trial_runs(target, run_ids, expected_gap):
     if (!body.textContent.includes(row.description) || !body.textContent.includes('acquiredAt') ||
         row.urls.some(([, url]) => ![...body.querySelectorAll('a')].some(a => a.href === url)))
       throw Error('summary, provenance or source navigation');
+    usePack(daily);
+    selectCollection('Records');
+    document.querySelector('#rows button').click();
+    const cyberDetail = $('detail-body').textContent;
+    if (!cyberDetail.includes('jurisdiction') || !cyberDetail.includes('revision') || cyberDetail.includes('acquiredAt'))
+      throw Error('Cyber temporal scope or attribution');
     document.body.dataset.result = 'monitoring-pass';
     """
     html = asset("public/index.html").replace('<script defer src="/desk.js"></script>', '')
-    html = html.replace("</body>", f"<script>{scripts}\nconst pack={pack}, expectedGap={json.dumps(expected_gap)};\n{trial}</script></body>")
+    html = html.replace("</body>", f"<script>{scripts}\nconst pack={pack}, daily={daily}, expectedGap={json.dumps(expected_gap)};\n{trial}</script></body>")
     with tempfile.TemporaryDirectory() as tmp:
         page = Path(tmp) / "desk.html"
         page.write_text(html)

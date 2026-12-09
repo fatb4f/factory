@@ -209,7 +209,7 @@ python3 scripts/project_monitoring_catalog.py --check
 python3 monitoring/tests/check_catalog.py
 cue vet -c=false ./monitoring/results
 python3 monitoring/results/generate_types.py --check
-python3 -m unittest monitoring.tests.test_results monitoring.tests.test_constraints_results monitoring.tests.test_industrial_signals
+python3 -m unittest monitoring.tests.test_results monitoring.tests.test_constraints_results monitoring.tests.test_industrial_signals monitoring.tests.test_cyber_results
 cue vet -c ./monitoring/montreal-maker-resources
 cue export ./monitoring -e worktreeProfile >/dev/null
 python3 python-stack/project_to_toml.py check monitoring/montreal-maker-resources

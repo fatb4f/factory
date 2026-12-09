@@ -51,6 +51,9 @@ Day = str
 Digest = str
 
 
+Disposition = Literal['material', 'baseline', 'lead']
+
+
 FundingEvidenceBasis = Literal[
     'funder-record',
     'recipient-report',
@@ -81,6 +84,9 @@ FundingInstrument = Literal[
     'procurement',
     'other-public-support',
 ]
+
+
+ID = str
 
 
 IndustrialAcquisitionMode = Literal[
@@ -326,6 +332,21 @@ class Artifact(TypedDict):
     uri: URL
 
 
+class Channel(TypedDict):
+    role: Literal['primary', 'reporting', 'community']
+    url: URL
+
+
+class Citation(TypedDict):
+    channel: ID
+    record: Text
+    revision: Text
+    selector: Text
+    source: ID
+    sourceDate: NotRequired[str]
+    url: URL
+
+
 class CoverageGap(TypedDict):
     channel: NotRequired[str]
     description: str
@@ -339,6 +360,17 @@ class Evidence(TypedDict):
     locator: Text
     role: Literal['basis', 'counterevidence']
     uri: URL
+
+
+class Fact(TypedDict):
+    basis: Literal['primary', 'attributed']
+    citations: list[Citation]
+    eventAt: NotRequired[Time]
+    eventDate: NotRequired[str]
+    evidenceKind: NotRequired[
+        Literal['documented-behavior', 'policy', 'procurement', 'other']
+    ]
+    statement: Text
 
 
 class IndustrialAcquisitionAttempt(TypedDict):
@@ -356,8 +388,20 @@ class IndustrialAcquisitionAttempt(TypedDict):
     source: IndustrialSourceID
 
 
+class Cyber(TypedDict):
+    channels: list[Channel]
+    delta: Text
+    disposition: Disposition
+    fact: Fact
+    item: ID
+    jurisdiction: Text
+    next: Text
+    status: Text
+    unknowns: list[Text]
+
+
 class Source(TypedDict):
-    acquiredAt: Time
+    acquiredAt: NotRequired[Time]
     channel: Text
     family: NotRequired[Text]
     publishedAt: NotRequired[Text]
@@ -377,6 +421,7 @@ class ResultFields(TypedDict):
     assessment: Literal[
         'unassessed', 'supported', 'contradicted', 'insufficient-evidence'
     ]
+    cyber: NotRequired[Cyber]
     decisionRef: NotRequired[URL]
     evidence: list[Evidence]
     industrialDetail: NotRequired[WatchDetail]
@@ -384,9 +429,11 @@ class ResultFields(TypedDict):
     kind: Literal[
         'observation', 'assessment', 'inferred-relationship', 'supported-claim'
     ]
-    observedAt: Time | Day
+    observedAt: NotRequired[Time | Day]
     runID: RunID
-    schemaVersion: Literal['factory.monitoring-result/v1']
+    schemaVersion: Literal[
+        'factory.monitoring-result/v1', 'factory.monitoring-result/v2'
+    ]
     source: Source
     summary: Text
     targetID: Name
@@ -396,14 +443,15 @@ class ResultFields(TypedDict):
 
 class Run(TypedDict):
     artifact: Artifact
+    checkedAt: NotRequired[Time]
     coverage: Literal['complete', 'partial', 'blocked']
     gaps: list[Text]
-    generatedAt: Time
+    generatedAt: NotRequired[Time]
     industrial: NotRequired[Industrial]
     publication: Literal['candidate', 'admitted']
     results: list[ResultFields]
     runID: RunID
-    schemaVersion: Literal['factory.monitoring-run/v1']
+    schemaVersion: Literal['factory.monitoring-run/v1', 'factory.monitoring-run/v2']
     targetID: Name
     taskID: TaskID
     upstreamOutcome: Text
