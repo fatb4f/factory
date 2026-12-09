@@ -207,6 +207,9 @@ cue vet -c ./python-stack:pythonstack
 cue export . -e monitoringCatalog --out json >/dev/null
 python3 scripts/project_monitoring_catalog.py --check
 python3 monitoring/tests/check_catalog.py
+cue vet -c=false ./monitoring/results
+python3 monitoring/results/generate_types.py --check
+python3 -m unittest monitoring.tests.test_results
 cue vet -c ./monitoring/montreal-maker-resources
 cue export ./monitoring -e worktreeProfile >/dev/null
 python3 python-stack/project_to_toml.py check monitoring/montreal-maker-resources
