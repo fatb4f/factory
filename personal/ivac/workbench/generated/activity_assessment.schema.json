@@ -1,0 +1,314 @@
+{
+  "$defs": {
+    "#ActivityAssessmentTransport": {
+      "additionalProperties": false,
+      "properties": {
+        "adjudication": {
+          "const": "not-determined"
+        },
+        "baseline": {
+          "$ref": "#/$defs/%23IndexDigest"
+        },
+        "comparisons": {
+          "additionalProperties": {
+            "$ref": "#/$defs/%23ActivityComparison"
+          },
+          "type": "object"
+        },
+        "observations": {
+          "additionalProperties": {
+            "$ref": "#/$defs/%23ActivityObservation"
+          },
+          "type": "object"
+        },
+        "tasks": {
+          "additionalProperties": {
+            "$ref": "#/$defs/%23AssessmentTask"
+          },
+          "type": "object"
+        },
+        "version": {
+          "const": "ivac.activity-assessment/v1"
+        }
+      },
+      "required": [
+        "baseline"
+      ],
+      "type": "object"
+    },
+    "#ActivityComparison": {
+      "additionalProperties": false,
+      "properties": {
+        "alternatives": {
+          "items": {
+            "$ref": "#/$defs/%23ID"
+          },
+          "minLength": 1,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/%23ID"
+            }
+          ],
+          "type": "array"
+        },
+        "earlier": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "later": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "question": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "status": {
+          "const": "requires-review"
+        }
+      },
+      "required": [
+        "alternatives",
+        "earlier",
+        "later",
+        "question"
+      ],
+      "type": "object"
+    },
+    "#ActivityMeasure": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "metric": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "qualifier": {
+          "enum": [
+            "exact",
+            "approximate",
+            "minimum",
+            "maximum"
+          ]
+        },
+        "unit": {
+          "enum": [
+            "seconds",
+            "minutes",
+            "days",
+            "occurrences",
+            "metres",
+            "steps",
+            "pauses",
+            "errors",
+            "percentile",
+            "repetitions"
+          ]
+        },
+        "value": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "context",
+        "metric",
+        "qualifier",
+        "unit",
+        "value"
+      ],
+      "type": "object"
+    },
+    "#ActivityObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "consequence": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "context": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "frequency": {
+          "additionalProperties": false,
+          "properties": {
+            "count": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "opportunities": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "outcome": {
+              "enum": [
+                "assisted",
+                "completed",
+                "interrupted",
+                "missed",
+                "unable"
+              ]
+            },
+            "window": {
+              "$ref": "#/$defs/%23ID"
+            }
+          },
+          "required": [
+            "count",
+            "opportunities",
+            "outcome",
+            "window"
+          ],
+          "type": "object"
+        },
+        "measures": {
+          "items": {
+            "$ref": "#/$defs/%23ActivityMeasure"
+          },
+          "type": "array"
+        },
+        "performance": {
+          "enum": [
+            "independent",
+            "adapted",
+            "with-support",
+            "by-another",
+            "partial",
+            "unable",
+            "not-attempted",
+            "unknown"
+          ]
+        },
+        "side": {
+          "enum": [
+            "left",
+            "right",
+            "both",
+            "unspecified"
+          ]
+        },
+        "supports": {
+          "items": {
+            "$ref": "#/$defs/%23ActivitySupport"
+          },
+          "type": "array"
+        },
+        "taskID": {
+          "$ref": "#/$defs/%23ID"
+        }
+      },
+      "required": [
+        "performance",
+        "taskID"
+      ],
+      "type": "object"
+    },
+    "#ActivitySupport": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "reminder",
+            "preparation",
+            "check",
+            "supervision",
+            "direct",
+            "substitution",
+            "accompaniment",
+            "decision-support",
+            "unspecified"
+          ]
+        },
+        "detail": {
+          "$ref": "#/$defs/%23ID"
+        },
+        "minutes": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "provider": {
+          "enum": [
+            "household",
+            "care-team",
+            "physician",
+            "nurse",
+            "social-worker",
+            "occupational-therapist",
+            "other",
+            "unknown"
+          ]
+        },
+        "status": {
+          "enum": [
+            "received",
+            "needed",
+            "recommended",
+            "offered",
+            "declined",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "action",
+        "detail",
+        "provider",
+        "status"
+      ],
+      "type": "object"
+    },
+    "#AssessmentTask": {
+      "additionalProperties": false,
+      "properties": {
+        "exampleIDs": {
+          "items": {
+            "$ref": "#/$defs/%23ID"
+          },
+          "type": "array"
+        },
+        "gaps": {
+          "items": {
+            "$ref": "#/$defs/%23ID"
+          },
+          "type": "array"
+        },
+        "prompts": {
+          "items": {
+            "$ref": "#/$defs/%23ID"
+          },
+          "minLength": 1,
+          "prefixItems": [
+            {
+              "$ref": "#/$defs/%23ID"
+            }
+          ],
+          "type": "array"
+        },
+        "related": {
+          "additionalProperties": {
+            "enum": [
+              "context",
+              "contrary"
+            ]
+          },
+          "type": "object"
+        },
+        "title": {
+          "$ref": "#/$defs/%23ID"
+        }
+      },
+      "required": [
+        "prompts",
+        "title"
+      ],
+      "type": "object"
+    },
+    "#ID": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "#IndexDigest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    }
+  },
+  "$ref": "#/$defs/%23ActivityAssessmentTransport",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
