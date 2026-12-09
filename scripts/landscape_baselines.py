@@ -55,8 +55,14 @@ def verify(publication, tip):
     if not re.fullmatch(r'[0-9]{8}T[0-9]{6}Z', run):
         raise ValueError('invalid run ID')
     directory = f'{STORE}/runs/{run}'
-    # Compare the immutable tree at first publication with the selected tip.
-    if git('rev-parse', f'{publication}:{directory}') != git('rev-parse', f'{tip}:{directory}'):
+    # The native bundle becomes immutable when its manifest is created.
+    # The pointer can advance in a later commit.
+    creations = git('log', '--full-history', '--diff-filter=A', '--format=%H',
+                    publication, '--', f'{directory}/manifest.json').decode().split()
+    if len(creations) != 1:
+        raise ValueError(f'expected a unique original manifest: {run}')
+    tree = git('rev-parse', f'{tip}:{directory}')
+    if any(git('rev-parse', f'{rev}:{directory}') != tree for rev in (creations[0], publication)):
         raise ValueError(f'historical bundle changed: {run}')
     manifest = decode(read(tip, f'{directory}/manifest.json'))
     required = {'report.md', 'summary.md', 'evidence.json'}
@@ -72,6 +78,12 @@ def verify(publication, tip):
             evidence_bytes = raw
     evidence = decode(evidence_bytes)
     vet(PROFILE, '#SealedRun', dict(pointer=pointer, manifest=manifest, evidence=evidence), ROOT)
+    if 'publication_revision' in pointer:
+        revision = pointer['publication_revision']
+        git('merge-base', '--is-ancestor', revision, publication)
+        if git('rev-parse', f'{revision}:{directory}') != tree:
+            raise ValueError('publication revision does not identify the sealed bundle')
+    git('merge-base', '--is-ancestor', manifest['subject_revision'], publication)
     revision = evidence['authority_revision']
     git('merge-base', '--is-ancestor', revision, publication)
     # Evaluate the original authority, registration embeds and task bindings

@@ -55,6 +55,16 @@ class ScopeHistory(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'rolled back'):
                 reader.publications('HEAD')
             git('switch', '-q', 'main')
+            git('switch', '-qc', 'changed-before-pointer')
+            record('20261103T000000Z', False)
+            directory = root / reader.STORE / 'runs/20261103T000000Z'
+            (directory / 'report.md').write_text('late replacement')
+            (root / reader.POINTER).write_text(json.dumps({'run_id': '20261103T000000Z'}))
+            git('add', '.')
+            git('commit', '-qm', 'advance pointer with altered bundle')
+            with self.assertRaisesRegex(ValueError, 'historical bundle changed'):
+                reader.verify('HEAD', 'HEAD')
+            git('switch', '-q', 'main')
             record('20261103T000000Z', False)
             with self.assertRaisesRegex(ValueError, 'inventory differs'):
                 reader.publications('HEAD')

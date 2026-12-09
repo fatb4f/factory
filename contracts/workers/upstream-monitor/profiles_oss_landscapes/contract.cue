@@ -127,6 +127,7 @@ profile: {
 #SealedRun: S={
 	evidence!: #RunEvidence
 	let e = S.evidence
+	_validUTC: time.Parse("20060102T150405Z", e.run_id)
 	let directory = "\(profile.publication)/runs/\(e.run_id)"
 	pointer!: core.#LatestRunPointer & {
 		run_id:        e.run_id

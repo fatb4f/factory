@@ -49,3 +49,10 @@ scope disposition. Specialized training and PORTAL require additional evidence.
 ```sh
 python3 scripts/landscape_source_sample.py > /tmp/oss-source-sample.json
 ```
+
+The [offline presentation trial](https://github.com/fatb4f/factory/pull/362)
+at `d7428f6` independently read this seal and produced 156 presentation
+rows across the nine baselines and four gaps. Its material comparison and
+Spaces presentation are downstream of native publication. The shared
+selector verifies the original manifest-creation tree, later pointer
+transitions and any explicit publication revision.
