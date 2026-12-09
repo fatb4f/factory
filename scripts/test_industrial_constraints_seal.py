@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import shutil
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -23,6 +24,27 @@ class ArtifactIntegrity(unittest.TestCase):
                     self.assertEqual(manifest["digests"]["evidence"], digest(other))
                 else:
                     self.assertEqual(set(verified_artifacts(manifest, read)), {"report", "summary", "evidence"})
+
+    def test_seal_rejects_missing_event_and_symlink(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            candidate = root / "candidate"
+            runs = root / "runs"
+            runs.mkdir()
+            shutil.copytree(RUNS / "20260905T171620Z", candidate)
+            manifest = candidate / "manifest.json"
+            authored = json.loads(manifest.read_bytes())
+            del authored["digests"]
+            manifest.write_text(json.dumps(authored))
+            evidence = candidate / "evidence.json"
+            evidence.write_text("[]")
+            with self.assertRaises(subprocess.CalledProcessError):
+                seal(candidate, runs)
+            evidence.unlink()
+            evidence.symlink_to(RUNS / authored["runID"] / "evidence.json")
+            with self.assertRaises(OSError):
+                seal(candidate, runs)
+            self.assertEqual(list(runs.iterdir()), [])
 
     def test_seal_refuses_tampering_and_replacement(self):
         with TemporaryDirectory() as temp:

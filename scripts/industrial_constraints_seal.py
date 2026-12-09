@@ -6,10 +6,11 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 from tempfile import TemporaryDirectory
 
-from artifact_integrity import digest, verified_artifacts
+from artifact_integrity import digest, verified_artifacts, verify_contract_revision
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHORITY = "./contracts/world/industrial-constraints:industrialconstraints"
@@ -32,7 +33,23 @@ def persist(path, data):
 
 def seal(candidate, runs=RUNS):
     """Hash persisted files before committing the whole directory under its run ID."""
-    manifest = json.loads((candidate / "manifest.json").read_bytes(), object_pairs_hook=unique_object)
+    fd = os.open(candidate, os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        manifest = json.loads(read_regular(fd, "manifest.json"), object_pairs_hook=unique_object)
+        _seal(fd, manifest, runs)
+    finally:
+        os.close(fd)
+
+
+def read_regular(directory_fd, name):
+    fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory_fd)
+    with os.fdopen(fd, "rb") as stream:
+        if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+            raise ValueError(f"expected a regular file: {name}")
+        return stream.read()
+
+
+def _seal(candidate_fd, manifest, runs):
     run_id = manifest["runID"]
     if not re.fullmatch(r"[0-9]{8}T[0-9]{6}Z", run_id):
         raise ValueError("invalid native run ID")
@@ -45,7 +62,7 @@ def seal(candidate, runs=RUNS):
         stage = Path(staging) / run_id
         stage.mkdir()
         for name in names.values():
-            persist(stage / name, (candidate / name).read_bytes())
+            persist(stage / name, read_regular(candidate_fd, name))
         def read(name):
             return (stage / name).read_bytes()
         if "digests" not in manifest:
@@ -59,6 +76,7 @@ def seal(candidate, runs=RUNS):
         )
         if json.loads(qualified) != payload:
             raise ValueError("incomplete native evidence or decision")
+        verify_contract_revision(ROOT, manifest, "HEAD")
         persist(stage / "manifest.json", (json.dumps(manifest, indent=2) + "\n").encode())
         stage_fd = os.open(stage, os.O_DIRECTORY)
         try:
