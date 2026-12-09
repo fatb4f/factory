@@ -47,10 +47,12 @@ def item_lines(key, item):
     return lines + ["", "Next check — " + item["next"], ""]
 
 
-def project(evidence):
+def project(evidence, *, template=None):
     run = evidence["run_id"]
     directory = WATCH / "runs" / run
-    headings = [s for s in (PROJECT / ".agents/report-template.md").read_text().splitlines() if s]
+    if template is None:
+        template = (PROJECT / ".agents/report-template.md").read_text()
+    headings = [s for s in template.splitlines() if s]
     title, global_heading, canadian_heading, gaps_heading = headings
     report = [title, "", evidence["checkedAt"], ""]
     summary = [title, "", evidence["checkedAt"], ""]
@@ -97,14 +99,14 @@ def markdown(lines):
     return ("\n".join(lines).rstrip() + "\n").encode()
 
 
-def checked_run(evidence):
+def checked_run(evidence, *, template=None):
     vet(evidence, "#RunEvidence")
     run = evidence["run_id"]
     previous = evidence["previous_run"]
     checked = datetime.fromisoformat(evidence["checkedAt"]).astimezone(timezone.utc)
     if checked.strftime("%Y%m%dT%H%M%SZ") != run or (previous and previous >= run):
         raise ValueError("run ID must match the UTC check time and follow its predecessor")
-    return project(evidence)
+    return project(evidence, template=template)
 
 
 def execute(path, check):
