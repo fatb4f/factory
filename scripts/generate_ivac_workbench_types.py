@@ -14,6 +14,7 @@ def main():
     for stem, expression in [
         ('rows', 'workbenchProjectionSchemas'),
         ('review_profile', 'reviewEvidenceProfileTransport'),
+        ('longitudinal', 'longitudinalTransport'),
     ]:
         schema, code = generate(expression, './contracts/personal/ivac/workbench:ivacworkbench')
         code = code.replace(b'(CUE regulatoryRowSchemas)', f'(CUE {expression})'.encode())
