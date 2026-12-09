@@ -1,0 +1,14 @@
+{
+  "nativeSHA256": "a8b6aa9d06a4ff0a7f94ccd08d7653480b60cf75099e505ead62d555f8e29899",
+  "normalizerRevision": "005656a691cc585aadc523450d675fb85d4cfa5d",
+  "publicationID": "weekly-gap/v1/2026-12-07/005656a691cc585aadc523450d675fb85d4cfa5d/a8b6aa9d06a4ff0a7f94ccd08d7653480b60cf75099e505ead62d555f8e29899/61540eee3f6dee20ceaf129bb047d0a2abc20036f8c5111afcd84e75c37dd420",
+  "qualifiedSHA256": "61540eee3f6dee20ceaf129bb047d0a2abc20036f8c5111afcd84e75c37dd420",
+  "reviewDate": "2026-12-07",
+  "schema": "factory.cyber-weekly-gap/v1",
+  "scope": "qualification",
+  "streams": {
+    "canadian-surveillance": "unknown",
+    "global-major-cyber": "unknown"
+  },
+  "taskID": "projects.cyber-incidents.ttp-review"
+}

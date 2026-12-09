@@ -151,6 +151,27 @@ class CyberResults(unittest.TestCase):
         with self.assertRaises(subprocess.CalledProcessError):
             p.cue_export("#CyberDaily", {"target": TARGET, **bundle})
 
+    def test_retained_weekly_identity(self):
+        from monitoring.tests.weekly.verify import artifacts, verify
+        native, qualified, identity = artifacts()
+        self.assertTrue(verify(native, qualified, identity).startswith("weekly-gap/v1/2026-12-07/"))
+        for i in range(3):
+            changed = list(artifacts())
+            changed[i] += b" "
+            with self.subTest(artifact=i), self.assertRaises(ValueError):
+                verify(*changed)
+        original = dict(review=p.decode(native), qualification=p.decode(qualified), identity=p.decode(identity))
+        for key, value in (("reviewDate", "2026-12-14"), ("normalizerRevision", "0" * 40),
+                           ("taskID", self.normalized["taskID"]), ("publicationID", RUN)):
+            altered = deepcopy(original)
+            altered["identity"][key] = value
+            with self.subTest(field=key), self.assertRaises(subprocess.CalledProcessError):
+                p.cue_export("#WeeklyGapPublication", altered)
+        altered = deepcopy(original)
+        altered["qualification"]["gaps"] = []
+        with self.assertRaises(subprocess.CalledProcessError):
+            p.cue_export("#WeeklyGapPublication", altered)
+
     def test_weekly_fixture_independent_of_daily_publication(self):
         # A synthetic coverage-only fixture exercises the real weekly checker offline.
         review = {
