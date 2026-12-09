@@ -3,7 +3,7 @@ import argparse
 import subprocess
 import sys
 
-from .project import ROOT, cue_export, encode, retained_manifest
+from .project import ROOT, cue_export, encode, retained_git, retained_manifest
 
 
 def disposition(manifest, artifact):
@@ -28,12 +28,8 @@ def disposition(manifest, artifact):
 def audit(ref):
     # Keep an unavailable schema or a shallow checkout distinct from a rejected run.
     subprocess.run(["cue", "vet", "./monitoring/results"], cwd=ROOT, check=True)
-    revision = subprocess.check_output(
-        ["git", "rev-parse", "--verify", "--end-of-options", ref + "^{commit}"],
-        cwd=ROOT, text=True,
-    ).strip()
-    names = subprocess.check_output(["git", "ls-tree", "--name-only",
-        revision + ":world/industrial-signals/runs"], cwd=ROOT, text=True).splitlines()
+    revision = retained_git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").decode().strip()
+    names = retained_git("ls-tree", "--name-only", revision + ":world/industrial-signals/runs").decode().splitlines()
     rows = []
     for run_id in names:
         manifest, artifact = retained_manifest("industrial-signals", run_id, revision)
