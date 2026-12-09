@@ -55,7 +55,7 @@ preserves affected record references in the coverage gaps.
 | Native run | Admitted native references | Exact artifact digests | Normalized disposition |
 | --- | ---: | ---: | --- |
 | 20260905T171620Z | 4 | 3/3 | 4 unassessed observations, partial coverage |
-| 20260907T121304Z | 2 | 2/3 | Rejected. The evidence bytes differ from the declared SHA-256. |
+| 20260907T121304Z | 2 | 2/3 | Rejected at byte verification. Separately, the NRC document kind fails its declared native schema in both serializations. |
 | 20260914T123204Z | 0 | 3/3 | Empty admitted run, partial coverage |
 | 20260921T122705Z | 1 | 3/3 | Rejected. The event kind `funding-awarded` is outside the native vocabulary. |
 | 20261127T153805Z | 1 | 3/3 | 1 unassessed observation, partial coverage, day-precision observation date |
@@ -63,7 +63,12 @@ preserves affected record references in the coverage gaps.
 The September 21 manifest records the Git blob ID of its contract file. The
 reader verifies the exact path and blob in the sealing tree before evaluating
 that revision’s domain and phase. The remaining contract revisions identify
-commits. The date-only observation on November 27 remains `2026-11-23`.
+commits. The reader qualifies both manifest and evidence against the declared
+native revision and current mapping. A diagnostic replay of September 7
+found that record 1, `doc.nrc.advanced-manufacturing-initiative.2026-09-04`,
+uses `documentKind: government-program`. Both equal parsed inputs fail the
+original `#DocumentKind` at `ac5721e`. The other three records pass
+their individual native types. The date-only observation on November 27 remains `2026-11-23`.
 
 Run `python -m unittest monitoring.tests.test_constraints_results` to
 reproduce all five dispositions, the adversarial fixtures, backfill and Desk

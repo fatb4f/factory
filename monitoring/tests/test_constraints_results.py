@@ -4,6 +4,7 @@ import subprocess
 import tempfile
 import unittest
 
+from scripts.industrial_constraints_authority import verify_contract_revision
 from monitoring.results import project as p
 from monitoring.results.review import collections
 from monitoring.results.storage import publish
@@ -127,6 +128,15 @@ class ConstraintsResults(unittest.TestCase):
         provenance["channel"] = "official-publication"
         del provenance["publisher"]
         self.rejected()
+
+    def test_native_vocabulary_at_declared_revision(self):
+        # September 5 contains a tender amendment. Current CUE permits its
+        # event kind. The preceding native authority did not yet admit it.
+        previous = p.retained_git("rev-parse", self.manifest["contractRevision"] + "^").decode().strip()
+        self.manifest["contractRevision"] = previous
+        self.assertEqual(len(p.map_constraints(self.payload)["results"]), 4)
+        with self.assertRaises(subprocess.CalledProcessError):
+            verify_contract_revision(p.ROOT, self.manifest, "HEAD", self.records)
 
     def test_all_historical_dispositions(self):
         with self.assertRaisesRegex(ValueError, "artifact_digest_mismatch: evidence.json"):
