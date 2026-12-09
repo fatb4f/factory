@@ -27,7 +27,7 @@ schemaVersion: "factory.defensive.observations/v1"
 
 #Observation: {
 	entity:     null | (string & =~"^[a-f0-9]{64}$")
-	kind:       "release" | "citation" | "reference" | "collection"
+	kind:       "release" | "release-channel-check" | "citation" | "reference" | "collection"
 	scope:      worker.#NonEmptyString
 	source:     worker.#NonEmptyString
 	channel:    worker.#NonEmptyString
@@ -35,11 +35,12 @@ schemaVersion: "factory.defensive.observations/v1"
 	observedAt: time.Time
 	run:        worker.#NonEmptyString
 	digest:     string & =~"^[a-f0-9]{64}$"
-	if kind == "release" {
+	if kind == "release" || kind == "release-channel-check" {
 		_registered: true & list.Contains(standards.ids, scope)
 		channel:     "releases"
 		source:      cyber.#URL
 	}
+	if kind == "release" {revision: worker.#NonEmptyString}
 	if kind == "citation" {
 		scope:    cyber.#Stream
 		source:   cyber.#ID
