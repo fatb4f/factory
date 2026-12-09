@@ -7,7 +7,7 @@
 The commands below exercise the current lock. The retained measurements use
 the original environment recorded below.
 
-From a full Linux checkout with CUE 0.18.0 and Python 3.15.3, use the existing defensive environment. The historical checkout supplies the inputs.Run the test from a revision containing this directory.
+From a full Linux checkout with CUE 0.18.0 and Python 3.15.3, use the existing defensive environment. The historical checkout supplies the inputs. Run the test from a revision containing this directory.
 
 ```sh
 uv sync --locked --project monitoring/defensive --python 3.15.3
