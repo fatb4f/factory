@@ -62,7 +62,11 @@ def verify(publication, tip):
     if len(creations) != 1:
         raise ValueError(f'expected a unique original manifest: {run}')
     tree = git('rev-parse', f'{tip}:{directory}')
-    if any(git('rev-parse', f'{rev}:{directory}') != tree for rev in (creations[0], publication)):
+    seal = creations[0]
+    touched = git('log', '--ancestry-path', '--full-history', '--format=%H',
+                  f'{seal}..{tip}', '--', directory).decode().split()
+    if any(git('ls-tree', rev, '--', directory) != git('ls-tree', seal, '--', directory)
+           for rev in [publication, tip, *touched]):
         raise ValueError(f'historical bundle changed: {run}')
     manifest = decode(read(tip, f'{directory}/manifest.json'))
     required = {'report.md', 'summary.md', 'evidence.json'}
