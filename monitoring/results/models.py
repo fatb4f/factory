@@ -5,6 +5,9 @@ from __future__ import annotations
 
 from typing import Literal, NotRequired, TypedDict
 
+Day = str
+
+
 Name = str
 
 
@@ -37,6 +40,7 @@ class Evidence(TypedDict):
 class Source(TypedDict):
     acquiredAt: Time
     channel: Text
+    family: NotRequired[Text]
     publishedAt: NotRequired[Text]
     publisher: Text
     recordID: Text
@@ -54,7 +58,7 @@ class ResultFields(TypedDict):
     kind: Literal[
         'observation', 'assessment', 'inferred-relationship', 'supported-claim'
     ]
-    observedAt: Time
+    observedAt: Time | Day
     runID: RunID
     schemaVersion: Literal['factory.monitoring-result/v1']
     source: Source
