@@ -150,7 +150,8 @@ def main():
     sources = json.loads(subprocess.check_output(["cue", "export", "./" + str(publish.PROFILE),
                                                   "-e", "weeklySources"]))
     catalogs = {}
-    for kind, source in sources.items():
+    for kind in sorted(sources):
+        source = sources[kind]
         prior = review["sources"].get(kind, {})
         if checking and prior["status"] == "gap":
             gaps.append(f"{kind}: {prior['reason']}")

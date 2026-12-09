@@ -10,16 +10,17 @@ import (
 // The daily watch seals checkedAt for the whole run. The citation's sourceDate
 // and the fact's optional event date/time keep their native meaning and precision.
 #CyberDaily: W={
-	target:      "global-cyber-incidents" | "canadian-surveillance"
-	artifact:    #RunFields.artifact
-	evidenceURI: #URL
-	manifest:    daily.#Manifest
+	target:            "global-cyber-incidents" | "canadian-surveillance"
+	artifact:          #RunFields.artifact
+	evidenceURI:       #URL
+	historicalSources: daily.#Channels
+	manifest:          daily.#Manifest
 	evidence: daily.#RunEvidence & {
 		run_id:             W.manifest.run_id
 		authority_revision: W.manifest.authority_revision
 	}
 	let d = W.evidence
-	let sourceCatalog = daily.sources & d.additionalSources
+	let sourceCatalog = W.historicalSources & d.additionalSources
 	_task: catalog.tasks[daily.profile.task] & {
 		agent:     "projects/cyber-incidents/.agents/AGENTS.md"
 		authority: "contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue"

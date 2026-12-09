@@ -30,8 +30,8 @@ def qualify(path: Path, repos: Path | None):
     if list(selected) != review["runs"]:
         raise ValueError("weekly review differs from committed daily history")
     expected_gaps = native.coverage_gaps([bundle["evidence"] for bundle in selected.values()])
-    expected_gaps.extend(f"{kind}: {source['reason']}" for kind, source in review["sources"].items()
-                         if source["status"] == "gap")
+    expected_gaps.extend(f"{kind}: {review['sources'][kind]['reason']}" for kind in sorted(review["sources"])
+                         if review["sources"][kind]["status"] == "gap")
     if expected_gaps != review["gaps"]:
         raise ValueError("weekly coverage gaps differ from committed daily evidence")
     for finding in findings["findings"]:

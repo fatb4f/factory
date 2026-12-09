@@ -113,6 +113,10 @@ class CyberResults(unittest.TestCase):
         with patch.object(cyber, "retained_git", substituted), self.assertRaisesRegex(ValueError, "projection differs"):
             cyber.verified_bundle("HEAD", RUN)
 
+    def test_revision_before_authority(self):
+        with self.assertRaisesRegex(ValueError, "registered authority"):
+            cyber.declared_sources("1d00217f6bc6bbfecbfe4faf7b8b5a2fc6190cec", {}, {}, {})
+
     def test_prior_pointer(self):
         original = cyber.retained_git
         def stale(*args):

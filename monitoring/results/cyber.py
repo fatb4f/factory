@@ -2,6 +2,7 @@
 from hashlib import sha1, sha256
 from importlib import import_module
 
+from .cyber_authority import declared_sources
 from .project import cue_export, decode, retained_git
 
 PUBLICATION = "projects/cyber-incidents/upstream-monitor"
@@ -44,6 +45,7 @@ def verified_bundle(revision, run_id):
     if (evidence["run_id"] != run_id or evidence["authority_revision"] != manifest["authority_revision"]
             or manifest["subject_revision"] != evidence["authority_revision"]):
         raise ValueError("Cyber manifest and evidence identities differ")
+    catalog = declared_sources(manifest["authority_revision"], manifest, evidence, at_seal)
     previous = evidence["previous_run"]
     if previous is not None and previous >= run_id:
         raise ValueError("invalid Cyber predecessor order")
@@ -69,7 +71,7 @@ def verified_bundle(revision, run_id):
             raise ValueError(f"native Cyber projection differs: {filename}")
     prefix = f"https://github.com/fatb4f/factory/blob/{commit}/{directory}/"
     return {
-        "manifest": manifest, "evidence": evidence, "evidenceURI": prefix + "evidence.json",
+        "historicalSources": catalog, "manifest": manifest, "evidence": evidence, "evidenceURI": prefix + "evidence.json",
         "artifact": {"uri": prefix + "manifest.json", "sha256": sha256(raw).hexdigest()},
     }
 
