@@ -1,0 +1,51 @@
+"""Exercise public PR #364's actual Collections Browser with two retained runs."""
+
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+
+from monitoring.results.project import ROOT, project
+from monitoring.results.review import collections
+
+DESK = "7359030259e9d99854fc70b0f5de115f57dc77f4:personal/ivac/review-desk/"
+
+
+def asset(name):
+    return subprocess.check_output(["git", "show", DESK + name], cwd=ROOT, text=True)
+
+
+def main():
+    runs = [project("engineering-signals", t) for t in ("20260914T123200Z", "20261127T153805Z")]
+    pack = json.dumps(collections(runs)).replace("<", "\\u003c")
+    scripts = "\n".join(asset(name) for name in ("records.mjs", "public/matrix.js", "public/desk.js"))
+    trial = """
+    usePack(pack);
+    selectCollection('Runs');
+    const [first, second] = document.querySelectorAll('#rows button');
+    first.click();
+    document.querySelector('#detail-body button.related').click();
+    if ($('detail-title').textContent !== second.querySelector('.row-title').textContent ||
+        !$('detail-body').textContent.includes('gap.qualification')) throw Error('history or gaps');
+    [...document.querySelectorAll('#detail-body button.related')].at(-1).click();
+    const row = pack.sections.Records[0], body = $('detail-body');
+    if (!body.textContent.includes(row.description) || !body.textContent.includes('acquiredAt') ||
+        row.urls.some(([, url]) => ![...body.querySelectorAll('a')].some(a => a.href === url)))
+      throw Error('summary, provenance or source navigation');
+    document.body.dataset.result = 'monitoring-pass';
+    """
+    html = asset("public/index.html").replace('<script defer src="/desk.js"></script>', '')
+    html = html.replace("</body>", f"<script>{scripts}\nconst pack={pack};\n{trial}</script></body>")
+    with tempfile.TemporaryDirectory() as tmp:
+        page = Path(tmp) / "desk.html"
+        page.write_text(html)
+        dom = subprocess.check_output(["chromium", "--headless", "--disable-gpu", "--disable-background-networking",
+                                       "--user-data-dir=" + tmp + "/profile", "--dump-dom", page.as_uri()],
+                                      timeout=35, text=True)
+    if 'data-result="monitoring-pass"' not in dom:
+        raise SystemExit("Collections Browser trial failed")
+    print("Collections Browser passed history, comparison links, coverage, summaries, provenance and source links")
+
+
+if __name__ == "__main__":
+    main()
