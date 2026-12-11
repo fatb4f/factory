@@ -1,0 +1,32 @@
+{
+  "runID": "20261207T132937Z",
+  "generatedAt": "2026-12-07T13:29:37Z",
+  "outcome": "events_observed",
+  "events": [
+    {
+      "kind": "engineering-event",
+      "id": "event.nam.trimodal-solid-state-electrodes.2026-12-03",
+      "signalKind": "paper",
+      "surface": "energy-storage",
+      "headline": "Particle-packing design of high-active-material solid-state battery cathodes",
+      "mechanism": "Digital-twin diagnostics and trimodal particle-size design preserve ionic percolation while increasing packing density.",
+      "claimedChange": "Authors report 92 wt% active material and 10.3 mAh/cm² at high loading; separate cycling tests retain 80.5% after 2,000 cycles at 2.9 mAh/cm². Commercial scaling is not established.",
+      "maturity": "research",
+      "provenance": {
+        "source": "nature-energy",
+        "channel": "version-of-record",
+        "recordID": "https://doi.org/10.1038/s41560-026-02168-6",
+        "revision": "2026-12-03",
+        "publishedAt": "2026-12-03",
+        "acquiredAt": "2026-12-07T13:29:37Z"
+      },
+      "disposition": "investigate"
+    }
+  ],
+  "coverageGaps": [
+    {
+      "id": "gap.bounded-acquisition",
+      "description": "Bounded primary-source search for November 30–December 6; not exhaustive across monitored surfaces and does not backfill the interval since the September ledger."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "runID": "20261207T132937Z",
+  "phase": "event-watch",
+  "generatedAt": "2026-12-07T13:29:37Z",
+  "contractPath": "contracts/world/industrial-constraints/contract.cue",
+  "contractRevision": "6982dccca2a99aaf0ac4f9ccc8c8b1a5b8b3b5ae",
+  "immutable": true,
+  "artifacts": {
+    "report": "report.md",
+    "summary": "summary.md",
+    "evidence": "evidence.json"
+  },
+  "digests": {
+    "report": "sha256:1de2f5dc3be0bdc35a2bbf9589b3211ec93507996681f203922ac97aa7e3001d",
+    "summary": "sha256:065fe68a8c28c31ad773a482f74717e874ee4e5b4ef727f1c4f2dea0849ea2b8",
+    "evidence": "sha256:2961c40156bf51023c05b69fc3f113be1de372851aad50a96c9dca4a3937f672"
+  },
+  "publication": {
+    "phase": "event-watch",
+    "decision": "admit",
+    "events": [
+      {
+        "kind": "event-observation",
+        "id": "event.nrcan.ontario-grid-flexibility.2026-12-04"
+      }
+    ],
+    "coverageGaps": [
+      {
+        "id": "gap.bounded-acquisition",
+        "description": "Bounded primary-source acquisition November 30 through December 6; no backfill since September. No verified delivered capacity or disbursement.",
+        "affects": []
+      }
+    ]
+  }
+}

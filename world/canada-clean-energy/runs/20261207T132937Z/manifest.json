@@ -1,0 +1,36 @@
+{
+  "runID": "20261207T132937Z",
+  "generatedAt": "2026-12-07T13:29:37Z",
+  "outcome": "events_observed",
+  "events": [
+    {
+      "kind": "clean-energy-event",
+      "id": "event.ontario.sreps-grid-flexibility.2026-12-04",
+      "eventKind": "funding-awarded",
+      "headline": "NRCan announces nearly C$9 million for Hydro One virtual power plant and GrandBridge GridShare; GridShare targets 20 MW flexible local capacity by 2028",
+      "geographies": [
+        "canada"
+      ],
+      "surfaces": [
+        "grid-modernization",
+        "distribution",
+        "clean-electricity-finance"
+      ],
+      "provenance": {
+        "source": "natural-resources-canada",
+        "channel": "news-release",
+        "recordID": "https://www.canada.ca/en/natural-resources-canada/news/2026/12/canada-invests-in-ontarios-electricity-grid-to-enhance-reliability-and-efficiency.html",
+        "revision": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "acquiredAt": "2026-12-07T13:29:37Z"
+      },
+      "disposition": "cross-domain-candidate"
+    }
+  ],
+  "coverageGaps": [
+    {
+      "id": "gap.bounded-acquisition",
+      "description": "Bounded primary-source search for November 30–December 6; not exhaustive across monitored surfaces and does not backfill the interval since the September ledger."
+    }
+  ]
+}

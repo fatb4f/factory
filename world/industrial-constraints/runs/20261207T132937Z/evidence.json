@@ -1,0 +1,75 @@
+[
+  {
+    "kind": "document",
+    "id": "doc.nrcan.ontario-grid-flexibility.2026-12-04",
+    "documentKind": "government-announcement",
+    "provenance": {
+      "source": "institutional-web",
+      "channel": "official-publication",
+      "publisher": "Natural Resources Canada",
+      "recordID": "https://www.canada.ca/en/natural-resources-canada/news/2026/12/canada-invests-in-ontarios-electricity-grid-to-enhance-reliability-and-efficiency.html",
+      "revision": "2026-12-04",
+      "observedSurface": "electricity-grid",
+      "observedAt": "2026-12-04",
+      "acquiredAt": "2026-12-07T13:29:37Z"
+    },
+    "uri": "https://www.canada.ca/en/natural-resources-canada/news/2026/12/canada-invests-in-ontarios-electricity-grid-to-enhance-reliability-and-efficiency.html",
+    "contentType": "text/html"
+  },
+  {
+    "kind": "event-observation",
+    "id": "event.nrcan.ontario-grid-flexibility.2026-12-04",
+    "eventKind": "infrastructure-investment-announced",
+    "headline": "NRCan announced C$8,915,268 for Ontario grid modernization, including Hydro One virtual power plant and GrandBridge GridShare.",
+    "actors": [
+      {
+        "label": "Natural Resources Canada",
+        "entityKind": "organization"
+      },
+      {
+        "label": "Hydro One Networks Inc.",
+        "entityKind": "organization"
+      },
+      {
+        "label": "GrandBridge Energy",
+        "entityKind": "organization"
+      }
+    ],
+    "subjects": [
+      {
+        "label": "Virtual power plant",
+        "entityKind": "project"
+      },
+      {
+        "label": "GridShare",
+        "entityKind": "project"
+      }
+    ],
+    "announcedAt": "2026-12-04",
+    "relevance": {
+      "geographies": [
+        "canada"
+      ],
+      "industrialSurfaces": [
+        "electricity-grid"
+      ],
+      "disposition": "track"
+    },
+    "provenance": {
+      "source": "institutional-web",
+      "channel": "official-publication",
+      "publisher": "Natural Resources Canada",
+      "recordID": "https://www.canada.ca/en/natural-resources-canada/news/2026/12/canada-invests-in-ontarios-electricity-grid-to-enhance-reliability-and-efficiency.html",
+      "revision": "2026-12-04",
+      "observedSurface": "electricity-grid",
+      "observedAt": "2026-12-04",
+      "acquiredAt": "2026-12-07T13:29:37Z"
+    },
+    "evidence": [
+      {
+        "kind": "document",
+        "id": "doc.nrcan.ontario-grid-flexibility.2026-12-04"
+      }
+    ]
+  }
+]
