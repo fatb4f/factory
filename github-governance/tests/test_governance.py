@@ -4,13 +4,14 @@ import os
 from email.message import Message
 from unittest.mock import Mock, patch
 
-from github_evidence_surfaces import Conflict, EvidenceSurfaces, RemoteMcp, rpc_result
+from factory_github_governance.adapter import Conflict, EvidenceSurfaces
+from factory_github_governance.mcp import RemoteMcp, rpc_result
 
 import hashlib
 import json
 import unittest
 
-from github_governance import GitHub, Unavailable, criteria, cue, evaluate
+from factory_github_governance.adapter import GitHub, Unavailable, criteria, cue, evaluate
 
 HEAD = "a" * 40
 OLD = "b" * 40
@@ -77,7 +78,10 @@ class Fixture(GitHub):
                 value["head"]["sha"] = OLD
         return value
 
-    def links(self, number):
+    def inverse_link(self, issue, pr_url, expected):
+        raise Unavailable("Inverse connection unavailable")
+
+    def links(self, number, expected=None):
         return (
             dict(headRefOid=HEAD, baseRefName="main", default="main", mergeStateStatus=self.merge),
             self.urls,
@@ -280,13 +284,15 @@ class SurfaceTests(unittest.TestCase):
 
     def test_mcp_conflict_stops(self):
         self.api.mcp = Mock(return_value={"structuredContent": {"issue": dict(self.issue, number=5)}})
-        with patch("github_evidence_surfaces.direct") as fallback, self.assertRaises(Conflict):
+        with patch("factory_github_governance.transport.github_http") as fallback, self.assertRaises(
+            Conflict
+        ):
             self.api.read("repos/fatb4f/factory/issues/2", None)
         fallback.assert_not_called()
 
     def test_mcp_incomplete_falls_back(self):
         self.api.mcp = Mock(return_value={"content": [{"type": "text", "text": "{}"}]})
-        with patch("github_evidence_surfaces.direct", return_value=self.issue):
+        with patch("factory_github_governance.transport.github_http", return_value=self.issue):
             result = self.api.read("repos/fatb4f/factory/issues/2", None)
         self.assertEqual(result["number"], 2)
         self.assertEqual([r["result"] for r in self.api.receipts], ["unavailable", "observed"])
@@ -302,7 +308,7 @@ class SurfaceTests(unittest.TestCase):
             isDraft=False,
             body="",
         )
-        with patch("github_evidence_surfaces.cli", return_value=view) as call:
+        with patch("factory_github_governance.gh.cli", return_value=view) as call:
             via_gh = self.api.read("repos/fatb4f/factory/pulls/3", None)
         self.assertEqual(call.call_args.args[0][:3], ["pr", "view", "3"])
         self.api.mcp = Mock(
@@ -317,7 +323,7 @@ class SurfaceTests(unittest.TestCase):
                 ]
             }
         )
-        with patch("github_evidence_surfaces.cli", side_effect=Unavailable("gh unavailable")):
+        with patch("factory_github_governance.gh.cli", side_effect=Unavailable("gh unavailable")):
             via_mcp = self.api.read("repos/fatb4f/factory/pulls/3", None)
         self.assertEqual(via_gh, via_mcp)
 
@@ -327,9 +333,9 @@ class SurfaceTests(unittest.TestCase):
             ("repos/fatb4f/factory/issues/2/parent", None, {"number": 1}),
             ("graphql", query, {"data": {"repository": {}}}),
         ]:
-            with patch("github_evidence_surfaces.direct", side_effect=Unavailable("HTTP 403")), patch(
-                "github_evidence_surfaces.cli", return_value=result
-            ) as call:
+            with patch(
+                "factory_github_governance.transport.github_http", side_effect=Unavailable("HTTP 403")
+            ), patch("factory_github_governance.gh.cli", return_value=result) as call:
                 self.assertEqual(self.api.read(operation, payload), result)
                 args, body = call.call_args.args
                 self.assertEqual(args[:4], ["api", "--hostname", "github.com", operation])
@@ -337,9 +343,11 @@ class SurfaceTests(unittest.TestCase):
                 self.assertEqual(body, payload)
 
     def test_partial_graphql(self):
-        with patch("github_evidence_surfaces.direct", return_value={"data": {"repository": None}}), patch(
-            "github_evidence_surfaces.cli", return_value={"errors": [{}]}
-        ), self.assertRaises(Unavailable):
+        with patch(
+            "factory_github_governance.transport.github_http", return_value={"data": {"repository": None}}
+        ), patch("factory_github_governance.gh.cli", return_value={"errors": [{}]}), self.assertRaises(
+            Unavailable
+        ):
             self.api.read("graphql", {"query": "query {}"})
         self.assertEqual([r["result"] for r in self.api.receipts], ["unavailable", "unavailable"])
 
@@ -356,9 +364,108 @@ class SurfaceTests(unittest.TestCase):
             evaluate(self.fixture, 3, HEAD, self.policy)["checks"]["association"]["state"], "fail"
         )
 
+    def test_positive_inverse_cannot_override_wrong_head_or_base(self):
+        self.fixture.inverse_link = Mock(return_value=True)
+        self.fixture.records["issues/2"]["closed_by_pull_requests"] = {
+            "total_count": 1,
+            "references": [{"url": PR}],
+        }
+        for sha, branch in [(OLD, "main"), (HEAD, "other")]:
+            with self.subTest(sha=sha, branch=branch):
+                self.fixture.links = Mock(
+                    return_value=({"headRefOid": sha, "baseRefName": branch}, {ISSUE})
+                )
+                self.assertEqual(
+                    evaluate(self.fixture, 3, HEAD, self.policy)["checks"]["association"]["state"], "fail"
+                )
+
+    def test_unavailable_and_empty_connections(self):
+        self.fixture.links = Mock(side_effect=Unavailable("no PR connection"))
+        self.fixture.claim["disposition"] = "keep-open"
+        for summary, message in [
+            ({}, "Neither"),
+            ({"total_count": 0}, "Neither"),
+            ({"total_count": 0, "references": []}, "No matching"),
+        ]:
+            with self.subTest(summary=summary):
+                self.fixture.records["issues/2"]["closed_by_pull_requests"] = summary
+                result = evaluate(self.fixture, 3, HEAD, self.policy)["checks"]["association"]
+                self.assertEqual(result["state"], "unverified")
+                self.assertIn(message, result["findings"][0]["detail"])
+        self.fixture.inverse_link = Mock(return_value=True)
+        self.assertEqual(
+            evaluate(self.fixture, 3, HEAD, self.policy)["checks"]["association"]["state"], "fail"
+        )
+
+    def test_inverse_pagination_binds_revision(self):
+        def page(nodes, after=None):
+            return {
+                "data": {
+                    "repository": {
+                        "issue": {
+                            "url": ISSUE,
+                            "closedByPullRequestsReferences": {
+                                "nodes": nodes,
+                                "pageInfo": {"hasNextPage": after is not None, "endCursor": after},
+                            },
+                        }
+                    }
+                }
+            }
+
+        api = GitHub("fatb4f/factory")
+        other = {"url": WEB + "/pull/19"}
+        for revision in (HEAD, OLD):
+            api.request = Mock(
+                side_effect=[
+                    page([other], "next"),
+                    page([dict(url=PR, headRefOid=revision, baseRefName="main")]),
+                ]
+            )
+            if revision == HEAD:
+                self.assertTrue(api.inverse_link(2, PR, (HEAD, "main")))
+            else:
+                with self.assertRaises(Conflict):
+                    api.inverse_link(2, PR, (HEAD, "main"))
+            self.assertEqual(
+                [call.args[1]["variables"]["after"] for call in api.request.call_args_list], [None, "next"]
+            )
+        api.request = Mock(return_value=page([other], "repeat"))
+        with self.assertRaises(Unavailable):
+            api.inverse_link(2, PR, (HEAD, "main"))
+
+    def test_forward_revision_conflict_before_next_page(self):
+        api = GitHub("fatb4f/factory")
+        api.request = Mock(
+            return_value={
+                "data": {
+                    "repository": {
+                        "defaultBranchRef": {"name": "main"},
+                        "pullRequest": {
+                            "headRefOid": OLD,
+                            "baseRefName": "main",
+                            "mergeStateStatus": "CLEAN",
+                            "closingIssuesReferences": {
+                                "nodes": [],
+                                "pageInfo": {"hasNextPage": True, "endCursor": "n"},
+                            },
+                        },
+                    }
+                }
+            }
+        )
+        with self.assertRaises(Conflict):
+            api.links(3, (HEAD, "main"))
+        api.request.assert_called_once()
+
+    def test_routes_reject_unknown_or_unsupported_implementation(self):
+        for route in ("fictional", "gh-api-graphql"):
+            with self.assertRaises(ValueError):
+                EvidenceSurfaces("fatb4f/factory", dict(self.policy["routing"], pr=[route]))
+
     def test_wrong_git_ref(self):
         result = Mock(returncode=0, stdout=OLD + "\trefs/pull/3/head\n")
-        with patch("github_evidence_surfaces.subprocess.run", return_value=result), self.assertRaises(
+        with patch("factory_github_governance.git.subprocess.run", return_value=result), self.assertRaises(
             Conflict
         ):
             self.api.git_head(3, HEAD)
@@ -409,6 +516,10 @@ class LiveSurfaceTests(unittest.TestCase):
         number = int(os.environ["FACTORY_GOVERNANCE_SMOKE_PR"])
         expected = os.environ["FACTORY_GOVERNANCE_SMOKE_HEAD"]
         routing = cue("policy.routing")
+        git_api = GitHub(repo, routing)
+        git_api.surfaces.git_head(number, expected)
+        self.assertEqual(git_api.surfaces.receipts[-1]["result"], "observed")
+        print(f"git-ls-remote: observed PR #{number} at {expected}", flush=True)
         # Exercise each route in isolation so fallback cannot mask a broken integration.
         for surface in routing["pr"]:
             if surface == "github-mcp":
@@ -416,14 +527,20 @@ class LiveSurfaceTests(unittest.TestCase):
             with self.subTest(surface=surface):
                 api = GitHub(repo, dict(routing, pr=[surface]))
                 self.assertEqual(api.get(f"pulls/{number}")["head"]["sha"], expected)
-                self.assertEqual(api.surfaces.receipts[-1]["result"], "observed")
+                self.assertEqual(
+                    (api.surfaces.receipts[-1]["result"], api.surfaces.receipts[-1]["surface"]),
+                    ("observed", surface),
+                )
                 print(f"{surface}: observed PR #{number} at {expected}", flush=True)
         for surface in routing["graphql"]:
             with self.subTest(surface=surface):
                 api = GitHub(repo, dict(routing, graphql=[surface]))
                 metadata, _ = api.links(number)
                 self.assertEqual(metadata["headRefOid"], expected)
-                self.assertEqual(api.surfaces.receipts[-1]["result"], "observed")
+                self.assertEqual(
+                    (api.surfaces.receipts[-1]["result"], api.surfaces.receipts[-1]["surface"]),
+                    ("observed", surface),
+                )
                 print(f"{surface}: observed PR #{number} at {expected}", flush=True)
 
 

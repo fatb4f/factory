@@ -1,6 +1,6 @@
 # GitHub governance reporting
 
-The [CUE contract](../../.github/governance/contract.cue) defines the evidence
+The [CUE contract](../../github-governance/src/factory_github_governance/contracts/contract.cue) defines the evidence
 inventory, declaration, five check results and status mapping. The Actions
 workflow reads a PR as data and executes the base repository revision. It
 publishes the observed SHA, per-check findings and criterion permalinks in its
@@ -54,7 +54,7 @@ changes also trigger a fresh observation once the workflow exists on main.
 | Check | Required observation |
 | --- | --- |
 | Hierarchy | Work issue URL and stable key plus native parent URL and stable key |
-| Association | Work issue in the PR’s paginated GitHub closing-issue connection, including manual links |
+| Association | PR-side closingIssuesReferences and issue-side closedByPullRequestsReferences, both paginated. A contradictory revision fails the check. A missing connection remains unknown |
 | Reciprocity | Both comment identities, reciprocal links and identical milestone and head |
 | Acceptance | Every current issue criterion mapped to qualifying evidence |
 | Disposition | Open issue and merge-ready PR, compatible native closing set and a matching GitHub cross-reference closure decision |
@@ -72,10 +72,15 @@ Use the named commit status, **Factory / GitHub governance**, to read the verdic
 
 ## Qualification and promotion
 
-Run `python3 -B scripts/test_github_governance.py -v` with Factory’s pinned CUE
-on PATH. To reproduce the generated dataclass, use the provisioned Factory
-code-generation environment and compare
-`bash scripts/generate_github_handoff.sh` with `scripts/github_handoff_generated.py`.
+Install the project with `uv sync --project github-governance --locked`. The
+installed `factory-github-governance` command resolves CUE resources from its
+distribution and works outside the checkout. CUE 0.16.1 must be on PATH.
+`scripts/github_governance.py` forwards existing callers to the locked command.
+
+Run `bash github-governance/tests/qualify-wheel.sh` to exercise the CLI, MCP
+host protocol and focused suite in a clean wheel installation. CI compares
+the generated handoff dataclass and projected pyproject.toml to CUE, then
+retains the five-check report as a read-only PR workflow artifact.
 
 The optional status is a snapshot. Before promoting, record live positive,
 negative and inaccessible-evidence runs, same-head evidence edits and retries,

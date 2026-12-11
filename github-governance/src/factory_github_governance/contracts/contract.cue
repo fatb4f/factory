@@ -16,8 +16,10 @@ import "list"
 }
 
 // Verified endpoints and outcome vocabulary for the reporting adapter.
-#Surface: "git-ls-remote" | "github-mcp" | "gh-pr-view" | "gh-api-rest" | "gh-api-graphql" | "github-rest" | "github-graphql"
+#Surface: or([for _, surfaces in modules for name, _ in surfaces {name}])
 policy: {
+	mode: "reporting"
+	promotion: {sameHeadEvidenceInvalidation: "required", explicitApproval: "required"}
 	routing: {
 		issue: ["github-mcp", "github-rest", "gh-api-rest"]
 		pr: ["gh-pr-view", "github-mcp", "github-rest", "gh-api-rest"]

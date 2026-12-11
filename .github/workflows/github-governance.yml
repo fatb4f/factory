@@ -37,6 +37,14 @@ jobs:
       - uses: cue-lang/setup-cue@1713281ae501e533ff06108005dffeab9e2e5203
         with:
           version: v0.16.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: 0.13.13
+          enable-cache: false
+      - name: Install the locked governance command
+        run: |
+          python3 python-stack/project_to_toml.py check github-governance
+          uv sync --project github-governance --locked --no-dev --no-editable
       - name: Report against the current head
         env:
           FACTORY_GITHUB_MCP_TOKEN: ${{ secrets.FACTORY_GITHUB_MCP_READ_TOKEN }}
@@ -52,13 +60,13 @@ jobs:
           [[ $(jq -r '.base.ref' <<< "$current") == main ]]
           head=$(jq -r '.head.sha' <<< "$current")
           [[ -z "$EVENT_HEAD" || "$EVENT_HEAD" == "$head" ]] || exit 0
-          python3 -B scripts/github_governance.py --repo "$GITHUB_REPOSITORY" \
+          github-governance/.venv/bin/factory-github-governance --repo "$GITHUB_REPOSITORY" \
             --pr "$PR_NUMBER" --head "$head" > "$RUNNER_TEMP/report.json"
           # JSON is escaped inside an HTML pre element to keep evidence inert.
           python3 -c 'import html,sys; print("<pre>"+html.escape(open(sys.argv[1]).read())+"</pre>")' \
             "$RUNNER_TEMP/report.json" >> "$GITHUB_STEP_SUMMARY"
           [[ $(gh api "$path" --jq .head.sha) == "$head" ]] || exit 0
-          policy=$(cue export ./.github/governance -e policy)
+          policy=$(cue export ./github-governance/src/factory_github_governance/contracts -e policy)
           verdict=$(jq -er '.state' "$RUNNER_TEMP/report.json")
           state=$(jq -er --arg v "$verdict" '.statusStates[$v]' <<< "$policy")
           gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$head" \
