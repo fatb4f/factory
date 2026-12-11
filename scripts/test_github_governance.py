@@ -1,5 +1,6 @@
 import copy
 import io
+import os
 from email.message import Message
 from unittest.mock import Mock, patch
 
@@ -397,6 +398,33 @@ class SurfaceTests(unittest.TestCase):
                 ["initialize", "notifications/initialized", "tools/call", "tools/call"],
             )
             self.assertEqual(client.headers["MCP-Protocol-Version"], "2025-06-18")
+
+
+@unittest.skipUnless(
+    os.environ.get("FACTORY_GOVERNANCE_SMOKE_PR"), "requires a live PR and read-only GitHub access"
+)
+class LiveSurfaceTests(unittest.TestCase):
+    def test_hosted_read_transports(self):
+        repo = os.environ["GITHUB_REPOSITORY"]
+        number = int(os.environ["FACTORY_GOVERNANCE_SMOKE_PR"])
+        expected = os.environ["FACTORY_GOVERNANCE_SMOKE_HEAD"]
+        routing = cue("policy.routing")
+        # Exercise each route in isolation so fallback cannot mask a broken integration.
+        for surface in routing["pr"]:
+            if surface == "github-mcp":
+                continue  # Connected-host qualification is recorded separately.
+            with self.subTest(surface=surface):
+                api = GitHub(repo, dict(routing, pr=[surface]))
+                self.assertEqual(api.get(f"pulls/{number}")["head"]["sha"], expected)
+                self.assertEqual(api.surfaces.receipts[-1]["result"], "observed")
+                print(f"{surface}: observed PR #{number} at {expected}", flush=True)
+        for surface in routing["graphql"]:
+            with self.subTest(surface=surface):
+                api = GitHub(repo, dict(routing, graphql=[surface]))
+                metadata, _ = api.links(number)
+                self.assertEqual(metadata["headRefOid"], expected)
+                self.assertEqual(api.surfaces.receipts[-1]["result"], "observed")
+                print(f"{surface}: observed PR #{number} at {expected}", flush=True)
 
 
 if __name__ == "__main__":

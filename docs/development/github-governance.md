@@ -115,3 +115,8 @@ on the selected account and return its standard MCP CallToolResult as a JSON
 line on stdin. Stdout contains the final report. An embedded Python host can
 pass the same callback to `GitHub(repo, routing, mcp=callback)`. A truncated
 issue-side reference list cannot prove absence or establish closure behavior.
+
+The read-only `qualify-governance-read-surfaces` CI job exercises each HTTPS
+and gh route individually against the event PR and SHA. It tests candidate
+adapter code without publication privileges. The reporting workflow publishes
+the governance verdict using the trusted base revision.

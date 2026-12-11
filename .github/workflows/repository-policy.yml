@@ -34,3 +34,25 @@ jobs:
 
       - name: Validate task worktree procedure
         run: bash scripts/test-create-task-worktree.sh
+
+  qualify-governance-read-surfaces:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: cue-lang/setup-cue@1713281ae501e533ff06108005dffeab9e2e5203
+        with:
+          version: v0.16.1
+      - name: Exercise authenticated GitHub reads independently
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FACTORY_GOVERNANCE_SMOKE_PR: ${{ github.event.pull_request.number }}
+          FACTORY_GOVERNANCE_SMOKE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python3 -B scripts/test_github_governance.py LiveSurfaceTests -v
