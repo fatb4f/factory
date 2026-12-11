@@ -39,6 +39,7 @@ jobs:
           version: v0.16.1
       - name: Report against the current head
         env:
+          FACTORY_GITHUB_MCP_TOKEN: ${{ secrets.FACTORY_GITHUB_MCP_READ_TOKEN }}
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
           EVENT_HEAD: ${{ github.event.pull_request.head.sha }}

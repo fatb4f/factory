@@ -85,3 +85,33 @@ issue, review and comment changes and test the required check in a staging
 ruleset for circular merge-state dependencies. Record approval in the umbrella
 before changing the target ruleset. Confirm actual merge and issue state
 after an authorized integration.
+
+## GitHub evidence surfaces
+
+CUE defines the acquisition order by operation. Each report records the attempted
+surface, operation, check and outcome. A conflicting object identity stops that
+read. A transport failure or incomplete projection allows another configured
+surface to supply the same observation.
+
+| Operation | Programmatic surfaces |
+| --- | --- |
+| Current head and PR metadata | Git smart HTTP `ls-remote` for the PR ref, `gh pr view`, GitHub MCP `pull_request_read`, REST and `gh api` |
+| Issue identity, criteria and inverse native PR links | GitHub MCP `issue_read`, REST and `gh api` |
+| Parent, comments, review, workflow run and Git blob identity | GitHub REST via HTTPS or `gh api` |
+| Native association, closure prediction, merge state and check rollup | GitHub GraphQL via HTTPS or `gh api graphql`; an exact issue-side MCP reference can corroborate the pair |
+
+The default CLI uses the active github.com CLI login or `GH_TOKEN` where
+available. The optional `FACTORY_GITHUB_MCP_TOKEN` enables the official
+read-only GitHub MCP endpoint. In Actions, configure the dedicated
+`FACTORY_GITHUB_MCP_READ_TOKEN` secret to enable that route. The other routes
+work independently. Git ref availability supplies corroboration; a ref mismatch
+invalidates the head. GitHub Actions REST supplies run evidence and the Checks
+rollup supplies status evidence.
+
+A host with a connected GitHub MCP account can invoke the adapter with
+`--mcp-host`. The adapter writes one JSON object with `tool` and `arguments` per
+line to stderr. Dispatch `issue_read` or `pull_request_read` with method `get`
+on the selected account and return its standard MCP CallToolResult as a JSON
+line on stdin. Stdout contains the final report. An embedded Python host can
+pass the same callback to `GitHub(repo, routing, mcp=callback)`. A truncated
+issue-side reference list cannot prove absence or establish closure behavior.

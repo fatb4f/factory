@@ -16,10 +16,17 @@ import "list"
 }
 
 // Verified endpoints and outcome vocabulary for the reporting adapter.
+#Surface: "git-ls-remote" | "github-mcp" | "gh-pr-view" | "gh-api-rest" | "gh-api-graphql" | "github-rest" | "github-graphql"
 policy: {
+	routing: {
+		issue: ["github-mcp", "github-rest", "gh-api-rest"]
+		pr: ["gh-pr-view", "github-mcp", "github-rest", "gh-api-rest"]
+		rest: ["github-rest", "gh-api-rest"]
+		graphql: ["github-graphql", "gh-api-graphql"]
+	}
 	api: {
 		hierarchy: ["issues/{issue}", "issues/{issue}/parent"]
-		association: ["PullRequest.closingIssuesReferences"]
+		association: ["PullRequest.closingIssuesReferences", "Issue.closedByPullRequestsReferences"]
 		reciprocity: ["issues/comments/{issueComment}", "issues/comments/{prComment}"]
 		acceptance: ["issues/{issue}.body", "pulls/{pr}/reviews/{id}", "issues/comments/{id}", "actions/runs/{id}"]
 		disposition: ["PullRequest.mergeStateStatus", "PullRequest.closingIssuesReferences", "Repository.defaultBranchRef", "CrossReferencedEvent.willCloseTarget", "Commit.statusCheckRollup", "pulls/{pr}", "issues/{issue}"]
@@ -35,6 +42,7 @@ policy: {
 	state:   #State
 	detail:  string & !=""
 	source?: string
+	surfaces?: [...#Surface]
 }
 #Outcome: {
 	findings: [#Finding, ...#Finding]
@@ -46,6 +54,13 @@ policy: {
 #Report: {
 	head: string & =~"^[0-9a-f]{40}$"
 	pr:   int & >0
+	acquisition: [...{
+		scope:     string
+		operation: string
+		surface:   #Surface
+		result:    "observed" | "unavailable" | "conflict"
+		detail?:   string
+	}]
 	checks: {for k, _ in policy.api {(k): #Outcome}}
 	let states = [for _, c in checks {c.state}]
 	if list.Contains(states, "fail") {state: "fail"}

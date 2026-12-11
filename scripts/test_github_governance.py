@@ -1,4 +1,10 @@
 import copy
+import io
+from email.message import Message
+from unittest.mock import Mock, patch
+
+from github_evidence_surfaces import Conflict, EvidenceSurfaces, RemoteMcp, rpc_result
+
 import hashlib
 import json
 import unittest
@@ -249,6 +255,148 @@ class GovernanceTests(unittest.TestCase):
         self.assertEqual(self.run_report()["state"], "pass")
         self.api.records["actions/runs/99"]["head_sha"] = OLD
         self.check("acceptance", "fail")
+
+
+class SurfaceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.policy = cue("policy")
+
+    def setUp(self):
+        self.api = EvidenceSurfaces("fatb4f/factory", self.policy["routing"])
+        self.fixture = Fixture()
+        self.issue = dict(self.fixture.records["issues/2"], number=2)
+
+    def test_mcp_issue(self):
+        callback = Mock(return_value={"structuredContent": {"issue": self.issue}})
+        self.api.mcp = callback
+        got = self.api.read("repos/fatb4f/factory/issues/2", None)
+        self.assertEqual(got["html_url"], ISSUE)
+        callback.assert_called_once_with(
+            "issue_read", {"owner": "fatb4f", "repo": "factory", "method": "get", "issue_number": 2}
+        )
+        self.assertEqual(self.api.receipts[-1]["surface"], "github-mcp")
+
+    def test_mcp_conflict_stops(self):
+        self.api.mcp = Mock(return_value={"structuredContent": {"issue": dict(self.issue, number=5)}})
+        with patch("github_evidence_surfaces.direct") as fallback, self.assertRaises(Conflict):
+            self.api.read("repos/fatb4f/factory/issues/2", None)
+        fallback.assert_not_called()
+
+    def test_mcp_incomplete_falls_back(self):
+        self.api.mcp = Mock(return_value={"content": [{"type": "text", "text": "{}"}]})
+        with patch("github_evidence_surfaces.direct", return_value=self.issue):
+            result = self.api.read("repos/fatb4f/factory/issues/2", None)
+        self.assertEqual(result["number"], 2)
+        self.assertEqual([r["result"] for r in self.api.receipts], ["unavailable", "observed"])
+
+    def test_gh_native_and_mcp_pr(self):
+        view = dict(
+            number=3,
+            url=PR,
+            headRefOid=HEAD,
+            baseRefOid=OLD,
+            baseRefName="main",
+            state="OPEN",
+            isDraft=False,
+            body="",
+        )
+        with patch("github_evidence_surfaces.cli", return_value=view) as call:
+            via_gh = self.api.read("repos/fatb4f/factory/pulls/3", None)
+        self.assertEqual(call.call_args.args[0][:3], ["pr", "view", "3"])
+        self.api.mcp = Mock(
+            return_value={
+                "content": [
+                    {
+                        "type": "text",
+                        "text": json.dumps(
+                            dict(self.fixture.records["pulls/3"], html_url=PR, number=3, body="")
+                        ),
+                    }
+                ]
+            }
+        )
+        with patch("github_evidence_surfaces.cli", side_effect=Unavailable("gh unavailable")):
+            via_mcp = self.api.read("repos/fatb4f/factory/pulls/3", None)
+        self.assertEqual(via_gh, via_mcp)
+
+    def test_gh_api_rest_and_graphql(self):
+        query = {"query": "query { viewer { login } }", "variables": {}}
+        for operation, payload, result in [
+            ("repos/fatb4f/factory/issues/2/parent", None, {"number": 1}),
+            ("graphql", query, {"data": {"repository": {}}}),
+        ]:
+            with patch("github_evidence_surfaces.direct", side_effect=Unavailable("HTTP 403")), patch(
+                "github_evidence_surfaces.cli", return_value=result
+            ) as call:
+                self.assertEqual(self.api.read(operation, payload), result)
+                args, body = call.call_args.args
+                self.assertEqual(args[:4], ["api", "--hostname", "github.com", operation])
+                self.assertEqual(args[4:], ["--input", "-"] if payload else ["--method", "GET"])
+                self.assertEqual(body, payload)
+
+    def test_partial_graphql(self):
+        with patch("github_evidence_surfaces.direct", return_value={"data": {"repository": None}}), patch(
+            "github_evidence_surfaces.cli", return_value={"errors": [{}]}
+        ), self.assertRaises(Unavailable):
+            self.api.read("graphql", {"query": "query {}"})
+        self.assertEqual([r["result"] for r in self.api.receipts], ["unavailable", "unavailable"])
+
+    def test_native_inverse_and_conflict(self):
+        self.fixture.records["issues/2"]["closed_by_pull_requests"] = {
+            "total_count": 1,
+            "references": [{"url": PR}],
+        }
+        self.fixture.links = Mock(side_effect=Unavailable("No GraphQL"))
+        report = evaluate(self.fixture, 3, HEAD, self.policy)
+        self.assertEqual(report["checks"]["association"]["state"], "pass")
+        self.fixture.links = Mock(return_value=({"headRefOid": HEAD, "baseRefName": "main"}, set()))
+        self.assertEqual(
+            evaluate(self.fixture, 3, HEAD, self.policy)["checks"]["association"]["state"], "fail"
+        )
+
+    def test_wrong_git_ref(self):
+        result = Mock(returncode=0, stdout=OLD + "\trefs/pull/3/head\n")
+        with patch("github_evidence_surfaces.subprocess.run", return_value=result), self.assertRaises(
+            Conflict
+        ):
+            self.api.git_head(3, HEAD)
+        self.assertEqual(self.api.receipts[-1]["result"], "conflict")
+
+    def test_mcp_http_json_and_stream(self):
+        packet = json.dumps({"id": 2, "jsonrpc": "2.0", "result": {"ok": True}}).encode()
+        stream = (
+            b'event: message\ndata: {"jsonrpc":"2.0","method":"notifications/message"}\n\n'
+            + b"data: "
+            + packet
+            + b"\n\n"
+        )
+        for content, mime in [(packet, "application/json"), (stream, "text/event-stream")]:
+            response = io.BytesIO(content)
+            response.headers = Message()
+            response.headers["Content-Type"] = mime
+            self.assertEqual(rpc_result(response, 2), {"ok": True})
+
+    def test_remote_negotiation(self):
+        client = RemoteMcp("fixture")
+        result = {"structuredContent": {"issue": self.issue}}
+        with patch.object(
+            client,
+            "post",
+            side_effect=[
+                {"protocolVersion": "2025-06-18", "capabilities": {"tools": {}}},
+                {},
+                result,
+                result,
+            ],
+        ) as calls:
+            for _ in range(2):
+                self.assertEqual(client("issue_read", {"method": "get"}), result)
+            self.assertEqual(
+                [c.args[0] for c in calls.call_args_list],
+                ["initialize", "notifications/initialized", "tools/call", "tools/call"],
+            )
+            self.assertEqual(client.headers["MCP-Protocol-Version"], "2025-06-18")
 
 
 if __name__ == "__main__":

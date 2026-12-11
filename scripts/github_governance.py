@@ -5,16 +5,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
 import re
 import subprocess
 import sys
 from functools import cache
 from pathlib import Path
 from typing import Any, Callable, Literal, TypedDict
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
-
+from github_evidence_surfaces import Conflict, EvidenceSurfaces, McpCall, Unavailable, host_call
 from github_handoff_generated import Handoff
 
 CONTRACT = Path(__file__).resolve().parents[1] / ".github/governance/contract.cue"
@@ -26,6 +23,7 @@ class Finding(TypedDict, total=False):
     state: State
     detail: str
     source: str
+    surfaces: list[str]
 
 
 def finding(state: State, detail: str, source: str = "") -> Finding:
@@ -33,14 +31,6 @@ def finding(state: State, detail: str, source: str = "") -> Finding:
     if source:
         result["source"] = source
     return result
-
-
-class Unavailable(Exception):
-    """The requested observation could not be established."""
-
-
-class Conflict(Exception):
-    """Acquired evidence contradicts the contract."""
 
 
 def cue(expression: str, data: Object | None = None) -> Object:
@@ -68,28 +58,15 @@ def declaration(body: str) -> Handoff:
 
 
 class GitHub:
-    def __init__(self, repo: str):
+    def __init__(self, repo: str, routing: Object | None = None, mcp: McpCall | None = None):
         if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
             raise ValueError("Invalid repository")
+        self.surfaces = EvidenceSurfaces(repo, routing or cue("policy.routing"), mcp)
         self.repo = repo
         self.web = f"https://github.com/{repo}"
 
     def request(self, path: str, data: Object | None = None) -> Object:
-        headers = {"Accept": "application/vnd.github+json", "User-Agent": "factory-governance"}
-        if token := os.environ.get("GH_TOKEN"):
-            headers["Authorization"] = f"Bearer {token}"
-        request = Request(
-            f"https://api.github.com/{path}",
-            headers=headers,
-            data=json.dumps(data).encode() if data is not None else None,
-        )
-        try:
-            with urlopen(request, timeout=20) as response:
-                return json.load(response)
-        except HTTPError as exc:
-            raise Unavailable(f"GitHub HTTP {exc.code} for {path}") from exc
-        except (URLError, TimeoutError, ValueError) as exc:
-            raise Unavailable(f"GitHub response unavailable for {path}") from exc
+        return self.surfaces.read(path, data)
 
     def get(self, path: str) -> Object:
         return self.request(f"repos/{self.repo}/{path}")
@@ -97,7 +74,7 @@ class GitHub:
     def only_governance_unstable(self, head: str, context: str) -> bool:
         # A previous optional governance status can itself cause UNSTABLE.
         # A truncated or missing rollup cannot establish exclusive causation.
-        query = """query($owner:String!, $repo:String!, $oid:GitObjectID!) {
+        query = """query GovernanceRollup($owner:String!, $repo:String!, $oid:GitObjectID!) {
           repository(owner:$owner,name:$repo) { object(oid:$oid) { ... on Commit {
             statusCheckRollup { contexts(first:100) {
               pageInfo { hasNextPage }
@@ -131,7 +108,7 @@ class GitHub:
         return own_failure
 
     def closure(self, issue: int, pr_url: str) -> bool:
-        query = """query($owner:String!, $repo:String!, $issue:Int!, $after:String) {
+        query = """query GovernanceClosure($owner:String!, $repo:String!, $issue:Int!, $after:String) {
           repository(owner:$owner,name:$repo) { issue(number:$issue) {
             timelineItems(itemTypes:[CROSS_REFERENCED_EVENT],first:100,after:$after) {
               nodes { ... on CrossReferencedEvent { willCloseTarget
@@ -175,7 +152,7 @@ class GitHub:
         return values.pop()
 
     def links(self, number: int) -> tuple[Object, set[str]]:
-        query = """query($owner:String!, $repo:String!, $pr:Int!, $after:String) {
+        query = """query GovernanceAssociation($owner:String!, $repo:String!, $pr:Int!, $after:String) {
           repository(owner:$owner,name:$repo) { defaultBranchRef { name }
             pullRequest(number:$pr) { headRefOid baseRefName mergeStateStatus
               closingIssuesReferences(first:100, after:$after) {
@@ -258,21 +235,43 @@ def require(condition: bool, reason: str) -> None:
         raise Conflict(reason)
 
 
-def evaluate(api: GitHub, number: int, head: str, policy: Object) -> Object:
-    get = cache(api.get)
-    native = cache(lambda: api.links(number))
+def evaluate(api: GitHub, number: int, head: str, policy: Object, *, verify_git: bool = False) -> Object:
+    sources: set[str] = set()
+
+    def memoized_read(fn):
+        @cache
+        def cached(*args):
+            start = len(api.surfaces.receipts)
+            value = fn(*args)
+            return value, {r["surface"] for r in api.surfaces.receipts[start:] if r["result"] == "observed"}
+
+        def read(*args):
+            value, used = cached(*args)
+            sources.update(used)
+            return value
+
+        return read
+
+    get = memoized_read(api.get)
+    native = memoized_read(lambda: api.links(number))
     pr_path = f"pulls/{number}"
     pr_url = f"{api.web}/pull/{number}"
     checks = {}
 
     def finish() -> Object:
-        return cue("#Report", {"head": head, "pr": number, "checks": checks})
+        return cue(
+            "#Report", {"head": head, "pr": number, "checks": checks, "acquisition": api.surfaces.receipts}
+        )
 
     def all_checks(result: list[Finding]) -> Object:
         checks.update({name: {"findings": result} for name in policy["api"]})
         return finish()
 
     try:
+        if verify_git:
+            api.surfaces.git_head(number, head)
+            if api.surfaces.receipts[-1]["result"] == "observed":
+                sources.add("git-ls-remote")
         pr = get(pr_path)
         if pr["head"]["sha"] != head:
             raise Unavailable("Supplied head has been superseded")
@@ -305,7 +304,20 @@ def evaluate(api: GitHub, number: int, head: str, policy: Object) -> Object:
         return data, urls
 
     def association() -> list[Finding]:
-        _, urls = link_data()
+        summary = get(issue_path).get("closed_by_pull_requests", {})
+        refs = summary.get("references", [])
+        inverse = any(ref.get("url") == pr_url for ref in refs)
+        complete = isinstance(summary.get("total_count"), int) and summary["total_count"] == len(refs)
+        try:
+            _, urls = link_data()
+        except Unavailable:
+            if inverse:
+                return [finding("pass", "Issue-side native PR reference confirmed", pr_url)]
+            if complete:
+                raise Unavailable("Issue-side native connection contains no matching PR")
+            raise
+        if (inverse and issue_url not in urls) or (complete and not inverse and issue_url in urls):
+            raise Conflict("Issue-side and PR-side native association evidence disagree")
         if issue_url not in urls:
             raise Unavailable("No native association confirmed for the declared work issue")
         return [finding("pass", "Native PR association confirmed", issue_url)]
@@ -425,12 +437,24 @@ def evaluate(api: GitHub, number: int, head: str, policy: Object) -> Object:
         acceptance=acceptance,
         disposition=disposition,
     )
+    handoff_sources = sources.copy()
     for name in policy["api"]:
-        checks[name] = {"findings": observe(methods[name])}
+        api.surfaces.scope = name
+        sources.clear()
+        sources.update(handoff_sources)
+        start = len(api.surfaces.receipts)
+        findings = observe(methods[name])
+        sources.update(r["surface"] for r in api.surfaces.receipts[start:] if r["result"] == "observed")
+        for entry in findings:
+            entry["surfaces"] = sorted(sources)
+        checks[name] = {"findings": findings}
+    api.surfaces.scope = "head-readback"
     try:
         current = api.get(pr_path)
         if any(current[k] != pr[k] for k in ("head", "body", "base", "state", "draft")):
             raise Unavailable("PR changed during evidence collection")
+    except Conflict as exc:
+        return all_checks([finding("fail", str(exc))])
     except (Unavailable, KeyError) as exc:
         return all_checks([finding("unverified", str(exc))])
     return finish()
@@ -441,10 +465,15 @@ def main() -> None:
     parser.add_argument("--repo", required=True)
     parser.add_argument("--pr", type=int, required=True)
     parser.add_argument("--head", required=True)
+    parser.add_argument(
+        "--mcp-host", action="store_true", help="Dispatch MCP reads over stderr/stdin JSON lines"
+    )
     args = parser.parse_args()
     if args.pr < 1 or not re.fullmatch("[a-f0-9]{40}", args.head):
         parser.error("Expected a positive PR number and a full head SHA")
-    report = evaluate(GitHub(args.repo), args.pr, args.head, cue("policy"))
+    policy = cue("policy")
+    api = GitHub(args.repo, policy["routing"], host_call if args.mcp_host else None)
+    report = evaluate(api, args.pr, args.head, policy, verify_git=True)
     json.dump(report, sys.stdout, indent=2)
     print()
 
