@@ -29,5 +29,8 @@ jobs:
       - name: Validate concrete tracker issues and projections
         run: python3 scripts/test_tracker_contract.py
 
+      - name: Validate GitHub governance reporting fixtures
+        run: python3 -B scripts/test_github_governance.py -v
+
       - name: Validate task worktree procedure
         run: bash scripts/test-create-task-worktree.sh

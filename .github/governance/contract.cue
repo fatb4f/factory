@@ -1,0 +1,54 @@
+package governance
+
+import "list"
+
+#Key: string & =~"^(engineering|evidence):[a-z0-9][a-z0-9._:/-]*$"
+#Handoff: {
+	issue:        int & >0
+	key:          #Key
+	parent:       int & >0
+	parentKey:    #Key
+	milestone:    string & =~"^[a-z0-9][a-z0-9-]{0,63}$"
+	disposition:  "keep-open" | "close-on-merge"
+	issueComment: int & >0
+	prComment:    int & >0
+	evidence!: [=~"^[a-f0-9]{64}$"]: string & =~"^https://github.com/"
+}
+
+// Verified endpoints and outcome vocabulary for the reporting adapter.
+policy: {
+	api: {
+		hierarchy: ["issues/{issue}", "issues/{issue}/parent"]
+		association: ["PullRequest.closingIssuesReferences"]
+		reciprocity: ["issues/comments/{issueComment}", "issues/comments/{prComment}"]
+		acceptance: ["issues/{issue}.body", "pulls/{pr}/reviews/{id}", "issues/comments/{id}", "actions/runs/{id}"]
+		disposition: ["PullRequest.mergeStateStatus", "PullRequest.closingIssuesReferences", "Repository.defaultBranchRef", "CrossReferencedEvent.willCloseTarget", "Commit.statusCheckRollup", "pulls/{pr}", "issues/{issue}"]
+	}
+	// This personal repository delegates judgment to its owner.
+	decisionLogins: ["fatb4f"]
+	statusContext: "Factory / GitHub governance"
+	statusStates: {pass: "success", fail: "failure", unverified: "error"}
+}
+
+#State: "pass" | "fail" | "unverified"
+#Finding: {
+	state:   #State
+	detail:  string & !=""
+	source?: string
+}
+#Outcome: {
+	findings: [#Finding, ...#Finding]
+	let states = [for f in findings {f.state}]
+	if list.Contains(states, "fail") {state: "fail"}
+	if !list.Contains(states, "fail") && list.Contains(states, "unverified") {state: "unverified"}
+	if list.MinItems(states, 1) && !list.Contains(states, "fail") && !list.Contains(states, "unverified") {state: "pass"}
+}
+#Report: {
+	head: string & =~"^[0-9a-f]{40}$"
+	pr:   int & >0
+	checks: {for k, _ in policy.api {(k): #Outcome}}
+	let states = [for _, c in checks {c.state}]
+	if list.Contains(states, "fail") {state: "fail"}
+	if !list.Contains(states, "fail") && list.Contains(states, "unverified") {state: "unverified"}
+	if !list.Contains(states, "fail") && !list.Contains(states, "unverified") {state: "pass"}
+}

@@ -225,7 +225,8 @@ request ready:
 4. record exact commands and any pre-existing or environment-specific failures
    in the pull request;
 5. push the task branch and open a pull request to `main` with the stable issue
-   key and closing issue reference.
+   key, work issue and parent URLs, and the intended issue disposition. Follow
+   the [GitHub governance handoff](github-governance.md).
 
 `repository-policy` is the stable required check for branch protection. The
 full contract workflow remains visible on every pull request; promote it to a
