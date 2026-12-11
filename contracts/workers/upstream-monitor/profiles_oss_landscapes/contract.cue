@@ -88,7 +88,10 @@ profile: {
 	}
 	if status != "coverage_gap" {
 		#ReviewData
-		snapshot: {id: scope.id, name: scope.title}
+		snapshot: {id: scope.id, name: scope.title, projects: [...{forecasts?: [...research.#WeeklyForecast]}]}
+		if scope.id == research.#TrainingID {
+			training: projects: [string]: forecasts: [...research.#WeeklyForecast]
+		}
 		#Sources: scope.sources
 		if scope.id == research.#PortalID && status != "changed" {
 			_noDeltas: [for _, p in Result.portal.projects {count: 0 & len(p.changes)}]

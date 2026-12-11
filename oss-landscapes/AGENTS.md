@@ -76,3 +76,26 @@ intake.
 
 ## Engineering changes
 Follow `contracts/state/tracker.cue`, `.github/ISSUES/AGENTS.md` and `docs/development/codex-github-workflow.md` for durable repository changes. Validate CUE and implementation before merging.
+
+## Offline presentation
+
+From the Factory checkout, run `python3 oss-landscapes/presentation.py <full-commit>`
+for the registry. Add `--weekly <expected-UTC-run-ID>` for a specific scheduled
+review, or `--manual <repository-relative-public-receipt.json>` for a manual
+review at that revision. The weekly selector is an explicit freshness input.
+Missing publication yields a registry with a gap. A mismatched or unverified
+publication exits nonzero. The standards section uses the weekly adapter's
+Python dependencies and records a reporting gap if that projection fails.
+
+The default output is the versioned JSON model. Use `--html` for the complete
+static table, `--outline` for logical Page sections, or `--detail <scope>` for
+one landscape. Only use reviewed public input. Source text is literal and
+links resolve to verified Factory blobs at the selected commit.
+
+For a local rehearsal, `--review baseline.json observed.json` compares two
+logical observations of the same outline using the Spaces three-way comparison.
+Each has the outline's `version` and `detail` plus a `managed` list of mapped
+section IDs, exact titles and digests. Supply the mapping from a complete,
+independent observation. The human decision section is outside that list.
+Conflicts produce an empty replacement list and exit nonzero. The command
+writes stdout only and needs no native bindings or credentials.

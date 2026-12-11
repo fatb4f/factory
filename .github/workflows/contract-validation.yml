@@ -108,6 +108,8 @@ jobs:
           python-version: "3.12"
       - name: Install defensive monitoring adapters
         run: python3 -m pip install -r monitoring/defensive/requirements.txt
+      - name: Verify offline OSS presentation and logical review
+        run: python3 oss-landscapes/test_presentation.py
       - name: Qualify public reference adapters offline
         run: |
           python3 -m monitoring.defensive.test_interop
