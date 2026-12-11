@@ -39,6 +39,16 @@ policy: {
 	statusStates: {pass: "success", fail: "failure", unverified: "error"}
 }
 
+// A complete negative and a positive observation conflict. Missing directions
+// contribute no vote. An empty or wholly negative set preserves keep-open intent.
+#Association: {
+	observations: [string]: bool
+	let values = [for _, matched in observations {matched}]
+	if !list.Contains(values, true) {state: "unverified"}
+	if list.Contains(values, true) && list.Contains(values, false) {state: "fail"}
+	if list.Contains(values, true) && !list.Contains(values, false) {state: "pass"}
+}
+
 #State: "pass" | "fail" | "unverified"
 #Finding: {
 	state:   #State

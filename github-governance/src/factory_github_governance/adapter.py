@@ -102,7 +102,7 @@ class EvidenceSurfaces:
             raise
         receipt["result"] = "observed"
 
-    def read(self, path: str, data: Object | None) -> Object:
+    def read(self, path: str, data: Object | None, guard: Callable[[Object], None] | None = None) -> Object:
         suffix = path.removeprefix(f"repos/{self.repo}/")
         match = re.fullmatch(r"(issues|pulls)/(\d+)", suffix)
         operation = "graphql" if path == "graphql" else "rest"
@@ -123,6 +123,8 @@ class EvidenceSurfaces:
             self.receipts.append(receipt)
             try:
                 obj = self.readers[surface](operation, path, data, int(match[2]) if match else None)
+                if guard and isinstance(obj, dict):
+                    guard(obj)
                 if not isinstance(obj, dict) or (
                     operation == "graphql"
                     and (
@@ -175,8 +177,10 @@ class GitHub:
         self.repo = repo
         self.web = f"https://github.com/{repo}"
 
-    def request(self, path: str, data: Object | None = None) -> Object:
-        return self.surfaces.read(path, data)
+    def request(
+        self, path: str, data: Object | None = None, *, guard: Callable[[Object], None] | None = None
+    ) -> Object:
+        return self.surfaces.read(path, data, guard)
 
     def get(self, path: str) -> Object:
         return self.request(f"repos/{self.repo}/{path}")
@@ -243,6 +247,7 @@ class GitHub:
         return values.pop()
 
     def links(self, number: int, expected: tuple[str, str] | None = None) -> tuple[Object, set[str]]:
+        pr_url = f"{self.web}/pull/{number}"
         query = graphql.ASSOCIATION
         owner, repo = self.repo.split("/")
         cursor = None
@@ -255,6 +260,7 @@ class GitHub:
                     "query": query,
                     "variables": {"owner": owner, "repo": repo, "pr": number, "after": cursor},
                 },
+                guard=lambda page: verify_native_revision(page, pr_url, expected),
             )
             if response.get("errors"):
                 raise Unavailable("GitHub GraphQL returned incomplete evidence")
@@ -290,6 +296,7 @@ class GitHub:
                     "query": query,
                     "variables": {"owner": owner, "repo": repo, "issue": issue, "after": cursor},
                 },
+                guard=lambda page: verify_native_revision(page, pr_url, expected),
             )
             obj = (result.get("data", {}).get("repository") or {}).get("issue")
             if result.get("errors") or not isinstance(obj, dict):
@@ -309,6 +316,21 @@ class GitHub:
                     found = True
             if cursor is None:
                 return found
+
+
+def verify_native_revision(page: Object, pr_url: str, expected: tuple[str, str] | None) -> None:
+    """Preserve an observed revision conflict even if another GraphQL field errored."""
+    if expected is None:
+        return
+    repo = (page.get("data") or {}).get("repository") or {}
+    nodes = [repo.get("pullRequest")]
+    connection = (repo.get("issue") or {}).get("closedByPullRequestsReferences") or {}
+    nodes.extend(n for n in connection.get("nodes") or [] if isinstance(n, dict) and n.get("url") == pr_url)
+    for node in nodes:
+        if isinstance(node, dict):
+            for field, wanted in zip(("headRefOid", "baseRefName"), expected):
+                if isinstance(node.get(field), str) and node[field] != wanted:
+                    raise Conflict(f"Native connection observed a different PR {field}")
 
 
 def connection_page(connection: Object | None, seen: set[str]) -> tuple[list[Object], str | None]:
@@ -471,9 +493,10 @@ def evaluate(api: GitHub, number: int, head: str, policy: Object, *, verify_git:
             projection = None
         if projection is not None:
             evidence["issue projection"] = projection
-        if len(set(evidence.values())) > 1:
+        state = cue("#Association", {"observations": evidence})["state"]
+        if state == "fail":
             raise Conflict("Issue-side and PR-side native association evidence disagree")
-        if not any(evidence.values()):
+        if state == "unverified":
             if evidence:
                 raise Unavailable("No matching native association in " + ", ".join(evidence))
             raise Unavailable("Neither native connection supplied association evidence")

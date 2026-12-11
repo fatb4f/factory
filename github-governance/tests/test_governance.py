@@ -193,7 +193,7 @@ class GovernanceTests(unittest.TestCase):
             ),
         }
 
-        def request(path, data):
+        def request(path, data, **kwargs):
             cursor = data["variables"]["after"]
             link, event = pages[cursor]
             page = dict(endCursor="next" if cursor is None else None, hasNextPage=cursor is None)
@@ -457,6 +457,30 @@ class SurfaceTests(unittest.TestCase):
         with self.assertRaises(Conflict):
             api.links(3, (HEAD, "main"))
         api.request.assert_called_once()
+
+    def test_partial_graphql_cannot_hide_a_revision_conflict(self):
+        api = GitHub("fatb4f/factory", {"graphql": ["github-graphql", "gh-api-graphql"]})
+        for repository, read in [
+            ({"pullRequest": {"headRefOid": OLD}}, lambda: api.links(3, (HEAD, "main"))),
+            (
+                {"issue": {"closedByPullRequestsReferences": {"nodes": [{"url": PR, "headRefOid": OLD}]}}},
+                lambda: api.inverse_link(2, PR, (HEAD, "main")),
+            ),
+        ]:
+            api.surfaces.receipts.clear()
+            with patch(
+                "factory_github_governance.graphql.read",
+                return_value={
+                    "data": {"repository": repository},
+                    "errors": [{"message": "another field unavailable"}],
+                },
+            ), patch("factory_github_governance.gh.api") as fallback, self.assertRaises(Conflict):
+                read()
+            fallback.assert_not_called()
+            self.assertEqual(
+                [(r["surface"], r["result"]) for r in api.surfaces.receipts],
+                [("github-graphql", "conflict")],
+            )
 
     def test_routes_reject_unknown_or_unsupported_implementation(self):
         for route in ("fictional", "gh-api-graphql"):
