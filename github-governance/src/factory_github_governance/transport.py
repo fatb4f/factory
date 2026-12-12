@@ -1,8 +1,9 @@
 from __future__ import annotations
 import json
 import os
+from http.client import HTTPException
 from typing import Any, Callable
-from urllib.error import HTTPError, URLError
+from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 Object = dict[str, Any]
@@ -38,5 +39,5 @@ def github_http(path: str, data: Object | None) -> Object:
             return json.load(response)
     except HTTPError as exc:
         raise Unavailable(f"HTTP {exc.code}") from exc
-    except (URLError, TimeoutError, ValueError) as exc:
+    except (OSError, HTTPException, ValueError) as exc:
         raise Unavailable("HTTP response unavailable") from exc

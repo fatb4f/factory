@@ -27,11 +27,11 @@ policy: {
 		graphql: ["github-graphql", "gh-api-graphql"]
 	}
 	api: {
-		hierarchy: ["issues/{issue}", "issues/{issue}/parent"]
+		hierarchy: ["PullRequest.body canonical work and parent URLs", "issues/{issue}", "issues/{issue}/parent"]
 		association: ["PullRequest.closingIssuesReferences", "Issue.closedByPullRequestsReferences"]
 		reciprocity: ["issues/comments/{issueComment}", "issues/comments/{prComment}"]
-		acceptance: ["issues/{issue}.body", "pulls/{pr}/reviews/{id}", "issues/comments/{id}", "actions/runs/{id}"]
-		disposition: ["PullRequest.mergeStateStatus", "PullRequest.closingIssuesReferences", "Repository.defaultBranchRef", "CrossReferencedEvent.willCloseTarget", "Commit.statusCheckRollup", "pulls/{pr}", "issues/{issue}"]
+		acceptance: ["Comment.author/editor/lastEditedAt/body", "WorkflowRun.pull_requests.base", "issues/{issue}.body", "pulls/{pr}/reviews/{id}", "issues/comments/{id}", "actions/runs/{id}"]
+		disposition: ["PullRequest.commits", "PullRequest.mergeStateStatus", "PullRequest.closingIssuesReferences", "Repository.defaultBranchRef", "CrossReferencedEvent.willCloseTarget", "Commit.statusCheckRollup", "pulls/{pr}", "issues/{issue}"]
 	}
 	// This personal repository delegates judgment to its owner.
 	decisionLogins: ["fatb4f"]
@@ -51,9 +51,10 @@ policy: {
 
 #State: "pass" | "fail" | "unverified"
 #Finding: {
-	state:   #State
-	detail:  string & !=""
-	source?: string
+	state:      #State
+	detail:     string & !=""
+	source?:    string
+	criterion?: string & =~"^[a-f0-9]{64}$"
 	surfaces?: [...#Surface]
 }
 #Outcome: {

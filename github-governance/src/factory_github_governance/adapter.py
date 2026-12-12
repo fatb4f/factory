@@ -24,6 +24,7 @@ class Finding(TypedDict, total=False):
     state: State
     detail: str
     source: str
+    criterion: str
     surfaces: list[str]
 
 
@@ -210,6 +211,82 @@ class GitHub:
             if node["status"] != "COMPLETED" or node["conclusion"] not in ("SUCCESS", "NEUTRAL", "SKIPPED"):
                 return False
         return own_failure
+
+    def verify_decision_author(self, decision: Object, logins: list[str]) -> None:
+        owner, repo = self.repo.split("/")
+        result = self.request(
+            "graphql",
+            {
+                "query": graphql.DECISION,
+                "variables": {"owner": owner, "repo": repo, "id": decision["node_id"]},
+            },
+        )
+        node = result["data"]["node"]
+        if node["url"] != decision["html_url"] or node["body"] != decision["body"]:
+            raise Unavailable("Decision changed between reads")
+        author = node["author"]
+        require(
+            author["__typename"] == "User" and author["login"] in logins, "Unauthorized decision author"
+        )
+        editor = node["editor"]
+        if editor is None:
+            if node["lastEditedAt"] is not None:
+                raise Unavailable("Current decision editor unavailable")
+        else:
+            require(
+                editor["__typename"] == "User" and editor["login"] in logins,
+                "Current decision text was edited by an unauthorized account",
+            )
+
+    def verify_commit_messages(self, number: int, pr: Object) -> None:
+        owner, repo = self.repo.split("/")
+        cursor = None
+        seen_cursors: set[str] = set()
+        commits: set[str] = set()
+        total = None
+        while True:
+            result = self.request(
+                "graphql",
+                {
+                    "query": graphql.COMMITS,
+                    "variables": {"owner": owner, "repo": repo, "pr": number, "after": cursor},
+                },
+            )
+            snapshot = result["data"]["repository"]["pullRequest"]
+            require(
+                (snapshot["headRefOid"], snapshot["baseRefOid"], snapshot["baseRefName"])
+                == (pr["head"]["sha"], pr["base"]["sha"], pr["base"]["ref"]),
+                "Commit inventory revision mismatch",
+            )
+            connection = snapshot["commits"]
+            count = connection["totalCount"]
+            if type(count) is not int or count < 1 or (total is not None and total != count):
+                raise Unavailable("Incomplete or changing commit inventory")
+            total = count
+            for item in connection["nodes"]:
+                commit = item["commit"]
+                oid, message = commit["oid"], commit["message"]
+                if not re.fullmatch("[0-9a-f]{40}", oid) or oid in commits or not isinstance(message, str):
+                    raise Unavailable("Incomplete or duplicate commit evidence")
+                commits.add(oid)
+                if re.search(r"\b(?:close[sd]?|fix(?:es|ed)?|resolve[sd]?)\b", message, re.I) and re.search(
+                    r"#\d+|/issues/\d+|\bGH-\d+", message, re.I
+                ):
+                    raise Unavailable(f"Potential issue closure in commit {oid} requires reconciliation")
+            page = connection["pageInfo"]
+            if page["hasNextPage"] is False:
+                if len(commits) != total or pr["head"]["sha"] not in commits:
+                    raise Unavailable("Commit inventory does not cover the PR through its head")
+                return
+            cursor = page["endCursor"]
+            if (
+                page["hasNextPage"] is not True
+                or not isinstance(cursor, str)
+                or not cursor
+                or cursor in seen_cursors
+            ):
+                raise Unavailable("Incomplete commit pagination")
+            seen_cursors.add(cursor)
 
     def closure(self, issue: int, pr_url: str) -> bool:
         query = graphql.CLOSURE
@@ -466,6 +543,13 @@ def evaluate(api: GitHub, number: int, head: str, policy: Object, *, verify_git:
             and markers(parent["body"], "factory-issue-key") == [handoff.parentKey],
             "Native parent mismatch",
         )
+        missing = []
+        for label, url in (("work issue", issue_url), ("parent", parent["html_url"])):
+            if not re.search(
+                r"(?<![^\s(<])" + re.escape(url) + r"(?=[)>\s]|[.,;:!?](?:\s|$)|$)", pr["body"]
+            ):
+                missing.append(f"{label} URL {url}")
+        require(not missing, "PR body is missing " + " and ".join(missing))
         return [finding("pass", "Native parent and both tracker keys match", parent["html_url"])]
 
     def link_data() -> tuple[Object, set[str]]:
@@ -538,9 +622,16 @@ def evaluate(api: GitHub, number: int, head: str, policy: Object, *, verify_git:
             )
             if not run["pull_requests"]:
                 raise Unavailable(f"Run has no native PR association for {key}")
+            entries = [p for p in run["pull_requests"] if p["number"] == number]
+            require(bool(entries), f"Workflow ran for a different PR for {key}")
+            if len(entries) != 1:
+                raise Unavailable("Ambiguous workflow PR association")
+            base = entries[0].get("base") or {}
+            if not base.get("ref") or not base.get("sha"):
+                raise Unavailable("Workflow run lacks tested base ref or SHA")
             require(
-                any(p["number"] == number for p in run["pull_requests"]),
-                f"Workflow ran for a different PR for {key}",
+                (base["ref"], base["sha"]) == (pr["base"]["ref"], pr["base"]["sha"]),
+                "Workflow tested a different base ref or SHA",
             )
             base_blob = get(f"contents/{workflow_path}?ref={pr['base']['sha']}")
             head_blob = get(f"contents/{workflow_path}?ref={head}")
@@ -572,15 +663,22 @@ def evaluate(api: GitHub, number: int, head: str, policy: Object, *, verify_git:
                 and marker in decision["body"].splitlines(),
                 f"Missing authorized decision for {key}",
             )
+            api.verify_decision_author(decision, policy["decisionLogins"])
         return [finding("pass", f"Verified criterion {key}", url)]
 
     def acceptance() -> list[Finding]:
         expected = criteria(get(issue_path)["body"])
         findings = []
-        if handoff.evidence.keys() - expected.keys():
-            findings.append(finding("fail", "Evidence references superseded or unknown criteria"))
+        for key in sorted(handoff.evidence.keys() - expected.keys()):
+            item = finding("fail", "Superseded or unknown criterion", handoff.evidence[key])
+            item["criterion"] = key
+            findings.append(item)
         for key, statement in expected.items():
-            findings.extend(observe(lambda: criterion(key, statement)))
+            for item in observe(lambda: criterion(key, statement)):
+                item["criterion"] = key
+                if key in handoff.evidence:
+                    item["source"] = handoff.evidence[key]
+                findings.append(item)
         return findings
 
     def disposition() -> list[Finding]:
@@ -601,6 +699,8 @@ def evaluate(api: GitHub, number: int, head: str, policy: Object, *, verify_git:
                 data["baseRefName"] == data["default"] and urls == {issue_url},
                 "Closure requires the default branch and exactly the intended native closing issue",
             )
+        elif data["baseRefName"] == data["default"] and urls:
+            raise Conflict("Default-branch closing link conflicts with keep-open intent")
         elif urls - {issue_url}:
             raise Conflict("Additional native closing issues require review")
         closes = api.closure(handoff.issue, pr_url)
@@ -608,6 +708,8 @@ def evaluate(api: GitHub, number: int, head: str, policy: Object, *, verify_git:
             closes == (handoff.disposition == "close-on-merge"),
             "GitHub closure evidence contradicts intended disposition",
         )
+        if data["baseRefName"] == data["default"]:
+            api.verify_commit_messages(number, pr)
         return [finding("pass", f"Eligible for {handoff.disposition} at the observed head", pr_url)]
 
     methods = dict(

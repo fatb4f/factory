@@ -35,14 +35,24 @@ requires fresh evidence. Unsupported layouts and missing evidence are reported.
 - For an automated criterion, end its text with
   `<!-- workflow: repository-policy.yml -->` (using the applicable workflow
   filename). Include the marker in the digest. Supply the permalink of the
-  successful Actions PR run for that workflow, PR, repository and head.
+  successful Actions PR run for that workflow, PR, repository, head and base.
+  Its native PR entry must identify the observed base ref and SHA.
 - For a judgment criterion, supply a permalink to an authorized owner's issue
   decision comment or approved, current-head PR review. The decision must
-  include a separate line for each accepted criterion in this form.
+  include a separate line for each accepted criterion in this form. The reporter
+  matches its body and URL across REST and GraphQL and verifies the author and
+  current editor. An edit with unknown authorship leaves the criterion unverified.
 
 ```text
 factory-accept: <criterion-sha256> <head> <pr-url> <disposition>
 ```
+
+Each criterion finding carries its digest and any supplied permalink, including
+when the evidence read fails. On the default branch, a native closing link
+conflicts with keep-open. The reporter checks every proposed commit message
+across pages bound to the observed base and head. Incomplete coverage or a
+possible closing reference leaves disposition unverified. This observation
+precedes any edits to a future merge message.
 
 The issue and PR comments and decision may be updated without a new commit.
 Dispatch **GitHub governance report** on main for that PR after changing

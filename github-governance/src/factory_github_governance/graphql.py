@@ -49,3 +49,21 @@ INVERSE = """query GovernanceInverse($owner:String!, $repo:String!, $issue:Int!,
             }
           } }
         }"""
+
+DECISION = """query GovernanceDecision($owner:String!, $repo:String!, $id:ID!) {
+  repository(owner:$owner,name:$repo) { nameWithOwner }
+  node(id:$id) {
+    ... on Comment { body lastEditedAt editor { __typename login } author { __typename login } }
+    ... on IssueComment { url }
+    ... on PullRequestReview { url }
+  }
+}"""
+
+COMMITS = """query GovernanceCommits($owner:String!, $repo:String!, $pr:Int!, $after:String) {
+  repository(owner:$owner,name:$repo) { pullRequest(number:$pr) {
+    headRefOid baseRefOid baseRefName
+    commits(first:100, after:$after) {
+      totalCount nodes { commit { oid message } } pageInfo { hasNextPage endCursor }
+    }
+  } }
+}"""

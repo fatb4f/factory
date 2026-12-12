@@ -16,9 +16,18 @@ def cli(args: list[str], payload: Object | None = None) -> Object:
             timeout=25,
             env=dict(os.environ, GH_PROMPT_DISABLED="1", GH_HOST="github.com"),
         )
-        if result.returncode:
-            raise Unavailable(f"gh exited {result.returncode}")
-        return json.loads(result.stdout)
+        if not result.returncode:
+            return json.loads(result.stdout)
+        if args[:4] == ["api", "--hostname", "github.com", "graphql"]:
+            # gh preserves partial GraphQL data on stdout while exiting nonzero.
+            envelope = json.loads(result.stdout)
+            if (
+                isinstance(envelope, dict)
+                and envelope.get("errors")
+                and isinstance(envelope.get("data"), dict)
+            ):
+                return envelope
+        raise Unavailable(f"gh exited {result.returncode}")
     except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
         raise Unavailable("gh unavailable or returned incomplete JSON") from exc
 

@@ -2,9 +2,11 @@ import copy
 import io
 import os
 from email.message import Message
+from http.client import IncompleteRead
 from unittest.mock import Mock, patch
 
 from factory_github_governance.adapter import Conflict, EvidenceSurfaces
+from factory_github_governance import graphql
 from factory_github_governance.mcp import RemoteMcp, rpc_result
 
 import hashlib
@@ -22,6 +24,19 @@ DECISION = ISSUE + "#issuecomment-9"
 KEY = "engineering:contract:sample:integration:report"
 STATEMENT = "An authorized reviewer accepts the result."
 DIGEST = hashlib.sha256(STATEMENT.encode()).hexdigest()
+
+
+def commit_page(*messages, total=1, after=None):
+    return {
+        "headRefOid": HEAD,
+        "baseRefOid": OLD,
+        "baseRefName": "main",
+        "commits": {
+            "totalCount": total,
+            "nodes": [{"commit": {"oid": oid, "message": message}} for oid, message in messages],
+            "pageInfo": {"hasNextPage": after is not None, "endCursor": after},
+        },
+    }
 
 
 class Fixture(GitHub):
@@ -57,10 +72,14 @@ class Fixture(GitHub):
             "issues/comments/8": dict(html_url=pr_comment, body=stamp + issue_comment),
             "issues/comments/9": dict(
                 html_url=DECISION,
+                node_id="D9",
                 user={"login": "fatb4f", "type": "User"},
                 body=f"factory-accept: {DIGEST} {HEAD} {PR} close-on-merge",
             ),
         }
+        self.pr_links = f"{ISSUE}\n{WEB}/issues/1\n"
+        self.decision_edits = {"lastEditedAt": None, "editor": None}
+        self.commit_pages = {None: commit_page((HEAD, "Report governance evidence"))}
         self.urls = {ISSUE}
         self.closes = True
         self.merge = "CLEAN"
@@ -73,10 +92,28 @@ class Fixture(GitHub):
         value = copy.deepcopy(self.records[path])
         if path == "pulls/3":
             self.reads += 1
-            value["body"] = "```factory-handoff\n" + json.dumps(self.claim) + "\n```"
+            value["body"] = self.pr_links + "```factory-handoff\n" + json.dumps(self.claim) + "\n```"
             if self.move_head and self.reads > 1:
                 value["head"]["sha"] = OLD
         return value
+
+    def request(self, path, data, **kwargs):
+        if path == "graphql" and data["query"] == graphql.DECISION:
+            decision = next(d for d in self.records.values() if d.get("node_id") == data["variables"]["id"])
+            return {
+                "data": {
+                    "repository": {"nameWithOwner": self.repo},
+                    "node": dict(
+                        self.decision_edits,
+                        url=decision["html_url"],
+                        body=decision["body"],
+                        author={"__typename": decision["user"]["type"], "login": decision["user"]["login"]},
+                    ),
+                }
+            }
+        if path == "graphql" and data["query"] == graphql.COMMITS:
+            return {"data": {"repository": {"pullRequest": self.commit_pages[data["variables"]["after"]]}}}
+        raise AssertionError(path)
 
     def inverse_link(self, issue, pr_url, expected):
         raise Unavailable("Inverse connection unavailable")
@@ -146,6 +183,67 @@ class GovernanceTests(unittest.TestCase):
         self.assertEqual(report["checks"]["acceptance"]["state"], "pass")
         self.assertEqual(report["state"], "fail")
 
+    def test_canonical_pr_links(self):
+        for links, missing in [
+            ("", [ISSUE, WEB + "/issues/1"]),
+            (f"{ISSUE}0\n{WEB}/issues/1\n", [ISSUE]),
+            (f"<{ISSUE}>\n{WEB}/issues/1#issuecomment-90\n", [WEB + "/issues/1"]),
+        ]:
+            with self.subTest(links=links):
+                self.api.pr_links = links
+                result = self.run_report()["checks"]["hierarchy"]
+                self.assertEqual(result["state"], "fail")
+                for url in missing:
+                    self.assertIn(url, result["findings"][0]["detail"])
+        self.api.pr_links = f"[work]({ISSUE}) and <{WEB}/issues/1>.\n"
+        self.assertEqual(self.run_report()["checks"]["hierarchy"]["state"], "pass")
+
+    def test_edited_decision(self):
+        self.api.decision_edits["lastEditedAt"] = "2026-12-11T10:00:00Z"
+        for editor, state in [
+            (None, "unverified"),
+            ({"__typename": "User", "login": "collaborator"}, "fail"),
+            ({"__typename": "User", "login": "fatb4f"}, "pass"),
+        ]:
+            with self.subTest(editor=editor):
+                self.api.decision_edits["editor"] = editor
+                outcome = self.run_report()["checks"]["acceptance"]
+                self.assertEqual(outcome["state"], state)
+                item = outcome["findings"][0]
+                self.assertEqual((item["criterion"], item["source"]), (DIGEST, DECISION))
+
+    def test_supplied_but_unreadable_evidence(self):
+        second = "The owner accepts packaging."
+        digest = hashlib.sha256(second.encode()).hexdigest()
+        self.api.records["issues/2"]["body"] = self.api.records["issues/2"]["body"].replace(
+            STATEMENT, STATEMENT + "\n- [ ] " + second
+        )
+        url = ISSUE + "#issuecomment-10"
+        self.api.claim["evidence"][digest] = url
+        self.api.records["issues/comments/10"] = {"html_url": url}
+        del self.api.records["issues/comments/9"]
+        result = self.run_report()["checks"]["acceptance"]
+        self.assertEqual(
+            {(item["criterion"], item["source"], item["state"]) for item in result["findings"]},
+            {(DIGEST, DECISION, "unverified"), (digest, url, "unverified")},
+        )
+
+    def test_commit_inventory(self):
+        first = "c" * 40
+        self.api.commit_pages = {None: commit_page((first, "Prepare release"), total=2, after="next")}
+        for page, state in [
+            (commit_page((HEAD, "Ship it"), total=2), "pass"),
+            (commit_page((HEAD, "Ship it\n\nResolves fatb4f/factory#55"), total=2), "unverified"),
+            (commit_page((HEAD, None), total=2), "unverified"),
+            (commit_page((first, "Repeated"), total=2), "unverified"),
+            (commit_page(total=2), "unverified"),
+            (commit_page((HEAD, "Ship it"), total=2, after="next"), "unverified"),
+            (dict(commit_page((HEAD, "Ship it"), total=2), baseRefOid=HEAD), "fail"),
+        ]:
+            with self.subTest(page=page):
+                self.api.commit_pages["next"] = page
+                self.assertEqual(self.run_report()["checks"]["disposition"]["state"], state)
+
     def test_conflicting_closure(self):
         self.api.closes = False
         self.check("disposition", "fail")
@@ -156,7 +254,11 @@ class GovernanceTests(unittest.TestCase):
         self.api.records["issues/comments/9"]["body"] = self.api.records["issues/comments/9"][
             "body"
         ].replace("close-on-merge", "keep-open")
-        self.assertEqual(self.run_report()["state"], "pass")
+        self.check("disposition", "fail")
+        self.api.urls.clear()
+        report = self.run_report()
+        self.assertEqual(report["checks"]["disposition"]["state"], "pass")
+        self.assertEqual(report["checks"]["association"]["state"], "unverified")
 
     def test_stale_head(self):
         self.api.move_head = True
@@ -175,7 +277,11 @@ class GovernanceTests(unittest.TestCase):
         url = PR + "#pullrequestreview-121"
         self.api.claim["evidence"][DIGEST] = url
         self.api.records["pulls/3/reviews/121"] = dict(
-            self.api.records["issues/comments/9"], html_url=url, commit_id=HEAD, state="APPROVED"
+            self.api.records["issues/comments/9"],
+            html_url=url,
+            node_id="R121",
+            commit_id=HEAD,
+            state="APPROVED",
         )
         self.assertEqual(self.run_report()["state"], "pass")
         self.api.records["pulls/3/reviews/121"]["state"] = "DISMISSED"
@@ -247,7 +353,7 @@ class GovernanceTests(unittest.TestCase):
             head_sha=HEAD,
             event="pull_request",
             path=".github/workflows/suite.yml",
-            pull_requests=[{"number": 3}],
+            pull_requests=[{"number": 3, "base": {"ref": "main", "sha": OLD}}],
             repository={"full_name": "fatb4f/factory"},
             status="completed",
             conclusion="success",
@@ -258,6 +364,17 @@ class GovernanceTests(unittest.TestCase):
                 "sha": HEAD,
             }
         self.assertEqual(self.run_report()["state"], "pass")
+        run = self.api.records["actions/runs/99"]
+        for base, state in [
+            ({}, "unverified"),
+            ({"ref": "main"}, "unverified"),
+            ({"ref": "old", "sha": OLD}, "fail"),
+            ({"ref": "main", "sha": HEAD}, "fail"),
+        ]:
+            with self.subTest(base=base):
+                run["pull_requests"][0]["base"] = base
+                self.check("acceptance", state)
+        run["pull_requests"][0]["base"] = {"ref": "main", "sha": OLD}
         self.api.records["actions/runs/99"]["head_sha"] = OLD
         self.check("acceptance", "fail")
 
@@ -296,6 +413,40 @@ class SurfaceTests(unittest.TestCase):
             result = self.api.read("repos/fatb4f/factory/issues/2", None)
         self.assertEqual(result["number"], 2)
         self.assertEqual([r["result"] for r in self.api.receipts], ["unavailable", "observed"])
+
+    def test_interrupted_response_falls_back(self):
+        for cause in (IncompleteRead(b"partial"), ConnectionResetError()):
+            with self.subTest(cause=cause), patch(
+                "factory_github_governance.transport.build_opener"
+            ) as opener, patch("factory_github_governance.gh.api", return_value={"number": 1}):
+                self.api.receipts.clear()
+                opener.return_value.open.return_value.__enter__.return_value.read.side_effect = cause
+                self.assertEqual(self.api.read("repos/fatb4f/factory/issues/2/parent", None), {"number": 1})
+                self.assertEqual(
+                    [(r["surface"], r["result"]) for r in self.api.receipts],
+                    [("github-rest", "unavailable"), ("gh-api-rest", "observed")],
+                )
+
+    def test_gh_nonzero_partial_revision(self):
+        api = GitHub("fatb4f/factory", {"graphql": ["github-graphql", "gh-api-graphql"]})
+        for sha, exception, state in [(OLD, Conflict, "conflict"), (HEAD, Unavailable, "unavailable")]:
+            partial = {
+                "data": {"repository": {"pullRequest": {"headRefOid": sha}}},
+                "errors": [{"message": "denied"}],
+            }
+            with self.subTest(sha=sha), patch(
+                "factory_github_governance.graphql.read", side_effect=Unavailable("offline")
+            ), patch(
+                "factory_github_governance.gh.subprocess.run",
+                return_value=Mock(returncode=1, stdout=json.dumps(partial)),
+            ), self.assertRaises(
+                exception
+            ):
+                api.links(3, (HEAD, "main"))
+            self.assertEqual(
+                (api.surfaces.receipts[-1]["surface"], api.surfaces.receipts[-1]["result"]),
+                ("gh-api-graphql", state),
+            )
 
     def test_gh_native_and_mcp_pr(self):
         view = dict(
