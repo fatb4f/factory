@@ -18,6 +18,30 @@ Track one primary entity per issue (`graph`, `substrate`, `project`, `worker`, `
 
 Correlate by `factory-issue-key`, never by title or GitHub issue number.
 
+## GitHub handoff
+
+Honor issue-only, private-review and approval boundaries. Reuse the issue and
+draft PR for the task. Attach a new work issue to its intended parent through
+the Sub-issues API and read the parent back. Ask before replacing a conflicting
+parent. Record the work issue and parent URLs on the PR. Verify the native PR
+association and use closing language only for intended default-branch closure.
+For partial work use `Refs` and report any unverified association.
+
+Before editing, confirm the repository, worktree, branch, issue, parent, and
+acceptance criteria. Keep private material in its authorized location and mark
+GitHub synchronization pending when publication is restricted.
+
+Post a top-level PR Work Summary with the objective, head SHA, changes,
+validation, failures or skipped checks, deviations, and remaining work. Update
+the issue with evidence for each criterion. Preserve prior milestones when
+adding a new one. At each handoff, link issue and PR comments to each other for the same milestone
+and head. Record evidence by acceptance criterion, including authorized decision
+permalinks when judgment is required. Report merge and issue disposition
+separately. Include canonical links, blockers, and the next action. Before
+merging, refresh the head, review, check results and disposition. After merging,
+verify the merge commit and actual issue state. Structure the final report under
+Summary and Validation. Follow the [reporting contract](docs/development/github-governance.md).
+
 ## Existing authority model
 
 Continue to place normative semantics at the narrowest CUE authority. Repository procedures, agents, generated projections, execution environments, external tools, GitHub state, and model conclusions remain downstream unless a contract explicitly admits them.

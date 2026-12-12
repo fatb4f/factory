@@ -1,0 +1,75 @@
+name: GitHub governance report
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited, ready_for_review, converted_to_draft]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number to re-evaluate after an evidence update
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: governance-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: true
+
+jobs:
+  report:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+      issues: read
+      pull-requests: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: cue-lang/setup-cue@1713281ae501e533ff06108005dffeab9e2e5203
+        with:
+          version: v0.16.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: 0.13.13
+          enable-cache: false
+      - name: Install the locked governance command
+        run: |
+          python3 python-stack/project_to_toml.py check github-governance
+          uv sync --project github-governance --locked --no-dev --no-editable
+      - name: Report against the current head
+        env:
+          FACTORY_GITHUB_MCP_TOKEN: ${{ secrets.FACTORY_GITHUB_MCP_READ_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
+          EVENT_HEAD: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]
+          path="repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER"
+          current=$(gh api "$path")
+          [[ $(jq -r '.base.ref' <<< "$current") == main ]]
+          head=$(jq -r '.head.sha' <<< "$current")
+          [[ -z "$EVENT_HEAD" || "$EVENT_HEAD" == "$head" ]] || exit 0
+          github-governance/.venv/bin/factory-github-governance --repo "$GITHUB_REPOSITORY" \
+            --pr "$PR_NUMBER" --head "$head" > "$RUNNER_TEMP/report.json"
+          # JSON is escaped inside an HTML pre element to keep evidence inert.
+          python3 -c 'import html,sys; print("<pre>"+html.escape(open(sys.argv[1]).read())+"</pre>")' \
+            "$RUNNER_TEMP/report.json" >> "$GITHUB_STEP_SUMMARY"
+          [[ $(gh api "$path" --jq .head.sha) == "$head" ]] || exit 0
+          policy=$(cue export ./github-governance/src/factory_github_governance/contracts -e policy)
+          verdict=$(jq -er '.state' "$RUNNER_TEMP/report.json")
+          state=$(jq -er --arg v "$verdict" '.statusStates[$v]' <<< "$policy")
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$head" \
+            -f state="$state" -f context="$(jq -r .statusContext <<< "$policy")" \
+            -f description="PR #$PR_NUMBER governance: $verdict" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >/dev/null
