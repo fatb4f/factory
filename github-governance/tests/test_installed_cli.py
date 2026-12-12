@@ -13,9 +13,55 @@ from factory_github_governance.adapter import CONTRACT_DIR, cue
 
 
 class InstalledCommandTests(unittest.TestCase):
+    def test_codex_review_receipt(self):
+        target = {"head": "a" * 40, "base": "b" * 40, "baseRef": "main"}
+        argv = ["codex", "review", "--base", "refs/factory/review-base/" + target["base"]]
+        checkout = dict(head=target["head"], base=target["base"], clean=True, detached=True)
+        receipt = dict(
+            repository="fatb4f/factory",
+            pr=427,
+            target=target,
+            observedAfter=target,
+            checkout=checkout,
+            argv=argv,
+            cliVersion="fixture",
+            exitCode=0,
+            output={"source": "review.txt", "sha256": "d" * 64},
+            conclusion="no-findings",
+            findings=[],
+        )
+        for changes, expected in [
+            ({}, "no-findings"),
+            (
+                {"conclusion": "findings", "findings": [{"summary": "Incorrect base", "priority": "P2"}]},
+                "findings",
+            ),
+            ({"observedAfter": dict(target, baseRef="release")}, "unverified"),
+            ({"observedAfter": dict(target, base="c" * 40)}, "unverified"),
+            ({"observedAfter": dict(target, head="c" * 40)}, "unverified"),
+            ({"observedAfter": None}, "unverified"),
+            ({"checkout": dict(checkout, head=target["base"])}, "unverified"),
+            ({"checkout": dict(checkout, clean=False)}, "unverified"),
+            ({"conclusion": "unavailable"}, "unverified"),
+            ({"output": None}, "unverified"),
+            ({"exitCode": 1}, "unverified"),
+        ]:
+            with self.subTest(changes=changes):
+                self.assertEqual(cue("#CodexReview", dict(receipt, **changes))["result"], expected)
+        for changes in [
+            {"argv": ["codex", "review", "--commit", target["head"]]},
+            {"argv": argv + ["extra prompt"]},
+            {"conclusion": "findings"},
+            {"findings": [{"summary": "Unresolved finding"}]},
+        ]:
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                cue("#CodexReview", dict(receipt, **changes))
+
     def test_wheel_resources_and_command(self):
         self.assertTrue(CONTRACT_DIR.is_relative_to(sys.prefix))
-        self.assertEqual({p.stem for p in CONTRACT_DIR.glob("*.cue")}, {"contract", *cue("modules")})
+        self.assertEqual(
+            {p.stem for p in CONTRACT_DIR.glob("*.cue")}, {"contract", "codex_review", *cue("modules")}
+        )
         command = str(Path(sys.executable).with_name("factory-github-governance"))
         with tempfile.TemporaryDirectory() as work:
             # Disable Git and gh discovery and provide the PR over the MCP host protocol.

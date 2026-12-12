@@ -135,3 +135,32 @@ The read-only `qualify-governance-read-surfaces` CI job exercises each HTTPS
 and gh route individually against the event PR and SHA. It tests candidate
 adapter code without publication privileges. The reporting workflow publishes
 the governance verdict using the trusted base revision.
+
+## Non-interactive Codex review
+
+The packaged [Codex review fragment](../../github-governance/src/factory_github_governance/contracts/codex_review.cue)
+defines an advisory receipt for a full-PR review. Record the repository, PR,
+head SHA, base branch and base SHA from the same GitHub PR read. Fetch the
+commits and create a clean, detached worktree at the recorded head. From that
+worktree, with `base_sha` set to the recorded full SHA, run:
+
+```bash
+git update-ref "refs/factory/review-base/$base_sha" "$base_sha" &&
+codex review --base "refs/factory/review-base/$base_sha"
+```
+
+Record the actual argv, CLI version, checkout revisions and exit code. Save
+the final review text in an authorized location and record its source and
+SHA-256. Preserve each finding’s summary and any supplied priority, path and
+line. Mark the conclusion unavailable if the final text is missing or cannot
+be interpreted. Refresh the PR head, base ref and base SHA after the run.
+The receipt reports a changed target or an incomplete run as `unverified`.
+An empty findings list needs an explicit clean conclusion in the retained
+output. Owner acceptance and same-SHA freshness have separate evidence requirements.
+
+Validate a receipt from the checkout with:
+
+```bash
+cue export github-governance/src/factory_github_governance/contracts/*.cue \
+  -d '#CodexReview' json: review-receipt.json
+```
