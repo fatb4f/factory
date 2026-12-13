@@ -77,6 +77,11 @@ jobs:
           cue vet -c ./compute
           python -m pytest -q compute/tests
 
+      - name: Validate workspace reconciliation contracts and synthetic fixtures
+        run: |
+          cue vet -c .:factory ./contracts/state ./operations ./contracts/state/reconciliation-telemetry
+          python -m pytest -q tests contracts/state/reconciliation-telemetry/test_profile.py
+
   validate-chatgpt-spaces:
     runs-on: ubuntu-24.04
     steps:
