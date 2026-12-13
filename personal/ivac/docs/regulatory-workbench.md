@@ -105,8 +105,7 @@ With CUE 0.16.1 and `scripts/requirements-ivac-regulatory.txt` installed:
 ```bash
 python3 scripts/generate_ivac_workbench_types.py --check
 python3 scripts/test_ivac_workbench.py
-bash scripts/validate-ivac-regulatory.sh
-bash scripts/validate-contracts.sh
+python3 -I scripts/worktree_environment.py validate --project ivac --suite contracts
 bash scripts/validate-ivac-regulatory-integration.sh
 ```
 

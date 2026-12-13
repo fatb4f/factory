@@ -38,11 +38,11 @@ worktreeProfile: state.#ProjectWorktreeProfile & {
 				"ivac/generated/environment.py",
 				"ivac/generated/environment.schema.json",
 				"scripts/generate_worktree_environment_types.py",
-				"scripts/validation/contracts.sh",
+				"scripts/validation/ivac-contracts.sh",
 			]
 			suites: {
 				regulatory:  "scripts/validation/regulatory.sh"
-				contracts:   "scripts/validation/contracts.sh"
+				contracts:   "scripts/validation/ivac-contracts.sh"
 				integration: "scripts/validation/integration.sh"
 			}
 			python:  "3.12"

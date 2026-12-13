@@ -1,4 +1,4 @@
-# Direct requirements for the IVAC validation environment and repository contract suite.
+# Direct requirements for the IVAC validation environment.
 defusedxml==0.7.1
 datamodel-code-generator==0.35.0
 pydantic==2.14.0

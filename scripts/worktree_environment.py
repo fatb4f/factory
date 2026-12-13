@@ -306,11 +306,6 @@ def execute(args, env, receipt, state):
             raise Blocked(
                 "missing or stale qualification: provision or qualify again"
             ) from e
-        if args.suite in ("contracts", "all"):
-            if not (ROOT / "operations/project_layout.py").is_file():
-                raise Blocked("contracts require a full checkout")
-            for tool in ("jq", "sha256sum"):
-                run(env, f"missing executable: {tool}", tool, "--version")
     realize(env, plan, expected, receipt)
     if args.action == "validate" and any(
         receipt[k] != previous.get(k) for k in ("python", "interpreter", "packages")

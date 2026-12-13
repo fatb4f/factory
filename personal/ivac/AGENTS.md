@@ -76,12 +76,12 @@ qualification and legal selection gates explicit. No automatic award inference.
 
 ## Validate and report
 
-For contract or adapter changes, run the affected focused checks and the required
-repository suites as documented in the owning implementation:
+For IVAC contract or adapter changes, provision the worktree environment and
+run the affected focused checks and both project suites. The contracts suite
+includes the regulatory checks.
 
 ```bash
-bash scripts/validate-ivac-regulatory.sh
-bash scripts/validate-contracts.sh
+python3 -I scripts/worktree_environment.py validate --project ivac --suite contracts
 bash scripts/validate-ivac-regulatory-integration.sh
 ```
 

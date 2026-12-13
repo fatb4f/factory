@@ -401,8 +401,7 @@ python3 scripts/ivac_regulatory_interpretation.py verify
 python3 scripts/ivac_regulatory_interpretation.py compare
 python3 scripts/ivac_regulatory_interpretation.py render-scenarios
 python3 scripts/test_ivac_regulatory_interpretation.py
-bash scripts/validate-ivac-regulatory.sh
-bash scripts/validate-contracts.sh
+python3 -I scripts/worktree_environment.py validate --project ivac --suite contracts
 bash scripts/validate-ivac-regulatory-integration.sh
 ```
 

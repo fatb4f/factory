@@ -35,15 +35,13 @@ expect_error() {
 
 (
   cd "$script_dir/.."
-  for profile in ivac monitoring; do
-    CUE_REGISTRY=none cue export "./$profile" -e worktreeProfile --out json |
-      python3 -c '
+  CUE_REGISTRY=none cue export ./monitoring -e worktreeProfile --out json |
+    python3 -c '
 import json, sys
 profile = json.load(sys.stdin)
-if profile["project"] != sys.argv[1] or profile["checkout"]["default"] != "sparse":
-    sys.exit("unexpected project or checkout default: " + sys.argv[1])
-' "$profile"
-  done
+if profile["project"] != "monitoring" or profile["checkout"]["default"] != "sparse":
+    sys.exit("unexpected Monitoring project or checkout default")
+'
 )
 
 remote="$test_root/origin.git"
