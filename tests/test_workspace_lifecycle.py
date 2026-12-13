@@ -108,7 +108,10 @@ class LifecycleTests(unittest.TestCase):
         )
 
     def assert_inventory(self, bindings, valid=True):
-        self.assert_contract(".", "#RegisteredWorkspaceBindingInventory", {"bindings": bindings}, valid)
+        self.assert_contract(
+            "./contracts/state/workspace-bindings:bindings", "#RegisteredWorkspaceBindingInventory",
+            {"bindings": bindings}, valid,
+        )
 
     def test_host_boot_and_separate_admission(self):
         events = host_events()
