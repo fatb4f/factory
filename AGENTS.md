@@ -96,6 +96,13 @@ decision for its active boundary. Mobile retains its qualification-only entrypoi
 for Mobile and Opsec. It adds navigation and directory placement without merging
 their domain authorities, native Projects or canonical Spaces.
 
+## Shared administration
+
+For offline desired-state checks, start with [`admin/AGENTS.md`](admin/AGENTS.md)
+and `admin/contract.cue`. This tooling delegates to the existing state,
+packaging and telemetry authorities. It does not enroll projects or activate
+services.
+
 ## Shared Python stack
 
 For the shared Python-centric compatibility profile, start with
