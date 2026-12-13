@@ -69,6 +69,9 @@ assert "GIT_WORK_TREE" not in os.environ'
 touch executed
 """
         )
+        (seed / "scripts/validation/ivac-contracts.sh").write_text(
+            "set -eu\ncue export ./ivac -e worktreeProfile >/dev/null\n"
+        )
         git("add", ".")
         git("rm", "--cached", "scripts/worktree_environment.py")
         git(
@@ -126,7 +129,7 @@ touch executed
     def setUp(self):
         self.marker.unlink(missing_ok=True)
 
-    def call_adapter(self, action="qualify", failure=None, **settings):
+    def call_adapter(self, action="qualify", failure=None, suite="integration", **settings):
         result = subprocess.run(
             [
                 sys.executable,
@@ -137,7 +140,7 @@ touch executed
                 "ivac",
                 "--offline",
                 "--suite",
-                "integration",
+                suite,
             ],
             check=False,
             env=dict(os.environ, **settings),
@@ -155,6 +158,12 @@ touch executed
             self.assertEqual(receipt["execution"], "blocked")
             self.assertFalse(self.marker.exists())
         return receipt
+
+    def test_sparse_contracts_suite(self):
+        self.assertFalse((self.root / "operations/project_layout.py").exists())
+        self.call_adapter()
+        receipt = self.call_adapter("validate", suite="contracts")
+        self.assertEqual(receipt["suites"], {"contracts": 0})
 
     def test_fresh_sparse_offline_and_generated_transport(self):
         self.assertFalse((self.root / "unrelated").exists())

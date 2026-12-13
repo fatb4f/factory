@@ -192,7 +192,7 @@ validate_registry
 
 section "Project layout and private reconciliation"
 cue vet -c=false ./operations ./monitoring ./oss-landscapes \
-  ./cyber-incidents ./ivac ./gym ./security ./security/opsec ./compute ./security/mobile
+  ./cyber-incidents ./gym ./security ./security/opsec ./compute ./security/mobile
 cue export . -e projectLayout --out json >/dev/null
 python3 operations/project_layout.py project --check
 python3 operations/tests/check_layout.py
@@ -309,20 +309,6 @@ cue vet -c=false ./contracts/personal/gym:gym
 cue vet -c=false ./personal/gym/fixtures:fixtures
 bash personal/gym/fixtures/negative/run.sh
 validate_gym_public
-
-section "IVAC"
-cue vet -c=false ./contracts/personal/ivac:ivac
-cue export ./contracts/personal/ivac:ivac -e public --out json >/dev/null
-cue export ./contracts/personal/ivac:ivac -e edgeTransforms --out json >/dev/null
-cue export ./contracts/personal/ivac:ivac -e indexTransforms --out json >/dev/null
-cue export ./contracts/personal/ivac:ivac -e reuseProfiles --out json >/dev/null
-cue export ./contracts/personal/ivac:ivac -e reuseSeeds --out json >/dev/null
-cue export ./contracts/personal/ivac:ivac -e portabilitySeed --out json >/dev/null
-cue vet -c=false ./contracts/personal/ivac/evaluations:ivaceval
-cue export ./contracts/personal/ivac/evaluations:ivaceval -e public --out json >/dev/null
-
-section "IVAC regulatory milestone"
-bash scripts/validation/regulatory.sh
 
 section "worker-procedure uniqueness"
 grep -Fq 'This path is non-normative compatibility only.' .agents/workers/upstream-monitor/AGENTS.md

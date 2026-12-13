@@ -100,8 +100,7 @@ partially created worktrees alone.
 
 ### IVAC environment
 
-For IVAC validation, prepare an independent environment in the worktree
-using the repository workflow's Python version:
+For IVAC validation, prepare the environment selected by the worktree profile.
 
 ```bash
 python3 -I scripts/worktree_environment.py provision --project ivac
@@ -125,19 +124,25 @@ Use Linux x86-64 with uv 0.13.13, CUE 0.16.1 and Poppler `pdftotext` 24.02.0
 on PATH, matching the hosted Gazette extraction baseline. The adapter uses
 the checked-out CUE profile to select Python 3.12 and worktree-local `.venv`.
 The bootstrap Python needs only the standard library. There is no activation
-step. After provisioning, run both IVAC suites.
+step. After provisioning, run the IVAC contracts and integration checks from
+the sparse or full IVAC checkout.
 
 ```bash
-bash scripts/validate-ivac-regulatory.sh
+python3 -I scripts/worktree_environment.py validate --project ivac --suite contracts
 bash scripts/validate-ivac-regulatory-integration.sh
 ```
 
-Use a full checkout for `bash scripts/validate-contracts.sh` or for
-`python3 -I scripts/worktree_environment.py validate --project ivac --suite all`.
-The repository suite also needs jq and sha256sum. Each public validator
-rechecks the qualification, then runs its shell payload with both Python
-aliases bound to the environment. The payloads in `scripts/validation/` are
-internal. The contracts suite includes the core regulatory suite.
+The IVAC contracts suite includes the core regulatory checks. Run
+`bash scripts/validate-ivac-regulatory.sh` for those checks alone. Use
+`--suite all` for a receipt with separate `regulatory`, `contracts` and
+`integration` results. Each IVAC validator rechecks qualification and runs
+its internal shell payload with the worktree's Python interpreter.
+
+For Factory-wide validation, run `bash scripts/validate-contracts.sh` from a
+full checkout with the tools and Python dependencies used by the
+[`validate-contracts` CI job](../../.github/workflows/contract-validation.yml).
+This standalone command requires jq and sha256sum and runs independently of
+the IVAC environment.
 
 Use `qualify` in place of `provision` to check an existing environment without
 synchronizing. After a revision or input change, qualify again or provision
@@ -227,11 +232,10 @@ request ready:
 5. push the task branch and open a pull request to `main` with the stable issue
    key and closing issue reference.
 
-`repository-policy` is the stable required check for branch protection. The
-full contract workflow remains visible on every pull request; promote it to a
-required check only when its current cross-platform IVAC source-conversion
-baseline is green. A failing required check is never bypassed by resetting or
-rewriting another task.
+`repository-policy` is the stable required check for branch protection.
+Factory contract validation runs on pull requests and pushes to `main`. IVAC
+qualification runs when those changes touch the project or its shared inputs.
+Resolve any failing required check on its task branch before integration.
 
 Prefer a squash merge for one-purpose tasks. Preserve a merge commit when the
 individual commits carry useful review or provenance boundaries. GitHub may

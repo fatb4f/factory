@@ -11,7 +11,6 @@ permissions:
 
 jobs:
   validate-contracts:
-    # Retained Gazette extraction fixtures require Poppler 24.02.0.
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
@@ -33,24 +32,11 @@ jobs:
           version: "0.13.13"
           enable-cache: false
 
-      - name: Install source conversion dependency
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y poppler-utils
-          converter_version=$(pdftotext -v 2>&1 | head -n 1)
-          test "$converter_version" = "pdftotext version 24.02.0"
-
-      - name: Provision and qualify the IVAC worktree
-        run: python3 -I scripts/worktree_environment.py provision --project ivac
-
-      - name: Verify isolated and offline provisioning
-        run: .venv/bin/python scripts/test_worktree_environment.py
+      - name: Install shared contract validation dependencies
+        run: python3 -m pip install -r scripts/requirements-contracts.txt
 
       - name: Validate contracts, fixtures, and admitted artifacts
         run: bash scripts/validate-contracts.sh
-
-      - name: Validate IVAC acquisition and analytical projections
-        run: bash scripts/validate-ivac-regulatory-integration.sh
 
   validate-compute-admission:
     runs-on: ubuntu-24.04

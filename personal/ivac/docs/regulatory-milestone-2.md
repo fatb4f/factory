@@ -101,7 +101,7 @@ python3 scripts/ivac_regulatory_sources.py verify \
   personal/ivac/regulatory/annex-i-2021.candidate.json
 python3 scripts/ivac_regulatory_sources.py audit personal/ivac/regulatory/history-audit.json
 python3 scripts/test_ivac_regulatory_sources.py
-bash scripts/validate-contracts.sh
+python3 -I scripts/worktree_environment.py validate --project ivac --suite contracts
 ```
 
 Network acquisition is opt-in and refuses to overwrite an existing artifact:
@@ -255,16 +255,15 @@ not claimed by this increment. Synthetic rows exercise those projection shapes
 without asserting invented official records.
 
 ```sh
-bash scripts/validate-ivac-regulatory.sh
-bash scripts/validate-contracts.sh
+python3 -I scripts/worktree_environment.py validate --project ivac --suite contracts
 bash scripts/validate-ivac-regulatory-integration.sh
 ```
 
-The optional integration suite verifies deterministic generation, six bulk
+The IVAC integration suite verifies deterministic generation, six bulk
 security/integrity test groups, Pydantic/CUE row round trips, exact Decimal values,
 unknown versus zero, rejected source-version mismatches, and real Ibis/DuckDB
-version-scoped anti-join correctness. CI installs its pinned integration
-requirements explicitly. Original M1 qualification and M2 source suites remain
+version-scoped anti-join correctness. The IVAC CI job provisions the pinned
+worktree environment. Original M1 qualification and M2 source suites remain
 mandatory. Online acquisition and the cross-format comparison are reproducible
 commands, not network-dependent CI assertions.
 

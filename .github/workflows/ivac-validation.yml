@@ -1,0 +1,76 @@
+name: IVAC validation
+
+on:
+  pull_request:
+    paths: &ivac_inputs
+      - "ivac/**"
+      - "personal/ivac/**"
+      - "contracts/personal/ivac/**"
+      - "scripts/*ivac*"
+      - "scripts/validation/ivac-contracts.sh"
+      - "scripts/validation/regulatory.sh"
+      - "scripts/validation/integration.sh"
+      # Shared CUE packages, adapter and worktree provisioning inputs.
+      - "cue.mod/**"
+      - "contracts/*.cue"
+      - "contracts/state/*.cue"
+      - "runtime/__init__.py"
+      - "runtime/ibis_adapter.py"
+      - "scripts/create-task-worktree.sh"
+      - "scripts/*worktree_environment*.py"
+      - "AGENTS.md"
+      - ".github/ISSUES/AGENTS.md"
+      - "docs/development/codex-github-workflow.md"
+      - ".github/workflows/ivac-validation.yml"
+  push:
+    branches:
+      - main
+    paths: *ivac_inputs
+
+permissions:
+  contents: read
+
+jobs:
+  validate-ivac:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: cue-lang/setup-cue@v1.0.0
+        with:
+          version: v0.16.1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.13"
+          enable-cache: false
+
+      - name: Install the retained Gazette fixture converter
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          converter_version=$(pdftotext -v 2>&1 | head -n 1)
+          test "$converter_version" = "pdftotext version 24.02.0"
+
+      - name: Validate IVAC worktree profile
+        run: |
+          CUE_REGISTRY=none cue export ./ivac -e worktreeProfile |
+            jq -e '.project == "ivac" and .checkout.default == "sparse"'
+
+      - name: Provision and qualify the IVAC worktree
+        run: python3 -I scripts/worktree_environment.py provision --project ivac
+
+      - name: Verify isolated and offline provisioning
+        run: .venv/bin/python scripts/test_worktree_environment.py
+
+      - name: Validate IVAC contracts and regulatory fixtures
+        run: python3 -I scripts/worktree_environment.py validate --project ivac --suite contracts
+
+      - name: Validate IVAC acquisition and analytical projections
+        run: bash scripts/validate-ivac-regulatory-integration.sh
