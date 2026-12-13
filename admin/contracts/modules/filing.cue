@@ -1,4 +1,4 @@
-package admin
+package modules
 
 import (
 	"list"

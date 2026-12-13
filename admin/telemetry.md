@@ -1,6 +1,6 @@
 # Offline reconciliation telemetry
 
-[The CUE fragment](telemetry.cue) derives capabilities from the admin contract
+[The CUE fragment](contracts/modules/telemetry.cue) derives capabilities from the admin contract
 and dispositions from the maintenance rules constrained by
 `state.#CapabilityDisposition`. The counter
 `factory.admin.reconciliation.comparisons` counts each observed pair once per
@@ -20,7 +20,7 @@ Run from the repository root with CUE 0.18.0 and Python 3.12 or later.
 The export creates a new directory and refuses to overwrite an existing one.
 
 ```sh
-cue vet -c ./admin
+cue vet -c ./admin/contracts ./admin/contracts/modules
 python3 -B -m unittest discover -s admin/tests -p test_telemetry.py -v
 out="$(mktemp -d)"
 python3 -B admin/scripts/telemetry.py export "$out/model"
@@ -36,7 +36,7 @@ the local model. The model has no registry dependencies. Neither command
 downloads the archive or contacts a collector.
 
 ```sh
-cue export ./admin -e telemetry.inputs.weaver
+cue export ./admin/contracts -e contract.observability.inputs.weaver
 python3 -B admin/scripts/telemetry.py check /path/to/weaver-x86_64-unknown-linux-gnu.tar.xz
 ```
 

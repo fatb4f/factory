@@ -6,7 +6,8 @@ from pathlib import Path
 import subprocess
 import unittest
 
-ADMIN = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
+CONTRACTS = "./admin/contracts"
 
 
 def token(n):
@@ -17,12 +18,12 @@ class ContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.plan = json.loads(subprocess.check_output(
-            ["cue", "export", ".", "-e", "contract"], cwd=ADMIN))
+            ["cue", "export", CONTRACTS, "-e", "contract"], cwd=ROOT))
         cls.projects = cls.plan["inventory"]["projects"]
 
     def vet(self, schema, data, diagnostic=None):
-        proc = subprocess.run(["cue", "vet", "-c", ".", "-d", schema, "json:", "-"],
-                              cwd=ADMIN, input=json.dumps(data), capture_output=True, text=True)
+        proc = subprocess.run(["cue", "vet", "-c", CONTRACTS, "-d", schema, "json:", "-"],
+                              cwd=ROOT, input=json.dumps(data), capture_output=True, text=True)
         if diagnostic is None:
             self.assertEqual(proc.returncode, 0, proc.stderr)
         else:

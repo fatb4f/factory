@@ -1,4 +1,4 @@
-package admin
+package modules
 
 // Exports literal tool versions and data. No arbitrary shell command dispatch.
 #CI: {

@@ -43,6 +43,21 @@ class ReconciliationTests(unittest.TestCase):
         self.assertEqual(check["actions"], ["retain"])
         self.assertEqual(check["checkpoint"], self.head)
 
+    def test_policy_digest_covers_entrypoint_and_nested_modules(self):
+        contracts = self.tree / "admin/contracts"
+        shutil.copytree(ROOT / "admin/contracts", contracts)
+        with patch.object(admin, "ROOT", self.tree):
+            baseline = admin.fingerprint(self.plan)
+            for name in ("main.cue", "modules/governance.cue"):
+                with self.subTest(source=name):
+                    source = contracts / name
+                    original = source.read_bytes()
+                    # Hold the exported plan constant to isolate source hashing.
+                    source.write_bytes(original + b"\n// Synthetic edit.\n")
+                    self.assertNotEqual(admin.fingerprint(self.plan), baseline)
+                    source.write_bytes(original)
+                    self.assertEqual(admin.fingerprint(self.plan), baseline)
+
     def test_changed_manifest_also_invalidates_its_lock(self):
         file = self.worker / "pyproject.toml"
         file.write_text(file.read_text().replace("0.1.0", "0.1.1"))

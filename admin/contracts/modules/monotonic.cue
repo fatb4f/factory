@@ -1,6 +1,8 @@
-package admin
+package modules
 
 import "github.com/fatb4f/factory/contracts/state"
+
+#EvidencePolicy: {algorithm: "sha256", externalCheckpoint: true, order: "append-only"}
 
 // Evidence is monotonic. The latest assessment can regress. A changed policy
 // requires a new series. Digests are recomputed in the offline adapter.

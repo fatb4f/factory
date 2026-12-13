@@ -6,19 +6,54 @@ projects without dependencies. It generates no machine changes, enrollments,
 schedules, installations or changes to either lock. Temporary checks run in
 isolated directories. No project in the Operations catalog is enrolled.
 
+## Public contract
+
+Use the package `./admin/contracts` from the repository root. The entry point
+imports one implementation package. Module definitions only depend on each
+other and the upstream Factory authorities. The two `profile.cue` inputs stay
+at their uv roots so Python Stack can project each manifest independently.
+
+```sh
+cue export ./admin/contracts -e contract --out json
+cue export ./admin/contracts -e contract.governance.architecture
+cue export ./admin/contracts -e tracker.issue.authority
+python3 -B admin/scripts/project_types.py --check
+```
+
+The [serialization adapter](scripts/contract_io.py) reads the concrete plan.
+`verify_serialized(payload)` compares parsed JSON against a fresh export. It
+accepts different whitespace and object key order. It rejects omitted fields,
+duplicates, extra keys, changed values and reordered lists. CUE still owns the
+structured validation rules. The Python generator derives `Capability`,
+`Disposition` and `Status` as literal types from the projection vocabulary.
+
+The governance extension adopts the [Python Stack pipeline](../python-stack/contract.cue).
+The observer supplies a `#Measurement`. The reconciler adds the witness to form
+an `#Observation`, validates the complete sample, derives the assessment and
+checks the metric projection. The [architecture tests](tests/test_architecture.py)
+compare the declared files and public exports against the checkout. CI also
+checks the generated types, registry projection and evidence history.
+
+For a new fragment, add the module file and declare its public symbols in
+`#Architecture.modules`. Forward those symbols in `main.cue`, regenerate any
+changed types and run CI. The policy digest includes the entry point and all
+nested fragments. Start a new evidence series after this migration.
+
 ## Contract and responsibilities
 
 | Fragment | Role |
 | --- | --- |
-| [contract.cue](contract.cue) | Composes policy, reviewed inventory, tooling and reference pins. |
-| [governance.cue](governance.cue) | Constrains resources, operations, gates, witnesses and the tracker projection for #438. |
-| [projects.cue](projects.cue) | Gives each explicitly selected root a unique ID, two reviewed artifact digests and its own lock. |
-| [upkeep.cue](upkeep.cue) | Defines the evidence lifetime and the owner's next action. No change is applied automatically. |
-| [evidence.cue](evidence.cue) | Joins observations by position, ID and root, then derives three comparisons per project using the shared [state contract](../contracts/state/capability-reconciliation.cue). |
-| [monotonic.cue](monotonic.cue) | Checks sequence, time, predecessor, policy, revision and preservation of the complete prior prefix. |
-| [filing.cue](filing.cue) | Checks one-to-one preservation of private record digests, category and status. Only synthetic examples belong in Git. |
-| [telemetry.cue](telemetry.cue) | Projects bounded metrics and a separate optional inference schema. See [Weaver checks](telemetry.md). |
-| [ci.cue](ci.cue) | Defines the toolchain, phases, exit codes and aggregate output policy for the [CI adapter](scripts/ci.sh). |
+| [main.cue](contracts/main.cue) | Composes the public `#Contract` and forwards validation schemas, projections and tracker state. |
+| [architecture.cue](contracts/modules/architecture.cue) | Extends governance with the module inventory, ownership, pipeline, evidence and CI boundaries. |
+| [projection.cue](contracts/modules/projection.cue) | Defines the serialization interface, generated vocabulary and adapter roles. |
+| [governance.cue](contracts/modules/governance.cue) | Constrains resources, operations, gates, witnesses and the tracker projection for #438. |
+| [projects.cue](contracts/modules/projects.cue) | Gives each explicitly selected root a unique ID, two reviewed artifact digests and its own lock. |
+| [upkeep.cue](contracts/modules/upkeep.cue) | Defines the evidence lifetime and the owner's next action. No change is applied automatically. |
+| [evidence.cue](contracts/modules/evidence.cue) | Joins observations by position, ID and root, then derives three comparisons per project using the shared [state contract](../contracts/state/capability-reconciliation.cue). |
+| [monotonic.cue](contracts/modules/monotonic.cue) | Checks sequence, time, predecessor, policy, revision and preservation of the complete prior prefix. |
+| [filing.cue](contracts/modules/filing.cue) | Checks one-to-one preservation of private record digests, category and status. Only synthetic examples belong in Git. |
+| [telemetry.cue](contracts/modules/telemetry.cue) | Projects bounded metrics and a separate optional inference schema. See [Weaver checks](telemetry.md). |
+| [ci.cue](contracts/modules/ci.cue) | Defines the toolchain, phases, exit codes and aggregate output policy for the [CI adapter](scripts/ci.sh). |
 
 The [Lattice kernel](https://github.com/fatb4f/lattice/blob/4148dc1a2d1adfa0782e93e89ea402ce41c56d35/meta/kernel.cue)
 motivates a closed operation set and fixed rights. Its
@@ -66,7 +101,7 @@ new series. Retain earlier evidence separately.
    resolve the lock in an isolated review checkout. Parent and child CUE packages
    have different names to avoid implicit inheritance.
 2. Review the diff and the SHA-256 of both artifacts before changing
-   `projects.cue`. The observer first verifies the owner's projection against
+   `contracts/modules/projects.cue`. The observer first verifies the owner's projection against
    the reviewed manifest hash. It reads the actual bytes independently.
 3. For these static fixtures only, copy those bytes to a temporary directory
    and run `uv lock --check --offline --no-build --no-config` with interpreter

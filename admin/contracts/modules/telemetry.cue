@@ -1,4 +1,4 @@
-package admin
+package modules
 
 import (
 	"list"
@@ -9,7 +9,7 @@ import (
 
 // One bounded counter per run. No project, path, revision, receipt or user
 // identity belongs in a metric label. Evidence remains independently verifiable.
-_adminCapabilities: contract.capabilities
+_adminCapabilities: #Capabilities
 _adminDispositions: list.SortStrings([for key, _ in #Maintenance.on {key}]) & [...state.#CapabilityDisposition]
 _adminCounter:      "factory.admin.reconciliation.comparisons"
 

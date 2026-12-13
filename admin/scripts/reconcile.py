@@ -7,14 +7,11 @@ import platform
 import subprocess
 import sys
 
+from contract_io import CONTRACTS, encode, load_contract, unique
 from observe import confined, millis, observe, sha
 from telemetry import metrics
 
 ROOT = Path(__file__).resolve().parents[2]
-
-
-def encode(value: object) -> bytes:
-    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
 
 
 def digest(value: object) -> str:
@@ -29,11 +26,11 @@ def run(*args: str, payload=None) -> bytes:
 
 
 def vet(schema: str, data: dict) -> None:
-    run("cue", "vet", "-c", "./admin", "-d", schema, "json:", "-", payload=encode(data))
+    run("cue", "vet", "-c", CONTRACTS, "-d", schema, "json:", "-", payload=encode(data))
 
 
 def policy() -> dict:
-    plan = json.loads(run("cue", "export", "./admin", "-e", "contract"))
+    plan = load_contract()
     for project in plan["inventory"]["projects"]:
         check_owner_projection(project)
     return plan
@@ -53,7 +50,7 @@ def check_owner_projection(project: dict) -> None:
 
 
 def fingerprint(plan: dict) -> str:
-    files = ["admin/*.cue", "admin/scripts/*.py", "admin/fixtures/**/*.cue",
+    files = ["admin/contracts/**/*.cue", "admin/scripts/*.py", "admin/fixtures/**/*.cue",
              "python-stack/project_to_toml.py", "cue.mod/module.cue", "contracts/state/capability-reconciliation.cue",
              "contracts/state/reconciliation-telemetry/profile.cue", "python-stack/packaging.cue"]
     sources = {f.relative_to(ROOT).as_posix(): sha(f.read_bytes()) for glob in files for f in ROOT.glob(glob)}
@@ -61,7 +58,7 @@ def fingerprint(plan: dict) -> str:
 
 
 def assess(sample: dict) -> dict:
-    return json.loads(run("cue", "export", "./admin", "json:", "-", "-e",
+    return json.loads(run("cue", "export", CONTRACTS, "json:", "-", "-e",
                           "(#Assessment & {input: payload})", payload=encode({"payload": sample})))
 
 
@@ -140,13 +137,6 @@ def report(plan: dict, history: dict, now: int) -> dict:
     return {"status": evaluated["status"], "counts": evaluated["counts"],
             "metrics": points, "actions": sorted(set(evaluated["actions"])),
             "checkpoint": entry["digest"]}
-
-
-def unique(items: list) -> dict:
-    result = dict(items)
-    if len(result) != len(items):
-        raise ValueError("duplicate JSON key")
-    return result
 
 
 def main() -> int:

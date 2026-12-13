@@ -3,9 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 export PYTHONDONTWRITEBYTECODE=1
-cue vet -c ./admin
+cue vet -c ./admin/contracts ./admin/contracts/modules
 python3 -B admin/scripts/project_types.py --check
-mapfile -t projects < <(cue export ./admin -e 'contract.inventory.projects' | python3 -c 'import json, sys
+mapfile -t projects < <(cue export ./admin/contracts -e 'contract.inventory.projects' | python3 -c 'import json, sys
 for p in json.load(sys.stdin):
     print(p["root"])')
 (( ${#projects[@]} > 0 ))

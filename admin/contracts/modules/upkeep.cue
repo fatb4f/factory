@@ -1,4 +1,4 @@
-package admin
+package modules
 
 // Recommendations remain local, including on a green replay.
 #Maintenance: {

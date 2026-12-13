@@ -8,14 +8,15 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-ADMIN = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ADMIN / "scripts"))
+ROOT = Path(__file__).resolve().parents[2]
+CONTRACTS = "./admin/contracts"
+sys.path.insert(0, str(ROOT / "admin/scripts"))
 from telemetry import CAPABILITIES, DISPOSITIONS, check_registry, export_registry, metrics
 
 
 def vet(definition, data):
     return subprocess.run(
-        ["cue", "vet", "-c", ".", "-d", definition, "json:", "-"], cwd=ADMIN,
+        ["cue", "vet", "-c", CONTRACTS, "-d", definition, "json:", "-"], cwd=ROOT,
         input=json.dumps(data), text=True, capture_output=True,
     )
 
@@ -23,7 +24,7 @@ def vet(definition, data):
 class TelemetryTests(unittest.TestCase):
     def test_projection_matches_closed_registry(self):
         contract = json.loads(subprocess.check_output(
-            ["cue", "export", ".", "-e", "telemetry"], cwd=ADMIN
+            ["cue", "export", CONTRACTS, "-e", "telemetry"], cwd=ROOT
         ))
         self.assertFalse(contract["provesConvergence"])
         self.assertNotIn("dependencies", contract["manifest"])

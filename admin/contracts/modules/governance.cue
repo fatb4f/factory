@@ -1,9 +1,10 @@
-package admin
+package modules
 
 import "github.com/fatb4f/factory/contracts/state"
 
 // Fixed operational envelope. Joining a later observation cannot grant a right.
 #Governance: {
+	architecture: #Architecture
 	resources: {
 		report:   "generated-output"
 		profile:  "owner-cue"
@@ -29,9 +30,10 @@ tracker: state.#GitHubEngineeringIssueProjection & {
 		state:        "in-progress"
 		priority:     "p1"
 		objective:    "Qualify a read-only control loop for independently resolved nested uv projects."
-		authority:    [{path: "admin/contract.cue", role: "semantic"}]
+		authority:    [{path: #Architecture.entrypoint, role: "semantic"}]
 		dependencies: [{key: "engineering:contract:workspace-reconciliation:schema:capability-comparison", relation: "consumes"}]
 		acceptance: [
+			{id: "architecture", statement: "The entry point, module inventory and typed projections agree with the checkout.", state: "pending"},
 			{id: "confinement", statement: "Only explicitly inventoried project roots are observed.", state: "pending"},
 			{id: "evidence", statement: "Independent measurements and immutable history reproduce each verdict.", state: "pending"},
 			{id: "telemetry", statement: "Offline controls reject accidental metric dimensions and fabricated agreement.", state: "pending"},

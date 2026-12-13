@@ -1,10 +1,12 @@
-package admin
+package modules
 
 import (
 	"list"
 	"github.com/fatb4f/factory/contracts/state"
 	stack "github.com/fatb4f/factory/python-stack:pythonstack"
 )
+
+#Capabilities: ["pyproject", "uv-lock", "lock-freshness"]
 
 #Project: {
 	id!:        state.#Slug

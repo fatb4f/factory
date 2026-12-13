@@ -99,7 +99,7 @@ their domain authorities, native Projects or canonical Spaces.
 ## Shared administration
 
 For offline desired-state checks, start with [`admin/AGENTS.md`](admin/AGENTS.md)
-and `admin/contract.cue`. This tooling delegates to the existing state,
+and `admin/contracts/main.cue`. This tooling delegates to the existing state,
 packaging and telemetry authorities. It does not enroll projects or activate
 services.
 
