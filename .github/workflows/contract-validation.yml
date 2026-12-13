@@ -69,6 +69,11 @@ jobs:
           check-latest: true
           allow-prereleases: false
 
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.13"
+          enable-cache: false
+
       - name: Qualify Compute admission on latest stable CPython
         run: |
           python -VV
