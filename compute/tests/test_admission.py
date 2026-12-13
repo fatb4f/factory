@@ -126,3 +126,13 @@ def test_review_rejects_parallel_admission_claims(field):
     )
     assert result.returncode != 0, result.stdout
     assert f"{field}: only architecture belongs in harnessReview" in result.stderr, result.stderr
+
+
+def test_effective_scope_is_offline_only(decision, tmp_path):
+    assert decision["disposition"] == "accepted"
+    assert decision["activeAuthority"] == export("candidateAuthority")
+    assert decision["activeAuthority"]["domainWork"] == "offline-contracts-and-instruction-projection"
+    assert export("qualification.domainWork") == "not-admitted"
+    decision["activeAuthority"]["domainWork"] = "runtime-activation"
+    result = vet(decision, tmp_path)
+    assert result.returncode != 0 and "domainWork" in result.stderr, result.stderr

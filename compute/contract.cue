@@ -19,7 +19,7 @@ qualification: operations.#QualificationHome & {
 
 // Active entrypoint in this revision. Change this binding and the reviewed
 // disposition together in the candidate submitted for integration.
-domain: qualification
+domain: candidateAuthority
 
 #BoundedAuthority: {
 	projectId!:  "compute"
@@ -28,7 +28,7 @@ domain: qualification
 	domainWork!: "offline-contracts-and-instruction-projection"
 }
 
-// Candidate binding for a reviewed cutover.
+// Only the offline portion of the proposed harness is admitted.
 candidateAuthority: #BoundedAuthority & {
 	projectId:  "compute"
 	kind:       "bounded-harness"
