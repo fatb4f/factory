@@ -72,17 +72,17 @@ harnessReview: {
 			}
 			userUnit: {
 				decision:     "adopt"
-				reason:       "Contain the tree in one user unit."
+				reason:       "Use the systemd user manager for workload supervision and ordering."
 				owner:        "Compute"
 				prerequisite: "Reachable user manager"
-				acceptance:   "Manual start yields one invocation and stop empties its workload cgroup."
+				acceptance:   "Manual start yields one unprivileged invocation. A crashed worker restarts under systemd, stale samples fail readiness, stop empties the workload cgroup and a failed replacement restores the known-good release."
 			}
 			s6: {
-				decision:     "conditional"
-				reason:       "Delegate worker supervision and ordering."
+				decision:     "reject"
+				reason:       "The systemd user manager owns worker supervision and ordering."
 				owner:        "Compute"
-				prerequisite: "Prepared s6 and s6-rc tools"
-				acceptance:   "Unprivileged initialization succeeds. Stale samples fail readiness, a crashed worker restarts, shutdown empties the containment boundary and a failed replacement restores the known-good release."
+				prerequisite: "Reachable systemd user manager"
+				acceptance:   "The reference profile contains only systemd supervision dependencies."
 			}
 			uv: {
 				decision:     "adopt"
@@ -90,6 +90,13 @@ harnessReview: {
 				owner:        "Compute"
 				prerequisite: "Pinned inputs and prefetched dependencies"
 				acceptance:   "The installed release starts offline without the source worktree. With services stopped and Xonsh absent, the prepared interpreter and CLI load the same typed Python API and report the selected release without starting services."
+			}
+			uvRun: {
+				decision:     "conditional"
+				reason:       "Select uv run for the pilot's typed Python entry points."
+				owner:        "Compute"
+				prerequisite: "Prepared project-owned offline release"
+				acceptance:   "From a native shell, uv run executes the pinned release offline. Missing declared inputs fail without downloading dependencies."
 			}
 			xonsh: {
 				decision:     "defer"
