@@ -100,6 +100,8 @@ class WorkspaceTrackingTests(unittest.TestCase):
              record("tree-a", host="host-b", session="session-a"), False),
             ("workspace bound to another repository",
              record("tree-a", project="monitoring", repository="other", workspace="workspace-a"), False),
+            ("shared checkout reports a conflicting repository without a client binding",
+             record("tree-a", project="monitoring", repository="other"), False),
             ("distinct sessions and workspaces", record("tree-b", session="session-b", workspace="b"), True),
             ("same session name on a different endpoint", record("tree-b", endpoint="b", session="session-a"), True),
             ("same workspace name on a different host", record("tree-b", host="host-b", workspace="workspace-a"), True),

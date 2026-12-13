@@ -17,7 +17,7 @@ _workspaceTransitions: {
 		qualified:           ["runtime-admitted", "booted", "manager-ready"]
 		"runtime-admitted":  ["initialized", "booted", "manager-ready"]
 		initialized:         ["app-server-active", "booted", "manager-ready"]
-		"app-server-active": ["initialized", "booted", "manager-ready"]
+		"app-server-active": ["runtime-admitted", "booted", "manager-ready"]
 	}
 	work: {
 		initial:              ["issue-resolved"]
@@ -48,6 +48,9 @@ _workspaceTransitions: {
 	_start: true & list.Contains(graph.initial, events[0].state)
 	if lifecycle == "host" {
 		_uniqueBoots: true & list.UniqueItems([for e in events if e.state == "booted" {e.bootRef}])
+		// The governing decision can remain effective across activations.
+		// Each evaluation records a fresh observation of its runtime scope.
+		_uniqueAdmissionEvaluations: true & list.UniqueItems([for e in events if e.state == "runtime-admitted" {e.admission.evaluationReceipt}])
 		// Each service activation has a new systemd invocation, including
 		// replacements during the same boot.
 		_uniqueInvocations: true & list.UniqueItems([for e in events if e.state == "app-server-active" {e.service.invocation}])
@@ -96,7 +99,12 @@ _workspaceTransitions: {
 	if state == "manager-ready" {manager!: "systemd"}
 	if state == "qualified" {qualificationReceipt!: #NonEmptyString}
 	if state == "runtime-admitted" {
-		admission!: {scope!: "runtime-effects", effectiveRevision!: #WorkspaceGitRevision, decisionReceipt!: #NonEmptyString}
+		admission!: {
+			scope!:             "runtime-effects"
+			effectiveRevision!: #WorkspaceGitRevision
+			decisionReceipt!:   #NonEmptyString
+			evaluationReceipt!: #NonEmptyString
+		}
 	}
 	if state == "initialized" {releaseRevision!: #WorkspaceGitRevision}
 	if state == "app-server-active" {
@@ -182,7 +190,8 @@ _workspaceTransitions: {
 	// Project views may share a checkout. Unify their observed target at
 	// each endpoint/session key and each host-local Desktop workspace key.
 	for b in bindings {
-		_checkoutState: (b.hostID): (b.checkout.repository): (b.checkout.worktree): {
+		_checkoutState: (b.hostID): (b.checkout.worktree): {
+			repository:   b.checkout.repository
 			head:         b.checkout.head
 			branch:       b.checkout.branch
 			checkoutMode: b.checkout.checkoutMode

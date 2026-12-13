@@ -38,6 +38,7 @@ def host_events():
         event("qualified", qualificationReceipt="qualification"),
         event("runtime-admitted", admission={
             "scope": "runtime-effects", "effectiveRevision": BASELINE, "decisionReceipt": "decision",
+            "evaluationReceipt": "evaluation",
         }),
         event("initialized", releaseRevision=HEAD),
         event("app-server-active", endpoint=ENDPOINT, service={
@@ -124,13 +125,19 @@ class LifecycleTests(unittest.TestCase):
         reboot = [{**entry, "bootRef": "fixture-next-boot"} for entry in host_events()]
         self.assert_history("host", events + reboot, False)
         reboot[-1]["service"]["invocation"] = "fixture-next-invocation"
+        self.assert_history("host", events + reboot, False)
+        reboot[3]["admission"]["evaluationReceipt"] = "next-boot-evaluation"
         self.assert_history("host", events + reboot)
         self.assert_history("host", events + reboot[1:], False)
-        replacement = deepcopy(events[-2:])
-        replacement[0]["releaseRevision"] = REVIEW_HEAD
-        self.assert_history("host", events + replacement, False)
+        replacement = deepcopy(events[-3:])
+        replacement[1]["releaseRevision"] = REVIEW_HEAD
         replacement[-1]["service"]["invocation"] = "fixture-replacement"
+        self.assert_history("host", events + replacement[1:], False)
+        self.assert_history("host", events + replacement, False)
+        replacement[0]["admission"]["evaluationReceipt"] = "replacement-evaluation"
         self.assert_history("host", events + replacement)
+        replacement[-1]["service"]["invocation"] = events[-1]["service"]["invocation"]
+        self.assert_history("host", events + replacement, False)
         for key, value in [("activation", "automatic"), ("manager", "systemd-system"), ("effectiveUID", 0)]:
             with self.subTest(service_field=key):
                 changed = deepcopy(events)
