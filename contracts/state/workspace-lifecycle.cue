@@ -46,11 +46,23 @@ _workspaceTransitions: {
 	events!:    [#WorkspaceEvent, ...#WorkspaceEvent]
 	let graph = _workspaceTransitions[lifecycle]
 	_start: true & list.Contains(graph.initial, events[0].state)
+	if lifecycle == "host" {
+		_uniqueBoots: true & list.UniqueItems([for e in events if e.state == "booted" {e.bootRef}])
+		// Each service activation has a new systemd invocation, including
+		// replacements during the same boot.
+		_uniqueInvocations: true & list.UniqueItems([for e in events if e.state == "app-server-active" {e.service.invocation}])
+	}
 	if lifecycle == "work" {
 		let worktrees = [for e in events if list.Contains(["checkout-observed", "checkout-qualified", "session-bound", "reviewed", "integrated", "retired"], e.state) {e.worktree}]
 
 		// Re-observing a changed HEAD must only invalidate this worktree.
-		_sameWorktree: [for ref in worktrees {consistent: true & (ref == worktrees[0])}]
+		_sameWorktree:         [for ref in worktrees {consistent: true & (ref == worktrees[0])}]
+		_uniqueQualifications: true & list.UniqueItems([for e in events if e.state == "checkout-qualified" {e.qualificationReceipt}])
+	}
+	if lifecycle == "interaction" {
+		// An existing pairing can persist while the attachment is re-observed.
+		_uniqueAssociations:    true & list.UniqueItems([for e in events if e.state == "workspace-associated" {e.attachmentReceipt}])
+		_uniqueTransportChecks: true & list.UniqueItems([for e in events if e.state == "android-accessible" {e.transportReceipt}])
 	}
 	_steps: [for i, event in events if i > 0 {
 		let prior = events[i-1]
@@ -60,8 +72,9 @@ _workspaceTransitions: {
 		if lifecycle == "host" && event.state != "booted" {
 			sameBoot: true & (event.bootRef == prior.bootRef)
 		}
-		if lifecycle == "work" && list.Contains(["checkout-qualified", "session-bound"], event.state) {
-			sameHead: true & (event.head == prior.head)
+		if lifecycle == "work" && list.Contains(["checkout-qualified", "session-bound", "reviewed"], event.state) {
+			sameHead:    true & (event.head == prior.head)
+			sameProfile: true & (event.profileDigest == prior.profileDigest)
 		}
 		if lifecycle == "interaction" && event.state != "endpoint-qualified" {
 			sameEndpoint: true & (event.endpoint == prior.endpoint)
@@ -99,10 +112,12 @@ _workspaceTransitions: {
 		worktree!: #NonEmptyString
 	}
 	if list.Contains(["checkout-observed", "checkout-qualified", "session-bound", "reviewed"], state) {
-		head!: #WorkspaceGitRevision
+		head!:          #WorkspaceGitRevision
+		profileDigest!: #SHA256
 	}
 	if state == "checkout-qualified" {
-		checkout!: {contentsReceipt!: #NonEmptyString, uvReceipt!: #NonEmptyString, executionInstructionsReceipt!: #NonEmptyString}
+		qualificationReceipt!: #NonEmptyString
+		checkout!:             {contentsReceipt!: #NonEmptyString, uvReceipt!: #NonEmptyString, executionInstructionsReceipt!: #NonEmptyString}
 	}
 	if state == "session-bound" {
 		session!:  #NonEmptyString
@@ -120,6 +135,7 @@ _workspaceTransitions: {
 	if state == "endpoint-qualified" {capabilityReceipt!: #NonEmptyString}
 	if state == "desktop-paired" {pairingReceipt!: #NonEmptyString}
 	if state == "workspace-associated" {
+		attachmentReceipt!:               #NonEmptyString
 		workspace!:                       #NonEmptyString
 		conversationInstructionsReceipt!: #NonEmptyString
 		session!:                         #NonEmptyString
@@ -163,4 +179,26 @@ _workspaceTransitions: {
 #WorkspaceBindingInventory: {
 	bindings!: [...#WorkspaceBinding]
 	_unique:   true & list.UniqueItems([for b in bindings {[b.projectID, b.hostID, b.checkout.worktree]}])
+	// Project views may share a checkout. Unify their observed target at
+	// each endpoint/session key and each host-local Desktop workspace key.
+	for b in bindings {
+		_checkoutState: (b.hostID): (b.checkout.repository): (b.checkout.worktree): {
+			head:         b.checkout.head
+			branch:       b.checkout.branch
+			checkoutMode: b.checkout.checkoutMode
+		}
+		if b.codex != _|_ {
+			_sessionTargets: (b.codex.endpoint): (b.codex.session): {
+				host:       b.hostID
+				repository: b.checkout.repository
+				worktree:   b.checkout.worktree
+			}
+		}
+		if b.desktop != _|_ {
+			_workspaceTargets: (b.hostID): (b.desktop.workspace): {
+				repository: b.checkout.repository
+				worktree:   b.checkout.worktree
+			}
+		}
+	}
 }

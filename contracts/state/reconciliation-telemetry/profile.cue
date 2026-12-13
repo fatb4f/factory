@@ -130,9 +130,25 @@ targets: {
 	requiredInstructionCoveragePercent:   100
 }
 
+#CoverageArtifact: {
+	digest!: state.#SHA256
+	cases!:  [state.#Slug, ...state.#Slug] & list.UniqueItems()
+}
+
+// Retain the fixture manifest and independent offline result outside the
+// metric stream. Their digests identify the source artifacts for replay.
 #PassingCoverage: {
-	required!: int & >0
-	verified!: int & required
+	evidence!: {
+		target!:  "seeded-drift" | "conversation" | "execution" | "review"
+		fixture!: #CoverageArtifact
+		result!:  #CoverageArtifact
+		if target == "seeded-drift" {method!: "offline-reconciler-output"}
+		if target != "seeded-drift" {method!: "offline-instruction-probe"}
+		_separateArtifacts: true & (fixture.digest != result.digest)
+		_sameCases:         true & (list.SortStrings(fixture.cases) == list.SortStrings(result.cases))
+	}
+	required!: len(evidence.fixture.cases)
+	verified!: len(evidence.result.cases)
 }
 
 #PassingQualification: close({
@@ -145,10 +161,10 @@ targets: {
 			"\(metric)"!: 0
 		}
 	}
-	seededDrift!: #PassingCoverage
+	seededDrift!: #PassingCoverage & {evidence!: target!: "seeded-drift"}
 	instructions!: {
-		conversation!: #PassingCoverage
-		execution!:    #PassingCoverage
-		review!:       #PassingCoverage
+		for scope in ["conversation", "execution", "review"] {
+			"\(scope)"!: #PassingCoverage & {evidence!: target!: scope}
+		}
 	}
 })

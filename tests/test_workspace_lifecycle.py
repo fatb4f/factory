@@ -10,6 +10,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 HEAD = "a" * 40
 REVIEW_HEAD = "b" * 64
+PROFILE = "sha256:" + "e" * 64
 BASELINE = "c" * 40
 ENDPOINT = "fixture-endpoint"
 SESSION = "fixture-session"
@@ -49,12 +50,12 @@ def host_events():
 
 def work_events(tree):
     events = [
-        event("checkout-observed", head=HEAD),
-        event("checkout-qualified", head=HEAD, checkout={
+        event("checkout-observed", head=HEAD, profileDigest=PROFILE),
+        event("checkout-qualified", head=HEAD, profileDigest=PROFILE, qualificationReceipt="qual-1", checkout={
             "contentsReceipt": "contents", "uvReceipt": "uv", "executionInstructionsReceipt": "exec",
         }),
-        event("session-bound", head=HEAD, session=SESSION, endpoint=ENDPOINT),
-        event("reviewed", head=REVIEW_HEAD, reviewReceipt="review", reviewInstructionsReceipt="rules"),
+        event("session-bound", head=HEAD, profileDigest=PROFILE, session=SESSION, endpoint=ENDPOINT),
+        event("reviewed", head=HEAD, profileDigest=PROFILE, reviewReceipt="review", reviewInstructionsReceipt="rules"),
         event("integrated", integrationRevision="d" * 40),
         event("retired", retirementReceipt="removed"),
     ]
@@ -69,7 +70,7 @@ def interaction_events(endpoint):
     events = [
         event("endpoint-qualified", capabilityReceipt="qualified"),
         event("desktop-paired", pairingReceipt="paired"),
-        event("workspace-associated", workspace="workspace-a", session=SESSION,
+        event("workspace-associated", workspace="workspace-a", session=SESSION, attachmentReceipt="attachment-1",
               conversationInstructionsReceipt="conversation"),
         event("android-accessible", session=SESSION, transportReceipt="mobile-read"),
         event("disconnected"),
@@ -119,9 +120,17 @@ class LifecycleTests(unittest.TestCase):
         self.assert_history("host", events[:3])
         self.assert_history("host", events[:3] + events[4:], False)
         self.assert_history("host", [*events[:3], interaction_events(ENDPOINT)[1]], False)
-        reboot = [{**entry, "bootRef": "fixture-next-boot"} for entry in events]
+        self.assert_history("host", events + events, False)
+        reboot = [{**entry, "bootRef": "fixture-next-boot"} for entry in host_events()]
+        self.assert_history("host", events + reboot, False)
+        reboot[-1]["service"]["invocation"] = "fixture-next-invocation"
         self.assert_history("host", events + reboot)
         self.assert_history("host", events + reboot[1:], False)
+        replacement = deepcopy(events[-2:])
+        replacement[0]["releaseRevision"] = REVIEW_HEAD
+        self.assert_history("host", events + replacement, False)
+        replacement[-1]["service"]["invocation"] = "fixture-replacement"
+        self.assert_history("host", events + replacement)
         for key, value in [("activation", "automatic"), ("manager", "systemd-system"), ("effectiveUID", 0)]:
             with self.subTest(service_field=key):
                 changed = deepcopy(events)
@@ -132,19 +141,28 @@ class LifecycleTests(unittest.TestCase):
         events = work_events("tree-a")
         self.assert_history("work", events)
         self.assert_history("work", events[:3] + events[4:], False)
-        for index in [3, 4]:
-            with self.subTest(state=events[index]["state"]):
-                changed = deepcopy(events)
-                changed[index]["head"] = REVIEW_HEAD
-                self.assert_history("work", changed, False)
-        new_checkout = [{**entry, "head": REVIEW_HEAD} for entry in events[2:5]]
-        self.assert_history("work", events[:5] + new_checkout)
-        self.assert_history("work", events[:5] + new_checkout[1:], False)
+        for field, value in [("head", REVIEW_HEAD), ("profileDigest", "sha256:" + "f" * 64)]:
+            for index in [3, 4, 5]:
+                with self.subTest(changed=field, state=events[index]["state"]):
+                    changed = deepcopy(events)
+                    changed[index][field] = value
+                    self.assert_history("work", changed, False)
+            new_checkout = [{**entry, field: value} for entry in events[2:6]]
+            self.assert_history("work", events[:5] + new_checkout, False)
+            new_checkout[1]["qualificationReceipt"] = "qual-2"
+            self.assert_history("work", events[:5] + new_checkout + events[6:])
+            self.assert_history("work", events[:5] + new_checkout[1:], False)
         self.assert_history("work", events[:5] + work_events("tree-b")[2:5], False)
 
     def test_client_disconnect_and_reattachment(self):
         events = interaction_events(ENDPOINT)
-        self.assert_history("interaction", events + interaction_events("new-endpoint"))
+        for endpoint in [ENDPOINT, "new-endpoint"]:
+            reattached = interaction_events(endpoint)
+            self.assert_history("interaction", events + reattached, False)
+            reattached[2]["attachmentReceipt"] = "new-attachment"
+            self.assert_history("interaction", events + reattached, False)
+            reattached[3]["transportReceipt"] = "new-mobile-read"
+            self.assert_history("interaction", events + reattached)
         for index in [1, 2, 3, 4]:
             with self.subTest(state=events[index]["state"]):
                 changed = deepcopy(events)

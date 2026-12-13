@@ -1,6 +1,6 @@
 """Exercise the telemetry contract with public synthetic data; no SDK or host is started."""
 
-import copy
+import hashlib
 import json
 import subprocess
 import unittest
@@ -23,6 +23,24 @@ def validate(definition, data):
         ["cue", "vet", "-c", PACKAGE, "-d", definition, "json:", "-"],
         input=json.dumps(data), cwd=ROOT, capture_output=True, text=True,
     )
+
+
+def coverage_fixture(target):
+    method = "offline-reconciler-output" if target == "seeded-drift" else "offline-instruction-probe"
+    cases = [target + "-one", target + "-two"]
+
+    def artifact(source, case_ids):
+        raw = json.dumps({"source": source, "target": target, "cases": case_ids}).encode()
+        return {"digest": "sha256:" + hashlib.sha256(raw).hexdigest(), "cases": case_ids}
+
+    return {
+        "required": 2, "verified": 2,
+        "evidence": {
+            "target": target, "method": method,
+            "fixture": artifact("fixture-manifest", cases),
+            "result": artifact(method, list(reversed(cases))),
+        },
+    }
 
 
 class TelemetryContractTests(unittest.TestCase):
@@ -65,6 +83,7 @@ class TelemetryContractTests(unittest.TestCase):
         for replacement in [
             {"factory.reconciliation.capability": "/private/machine/checkout"},
             {"session.id": "native-identifier"},
+            {"evidence.digest": "sha256:" + "1" * 64},
             {"factory.reconciliation.disposition": "admitted"},
         ]:
             with self.subTest(replacement=replacement):
@@ -79,12 +98,12 @@ class TelemetryContractTests(unittest.TestCase):
             "crossWorktreeInterference": 0,
             "privateIdentifierLeaksInMetricLabels": 0,
         }
-        coverage = {"required": 2, "verified": 2}
+        coverage = coverage_fixture("seeded-drift")
         passing = {
             "completeFixtureAccounting": True, "inventoryPasses": 2,
             "negativeAdmissionCases": 1, "distinctWorktreesExercised": 2,
             "counts": counts, "seededDrift": coverage,
-            "instructions": {scope: coverage for scope in ["conversation", "execution", "review"]},
+            "instructions": {scope: coverage_fixture(scope) for scope in ["conversation", "execution", "review"]},
         }
         valid = validate("#PassingQualification", passing)
         self.assertEqual(valid.returncode, 0, valid.stderr)
@@ -95,13 +114,38 @@ class TelemetryContractTests(unittest.TestCase):
             ("negativeAdmissionCases", 0),
             ("distinctWorktreesExercised", 1),
             ("inventoryPasses", 1),
-            ("seededDrift", {"required": 0, "verified": 0}),
-            ("seededDrift", {"required": 2, "verified": 1}),
+            ("seededDrift", {"required": 2, "verified": 2}),
+            ("seededDrift", coverage | {"required": 0, "verified": 0}),
+            ("seededDrift", coverage | {"verified": 1}),
+            ("seededDrift", coverage | {"required": 3, "verified": 3}),
+            ("seededDrift", coverage_fixture("review")),
         ]
         for scope in passing["instructions"]:
-            incomplete = copy.copy(passing["instructions"])
+            incomplete = dict(passing["instructions"])
             del incomplete[scope]
             failures.append(("instructions", incomplete))
+            failures.append(("instructions", passing["instructions"] | {
+                scope: {"required": 2, "verified": 2},
+            }))
+        evidence = coverage["evidence"]
+        result = evidence["result"]
+        empty_evidence = evidence | {
+            "fixture": evidence["fixture"] | {"cases": []},
+            "result": result | {"cases": []},
+        }
+        failures.append(("seededDrift", {"required": 0, "verified": 0, "evidence": empty_evidence}))
+        failures.append(("instructions", passing["instructions"] | {
+            "execution": passing["instructions"]["conversation"],
+        }))
+        for replacement in [
+            {"method": "otel-metric"},
+            {"fixture": {"cases": evidence["fixture"]["cases"]}},
+            {"result": result | {"digest": "/private/local/file"}},
+            {"result": result | {"digest": evidence["fixture"]["digest"]}},
+            {"result": result | {"cases": ["unrelated-case", "seeded-drift-two"]}},
+            {"result": result | {"cases": ["seeded-drift-two", "seeded-drift-two"]}},
+        ]:
+            failures.append(("seededDrift", coverage | {"evidence": evidence | replacement}))
         for key, value in failures:
             with self.subTest(key=key, value=value):
                 self.assertNotEqual(

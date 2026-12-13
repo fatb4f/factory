@@ -31,10 +31,11 @@ import state "github.com/fatb4f/factory/contracts/state"
 reconciliation: {
 	// This is the revision compared, independently of admission.baseline.
 	baselineRevision: "222d4c15bce9137e36d44992d7c5ba50e19d1c0d"
-	let revision = baselineRevision
+	let pinnedRevision = baselineRevision
+	let policy = {kind: "policy-citation", revision: pinnedRevision}
 	let runtimeIssue = "engineering:project:compute:architecture:harness-preimplementation-review"
 	let coordinationIssue = "engineering:project:compute:architecture:host-to-operator-transition"
-	rows: [key=string]: #ComputeComparison & {capability: key, baselineRevision: revision}
+	rows: [key=string]: #ComputeComparison & {capability: key, baselineRevision: pinnedRevision}
 	rows: {
 		"service-management": {
 			scope:            "integrated-policy"
@@ -43,7 +44,7 @@ reconciliation: {
 			desired:          "systemd-user-unit"
 			observed:         "systemd-user-unit"
 			disposition:      "agreement"
-			evidence:         ["compute/harness-review.cue#harnessReview.architecture.capabilities.userUnit"]
+			evidence:         [policy & {ref: "compute/harness-review.cue#harnessReview.architecture.capabilities.userUnit"}]
 		}
 		"worker-supervision": {
 			scope:            "integrated-policy"
@@ -52,7 +53,7 @@ reconciliation: {
 			desired:          "systemd"
 			observed:         "conditional-s6"
 			disposition:      "confirmed-drift"
-			evidence:         ["compute/harness-review.cue#harnessReview.architecture.capabilities.s6"]
+			evidence:         [policy & {ref: "compute/harness-review.cue#harnessReview.architecture.capabilities.s6"}]
 		}
 		"python-packaging": {
 			scope:            "integrated-policy"
@@ -61,7 +62,7 @@ reconciliation: {
 			desired:          "uv-offline-release"
 			observed:         "uv-offline-release"
 			disposition:      "agreement"
-			evidence:         ["compute/harness-review.cue#harnessReview.architecture.capabilities.uv"]
+			evidence:         [policy & {ref: "compute/harness-review.cue#harnessReview.architecture.capabilities.uv"}]
 		}
 		"python-execution": {
 			scope:            "integrated-policy"
@@ -70,7 +71,7 @@ reconciliation: {
 			desired:          "uv-run"
 			observed:         "unselected"
 			disposition:      "confirmed-drift"
-			evidence:         ["compute/harness-review.cue#harnessReview.architecture.capabilities.uv"]
+			evidence:         [policy & {ref: "compute/harness-review.cue#harnessReview.architecture.capabilities.uv"}]
 		}
 		"xonsh": {
 			scope:            "integrated-policy"
@@ -79,7 +80,7 @@ reconciliation: {
 			desired:          "deferred"
 			observed:         "deferred"
 			disposition:      "agreement"
-			evidence:         ["compute/harness-review.cue#harnessReview.architecture.capabilities.xonsh"]
+			evidence:         [policy & {ref: "compute/harness-review.cue#harnessReview.architecture.capabilities.xonsh"}]
 		}
 		"runtime-activation": {
 			scope:            "integrated-policy"
@@ -88,7 +89,7 @@ reconciliation: {
 			desired:          "manual"
 			observed:         "manual"
 			disposition:      "agreement"
-			evidence:         ["compute/harness-review.cue#harnessReview.architecture.capabilities.userUnit"]
+			evidence:         [policy & {ref: "compute/harness-review.cue#harnessReview.architecture.capabilities.userUnit"}]
 		}
 		"domain-execution": {
 			scope:            "integrated-policy"
@@ -97,7 +98,7 @@ reconciliation: {
 			desired:          "not-admitted"
 			observed:         "not-admitted"
 			disposition:      "agreement"
-			evidence:         ["compute/contract.cue#domain", "compute/harness-review.cue#admission.disposition"]
+			evidence:         [policy & {ref: "compute/contract.cue#domain"}, policy & {ref: "compute/harness-review.cue#admission.disposition"}]
 		}
 		"codex-app-server": {
 			scope:            "observed-behavior"
@@ -106,7 +107,7 @@ reconciliation: {
 			desired:          "systemd-supervised"
 			disposition:      "missing-evidence"
 			reason:           "A manually activated, unprivileged app-server requires an independent qualification receipt."
-			evidence:         ["compute/harness-review.cue#admission.findings.runtime"]
+			evidence:         [policy & {ref: "compute/harness-review.cue#admission.findings.runtime"}]
 		}
 		"desktop-worktrees": {
 			scope:            "observed-behavior"
@@ -115,7 +116,7 @@ reconciliation: {
 			desired:          "factory-equivalent"
 			disposition:      "missing-evidence"
 			reason:           "The IVAC Factory profile supplies the reference checkout. Desktop-native provisioning requires an independent equivalence comparison."
-			evidence:         ["ivac/worktree.cue#worktreeProfile"]
+			evidence:         [policy & {ref: "ivac/worktree.cue#worktreeProfile"}]
 		}
 		"android-access": {
 			scope:            "observed-behavior"
@@ -124,7 +125,7 @@ reconciliation: {
 			desired:          "session-accessible"
 			disposition:      "missing-evidence"
 			reason:           "Endpoint pairing, transport and Android session attachment each require observed evidence."
-			evidence:         ["compute/harness-review.cue#admission.findings.clientConsumption"]
+			evidence:         [policy & {ref: "compute/harness-review.cue#admission.findings.clientConsumption"}]
 		}
 	}
 }
