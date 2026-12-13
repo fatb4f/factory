@@ -21,3 +21,8 @@ Qualify admission with CUE v0.18 and the latest stable CPython 3 release.
 Record the exact versions from `cue version` and `python -VV` for each run.
 With the pinned baseline commit available locally, run `cue vet -c ./compute`
 and `python -m pytest -q compute/tests`.
+
+For the desktop settings qualification fixture in #434, read
+[`desktop-settings.md`](desktop-settings.md). Its locked uv script produces a
+temporary preview from `desktopSettings`. The Compute tests require uv on PATH.
+Keep client configuration and live activation outside this fixture.

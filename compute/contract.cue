@@ -99,3 +99,24 @@ candidateAuthority: #BoundedAuthority & {
 admission: #AdmissionDecision & {
 	activeAuthority: domain
 }
+
+// A public qualification fixture. Read the effective boundary from this
+// package even when evaluating a candidate change to the admission decision.
+#DesktopSettings: {
+	schema: "factory.compute.desktop-settings/v1"
+	mode:   "preview-only"
+	compute: {
+		disposition: admission.disposition
+		domainWork:  domain.domainWork
+	}
+	instructions:  #DesktopInstructions
+	configuration: #DesktopConfiguration
+	worktrees:     #DesktopWorktrees
+	reviews: #DesktopReviews & {
+		localModel: file: configuration.user.preview.file
+		repository: path: instructions.repository.path
+	}
+}
+
+// Fragments supply the example values. No native identifiers or receipts.
+desktopSettings: #DesktopSettings
