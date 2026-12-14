@@ -1,0 +1,39 @@
+{
+  "runID": "20261214T132100Z",
+  "generatedAt": "2026-12-14T13:21:00Z",
+  "outcome": "events_observed",
+  "events": [
+    {
+      "kind": "clean-energy-event",
+      "id": "event.nrcan.ontario-vpp-gridshare.2026-12-04",
+      "eventKind": "funding-awarded",
+      "headline": "NRCan announced CAD 8,692,005 for Hydro One virtual power plant deployment and CAD 223,263 for GrandBridge Energy GridShare non-wires solutions.",
+      "geographies": [
+        "canada"
+      ],
+      "surfaces": [
+        "grid-modernization",
+        "distribution"
+      ],
+      "provenance": {
+        "source": "Natural Resources Canada",
+        "channel": "news-release",
+        "recordID": "https://www.canada.ca/en/natural-resources-canada/news/2026/12/canada-invests-in-ontarios-electricity-grid-to-enhance-reliability-and-efficiency.html",
+        "revision": "2026-12-04",
+        "publishedAt": "2026-12-04",
+        "acquiredAt": "2026-12-14T13:21:00Z"
+      },
+      "disposition": "track"
+    }
+  ],
+  "coverageGaps": [
+    {
+      "id": "gap.deployment",
+      "description": "Announced funding and intended software/device coordination only; disbursement, operational peak reduction and realized capacity not established."
+    },
+    {
+      "id": "gap.bounded-acquisition",
+      "description": "Selected primary federal program publications since 2026-11-27; broader Canadian/Quebec program, utility and procurement coverage incomplete. December 14 Thetford Mines announcement was still prospective at run time."
+    }
+  ]
+}

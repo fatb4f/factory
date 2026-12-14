@@ -1,0 +1,39 @@
+{
+  "runID": "20261214T132100Z",
+  "generatedAt": "2026-12-14T13:21:00Z",
+  "outcome": "events_observed",
+  "events": [
+    {
+      "kind": "climate-readiness-event",
+      "id": "event.ubcm.firesmart-funding-availability.2026-12-02",
+      "eventKind": "adaptation-program-updated",
+      "headline": "UBCM reported limited funds remaining in the 2027 FireSmart community wildfire risk-reduction intake, with applications accepted through December 31, 2026. The intake itself was announced in September.",
+      "geographies": [
+        "canada"
+      ],
+      "surfaces": [
+        "wildfire-resilience",
+        "adaptation-finance"
+      ],
+      "provenance": {
+        "source": "Union of BC Municipalities",
+        "channel": "program-administrator-update",
+        "recordID": "https://www.ubcm.ca/about-ubcm/latest-news/funding-and-resources-update-december-2026",
+        "revision": "2026-12-02",
+        "publishedAt": "2026-12-02",
+        "acquiredAt": "2026-12-14T13:21:00Z"
+      },
+      "disposition": "track"
+    }
+  ],
+  "coverageGaps": [
+    {
+      "id": "gap.funding-remaining",
+      "description": "Administrator describes remaining funding qualitatively; exact balance, new awards, completed mitigation and measured risk reductions are unverified. Intake deadline itself is not new."
+    },
+    {
+      "id": "gap.bounded-acquisition",
+      "description": "Bounded adaptation program review since 2026-11-27; no exhaustive Canada/Quebec hazard, codes, project or procurement acquisition."
+    }
+  ]
+}

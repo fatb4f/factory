@@ -1,0 +1,32 @@
+{
+  "runID": "20261214T132100Z",
+  "generatedAt": "2026-12-14T13:21:00Z",
+  "outcome": "events_observed",
+  "events": [
+    {
+      "kind": "engineering-event",
+      "id": "event.resonac.joint2.2026-12-07",
+      "signalKind": "test-result",
+      "surface": "advanced-packaging",
+      "headline": "Resonac reports JOINT2 integrated advanced-packaging development and evaluation platform.",
+      "mechanism": "Fine bump bonding, redistribution wiring and large substrates with a common evaluation process.",
+      "claimedChange": "Issuer reports 10 µm bump pitch, 1 µm line/space and 140 mm square substrate development; independent production yield and qualification not established.",
+      "maturity": "prototype",
+      "provenance": {
+        "source": "Resonac",
+        "channel": "issuer-research-publication",
+        "recordID": "https://eu.resonac.com/0712_26/",
+        "revision": "2026-12-07",
+        "publishedAt": "2026-12-07",
+        "acquiredAt": "2026-12-14T13:21:00Z"
+      },
+      "disposition": "track"
+    }
+  ],
+  "coverageGaps": [
+    {
+      "id": "gap.bounded-acquisition",
+      "description": "Bounded primary-source review since 2026-11-27. Independent reliability/volume yield and other engineering surfaces were not comprehensively acquired; comparison limited to latest retained manifest."
+    }
+  ]
+}
