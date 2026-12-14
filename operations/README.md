@@ -24,6 +24,7 @@ An admitted group's direct member projects live under its folder. Project-to-pro
 | ivac | factory | `ivac/` | realized | `ivac/contract.cue`, `contracts/personal/ivac/contract.cue` |
 | mobile | security | `security/mobile/` | realized | `security/mobile/contract.cue`, `operations/contract.cue` |
 | monitoring | factory | `monitoring/` | realized | `monitoring/contract.cue`, `contracts/architecture/monitoring-catalog.cue` |
+| observatory | factory | `observatory/` | realized | `observatory/contract.cue`, `contracts/state/workbook.cue`, `contracts/state/introspection.cue` |
 | operations | factory | `operations/` | realized | `operations/contract.cue`, `operations/private-bindings.cue` |
 | opsec | security | `security/opsec/` | realized | `security/opsec/contract.cue`, `projects/opsec/opsec_operational_root.cue`, `projects/opsec/phase_02_observe.cue` |
 | oss-landscapes | monitoring | `oss-landscapes/` | realized | `oss-landscapes/contract.cue`, `oss-landscapes/contracts/landscape.cue` |
@@ -38,6 +39,7 @@ An admitted group's direct member projects live under its folder. Project-to-pro
 - **ivac:** Canonical entrypoints delegate to the existing IVAC package and task router; domain implementation and evidence paths remain unchanged.
 - **mobile:** Qualification entrypoints are grouped under Security; domain scope, semantic authority and implementation remain unresolved. Existing device integration notes remain evidence to qualify.
 - **monitoring:** The colocated entrypoint delegates to the narrower architecture catalog; domain authority was not relocated.
+- **observatory:** The canonical home owns workbook and inspector qualification. It composes the shared semantic contracts and the Industrial Signals reference workbook.
 - **operations:** Cross-Factory layout and reconciliation only; schedules and task-native outcomes remain with the registry and task owners.
 - **opsec:** The canonical home is grouped under Security and delegates to the manual operational contract in projects/opsec; independent UAV research and draft qualification boundaries remain separate.
 - **oss-landscapes:** The colocated entrypoint delegates to the existing landscape contract; selected monitor profiles keep their authority.
@@ -72,7 +74,7 @@ These registered units are accounted for without automatically admitting them as
 | chatgptSpaces | not-observed | unknown |
 | repositoryUnits | complete | 18 |
 
-The projection contains 1 organizational groups, 11 admitted projects, 13 candidates, 18 registered units, and 8 registered tasks. These are repository counts, not a native Project or Space census.
+The projection contains 1 organizational groups, 12 admitted projects, 13 candidates, 18 registered units, and 8 registered tasks. These are repository counts, not a native Project or Space census.
 
 ## Private reconciliation
 
