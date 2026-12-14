@@ -96,6 +96,13 @@ decision for its active boundary. Mobile retains its qualification-only entrypoi
 for Mobile and Opsec. It adds navigation and directory placement without merging
 their domain authorities, native Projects or canonical Spaces.
 
+## Factory Observatory
+
+Start directory-bound workbook, semantic inspector and lineage work at
+[`observatory/AGENTS.md`](observatory/AGENTS.md). Its project contract and
+qualification commands compose the shared runtime with the Industrial Signals
+reference workbook.
+
 ## Shared Python stack
 
 For the shared Python-centric compatibility profile, start with

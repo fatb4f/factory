@@ -65,6 +65,10 @@ layout = adapter.acquire()
 accept("current public layout", layout, "#ProjectLayout")
 adapter.project_public(layout, check=True)
 assert adapter.public_json(layout) == adapter.public_json(deepcopy(layout))
+observatory = layout["projects"]["observatory"]
+assert observatory["projectPath"] == "observatory"
+assert observatory["logicalParent"] == "factory"
+assert observatory["current"]["entrypoints"] == "realized"
 assert layout["projects"]["mobile"]["projectPath"] == "security/mobile"
 assert layout["projects"]["opsec"]["projectPath"] == "security/opsec"
 assert layout["projects"]["oss-landscapes"]["logicalParent"] == "monitoring"

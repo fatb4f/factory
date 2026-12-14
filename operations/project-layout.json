@@ -333,6 +333,39 @@
       "title": "Monitoring",
       "unitRefs": []
     },
+    "observatory": {
+      "admission": {
+        "basis": "explicit-user-request",
+        "evidence": [
+          "https://github.com/fatb4f/factory/issues/443"
+        ]
+      },
+      "agentsPath": "observatory/AGENTS.md",
+      "contractPath": "observatory/contract.cue",
+      "current": {
+        "contracts": [
+          "observatory/contract.cue",
+          "contracts/state/workbook.cue",
+          "contracts/state/introspection.cue"
+        ],
+        "entrypoints": "realized",
+        "procedures": [
+          "observatory/AGENTS.md",
+          "observatory/validate-v1.sh",
+          "observatory/validate-inspector-experience.sh"
+        ],
+        "reason": "The canonical home owns workbook and inspector qualification. It composes the shared semantic contracts and the Industrial Signals reference workbook.",
+        "roots": [
+          "observatory"
+        ]
+      },
+      "depth": 1,
+      "id": "observatory",
+      "logicalParent": "factory",
+      "projectPath": "observatory",
+      "title": "Factory Observatory",
+      "unitRefs": []
+    },
     "operations": {
       "admission": {
         "basis": "explicit-user-request",
