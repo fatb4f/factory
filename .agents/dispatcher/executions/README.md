@@ -13,15 +13,15 @@ A normal dispatcher execution writes one file named `<task-id>.json`:
 }
 ```
 
-`outcome` is an opaque task-native label. For a contracted upstream monitor it may be a terminal state; for another task it may be `baseline_established`, `new_matches`, `no_change`, `source_gap`, `comparison_gap`, `state_conflict`, or another procedure-defined value. The scheduler does not interpret it.
+`outcome` is an opaque task-native label. For a contracted upstream monitor it may be a terminal state; for another task it may be `baseline_established`, `catalog_changed`, `no_change`, `source_gap`, `comparison_gap`, `state_conflict`, or another procedure-defined value. The scheduler does not interpret it.
 
-Task-owned persistent state belongs with the task. For example, UQAM event comparison state lives under `academic/uqam/events/state/`; it must not be copied into this scheduler ledger.
+Each task keeps its own comparison state and run history. The dispatcher ledger records its execution time and outcome.
 
 During scheduler cutover only, an existing recurring automation may seed cadence without fabricating an outcome:
 
 ```json
 {
-  "task_id": "academic.uqam.events",
+  "task_id": "projects.example.monitor",
   "last_run_at": "2026-08-27T07:55:21-04:00",
   "seeded_from": "legacy-recurring-automation"
 }

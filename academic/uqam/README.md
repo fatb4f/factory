@@ -1,31 +1,12 @@
 # UQAM academic substrate
 
-`academic.uqam` separates institutional identity, time-sensitive events, and course-local syllabus normalization:
-
-```text
-official UQAM / organizer sources
-            │
-            ├───────────────┬──────────────────┐
-            ▼               ▼                  ▼
- academic.uqam.catalog   academic.uqam.events   academic/uqam/syllabus
- stable entities         time-sensitive events  course-local corpus graph
- + explicit relations    + comparison/delta     + concepts/constraints
-            │               ▲                  + assessment/material edges
-            └── admitted ────┘
-                identity context only
-```
+`academic.uqam` contains the institutional catalog and term-specific syllabus records.
 
 ## Catalog
 
 Semantic authority: `contracts/academic/uqam/catalog/`
 
 The catalog models slower-changing UQAM substrate such as university units, programs, associations, student groups, community resources, services and explicit source-supported relationships.
-
-## Events
-
-Semantic authority: `contracts/academic/uqam/events/`
-
-The event watch owns time-sensitive activity, stable event identity, comparison state and event admission. Catalog state may provide admitted identity context but does not decide event deltas.
 
 ## Syllabus
 
@@ -37,4 +18,4 @@ The syllabus substrate is not scheduled by `registry.cue`; it changes when cours
 
 ## Scheduling
 
-`registry.cue` schedules `academic.uqam.events` daily and `academic.uqam.catalog` weekly. Each scheduled task owns its acquisition, comparison and publication state.
+The catalog is available for research. The dispatcher reads its scheduled tasks from [the Factory registry](../../registry.cue), which has no task for this unit.
