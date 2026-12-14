@@ -1023,7 +1023,6 @@ Write projection adapters from:
 ```text
 ctrl admitted run bundle
 epistemic admitted run bundle
-UQAM procedural result
 eventually industrial-constraints run bundle
 ```
 
@@ -1375,10 +1374,10 @@ against the tracker abstraction.
 
 Do not force every scheduled task into issue tracking.
 
-For a simple event watch, a task-native:
+For a catalog, a task-native:
 
 ```text
-new_matches
+catalog_changed
 no_change
 source_gap
 ```
