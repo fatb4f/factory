@@ -2,6 +2,11 @@
 
 This surface is a scheduling procedure, not semantic authority. Root `registry.cue` says which tasks are enabled, their cadence, an optional semantic-authority path, and which task-local `AGENTS.md` to follow.
 
+The invoking host handles [Monitoring repository publication](../../monitoring/governance/README.md#weekly-publication-and-retries).
+Check for an outstanding batch before starting another invocation. Reuse the
+issue worktree and PR for recovery. A candidate branch or passing CI never
+advances the scheduler ledger on main. Keep transport outside due selection.
+
 At each dispatcher tick:
 
 1. Read current `registry.cue` from `fatb4f/factory@main`.

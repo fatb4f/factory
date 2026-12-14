@@ -207,6 +207,9 @@ cue vet -c ./python-stack:pythonstack
 cue export . -e monitoringCatalog --out json >/dev/null
 python3 scripts/project_monitoring_catalog.py --check
 python3 monitoring/tests/check_catalog.py
+cue vet -c=false ./monitoring/governance
+python3 -m unittest monitoring.tests.test_governance monitoring.tests.test_governed_watches
+python3 -m monitoring.governance.watches
 cue vet -c=false ./monitoring/results
 python3 monitoring/results/generate_types.py --check
 python3 -m unittest monitoring.tests.test_results monitoring.tests.test_constraints_results monitoring.tests.test_industrial_signals monitoring.tests.test_cyber_results

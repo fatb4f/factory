@@ -5,6 +5,8 @@
 Monitoring is a navigation branch of Factory. OSS Landscapes is a leaf of Monitoring.
 The catalog joins current registry configuration; domain contracts and task procedures retain their authority.
 
+Follow the [Monitoring workflow](governance/README.md) for issue ownership, worktrees, publication PRs and CI.
+
 ## Monitoring leaves
 
 | Leaf | Registration and repository configuration | Authority | Procedure |
