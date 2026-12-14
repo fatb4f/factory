@@ -14,7 +14,7 @@ contracts/workers/upstream-monitor/profiles_<profile>/
     concrete upstream-monitor profile authority
 
 contracts/academic/uqam/
-    independent academic event/catalog authorities
+    institutional catalog and course syllabus contracts
 
 contracts/world/engineering-signals/
     engineering frontier and future engineering-graph authority
@@ -67,7 +67,7 @@ The Monday dispatcher covers OSS Landscapes, Engineering Signals, Industrial
 Signals, Industrial Constraints, Canada Clean Energy and Canada Climate Readiness.
 It also runs the weekly TTP review for both Cyber streams. The Cyber Incident Watch runs independently each day.
 
-Biochemical Wearables, ctrl, Epistemic Plant, UQAM Events and UQAM Catalog
+Biochemical Wearables, ctrl, Epistemic Plant and UQAM Catalog
 retain their contracts, procedures and prior evidence for reference. They have
 no scheduled task. Financial Signals, Resource Allocation, Financial Opportunities
 and Engineering POCs also have no scheduler entries.
@@ -185,7 +185,7 @@ Only then should `contracts/unit.cue` gain dependency semantics.
 
 The world refactor does not alter existing UQAM or software upstream-monitor authority.
 
-UQAM event comparison state remains task-local and contractually separate from dispatcher state. Upstream-monitor still consists of shared worker CUE plus exactly one selected independent profile; `profiles_ctrl` is not a template for the world domains.
+Upstream-monitor still consists of shared worker CUE plus exactly one selected independent profile; `profiles_ctrl` is not a template for the world domains.
 
 ## Reference
 
