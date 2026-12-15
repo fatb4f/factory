@@ -6,29 +6,7 @@ Semantic authority is `contracts/academic/uqam/catalog/`. Shared comparison-stat
 
 ## Objective
 
-Maintain a source-qualified graph of the UQAM academic/student/community substrate that event and analytical projections can reference without taking authority over institutional identity.
-
-The catalog is deliberately separate from `academic.uqam.events`:
-
-```text
-official UQAM / organizer surfaces
-        ↓
-catalog acquisition
-        ↓
-normalized entities + explicit relations
-        ↓
-admitted catalog baseline
-
-event discovery surfaces
-        ↓
-academic.uqam.events
-        ↓
-event observations
-        ↓
-optional references to admitted catalog entity IDs
-```
-
-The catalog does not decide whether an event is new. The event task does not define institutional identity.
+Maintain a source-qualified graph of UQAM academic institutions, student groups and community resources. Downstream projections can reference admitted catalog entity IDs.
 
 ## Required discovery surfaces
 

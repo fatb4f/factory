@@ -1,10 +1,9 @@
 # UQAM syllabi
 
-`academic/uqam/syllabus/` stores course-local normalized syllabi. It is distinct from the institutional catalog and the time-sensitive event watch.
+`academic/uqam/syllabus/` stores course-local normalized syllabi.
 
 ```text
 UQAM catalog      stable institutional identity/context
-UQAM events       time-sensitive activity + delta state
 UQAM syllabus     course-local teaching/evaluation/material topology
 ```
 

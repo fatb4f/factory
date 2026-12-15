@@ -53,6 +53,22 @@ projectLayout: operations.#ProjectLayout & {
 				reason: "The shared compatibility profile has its own top-level home; domain semantics and runtime dependency pins retain their narrower owners."
 			}
 		}
+		observatory: {
+			id:            "observatory"
+			title:         "Factory Observatory"
+			logicalParent: "factory"
+			depth:         1
+			projectPath:   "observatory"
+			admission: {basis: "explicit-user-request", evidence: ["https://github.com/fatb4f/factory/issues/443"]}
+			unitRefs: []
+			current: {
+				entrypoints: "realized"
+				roots: ["observatory"]
+				contracts: ["observatory/contract.cue", "contracts/state/workbook.cue", "contracts/state/introspection.cue"]
+				procedures: ["observatory/AGENTS.md", "observatory/validate-v1.sh", "observatory/validate-inspector-experience.sh"]
+				reason: "The canonical home owns workbook and inspector qualification. It composes the shared semantic contracts and the Industrial Signals reference workbook."
+			}
+		}
 		monitoring: {
 			id:            "monitoring"
 			title:         "Monitoring"

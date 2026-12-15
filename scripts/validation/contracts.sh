@@ -7,10 +7,6 @@ section() {
   printf '\n== %s ==\n' "$1"
 }
 
-sha256_uri() {
-  printf 'sha256:%s\n' "$(sha256sum "$1" | awk '{print $1}')"
-}
-
 validate_registry() {
   section "registry"
   cue vet -c=false ./registry.cue
@@ -43,46 +39,6 @@ validate_registry() {
     and (.tasks["projects.cyber-incidents.upstream-monitor"] | .enabled and .cadence.frequency == "daily")
   ' "$registry_json" >/dev/null
   grep -Fq 'contracts/workers/upstream-monitor/AGENTS.md' docs/architecture/factory-unit-registry-refactor.md
-}
-
-validate_uqam_admitted_state() {
-  section "UQAM admitted comparison state"
-
-  local contract_dir="./contracts/academic/uqam/events"
-  local pointer="academic/uqam/events/state/admitted-baseline.json"
-  [[ -f "$pointer" ]] || { echo "missing UQAM admitted baseline pointer: $pointer" >&2; exit 1; }
-
-  cue vet -c=false "$pointer" "$contract_dir"/*.cue -d '#EventBaselinePointer'
-
-  local bundle manifest normalized decision
-  bundle="$(jq -r '.baseline.run.bundle_path' "$pointer")"
-  manifest="${bundle%/}/manifest.json"
-  [[ -f "$manifest" ]] || { echo "missing UQAM manifest: $manifest" >&2; exit 1; }
-
-  cue vet -c=false "$manifest" "$contract_dir"/*.cue -d '#RunManifest'
-
-  normalized="${bundle%/}/$(jq -r '.normalized_path' "$manifest")"
-  decision="${bundle%/}/$(jq -r '.decision_path' "$manifest")"
-  [[ -f "$normalized" ]] || { echo "missing UQAM normalized artifact: $normalized" >&2; exit 1; }
-  [[ -f "$decision" ]] || { echo "missing UQAM decision artifact: $decision" >&2; exit 1; }
-
-  cue vet -c=false "$normalized" "$contract_dir"/*.cue -d '#NormalizedSnapshot'
-  cue vet -c=false "$decision" "$contract_dir"/*.cue -d '#DecisionArtifact'
-
-  [[ "$(jq -r '.baseline.run.run_id' "$pointer")" == "$(jq -r '.run_id' "$manifest")" ]]
-  [[ "$(jq -r '.baseline.run.normalized_digest' "$pointer")" == "$(jq -r '.normalized_digest' "$manifest")" ]]
-  [[ "$(jq -r '.baseline.run.observed_at' "$pointer")" == "$(jq -r '.observed_at' "$manifest")" ]]
-
-  [[ "$(jq -r '.task_id' "$normalized")" == "$(jq -r '.task_id' "$manifest")" ]]
-  [[ "$(jq -r '.schema' "$normalized")" == "$(jq -r '.schema' "$manifest")" ]]
-  [[ "$(jq -r '.observed_at' "$normalized")" == "$(jq -r '.observed_at' "$manifest")" ]]
-
-  [[ "$(jq -r '.currentRun.run_id' "$decision")" == "$(jq -r '.run_id' "$manifest")" ]]
-  [[ "$(jq -r '.currentRun.normalized_digest' "$decision")" == "$(jq -r '.normalized_digest' "$manifest")" ]]
-  [[ "$(sha256_uri "$normalized")" == "$(jq -r '.normalized_digest' "$manifest")" ]]
-  [[ "$(sha256_uri "$decision")" == "$(jq -r '.decision_digest' "$manifest")" ]]
-
-  jq -e --slurpfile admitted "$pointer" '(.pointer.action != "advance") or (.pointer.transition.next == $admitted[0])' "$decision" >/dev/null
 }
 
 validate_upstream_latest() {
@@ -278,12 +234,6 @@ cue vet -c=false ./state/fixtures:statefixtures
 python3 scripts/test_tracker_contract.py
 bash state/fixtures/negative/run.sh
 bash scripts/validate-python-native-bindings.sh
-
-section "UQAM event watch"
-cue vet -c=false ./contracts/academic/uqam/events:uqamevents
-cue vet -c=false ./academic/uqam/events/fixtures:uqameventsfixtures
-bash academic/uqam/events/fixtures/negative/run.sh
-validate_uqam_admitted_state
 
 section "UQAM institutional catalog"
 cue vet -c=false ./contracts/academic/uqam/catalog:uqamcatalog

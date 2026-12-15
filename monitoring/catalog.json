@@ -249,28 +249,6 @@
     },
     {
       "authorities": [
-        "contracts/academic/uqam/events/contract.cue"
-      ],
-      "content": [
-        "academic/uqam/events"
-      ],
-      "execution": {
-        "reason": "Registry configuration does not establish current hosted execution.",
-        "status": "not-observed"
-      },
-      "id": "uqam-events",
-      "kind": "leaf",
-      "parent": "monitoring",
-      "procedures": [
-        "academic/uqam/.agents/events/AGENTS.md"
-      ],
-      "registration": "research-only",
-      "taskRefs": [],
-      "title": "UQAM events",
-      "tracking": []
-    },
-    {
-      "authorities": [
         "contracts/academic/uqam/catalog/contract.cue"
       ],
       "content": [
