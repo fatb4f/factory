@@ -1,0 +1,35 @@
+{
+  "runID": "20261207T132937Z",
+  "generatedAt": "2026-12-07T13:29:37Z",
+  "outcome": "events_observed",
+  "events": [
+    {
+      "kind": "climate-readiness-event",
+      "id": "event.salt-spring.water-resiliency.2026-12-02",
+      "eventKind": "resilience-funding-awarded",
+      "headline": "Federal investment of up to C$6,731,600 for Salt Spring Island water resilience: new treatment plant and pump station expansion; funding conditional",
+      "geographies": [
+        "canada"
+      ],
+      "surfaces": [
+        "water-resilience",
+        "adaptation-finance"
+      ],
+      "provenance": {
+        "source": "housing-infrastructure-communities-canada",
+        "channel": "news-release",
+        "recordID": "https://www.canada.ca/en/housing-infrastructure-communities/news/2026/12/federal-government-invests-in-water-resiliency-on-salt-spring-island.html",
+        "revision": "2026-12-02",
+        "publishedAt": "2026-12-02",
+        "acquiredAt": "2026-12-07T13:29:37Z"
+      },
+      "disposition": "track"
+    }
+  ],
+  "coverageGaps": [
+    {
+      "id": "gap.bounded-acquisition",
+      "description": "Bounded primary-source search for November 30–December 6; not exhaustive across monitored surfaces and does not backfill the interval since the September ledger."
+    }
+  ]
+}

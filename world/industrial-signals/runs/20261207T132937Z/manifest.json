@@ -1,0 +1,106 @@
+{
+  "runID": "20261207T132937Z",
+  "generatedAt": "2026-12-07T13:29:37Z",
+  "outcome": "events_observed",
+  "events": [
+    {
+      "kind": "industrial-watch-event",
+      "id": "event.hydro-one.sreps-funding.2026-12-04",
+      "headline": "NRCan announces C$8,692,005 for Hydro One virtual power plant",
+      "surface": "electricity-grid",
+      "actors": [
+        {
+          "label": "Natural Resources Canada",
+          "partyRole": "funder"
+        },
+        {
+          "label": "Hydro One Networks Inc.",
+          "partyRole": "recipient"
+        }
+      ],
+      "detail": {
+        "kind": "funding-award",
+        "instrument": "other-public-support",
+        "program": "Smart Renewables and Electrification Pathways Program",
+        "amount": {
+          "amount": 8692005,
+          "currency": "CAD"
+        }
+      },
+      "announcedAt": "2026-12-04",
+      "disposition": "high-signal",
+      "provenance": {
+        "source": "institutional-web",
+        "channel": "government-of-canada",
+        "publisher": "Natural Resources Canada",
+        "recordID": "https://www.canada.ca/en/natural-resources-canada/news/2026/12/canada-invests-in-ontarios-electricity-grid-to-enhance-reliability-and-efficiency.html",
+        "revision": "2026-12-04",
+        "observedSurface": "NRCan official news release",
+        "acquiredAt": "2026-12-07T13:29:37Z"
+      }
+    },
+    {
+      "kind": "industrial-watch-event",
+      "id": "event.grandbridge.sreps-funding.2026-12-04",
+      "headline": "NRCan announces C$223,263 for GrandBridge GridShare; 20 MW by 2028 remains a procurement target",
+      "surface": "electricity-grid",
+      "actors": [
+        {
+          "label": "Natural Resources Canada",
+          "partyRole": "funder"
+        },
+        {
+          "label": "GrandBridge Energy",
+          "partyRole": "recipient"
+        }
+      ],
+      "detail": {
+        "kind": "funding-award",
+        "instrument": "other-public-support",
+        "program": "Smart Renewables and Electrification Pathways Program",
+        "amount": {
+          "amount": 223263,
+          "currency": "CAD"
+        }
+      },
+      "announcedAt": "2026-12-04",
+      "disposition": "high-signal",
+      "provenance": {
+        "source": "institutional-web",
+        "channel": "government-of-canada",
+        "publisher": "Natural Resources Canada",
+        "recordID": "https://www.canada.ca/en/natural-resources-canada/news/2026/12/canada-invests-in-ontarios-electricity-grid-to-enhance-reliability-and-efficiency.html",
+        "revision": "2026-12-04",
+        "observedSurface": "NRCan official news release",
+        "acquiredAt": "2026-12-07T13:29:37Z"
+      }
+    }
+  ],
+  "coverageGaps": [
+    {
+      "id": "gap.bounded-acquisition",
+      "description": "Bounded primary-source search for November 30–December 6; not exhaustive across monitored surfaces and does not backfill the interval since the September ledger.",
+      "gapKind": "historically-incomplete"
+    },
+    {
+      "id": "gap.funding-follow-through",
+      "description": "Operator confirmation of the GridShare award was located (https://grandbridgeenergy.com/grandbridge-energy-receives-223263-in-federal-funding-for-gridshare/); no disbursement, expenditure, delivered flexible capacity or measured outcome was verified for either award in the bounded search.",
+      "source": "institutional-web",
+      "channel": "government-of-canada",
+      "gapKind": "follow-through-missing",
+      "followThroughStage": "disbursement"
+    }
+  ],
+  "acquisition": [
+    {
+      "source": "institutional-web",
+      "channel": "government-of-canada",
+      "mode": "browser",
+      "outcome": "record-acquired",
+      "acquiredAt": "2026-12-07T13:29:37Z",
+      "recordID": "https://www.canada.ca/en/natural-resources-canada/news/2026/12/canada-invests-in-ontarios-electricity-grid-to-enhance-reliability-and-efficiency.html",
+      "revision": "2026-12-04",
+      "observedSurface": "NRCan official news release"
+    }
+  ]
+}
