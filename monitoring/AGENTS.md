@@ -9,6 +9,13 @@ The colocated `contract.cue` is a delegating project entrypoint; the narrower
 architecture schema remains the catalog authority. Project placement and private
 binding constraints belong to `operations/contract.cue`.
 
+For durable work and publication, follow the [Monitoring handoff](governance/README.md)
+and [CUE contract](governance/contract.cue). Resolve the keyed child under
+[Monitoring #388](https://github.com/fatb4f/factory/issues/388) and its native
+parent before provisioning. Reuse the task worktree and PR. Keep conversation
+and host bindings private. Validate the observed PR head and read back main
+before treating any proposed ledger or run as integrated.
+
 Edit CUE instances, then run `python3 scripts/project_monitoring_catalog.py`.
 Do not edit generated `README.md` or `catalog.json` by hand. Validate with
 `python3 scripts/project_monitoring_catalog.py --check` and
