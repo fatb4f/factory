@@ -1,0 +1,124 @@
+{
+  "runID": "20261214T132100Z",
+  "generatedAt": "2026-12-14T13:21:00Z",
+  "outcome": "events_observed",
+  "events": [
+    {
+      "kind": "industrial-watch-event",
+      "id": "event.troilus.fleet-loa.2026-12-03",
+      "headline": "Troilus, Hitachi and Wajax announced a fleet supply/support letter of award, approximately CAD 455 million planned fleet investment, subject to further project development.",
+      "surface": "critical-minerals",
+      "actors": [
+        {
+          "label": "Troilus Mining",
+          "partyRole": "customer"
+        },
+        {
+          "label": "Hitachi Construction Machinery",
+          "partyRole": "supplier"
+        },
+        {
+          "label": "Wajax",
+          "partyRole": "supplier"
+        }
+      ],
+      "detail": {
+        "kind": "action",
+        "actionKind": "partnership"
+      },
+      "announcedAt": "2026-12-03",
+      "disposition": "track",
+      "provenance": {
+        "source": "operator-supplier-web",
+        "channel": "official-publication",
+        "publisher": "Troilus Mining",
+        "recordID": "https://troilusmining.com/news-and-media/news-releases/troilus-hitachi-and-wajax-announce-mining-fleet-partnership-to-advance-qubec-gold-copper-project-toward-construction",
+        "revision": "2026-12-03",
+        "observedAt": "2026-12-03",
+        "acquiredAt": "2026-12-14T13:21:00Z",
+        "observedSurface": "critical-minerals"
+      }
+    },
+    {
+      "kind": "industrial-watch-event",
+      "id": "event.nivolt.conditional-funding.2026-12-09",
+      "headline": "NRCan reported conditional approval of up to CAD 9 million for NiVolt nickel refining pilot testing and engineering studies, plus CAD 755,700 under NRC's Critical Battery Minerals Initiative; no disbursement or pilot outcome established.",
+      "surface": "critical-minerals",
+      "actors": [
+        {
+          "label": "NiVolt Technologies",
+          "partyRole": "recipient"
+        },
+        {
+          "label": "Natural Resources Canada",
+          "partyRole": "funder"
+        },
+        {
+          "label": "National Research Council Canada",
+          "partyRole": "funder"
+        }
+      ],
+      "detail": {
+        "kind": "signal",
+        "signalClass": "investment"
+      },
+      "announcedAt": "2026-12-09",
+      "disposition": "track",
+      "provenance": {
+        "source": "institutional-web",
+        "channel": "nrcan",
+        "publisher": "Natural Resources Canada",
+        "recordID": "https://www.canada.ca/en/natural-resources-canada/news/2026/12/backgrounder-canada-secures-35-new-partnerships-to-unlock-157-billion-in-critical-minerals-projects-surpassing-over-100-deals-under-the-critical-mi.html",
+        "revision": "2026-12-09",
+        "observedAt": "2026-12-09",
+        "acquiredAt": "2026-12-14T13:21:00Z",
+        "observedSurface": "critical-minerals"
+      }
+    }
+  ],
+  "coverageGaps": [
+    {
+      "id": "gap.nivolt-disbursement",
+      "description": "No primary disbursement or pilot results located in bounded follow-through search; conditional approval is not a disbursement.",
+      "source": "institutional-web",
+      "channel": "nrcan",
+      "gapKind": "follow-through-missing",
+      "followThroughStage": "disbursement"
+    },
+    {
+      "id": "gap.troilus-milestone",
+      "description": "Issuer announcement is a framework for future phased procurement; equipment delivery and commissioning not established.",
+      "source": "operator-supplier-web",
+      "channel": "official-publication",
+      "gapKind": "follow-through-missing",
+      "followThroughStage": "milestone"
+    },
+    {
+      "id": "gap.bounded-acquisition",
+      "description": "Selected institutional and operator publications only since 2026-11-27; remaining surfaces and prior CDCL expenditure not comprehensively reacquired.",
+      "gapKind": "other"
+    }
+  ],
+  "acquisition": [
+    {
+      "source": "operator-supplier-web",
+      "channel": "official-publication",
+      "mode": "browser",
+      "outcome": "record-acquired",
+      "acquiredAt": "2026-12-14T13:21:00Z",
+      "recordID": "https://troilusmining.com/news-and-media/news-releases/troilus-hitachi-and-wajax-announce-mining-fleet-partnership-to-advance-qubec-gold-copper-project-toward-construction",
+      "revision": "2026-12-03",
+      "observedSurface": "critical-minerals"
+    },
+    {
+      "source": "institutional-web",
+      "channel": "nrcan",
+      "mode": "browser",
+      "outcome": "record-acquired",
+      "acquiredAt": "2026-12-14T13:21:00Z",
+      "recordID": "https://www.canada.ca/en/natural-resources-canada/news/2026/12/backgrounder-canada-secures-35-new-partnerships-to-unlock-157-billion-in-critical-minerals-projects-surpassing-over-100-deals-under-the-critical-mi.html",
+      "revision": "2026-12-09",
+      "observedSurface": "critical-minerals"
+    }
+  ]
+}
