@@ -1,0 +1,40 @@
+name: Admin contract validation
+on:
+  pull_request:
+    paths: &inputs
+      - "admin/**"
+      - "contracts/state/**"
+      - "compute/*.cue"
+      - "contracts/*.cue"
+      - "operations/*.cue"
+      - "python-stack/*.cue"
+      - "python-stack/project_to_toml.py"
+      - "cue.mod/**"
+      - ".github/workflows/admin-validation.yml"
+  push:
+    branches: [main]
+    paths: *inputs
+
+permissions:
+  contents: read
+
+jobs:
+  admin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: cue-lang/setup-cue@v1.0.0
+        with:
+          version: v0.18.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.13"
+          enable-cache: false
+      - name: Validate independent profiles and replay synthetic evidence
+        run: bash admin/scripts/ci.sh

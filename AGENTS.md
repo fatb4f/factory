@@ -103,6 +103,13 @@ Start directory-bound workbook, semantic inspector and lineage work at
 qualification commands compose the shared runtime with the Industrial Signals
 reference workbook.
 
+## Shared administration
+
+For offline desired-state checks, start with [`admin/AGENTS.md`](admin/AGENTS.md)
+and `admin/contracts/main.cue`. This tooling delegates to the existing state,
+packaging and telemetry authorities. It does not enroll projects or activate
+services.
+
 ## Shared Python stack
 
 For the shared Python-centric compatibility profile, start with
