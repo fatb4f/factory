@@ -29,5 +29,56 @@ jobs:
       - name: Validate concrete tracker issues and projections
         run: python3 scripts/test_tracker_contract.py
 
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: 0.13.13
+          enable-cache: false
+      - name: Qualify the governance distribution and generated inputs
+        run: |
+          python3 python-stack/project_to_toml.py check github-governance
+          uv sync --project github-governance --locked
+          uv run --project github-governance --locked bash scripts/generate_github_handoff.sh > "$RUNNER_TEMP/handoff.py"
+          diff -u github-governance/src/factory_github_governance/handoff_generated.py "$RUNNER_TEMP/handoff.py"
+          bash github-governance/tests/qualify-wheel.sh
+
       - name: Validate task worktree procedure
         run: bash scripts/test-create-task-worktree.sh
+
+  qualify-governance-read-surfaces:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: cue-lang/setup-cue@1713281ae501e533ff06108005dffeab9e2e5203
+        with:
+          version: v0.16.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: 0.13.13
+          enable-cache: false
+      - name: Install the locked governance command
+        run: |
+          python3 python-stack/project_to_toml.py check github-governance
+          uv sync --project github-governance --locked --no-dev --no-editable
+      - name: Exercise authenticated GitHub reads independently
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FACTORY_GOVERNANCE_SMOKE_PR: ${{ github.event.pull_request.number }}
+          FACTORY_GOVERNANCE_SMOKE_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          github-governance/.venv/bin/python -I github-governance/tests/test_governance.py LiveSurfaceTests -v
+          github-governance/.venv/bin/factory-github-governance --repo "$GITHUB_REPOSITORY" \
+            --pr "$FACTORY_GOVERNANCE_SMOKE_PR" --head "$FACTORY_GOVERNANCE_SMOKE_HEAD" > "$RUNNER_TEMP/governance-report.json"
+      - name: Retain the read-only qualification report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: governance-report-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/governance-report.json
+          if-no-files-found: error

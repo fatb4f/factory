@@ -1,0 +1,16 @@
+[build-system]
+build-backend = 'uv_build'
+requires = ['uv_build==0.13.13']
+
+[dependency-groups]
+dev = ['datamodel-code-generator==0.35.0']
+
+[project]
+dependencies = ['cyclopts==5.7.5']
+description = 'Report GitHub governance evidence at a pull request head'
+name = 'factory-github-governance'
+requires-python = '>=3.12'
+version = '0.1.0'
+
+[project.scripts]
+factory-github-governance = 'factory_github_governance.cli:main'
