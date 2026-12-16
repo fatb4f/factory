@@ -47,10 +47,10 @@ _conversation: C={
 		head!:   state.#WorkspaceGitRevision
 	}
 	pr!: {
-		number!:      int & >0
+		number!:      int & >0 & !=D.issue.number
 		issueKey!:    D.issue.key
 		head!:        D.integration.head
-		base!:        state.#WorkspaceGitRevision
+		base!:        state.#WorkspaceGitRevision & !=D.integration.head
 		disposition!: "keep-open" | "close-on-merge"
 	}
 	ci!: {
@@ -64,5 +64,5 @@ _conversation: C={
 		outcome!:  "approved" | "comments-addressed"
 	}
 	acceptance!: {head!: D.pr.head, ownerID!: #Platform.github.ownerID, decision!: "accepted"}
-	delivered!:  state.#WorkspaceGitRevision
+	delivered!:  state.#WorkspaceGitRevision & !=D.pr.base
 }

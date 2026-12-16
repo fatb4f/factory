@@ -138,6 +138,28 @@ class WorktreeTests(unittest.TestCase):
             self.cli("prune", "--topic", TOPIC, "--kind", "test", "--apply")
         self.assertTrue(test.exists())
 
+    def test_integration_can_also_have_detached_work(self):
+        task = self.integration()
+        self.git("switch", "--detach", cwd=task)
+        self.git("commit", "--allow-empty", "-m", "preserve detached work", cwd=task)
+        self.git("switch", TOPIC, cwd=task)
+        with self.assertRaisesRegex(RuntimeError, "unverified"):
+            self.cli(*PRUNE)
+        self.assertTrue(task.is_dir())
+
+    def test_reconcile_refuses_exposing_private_files(self):
+        task = self.integration()
+        raw = self.main / "admin/.agents/transcripts/day/raw"
+        raw.parent.mkdir(parents=True)
+        raw.write_text("keep")
+        (task / ".gitignore").write_text("ignored\n")
+        self.git("commit", "-am", "unignore transcript", cwd=task)
+        self.git("update-ref", worktrees.MAIN, TOPIC)
+        with self.assertRaisesRegex(ValueError, "archive protection"):
+            self.cli("reconcile", "--apply")
+        self.git("check-ignore", str(raw), cwd=self.main)
+        self.assertEqual(raw.read_text(), "keep")
+
     def test_reconcile_rejects_divergence(self):
         self.git("commit", "--allow-empty", "-m", "diverged", cwd=self.main)
         with self.assertRaisesRegex(RuntimeError, "unverified"):
@@ -158,11 +180,11 @@ class WorktreeTests(unittest.TestCase):
             self.cli("main", "--apply")
         self.assertFalse((self.main / "nested").exists())
 
-    def test_ignored_transcript_collision(self):
-        rel = "admin/.agents/transcripts/day/raw"
+    def test_incoming_ignored_file_collision(self):
+        rel = "admin/ignored"
         task = self.integration()
         for directory, value in [(task, "conflict"), (self.main, "keep")]:
-            (directory / rel).parent.mkdir(parents=True)
+            (directory / rel).parent.mkdir(parents=True, exist_ok=True)
             (directory / rel).write_text(value)
         self.git("add", "-f", rel, cwd=task)
         self.git("commit", "-m", "conflict", cwd=task)

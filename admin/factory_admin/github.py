@@ -138,7 +138,7 @@ def _intent(body: str, issue: int, key: str) -> str:
 
 
 def inspect(args: argparse.Namespace) -> Object:
-    if min(args.pr, args.issue) < 1 or not re.fullmatch(
+    if args.pr == args.issue or min(args.pr, args.issue) < 1 or not re.fullmatch(
         r"(engineering|evidence):[a-z0-9][a-z0-9._:/-]*", args.key
     ):
         raise ValueError("expected positive identifiers and a stable tracker key")
@@ -152,6 +152,7 @@ def inspect(args: argparse.Namespace) -> Object:
                 or issue["url"] != f"{API}/issues/{args.issue}" or issue["number"] != args.issue
                 or pr["url"] != f"{API}/pulls/{args.pr}" or pr["number"] != args.pr
                 or pr["base"]["ref"] != "main" or pr["base"]["repo"]["full_name"] != REPOSITORY
+                or pr["head"]["sha"] == pr["base"]["sha"]
                 or not all(re.fullmatch("[0-9a-f]{40}", pr[k]["sha"]) for k in ("base", "head"))):
             raise ValueError("issue key, repository or revision mismatch")
         if not isinstance(data["runs"], list) or not isinstance(data["reviews"], list):

@@ -79,6 +79,14 @@ class PlatformTests(unittest.TestCase):
             bad[section][key] = value
             with self.subTest(section=section, key=key), self.assertRaises(ValueError):
                 policy.vet("#Delivery", bad)
+        with self.assertRaises(ValueError):
+            policy.vet("#Delivery", valid | {"delivered": BASE})
+        bad = deepcopy(valid)
+        bad["pr"]["base"] = bad["ci"]["base"] = HEAD
+        with self.assertRaises(ValueError):
+            policy.vet("#Delivery", bad)
+        with self.assertRaises(ValueError):
+            policy.vet("#Delivery", valid | {"pr": valid["pr"] | {"number": 2}})
         del valid["ci"][generated.REQUIRED_WORKFLOWS[0]]
         with self.assertRaises(ValueError):
             policy.vet("#Delivery", valid)
@@ -100,6 +108,12 @@ class PlatformTests(unittest.TestCase):
         with patch.object(policy, "PLATFORM_DIGEST", "0" * 64), self.assertRaises(ValueError):
             policy.current()
         self.assertEqual(parser().parse_args(["worktrees"]).action, "list")
+
+    def test_apply_requires_the_full_flag(self):
+        for cmd in ("worktrees", "conversations"):
+            with self.subTest(cmd=cmd), patch("sys.stderr"), self.assertRaises(SystemExit) as error:
+                parser().parse_args([cmd, "--app"])
+            self.assertEqual(error.exception.code, 2)
 
     def test_locked_cli_from_outside_checkout(self):
         with tempfile.TemporaryDirectory() as temp:

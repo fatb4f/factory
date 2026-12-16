@@ -152,7 +152,7 @@ def handle(args: argparse.Namespace) -> dict:
 
 
 def register(subparsers: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
-    parser = subparsers.add_parser("conversations", help="inspect a local day of admin exports")
+    parser = subparsers.add_parser("conversations", allow_abbrev=False, help="inspect a local day of admin exports")
     parser.add_argument("--source", type=Path, default=Path.home() / "ChatGPT")
     parser.add_argument("--date", type=date.fromisoformat, default=date.today() - timedelta(days=1))
     parser.add_argument("--apply", action="store_true", help="write a verified, ignored snapshot")

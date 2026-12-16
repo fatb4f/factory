@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from .generated import SPARSE_PATHS
+from .generated import ARCHIVE_PATH, SPARSE_PATHS
 
 MAIN = "refs/remotes/origin/main"
 TOPIC = re.compile(r"(feat|fix|docs|chore|contracts|test)/[1-9][0-9]*-[a-z0-9]+(-[a-z0-9]+)*")
@@ -148,13 +148,18 @@ def manage(args: argparse.Namespace) -> dict[str, Any]:
             _git(root, "merge-base", "--is-ancestor", branch, tip)
             if Path.cwd().is_relative_to(path) or root.resolve().is_relative_to(path):
                 raise ValueError("cannot remove the current worktree")
-            if kind == "test":
-                # An earlier detached commit may only survive in this worktree's reflog.
-                for commit in set(_git(path, "reflog", "show", "--format=%H", "HEAD").split()):
-                    _git(root, "merge-base", "--is-ancestor", commit, tip)
+            # Either checkout can have held detached work preserved only by HEAD's reflog.
+            for commit in set(_git(path, "reflog", "show", "--format=%H", "HEAD").split()):
+                _git(root, "merge-base", "--is-ancestor", commit, tip)
             if args.apply:
                 _git(root, "worktree", "remove", str(path))
         elif head != tip:
+            # A new ignore rule can expose private files without overwriting them.
+            archive = Path(ARCHIVE_PATH)
+            if os.path.lexists(path / archive):
+                protected = [str(p / ".gitignore") for p in archive.parents]
+                if _git(path, "diff", "--name-only", head, tip, "--", ARCHIVE_PATH, *protected):
+                    raise ValueError("incoming revision changes private archive protection")
             # In a sparse checkout, --no-overwrite-ignore alone can miss collisions.
             added = _git(path, "diff", "--name-only", "-z", "--no-renames",
                          "--diff-filter=A", head, tip, "--")
@@ -201,7 +206,7 @@ def manage(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def register(subparsers: argparse._SubParsersAction) -> None:
-    parser = subparsers.add_parser("worktrees", help="manage local admin checkouts")
+    parser = subparsers.add_parser("worktrees", allow_abbrev=False, help="manage local admin checkouts")
     parser.add_argument("action", nargs="?", default="list",
                         choices=("list", "main", "integration", "test", "reconcile", "prune"))
     parser.add_argument("--topic", default="", help="task branch, e.g. feat/123-example")

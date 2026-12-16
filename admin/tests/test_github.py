@@ -111,6 +111,14 @@ class GitHubTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.replay()
 
+    def test_impossible_issue_and_pr_pair(self):
+        self.pr["base"]["sha"] = HEAD
+        with self.assertRaisesRegex(ValueError, "revision mismatch"):
+            self.replay()
+        self.args.pr = self.args.issue
+        with self.assertRaisesRegex(ValueError, "identifiers"):
+            self.replay()
+
     def test_get_only_and_target_refresh(self):
         replies = [self.pr, self.issue, self.reviews,
                    {"workflow_runs": self.runs, "total_count": len(self.runs)}, self.pr]
