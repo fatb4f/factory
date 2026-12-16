@@ -2,8 +2,11 @@
 
 Read the repository instructions and `admin/contracts/main.cue` first. For tracking, follow
 `contracts/state/tracker.cue` and `.github/ISSUES/AGENTS.md`. Treat this directory
-as shared offline tooling. It has no project identity, schedule, activation rights
-or authority over owner projects.
+as shared tooling with its own independent uv lock. The offline observer remains
+read-only. Use `./admin/factory-admin validate` to check the CLI and projections.
+Only explicit worktree and private filing plans may be applied locally. GitHub
+inspection has read access only. Admin has no Operations project identity,
+schedule, activation rights or authority over owner projects.
 
 Keep the public package in `admin/contracts/main.cue`. Define each function in
 `admin/contracts/modules/`, register its file and exports in `architecture.cue`,

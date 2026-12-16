@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+admin=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd -P)
+export PYTHONPATH="$admin"
+exec uv run --project "$admin" --locked --isolated --offline --no-python-downloads \
+    python -P -B -s -m factory_admin "$@"

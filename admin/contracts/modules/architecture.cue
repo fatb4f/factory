@@ -14,6 +14,8 @@ import (
 	entrypoint:      unit.#RepositoryPath & "admin/contracts/main.cue"
 	moduleDirectory: unit.#RepositoryPath & "admin/contracts/modules"
 	modules: {
+		"platform.cue":     ["#Platform", "#Admission", "adminTracker"]
+		"lifecycle.cue":    ["#Daily", "#Delivery"]
 		"architecture.cue": ["#Architecture"]
 		"ci.cue":           ["#CI"]
 		"evidence.cue":     ["#Millis", "#Measurement", "#Observation", "#Sample", "#Assessment"]
@@ -31,7 +33,7 @@ import (
 		semantics:         stack.pythonStack.contracts.role
 		types:             stack.pythonStack.generation.role
 		runtime:           stack.pythonStack.runtime.role
-		profiles:          [for p in fixture.projects {"\(p.root)/profile.cue"}]
+		profiles:          [#Platform.python.owner, for p in fixture.projects {"\(p.root)/profile.cue"}]
 		manifestProjector: "python-stack/project_to_toml.py"
 		lockOwner:         "uv"
 		resolution:        "independent"
