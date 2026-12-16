@@ -4,8 +4,8 @@ admission: {
 	issueKey:     "engineering:project:compute:qualification:domain-admission"
 	repository:   "fatb4f/factory"
 	baseline:     "72f188b492d8fa0d55ff21b27b23b6adb92f5cf6"
-	disposition:  "proposed"
-	reviewReason: "Current main still exposes only the Compute qualification home. Bounded scope and the candidate entrypoint require review."
+	disposition:  "accepted"
+	reviewReason: "Review at 222d4c15bce9137e36d44992d7c5ba50e19d1c0d confirms that Compute has contracts and tests only. A single offline profile can establish release identity and check instruction drift without host access or taking over shared packaging or monitoring. The pinned findings retain their original baseline."
 	findings: {
 		implementation:    "absent-from-inspected-compute-tree"
 		runtime:           "unverified"
@@ -32,9 +32,9 @@ admission: {
 		access:             {path: "docs/development/pixel-chromebook/README.md", blob: "b1a491666bc8cb7cec71e25522d09ac8a3787806"}
 	}
 	scope: {
-		owner:      "Compute owns the proposed runtime profile, release identity, lifecycle requests, observations, receipts and harness-specific instruction projection."
-		outcome:    "Prepare, manually start, observe, stop and restore one user-owned runtime. One read-only observer qualifies readiness, progress, restart and shutdown."
-		exclusions: "General infrastructure monitoring, host policy, private host bindings and consumer workload semantics are outside the proposed scope."
+		owner:      "Compute owns the offline model of one runtime profile, release identity, lifecycle requests, observations, receipts and harness-specific instruction projection."
+		outcome:    "Model one user-owned runtime and project deterministic instructions. A future read-only observer is scoped to readiness, progress, restart and shutdown."
+		exclusions: "Exclude installation, runtime execution, service activation, client pairing, workspace enrollment, infrastructure monitoring, host policy, private bindings and consumer workloads. Runtime effects require a separate reviewed decision under #340."
 		neighbors: {
 			pythonStack: "Shared compatibility and packaging contracts. Each project owns its pins and workload semantics. The synthetic uv fixture does not admit or qualify Compute."
 			monitoring:  "Monitoring retains catalog and worktree profile ownership. The independent Montréal environment is not a Compute package or runtime."
@@ -44,7 +44,7 @@ admission: {
 			dispatcher:  "The dispatcher owns task selection and scheduling."
 			spaces:      "Spaces owns its current plan-only delivery boundary."
 		}
-		next: "After accepted integration, a bounded offline follow-up qualifies one manual profile and deterministic ChatGPT and Codex instruction views with source and output drift checks."
+		next: "After integration and closure of #326, a separate follow-up issue must define authority, prerequisites and acceptance criteria to qualify one manual profile and deterministic ChatGPT and Codex instruction views with source and output drift checks."
 	}
 }
 
@@ -53,7 +53,7 @@ harnessReview: {
 	architecture: {
 		baseline:             admission.baseline
 		status:               "proposed"
-		repositoryDelta:      "Current main adds shared packaging and the independent Montréal environment. The inspected Compute tree is still qualification-only. This candidate adds admission semantics and regression tests, not runtime implementation."
+		repositoryDelta:      "The historical baseline contains shared packaging and the independent Montréal environment. The reviewed tree adds Compute admission contracts and regression tests. Runtime implementation remains absent."
 		offlineQualification: "Use generated Pydantic request types, deterministic pytest cases, and bounded Hypothesis strategies checked against CUE. Qualify hypothesis-jsonschema for structural generation."
 		consumers: {
 			managedEquivalence: "#337 consumes the prepared runtime and baseline receipt."
