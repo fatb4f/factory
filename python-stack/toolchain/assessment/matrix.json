@@ -1,0 +1,126 @@
+{
+  "cells": {
+    "baseline": {
+      "checks": {
+        "contracts": {
+          "durationNs": 82202368574,
+          "evidence": "sha256:1785ebd77aed6d54269680813670ba70e1409ea3193bc5732bfeea943e58b367",
+          "peakRssKiB": 240812,
+          "status": "passed"
+        },
+        "ivac": {
+          "durationNs": 161735887591,
+          "evidence": "sha256:ff28438f3df1955361a9aa89a6e47a344b0ec3c8019595ed1bd4ac3597920183",
+          "peakRssKiB": 291028,
+          "status": "passed"
+        },
+        "runner-provenance": {
+          "durationNs": 0,
+          "evidence": "sha256:d8065954ea66cdb09abe29b3fa8c8f5c597de6c7bb8350bb2b4ff401139b4ab3",
+          "peakRssKiB": 0,
+          "status": "blocked"
+        },
+        "spaces": {
+          "durationNs": 5475313124,
+          "evidence": "sha256:d082f4e5c7d753caa13da6d270bec0e7d1fb518d52e62652fd6ab613f7e14488",
+          "peakRssKiB": 273692,
+          "status": "passed"
+        }
+      },
+      "manifest": "sha256:047db5232df5d229154d450fec631c7141f294b87133950988ec1118e63a6323",
+      "receiptDigest": "sha256:677ce5dd6712bb69b8a6bcb655ea34c964282632f493d76c298c57e630f266bd"
+    },
+    "combined": {
+      "checks": {
+        "contracts": {
+          "durationNs": 8105681439,
+          "evidence": "sha256:af866ec8c98b8f0f0019bc892367497af9e4074aac1a0cb83a5da59ebcffeebe",
+          "peakRssKiB": 101852,
+          "status": "failed"
+        },
+        "ivac": {
+          "durationNs": 252285740,
+          "evidence": "sha256:481d46f145c193ce1569b0a8661dd989e9462c8b2c07f16989945d9cebe7dcc1",
+          "peakRssKiB": 101852,
+          "status": "failed"
+        },
+        "runner-provenance": {
+          "durationNs": 0,
+          "evidence": "sha256:d8065954ea66cdb09abe29b3fa8c8f5c597de6c7bb8350bb2b4ff401139b4ab3",
+          "peakRssKiB": 0,
+          "status": "blocked"
+        },
+        "spaces": {
+          "durationNs": 5254462246,
+          "evidence": "sha256:03b716c2867f2c6e5ddd66b084137f1089b72686f749a994b19e815540af0942",
+          "peakRssKiB": 308880,
+          "status": "failed"
+        }
+      },
+      "manifest": "sha256:14001ea68e6609995a33c31bf94ff74bf5f4336e6fcd1a5f7dcadf91e35c03c8",
+      "receiptDigest": "sha256:3513d4e17826b76961d2a4dd17f483570b7eaa2ce50e9d8c5cf850239c53fce2"
+    },
+    "cue": {
+      "checks": {
+        "contracts": {
+          "durationNs": 8075439576,
+          "evidence": "sha256:af866ec8c98b8f0f0019bc892367497af9e4074aac1a0cb83a5da59ebcffeebe",
+          "peakRssKiB": 129208,
+          "status": "failed"
+        },
+        "ivac": {
+          "durationNs": 7172332764,
+          "evidence": "sha256:6ecd044102c511af403dade0596d00e0a9d14f8c5c627c52023e3d8c2d5b3c26",
+          "peakRssKiB": 129208,
+          "status": "failed"
+        },
+        "runner-provenance": {
+          "durationNs": 0,
+          "evidence": "sha256:d8065954ea66cdb09abe29b3fa8c8f5c597de6c7bb8350bb2b4ff401139b4ab3",
+          "peakRssKiB": 0,
+          "status": "blocked"
+        },
+        "spaces": {
+          "durationNs": 6116648334,
+          "evidence": "sha256:894da6f44a6814edcd509b98559a55a0a191168f8144d631de056d2c8979413e",
+          "peakRssKiB": 273248,
+          "status": "failed"
+        }
+      },
+      "manifest": "sha256:3054116868ef48313954ef8320d1b2354be2d75d72ede890ec1cdb59736bfcb4",
+      "receiptDigest": "sha256:f22c039cf47e67e60924948bfee35343e8510a8ac48376a07698bee734702841"
+    },
+    "python": {
+      "checks": {
+        "contracts": {
+          "durationNs": 14432480265,
+          "evidence": "sha256:4798b16992dada94f51e292e2b5142d3b0abc5ab118bdc10274965ba67c8af0b",
+          "peakRssKiB": 101760,
+          "status": "failed"
+        },
+        "ivac": {
+          "durationNs": 299868715,
+          "evidence": "sha256:3723b01035f0f1bb9eef1440e29071abdbcd5b58b09c0ef2f4d4e68392ace1c2",
+          "peakRssKiB": 101760,
+          "status": "failed"
+        },
+        "runner-provenance": {
+          "durationNs": 0,
+          "evidence": "sha256:d8065954ea66cdb09abe29b3fa8c8f5c597de6c7bb8350bb2b4ff401139b4ab3",
+          "peakRssKiB": 0,
+          "status": "blocked"
+        },
+        "spaces": {
+          "durationNs": 4721893161,
+          "evidence": "sha256:f0158b0b123c2ede3872248bf739dad59cf0f66f944833b6ea6c2a3db0c5ef97",
+          "peakRssKiB": 309320,
+          "status": "failed"
+        }
+      },
+      "manifest": "sha256:d78ff3e8e1defdc130f5d0cb26bdae98015077b5e8226e3a9441f28900f7e7e9",
+      "receiptDigest": "sha256:f4a3b6d0874b35002970c1befd15637bd3b213ce7d764cd02d626d54f535d56c"
+    }
+  },
+  "discovery": "sha256:aeb87d681eaca28ecd33cb2839beebd6161a325bdc9013478d2fa8959acd3893",
+  "revision": "1682dfdcfb002b390dd56ce5a0559ed25560af0c"
+}

@@ -1,0 +1,1 @@
+uv @ https://files.pythonhosted.org/packages/98/42/8826fee580a06e9f8dff54ea832cd742f802f1d0e8e8472b3326b2b487ef/uv-0.13.13-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl --hash=sha256:282acd989aab172885143c209d8ecf3b5cce1d38a8756f243567853039f26dde

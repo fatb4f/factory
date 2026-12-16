@@ -1,0 +1,65 @@
+name: Toolchain candidate evidence
+on:
+  pull_request:
+    paths:
+      - 'python-stack/toolchain/**'
+      - '.github/workflows/toolchain-candidates.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        cell: [dependencies, modernPython, modernCue, full]
+    env:
+      CELL: ${{ matrix.cell }}
+      TOOLS: python-stack/toolchain
+      SUBJECT: 1682dfdcfb002b390dd56ce5a0559ed25560af0c
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - uses: cue-lang/setup-cue@b0e30e540a2dae47304ebf16586a5b2db023b61c # v2.0.0
+        with:
+          version: v0.18.0
+      - name: Validate qualification contracts and review gates
+        run: |
+          cue vet -c ./python-stack/toolchain
+          python -m unittest discover -s "$TOOLS" -p 'test_*.py'
+      - name: Prepare frozen inputs
+        run: |
+          python -m venv "$RUNNER_TEMP/solver"
+          "$RUNNER_TEMP/solver/bin/pip" install --require-hashes --no-deps -r "$TOOLS/assessment/modern/bootstrap-uv.txt"
+          echo "$RUNNER_TEMP/solver/bin" >> "$GITHUB_PATH"
+          python "$TOOLS/prepare.py" "$TOOLS/assessment/discovery.json" "$RUNNER_TEMP/archives"
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          pdftotext -v 2>&1 | head -1 | grep -Fx 'pdftotext version 24.02.0'
+      - name: Measure candidate and retain diagnostic outcomes
+        run: |
+          result="$RUNNER_TEMP/result"
+          status=0
+          python "$TOOLS/modernize.py" "$CELL" "$SUBJECT" "$TOOLS/assessment/discovery.json" "$RUNNER_TEMP/archives" "$result" || status=$?
+          (cd "$TOOLS" && cue vet -c . "$result/measurement.json" -d '#ModernMeasurement')
+          echo "Candidate process exit code $status" >> "$GITHUB_STEP_SUMMARY"
+          jq -r '.checks | to_entries[] | [.key, .value.status] | @tsv' "$result/measurement.json" >> "$GITHUB_STEP_SUMMARY"
+          mkdir "$RUNNER_TEMP/evidence"
+          cp "$result/"{measurement.json,roots.json,*.log} "$RUNNER_TEMP/evidence/"
+          if test -f "$result/common.lock"; then cp "$result/common.lock" "$RUNNER_TEMP/evidence/"; fi
+          dpkg-query -W -f='${binary:Package}\t${Version}\t${Depends}\n' > "$RUNNER_TEMP/evidence/runner-packages.tsv"
+          python "$TOOLS/runner_inventory.py" "$RUNNER_TEMP/evidence"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: toolchain-${{ matrix.cell }}
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: error
