@@ -6,6 +6,8 @@ import "github.com/fatb4f/factory/admin/contracts/modules"
 // imports its parent. The only plan serialized by the adapters is contract.
 #Contract: {
 	apiVersion:    "factory.admin/v1"
+	platform:      #Platform
+	adminIssue:    adminTracker
 	governance:    #Governance
 	maintenance:   #Maintenance
 	ci:            #CI
@@ -46,3 +48,9 @@ contract: #Contract
 fixture:   modules.fixture
 telemetry: modules.telemetry
 tracker:   modules.tracker
+
+#Platform:    modules.#Platform
+#Admission:   modules.#Admission
+#Daily:       modules.#Daily
+#Delivery:    modules.#Delivery
+adminTracker: modules.adminTracker

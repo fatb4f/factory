@@ -1,6 +1,7 @@
 """Check the declared architecture against the files and the public wire format."""
 
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -29,7 +30,12 @@ class ArchitectureTests(unittest.TestCase):
         modules = ROOT / self.arch["moduleDirectory"]
         self.assertEqual(main, ADMIN / "contracts/main.cue")
         self.assertEqual(modules, main.parent / "modules")
-        self.assertEqual({p.relative_to(ROOT).as_posix() for p in ADMIN.rglob("*.cue")},
+        sources = set()
+        for folder, dirs, files in os.walk(ADMIN):
+            dirs[:] = [name for name in dirs if name not in {".venv", ".agents"}]
+            sources.update((Path(folder) / name).relative_to(ROOT).as_posix()
+                           for name in files if name.endswith(".cue"))
+        self.assertEqual(sources,
                          {self.arch["entrypoint"], *self.arch["ownership"]["profiles"],
                           *(f"{self.arch['moduleDirectory']}/{f}" for f in self.arch["modules"])})
         # In a cue fmt formatted fragment, public field declarations start in

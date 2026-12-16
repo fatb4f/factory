@@ -1,4 +1,140 @@
-# Offline administration and desired state
+# Factory Next administration
+
+Factory Next is an AI-assisted data intelligence platform. The admin project
+governs the repository through CUE, Git and GitHub. It uses the shared Python
+Stack projector and owns an independent uv lock with no third-party Python
+dependencies. A small Python package calls Git and the GitHub CLI directly.
+
+## First run
+
+From the repository root, use Python 3.12+, uv, CUE 0.18.0 and Git 2.37+.
+The wrapper uses an isolated, locked, offline uv environment. Only the live
+GitHub read requires an authenticated `gh` with read access. The full evidence
+suite pins uv 0.13.13.
+
+```sh
+./admin/factory-admin status
+./admin/factory-admin validate
+./admin/factory-admin worktrees
+./admin/factory-admin upkeep
+bash admin/scripts/ci.sh
+```
+
+Commands print JSON. Exit 0 means the command completed. Inspect the
+`actions`, `verified` and `daily` fields for outstanding work. Invalid or
+unavailable inputs to a requested validation return a nonzero exit.
+Only worktrees and conversations have an explicit `--apply` mode. A plan
+does not reserve a path or a commit. Run against a trusted checkout while
+other writers are idle.
+
+## Git maintenance
+
+Refresh the cached tracking ref separately. The adapter never fetches, pushes,
+resets, force-removes or deletes a branch. The primary checkout stays in place.
+This example plans a new task. Use a fresh issue-specific topic. Add `--apply`
+to each operation after checking its plan and before using its result.
+
+```sh
+git fetch origin main
+./admin/factory-admin worktrees main
+topic=feat/123-example
+./admin/factory-admin worktrees integration --topic "$topic"
+# After committing in the integration checkout
+./admin/factory-admin worktrees test --topic "$topic" --pin "$(git rev-parse "$topic")"
+# After the PR has been integrated and origin/main refreshed
+./admin/factory-admin worktrees reconcile
+./admin/factory-admin worktrees prune --kind test --topic "$topic"
+./admin/factory-admin worktrees prune --kind integration --topic "$topic"
+```
+
+The default home is a sibling `factory-worktrees` directory. Set
+`FACTORY_WORKTREE_ROOT` to override it consistently. The persistent
+`admin-main` mirror is detached at cached `origin/main`. Use it for private
+filing. The topic and pinned test checkouts are disposable. Sparse paths come
+from `contract.platform.git.profile`. The existing telemetry import requires
+Compute CUE files. No compute service or domain project runs.
+
+Removal requires the adapter's ownership marker, a clean checkout including
+ignored files, a current mirror and ancestry proof for both the checkout and
+the local topic. Squash and rebase merges can require manual review. An
+interrupted setup without a marker is unmanaged and must be inspected.
+
+## GitHub and admission
+
+```sh
+key=$(cue export ./admin/contracts -e adminTracker.issue.key --out text)
+./admin/factory-admin github --issue 447 --pr "$PR_NUMBER" --key "$key"
+./admin/factory-admin validate --admission /private/proposal.json
+./admin/factory-admin validate --delivery /private/delivery.json
+```
+
+Supply `PR_NUMBER` for the relevant PR. Use `--milestone TITLE` to check an
+optional milestone. Use `--fixture FILE` for offline replay of REST-shaped
+`pr`, `issue`, `reviews` and `runs` as shown in [the tests](tests/test_github.py).
+The GitHub adapter reports evidence gaps and proposes managed label repairs
+for the admin issue. It never edits the tracker. CI must match the PR head and
+base. Codex review is advisory. Missing reviews, conflicting dispositions and
+self-approval require separate inspection. A successful read cannot authorize
+a merge or close an issue.
+
+[Admission and delivery examples](tests/test_platform.py) exercise both CUE
+gates. Admission requires scoped outputs, a declared integration, dependency
+keys, validation criteria, a placement and evidence. Python owners also declare
+their profile, manifest and lock. Delivery links a filed conversation to the
+issue, topic, PR, CI, Codex review, owner acceptance and delivered revision.
+Validation checks the submitted declarations. Operations retains control of
+actual enrollment and private Space verification.
+
+## Daily private filing
+
+Provide a local export under `~/ChatGPT/YYYY-MM-DD/<slug>/` for each
+conversation. Include exactly one `raw.md`, `raw.txt`, `raw.json` or
+`raw.jsonl`, a reviewed `summary.json`, and optionally a flat `generated/`
+directory. A synthetic summary follows. The two numbers are optional.
+
+```json
+{
+  "project": "admin",
+  "summary": "Keep the example project's lock independent.",
+  "issueKey": "engineering:adapter:example:integration:sample",
+  "issue": 2,
+  "milestone": 1
+}
+```
+
+```sh
+./admin/factory-admin conversations
+./admin/factory-admin conversations --apply
+```
+
+The default day is yesterday in the host's local time. Override with
+`--date YYYY-MM-DD` and `--source PATH`. Run the second command daily from
+the persistent mirror after the exports are ready. No scheduler is enabled.
+Only explicitly tagged admin exports are filed. This adapter ingests supplied
+summaries and cannot enumerate Desktop history. Unclassified entries remain
+in place and prevent archive recommendations.
+
+The ignored local directory `admin/.agents/transcripts/YYYY-MM-DD/` holds the
+raw files, summaries, `generated/<slug>/` and a CUE-validated `index.json`
+with SHA-256 digests. A repeated run verifies the existing day and refuses
+a changed snapshot. Only verified days older than 72 hours can produce archive
+candidates. Keep a separate backup. Deleting the checkout can remove its ignored
+files. Never force-add this directory or publish private exports.
+
+## Updating the Python project
+
+Edit [profile.cue](profile.cue) before regenerating the manifest. Review any
+dependency addition against the current standard-library scope. Keep each
+fixture lock independent.
+
+```sh
+python3 -B python-stack/project_to_toml.py generate admin
+uv lock --project admin --offline
+python3 -B admin/scripts/project_types.py
+./admin/factory-admin validate
+```
+
+## Offline administration and desired state
 
 Run `bash admin/scripts/ci.sh` from the Factory root with CUE 0.18.0, uv 0.13.13
 and CPython 3.12 or later. The first reference case checks two nested virtual
@@ -10,7 +146,7 @@ isolated directories. No project in the Operations catalog is enrolled.
 
 Use the package `./admin/contracts` from the repository root. The entry point
 imports one implementation package. Module definitions only depend on each
-other and the upstream Factory authorities. The two `profile.cue` inputs stay
+other and the upstream Factory authorities. The independent `profile.cue` inputs stay
 at their uv roots so Python Stack can project each manifest independently.
 
 ```sh
@@ -24,7 +160,7 @@ The [serialization adapter](scripts/contract_io.py) reads the concrete plan.
 `verify_serialized(payload)` compares parsed JSON against a fresh export. It
 accepts different whitespace and object key order. It rejects omitted fields,
 duplicates, extra keys, changed values and reordered lists. CUE still owns the
-structured validation rules. The Python generator derives `Capability`,
+structured validation rules. The Python generator projects CLI policy and derives `Capability`,
 `Disposition` and `Status` as literal types from the projection vocabulary.
 
 The governance extension adopts the [Python Stack pipeline](../python-stack/contract.cue).
@@ -45,6 +181,8 @@ nested fragments. Start a new evidence series after this migration.
 | --- | --- |
 | [main.cue](contracts/main.cue) | Composes the public `#Contract` and forwards validation schemas, projections and tracker state. |
 | [architecture.cue](contracts/modules/architecture.cue) | Extends governance with the module inventory, ownership, pipeline, evidence and CI boundaries. |
+| [platform.cue](contracts/modules/platform.cue) | Constrains admin permissions, the project intake gate and issue projection. |
+| [lifecycle.cue](contracts/modules/lifecycle.cue) | Validates private daily indexes and completed deliveries. |
 | [projection.cue](contracts/modules/projection.cue) | Defines the serialization interface, generated vocabulary and adapter roles. |
 | [governance.cue](contracts/modules/governance.cue) | Constrains resources, operations, gates, witnesses and the tracker projection for #438. |
 | [projects.cue](contracts/modules/projects.cue) | Gives each explicitly selected root a unique ID, two reviewed artifact digests and its own lock. |
