@@ -22,7 +22,11 @@ This invocation refreshes existing coverage. It never creates new review request
    direction, AI or stack fit is reportable. Ignore reordering, check timestamps
    and wording alone. Missing channels, invalid lineage or incomplete acquisition
    mean `coverage_gap`, never unchanged. Report first baselines, substantive
-   changes and gaps. Suppress unchanged scheduled delivery.
+   changes and gaps. Use the field selection in `oss-landscapes/contracts/material.cue`
+   for observations and research snapshots, including training assessments. Give
+   each weekly forecast a stable topic slug and a direction of `rising`,
+   `steady`, `declining` or `unknown`. A comparison involving a legacy forecast
+   without those fields has a coverage gap. Suppress unchanged scheduled delivery.
 4. Follow the [security standards procedure](../../monitoring/security-standards/README.md)
    for the five registered scopes. Before sealing, run the read-only weekly
    projection there on the final candidate evidence. Include version changes,

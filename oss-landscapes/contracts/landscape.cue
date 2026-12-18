@@ -15,7 +15,13 @@ package landscapes
     evidence: [...#Evidence]
 }
 
+#ForecastTopic: string & =~"^[a-z0-9]+(-[a-z0-9]+)*$"
+#ForecastDirection: "rising" | "steady" | "declining" | "unknown"
+#WeeklyForecast: {topic!: #ForecastTopic, direction!: #ForecastDirection, ...}
+
 #Forecast: {
+    topic?:         #ForecastTopic
+    direction?:     #ForecastDirection
     horizonMonths: 3 | 6 | 12 | 24
     claim:         string
     confidence:    number & >=0 & <=1

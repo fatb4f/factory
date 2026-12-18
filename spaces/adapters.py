@@ -142,6 +142,23 @@ def _managed(state: PageState) -> dict[str, str]:
     return managed
 
 
+def compare_managed(previous, current, desired):
+    """Compare mapped logical sections. Any conflict suppresses the replacement batch."""
+    conflicts = (set(previous) ^ set(desired)) | (set(current) ^ set(desired))
+    changes = []
+    for section_id, section in desired.items():
+        wanted = section["content"]["digest"]
+        if section_id in conflicts or current[section_id] == wanted:
+            continue
+        if current[section_id] != previous[section_id]:
+            conflicts.add(section_id)
+        else:
+            changes.append(
+                {"section": section, "expectedDigest": current[section_id]}
+            )
+    return conflicts, [] if conflicts else changes
+
+
 class SpacesPlanAdapter:
     """Compare desired content, a last-confirmed baseline, and a fresh observation."""
 
@@ -159,18 +176,7 @@ class SpacesPlanAdapter:
             )
         previous, current = _managed(baseline), _managed(observed)
         desired = {s["id"]: s for s in handoff["sections"] if s["owner"] == "factory"}
-        conflicts = (set(previous) ^ set(desired)) | (set(current) ^ set(desired))
-        changes = []
-        for section_id, section in desired.items():
-            wanted = section["content"]["digest"]
-            if section_id in conflicts or current[section_id] == wanted:
-                continue
-            if current[section_id] != previous[section_id]:
-                conflicts.add(section_id)
-            else:
-                changes.append(
-                    {"section": section, "expectedDigest": current[section_id]}
-                )
+        conflicts, changes = compare_managed(previous, current, desired)
         return {
             "apiVersion": "factory.chatgpt-spaces.plan/v1",
             "target": spec.target.model_dump(by_alias=True),

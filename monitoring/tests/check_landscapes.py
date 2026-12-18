@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -212,6 +213,28 @@ def main(tmp):
           "benefit": "Unmeasured", "cost": "Unknown", "privacy": "Offline",
           "license": "Unknown", "security": "Review required",
           "evidence": [{**evidence, "kind": "repository"}], "release": {**evidence, "kind": "release"}}
+    sys.path.insert(0, str(ROOT / "oss-landscapes"))
+    from presentation import material_projection
+    fields = json.loads(run("cue", "export", "./oss-landscapes/contracts", "-e",
+                            "materialComparison.fields"))
+    baseline = material_projection(review, fields)
+    for change, changed in (
+        (lambda t, a: t["offers"][0]["costs"][0].update(amount=2), True),
+        (lambda t, a: a["competencies"][0].update(status="gap"), True),
+        (lambda t, a: a["ai"].update(native=ai), True),
+        (lambda t, a: a.update(momentum=trend), True),
+        (lambda t, a: a.update(forecasts=[{**forecast, "topic": "adoption", "direction": "steady"}]), True),
+        (lambda t, a: a["findings"].reverse(), False),
+        (lambda t, a: a["findings"][0].update(claim="Editorial revision"), False),
+        (lambda t, a: t["benchmarkGaps"].update(sec617="Reworded"), False),
+    ):
+        case = deepcopy(review)
+        training = case["training"]
+        change(training, training["projects"]["project-0"])
+        vet({**data, "results": {**data["results"], training_id: case}}, True, "#LandscapeRun")
+        assert (material_projection(case, fields) != baseline) == changed
+    case["training"]["projects"]["project-0"]["forecasts"] = [forecast]
+    vet({**data, "results": {**data["results"], training_id: case}}, False, "#LandscapeRun")
     check_training(lambda t, a: a.update(forecasts=[forecast]), True)
     check_training(lambda t, a: a["ai"].update(native=ai), True)
     check_training(lambda t, a: a.update(momentum=trend), True)
@@ -265,7 +288,7 @@ def main(tmp):
                  *ROOT.glob("contracts/*.cue"), *ROOT.glob("contracts/architecture/*.cue"),
                  *ROOT.glob("contracts/workers/upstream-monitor/*.cue"), ROOT / PROFILE,
                  *ROOT.glob("oss-landscapes/contracts/*.cue"), *ROOT.glob("operations/*.cue"),
-                 *ROOT.glob("security/*.cue"), ROOT / COVERAGE / "coverage.cue",
+                 *ROOT.glob("spaces/*.cue"), *ROOT.glob("security/*.cue"), ROOT / COVERAGE / "coverage.cue",
                  ROOT / "monitoring/security-standards/contract.cue",
                  *(ROOT / COVERAGE).glob("*/registration.json")]:
         dest = repo / path.relative_to(ROOT)
