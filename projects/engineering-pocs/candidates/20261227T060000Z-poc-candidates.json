@@ -1,0 +1,258 @@
+{
+  "candidates": [
+    {
+      "boundedTestDraft": {
+        "benchScope": "Offline bench instrumentation and fault-injection characterization prior to any field trial.",
+        "boundedDurationDays": 14,
+        "materialsOrStack": [
+          "SiC MOSFET",
+          "grid-forming inverter",
+          "distributed thermal sensing",
+          "harmonic distortion sensing",
+          "edge telemetry node",
+          "STM32 MCU"
+        ],
+        "objective": "Bounded bench validation of SiC MOSFET, grid-forming inverter, distributed thermal sensing, harmonic distortion sensing targeting distribution transformer and switchgear procurement lead-time bottleneck.",
+        "successMetrics": [
+          "Reproducible telemetry capture under controlled load and thermal sweep",
+          "Documented pass/fail margin against stated falsifiers"
+        ]
+      },
+      "candidateID": "poc-sig-raw-hq-substation-sic-pilot",
+      "coverageGaps": [
+        {
+          "description": "world.financial-signals remains research-only without an admitted initial issuer universe, leaving capital-structure and issuer filing corroboration absent.",
+          "gapID": "gap-financial-signals-unregistered-universe",
+          "invalidatesRationale": false,
+          "severity": "material",
+          "sourceDomain": "world.financial-signals"
+        }
+      ],
+      "downstreamContext": {
+        "benchTrackRef": "monitoring/montreal-maker-resources (parallel bench prototyping & electronics repurposing track)",
+        "grantEvidenceNotes": "Explicit proposition, bounded test, expected learning, and falsifiers remain reusable as SR&ED / Quebec student-grant evidence if promoted."
+      },
+      "engineeringMechanism": {
+        "admittedBasis": "primary-technical-source",
+        "evidenceQuotes": [
+          "The pilot integrates a SiC MOSFET grid-forming inverter with an STM32 edge telemetry node for harmonic sensing and distributed thermal sensing across urban distribution feeders."
+        ],
+        "sourceURLs": [
+          "https://donnees.hydroquebec.com/notices/2026/montreal-substation-sic-thermal-pilot"
+        ],
+        "summary": "The pilot integrates a SiC MOSFET grid-forming inverter with an STM32 edge telemetry node for harmonic sensing and distributed thermal sensing across urban distribution feeders.",
+        "surface": "power-electronics",
+        "technicalStack": [
+          "SiC MOSFET",
+          "grid-forming inverter",
+          "distributed thermal sensing",
+          "harmonic distortion sensing",
+          "edge telemetry node",
+          "STM32 MCU"
+        ]
+      },
+      "entryDisposition": "poc-candidate",
+      "generatedAt": "2026-12-27T06:00:00Z",
+      "hasMaterialCoverageGap": true,
+      "hypothesis": {
+        "engineeringPath": {
+          "domain": "world.engineering-signals",
+          "record": "sig-raw-hq-substation-sic-pilot",
+          "snapshot": "20261227T060000Z"
+        },
+        "expectedLearning": [
+          "Quantify technical feasibility of SiC MOSFET, grid-forming inverter, distributed thermal sensing, harmonic distortion sensing against distribution transformer and switchgear procurement lead-time bottleneck.",
+          "Measure instrumentation accuracy, thermal/electrical safety margin, and integration complexity."
+        ],
+        "falsifiers": [
+          "Bench prototype fails to achieve measurable improvement against distribution transformer and switchgear procurement lead-time bottleneck within bounded test envelope.",
+          "Required components, compliance constraints, or failure modes invalidate deployment practicality."
+        ],
+        "id": "hyp-sig-raw-hq-substation-sic-pilot",
+        "industrialProblem": {
+          "domain": "world.industrial-constraints",
+          "record": "sig-raw-hq-substation-sic-pilot:supply-chain",
+          "snapshot": "20261227T060000Z"
+        },
+        "initiativeDemand": [
+          {
+            "domain": "world.canada-clean-energy",
+            "record": "sig-raw-hq-substation-sic-pilot",
+            "snapshot": "20261227T060000Z"
+          },
+          {
+            "domain": "world.industrial-signals",
+            "record": "sig-raw-hq-substation-sic-pilot",
+            "snapshot": "20261227T060000Z"
+          }
+        ],
+        "mechanism": "substitution",
+        "proposition": "Test whether SiC MOSFET, grid-forming inverter, distributed thermal sensing, harmonic distortion sensing (power-electronics) can measurably mitigate distribution transformer and switchgear procurement lead-time bottleneck under bounded bench validation.",
+        "state": "proposed"
+      },
+      "industrialProblemEvidence": {
+        "chokePoint": "Distribution transformer and switchgear procurement lead-time bottleneck",
+        "constraintCategory": "supply-chain",
+        "epistemicState": "observed-bottleneck",
+        "evidenceQuotes": [
+          "Distribution planners face a 24-to-36 month distribution transformer shortage and lead time delay alongside winter peak thermal overload at constrained substations, creating an interconnection backlog for electrified loads.",
+          "thermal overload",
+          "transformer shortage"
+        ],
+        "sourceURLs": [
+          "https://donnees.hydroquebec.com/notices/2026/montreal-substation-sic-thermal-pilot"
+        ]
+      },
+      "pocState": "proposed",
+      "priorityBoost": {
+        "amountCAD": 4800000.0,
+        "fundingProgram": "Clean Energy Innovation Program",
+        "instrument": "other-public-support",
+        "note": "Funding signal raises triage priority only; mechanism and industrial problem remain separately grounded.",
+        "priorityWeightOnly": true
+      },
+      "priorityScore": 100.0,
+      "runID": "20261227T060000Z",
+      "schemaVersion": "factory.poc-candidate-handoff/v1",
+      "sourceSignalID": "sig-raw-hq-substation-sic-pilot"
+    },
+    {
+      "boundedTestDraft": {
+        "benchScope": "Offline bench instrumentation and fault-injection characterization prior to any field trial.",
+        "boundedDurationDays": 14,
+        "materialsOrStack": [
+          "repurposed inverter controller",
+          "salvaged power electronics",
+          "automated diagnostic jig",
+          "modular power-module diagnostics",
+          "power electronics",
+          "ESP32 telemetry MCU",
+          "CAN bus interface"
+        ],
+        "objective": "Bounded bench validation of repurposed inverter controller, salvaged power electronics, automated diagnostic jig, modular power-module diagnostics targeting safety certification and e-waste qualification testing bottleneck.",
+        "successMetrics": [
+          "Reproducible telemetry capture under controlled load and thermal sweep",
+          "Documented pass/fail margin against stated falsifiers"
+        ]
+      },
+      "candidateID": "poc-sig-raw-recyc-qc-power-module-diagnostics",
+      "coverageGaps": [
+        {
+          "description": "world.financial-signals remains research-only without an admitted initial issuer universe, leaving capital-structure and issuer filing corroboration absent.",
+          "gapID": "gap-financial-signals-unregistered-universe",
+          "invalidatesRationale": false,
+          "severity": "material",
+          "sourceDomain": "world.financial-signals"
+        }
+      ],
+      "downstreamContext": {
+        "benchTrackRef": "monitoring/montreal-maker-resources (parallel bench prototyping & electronics repurposing track)",
+        "grantEvidenceNotes": "Explicit proposition, bounded test, expected learning, and falsifiers remain reusable as SR&ED / Quebec student-grant evidence if promoted."
+      },
+      "engineeringMechanism": {
+        "admittedBasis": "institutional-pilot-record",
+        "evidenceQuotes": [
+          "The bench prototype builds an automated diagnostic jig using an ESP32 telemetry controller and CAN bus interface for modular power-module testing of salvaged power electronics and repurposed inverter stages."
+        ],
+        "sourceURLs": [
+          "https://www.recyc-quebec.gouv.qc.ca/pilotes/2026/voltcycle-power-module-diagnostics"
+        ],
+        "summary": "The bench prototype builds an automated diagnostic jig using an ESP32 telemetry controller and CAN bus interface for modular power-module testing of salvaged power electronics and repurposed inverter stages.",
+        "surface": "electronics-repurposing",
+        "technicalStack": [
+          "repurposed inverter controller",
+          "salvaged power electronics",
+          "automated diagnostic jig",
+          "modular power-module diagnostics",
+          "power electronics",
+          "ESP32 telemetry MCU",
+          "CAN bus interface"
+        ]
+      },
+      "entryDisposition": "poc-candidate",
+      "generatedAt": "2026-12-27T06:00:00Z",
+      "hasMaterialCoverageGap": true,
+      "hypothesis": {
+        "engineeringPath": {
+          "domain": "world.engineering-signals",
+          "record": "sig-raw-recyc-qc-power-module-diagnostics",
+          "snapshot": "20261227T060000Z"
+        },
+        "expectedLearning": [
+          "Quantify technical feasibility of repurposed inverter controller, salvaged power electronics, automated diagnostic jig, modular power-module diagnostics against safety certification and e-waste qualification testing bottleneck.",
+          "Measure instrumentation accuracy, thermal/electrical safety margin, and integration complexity."
+        ],
+        "falsifiers": [
+          "Bench prototype fails to achieve measurable improvement against safety certification and e-waste qualification testing bottleneck within bounded test envelope.",
+          "Required components, compliance constraints, or failure modes invalidate deployment practicality."
+        ],
+        "id": "hyp-sig-raw-recyc-qc-power-module-diagnostics",
+        "industrialProblem": {
+          "domain": "world.industrial-constraints",
+          "record": "sig-raw-recyc-qc-power-module-diagnostics:regulatory",
+          "snapshot": "20261227T060000Z"
+        },
+        "initiativeDemand": [
+          {
+            "domain": "world.industrial-signals",
+            "record": "sig-raw-recyc-qc-power-module-diagnostics",
+            "snapshot": "20261227T060000Z"
+          }
+        ],
+        "mechanism": "resilience-improvement",
+        "proposition": "Test whether repurposed inverter controller, salvaged power electronics, automated diagnostic jig, modular power-module diagnostics (electronics-repurposing) can measurably mitigate safety certification and e-waste qualification testing bottleneck under bounded bench validation.",
+        "state": "proposed"
+      },
+      "industrialProblemEvidence": {
+        "chokePoint": "Safety certification and e-waste qualification testing bottleneck",
+        "constraintCategory": "regulatory",
+        "epistemicState": "reported-risk",
+        "evidenceQuotes": [
+          "Electronics recovery operators report a manual teardown diagnostic bottleneck and CSA certification barrier that limit safe industrial reuse throughput.",
+          "certification barrier",
+          "manual teardown"
+        ],
+        "sourceURLs": [
+          "https://www.recyc-quebec.gouv.qc.ca/pilotes/2026/voltcycle-power-module-diagnostics"
+        ]
+      },
+      "pocState": "proposed",
+      "priorityBoost": {
+        "amountCAD": 650000.0,
+        "fundingProgram": "Circular Electronics Pilot Program",
+        "instrument": "grant",
+        "note": "Funding signal raises triage priority only; mechanism and industrial problem remain separately grounded.",
+        "priorityWeightOnly": true
+      },
+      "priorityScore": 85.0,
+      "runID": "20261227T060000Z",
+      "schemaVersion": "factory.poc-candidate-handoff/v1",
+      "sourceSignalID": "sig-raw-recyc-qc-power-module-diagnostics"
+    }
+  ],
+  "coverageGaps": [
+    {
+      "description": "world.financial-signals remains research-only without an admitted initial issuer universe, leaving capital-structure and issuer filing corroboration absent.",
+      "gapID": "gap-financial-signals-unregistered-universe",
+      "invalidatesRationale": false,
+      "severity": "material",
+      "sourceDomain": "world.financial-signals"
+    }
+  ],
+  "generatedAt": "2026-12-27T06:00:00Z",
+  "rejectedForMissingMechanismOrProblem": [
+    {
+      "disposition": "track",
+      "reason": "Funding/capital demand signal present without an admitted engineering mechanism or explicit industrial problem evidence; funding raises priority only.",
+      "signalID": "sig-raw-fcm-municipal-adaptation-grant"
+    },
+    {
+      "disposition": "investigate",
+      "reason": "Missing an admitted engineering mechanism from a non-discovery source.",
+      "signalID": "sig-raw-wire-unverified-battery-rumor"
+    }
+  ],
+  "runID": "20261227T060000Z",
+  "schemaVersion": "factory.poc-handoff-bundle/v1",
+  "sourceExtractionSHA256": "111fc39a48c9d8db8aefbc27dcfee7a7158a5b5af8b46cb619e6574097e058fe"
+}

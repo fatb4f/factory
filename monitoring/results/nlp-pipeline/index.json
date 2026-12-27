@@ -1,0 +1,13 @@
+{
+  "latest": "20261227T060000Z",
+  "runs": {
+    "20261127T153805Z": {
+      "json": "824da17e9c48c1ddc1061fd2cc5d220be9cff19119ed3cdc74f7db9013c8be1c",
+      "md": "d88472b0adc38871d36aed3e0f591b201cc2207c56284ca9ee11372bf90d7b33"
+    },
+    "20261227T060000Z": {
+      "json": "501ceb9da04864cdaa7c377408ede9196426bc1d331f4478788aacfb8d026291",
+      "md": "a49261164f507cbe1868a2924b02c7d9fa7ba8b2bfe57c697dcbca1e7eb37078"
+    }
+  }
+}

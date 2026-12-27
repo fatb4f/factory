@@ -1,0 +1,10 @@
+[project]
+dependencies = []
+description = 'Local-first CUE-validated NLP signal and engineering monitoring pipeline'
+name = 'factory-monitoring-nlp'
+requires-python = '>=3.12'
+version = '0.1.0'
+
+[tool]
+[tool.uv]
+package = false

@@ -62,12 +62,12 @@ Python OSS registration and the data/analytics taxonomy/compendium retain their 
 | Canadian surveillance and privacy | not-observed: Registry configuration does not establish current hosted execution. |
 | Biochemical wearables | not-observed: Registry configuration does not establish current hosted execution. |
 | UQAM catalog | not-observed: Registry configuration does not establish current hosted execution. |
-| Engineering signals | not-observed: Registry configuration does not establish current hosted execution. |
-| Industrial signals | not-observed: Registry configuration does not establish current hosted execution. |
-| Industrial constraints | not-observed: Registry configuration does not establish current hosted execution. |
-| Canada clean energy | not-observed: Registry configuration does not establish current hosted execution. |
-| Canada climate readiness | not-observed: Registry configuration does not establish current hosted execution. |
-| Financial signals | not-observed: Registry configuration does not establish current hosted execution. |
+| Engineering signals | observed: https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/engineering-signals/runs/20261127T153805Z/manifest.json |
+| Industrial signals | observed: https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/industrial-signals/runs/20261127T153805Z/manifest.json |
+| Industrial constraints | observed: https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/industrial-constraints/runs/20261127T153805Z/manifest.json |
+| Canada clean energy | observed: https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/canada-clean-energy/runs/20261127T153805Z/manifest.json |
+| Canada climate readiness | observed: https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/canada-climate-readiness/runs/20261127T153805Z/manifest.json |
+| Financial signals | not-observed: Wave-1 research-only target; NLP source contract defined, awaiting initial issuer universe and first run. |
 
 Enabled in CUE means selected repository configuration. It does not prove a hosted automation is enabled, a run completed, or a Page is synchronized.
 Historical run manifests and scheduler ledgers stay with their owning units; this index does not rewrite them.

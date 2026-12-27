@@ -1,0 +1,75 @@
+{
+  "artifact": {
+    "sha256": "e263a543823b5e0401ca9d740d943ba06d8cbaafb60419fe1be463485341b156",
+    "uri": "https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/canada-clean-energy/runs/20261127T153805Z/manifest.json"
+  },
+  "coverage": "partial",
+  "gaps": [
+    "gap.commissioning — Project values and intended use come from the announcing partner. Commissioning, savings and actual capacity changes were outside the release."
+  ],
+  "generatedAt": "2026-11-27T15:38:05Z",
+  "publication": "admitted",
+  "results": [
+    {
+      "assessment": "unassessed",
+      "evidence": [
+        {
+          "locator": "/events/1",
+          "role": "basis",
+          "uri": "https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/canada-clean-energy/runs/20261127T153805Z/manifest.json"
+        }
+      ],
+      "itemID": "event.ontario.electrified-grid.2026-11-24",
+      "kind": "observation",
+      "observedAt": "2026-11-27T15:38:05Z",
+      "runID": "20261127T153805Z",
+      "schemaVersion": "factory.monitoring-result/v1",
+      "source": {
+        "acquiredAt": "2026-11-27T15:38:05Z",
+        "channel": "project-announcement",
+        "publishedAt": "2026-11-24",
+        "publisher": "DIGITAL",
+        "recordID": "https://digitalsupercluster.ca/digital-and-partners-launch-39-6m-in-projects-to-modernize-ontarios-energy-system/",
+        "revision": "2026-11-24",
+        "uri": "https://digitalsupercluster.ca/digital-and-partners-launch-39-6m-in-projects-to-modernize-ontarios-energy-system/"
+      },
+      "summary": "DIGITAL announced a C$10.4 million grid-planning digital twin project led by Deloitte with Awesense and Milton Hydro.",
+      "targetID": "canada-clean-energy",
+      "taskID": "world.canada-clean-energy.monitor",
+      "title": "DIGITAL announced a C$10.4 million grid-planning digital twin project led by Deloitte with Awesense and Milton Hydro."
+    },
+    {
+      "assessment": "unassessed",
+      "evidence": [
+        {
+          "locator": "/events/0",
+          "role": "basis",
+          "uri": "https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/canada-clean-energy/runs/20261127T153805Z/manifest.json"
+        }
+      ],
+      "itemID": "event.ontario.local-flexibility.2026-11-24",
+      "kind": "observation",
+      "observedAt": "2026-11-27T15:38:05Z",
+      "runID": "20261127T153805Z",
+      "schemaVersion": "factory.monitoring-result/v1",
+      "source": {
+        "acquiredAt": "2026-11-27T15:38:05Z",
+        "channel": "project-announcement",
+        "publishedAt": "2026-11-24",
+        "publisher": "DIGITAL",
+        "recordID": "https://digitalsupercluster.ca/digital-and-partners-launch-39-6m-in-projects-to-modernize-ontarios-energy-system/",
+        "revision": "2026-11-24",
+        "uri": "https://digitalsupercluster.ca/digital-and-partners-launch-39-6m-in-projects-to-modernize-ontarios-energy-system/"
+      },
+      "summary": "DIGITAL and partners announced a C$29.2 million Ontario distribution flexibility market project involving four utilities.",
+      "targetID": "canada-clean-energy",
+      "taskID": "world.canada-clean-energy.monitor",
+      "title": "DIGITAL and partners announced a C$29.2 million Ontario distribution flexibility market project involving four utilities."
+    }
+  ],
+  "runID": "20261127T153805Z",
+  "schemaVersion": "factory.monitoring-run/v1",
+  "targetID": "canada-clean-energy",
+  "taskID": "world.canada-clean-energy.monitor",
+  "upstreamOutcome": "events_observed"
+}

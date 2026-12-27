@@ -1,0 +1,837 @@
+{
+  "extraction": {
+    "activeLeaves": [
+      "industrial-signals",
+      "industrial-constraints",
+      "engineering-signals",
+      "canada-clean-energy",
+      "canada-climate-readiness",
+      "financial-signals"
+    ],
+    "activeWave": "wave-1",
+    "clusters": [
+      {
+        "canonicalHeadline": "DIGITAL announced a C$10.4 million grid-planning digital twin project led by Deloitte with Awesense and Milton Hydro.",
+        "clusterID": "cluster-canada-clean-energy-event-ontario-electrified-grid-2026-11-24",
+        "dedupMethod": "singleton",
+        "memberRawIDs": [
+          "canada-clean-energy-event-ontario-electrified-grid-2026-11-24"
+        ],
+        "primaryRawID": "canada-clean-energy-event-ontario-electrified-grid-2026-11-24",
+        "similarityScore": 1.0,
+        "sourceCount": 1
+      },
+      {
+        "canonicalHeadline": "DIGITAL and partners announced a C$29.2 million Ontario distribution flexibility market project involving four utilities.",
+        "clusterID": "cluster-canada-clean-energy-event-ontario-local-flexibility-2026-11-24",
+        "dedupMethod": "singleton",
+        "memberRawIDs": [
+          "canada-clean-energy-event-ontario-local-flexibility-2026-11-24"
+        ],
+        "primaryRawID": "canada-clean-energy-event-ontario-local-flexibility-2026-11-24",
+        "similarityScore": 1.0,
+        "sourceCount": 1
+      },
+      {
+        "canonicalHeadline": "Bruce County reported C$105,000 to prepare a county-wide Climate Adaptation Plan through FCM’s Green Municipal Fund.",
+        "clusterID": "cluster-canada-climate-readiness-event-bruce-county-adaptation-planning-2026-11-26",
+        "dedupMethod": "singleton",
+        "memberRawIDs": [
+          "canada-climate-readiness-event-bruce-county-adaptation-planning-2026-11-26"
+        ],
+        "primaryRawID": "canada-climate-readiness-event-bruce-county-adaptation-planning-2026-11-26",
+        "similarityScore": 1.0,
+        "sourceCount": 1
+      },
+      {
+        "canonicalHeadline": "SCHMID announced QuantumLine P+ for panel-level copper filling of through-glass vias.",
+        "clusterID": "cluster-engineering-signals-event-schmid-quantumline-p-plus-2026-11-23",
+        "dedupMethod": "singleton",
+        "memberRawIDs": [
+          "engineering-signals-event-schmid-quantumline-p-plus-2026-11-23"
+        ],
+        "primaryRawID": "engineering-signals-event-schmid-quantumline-p-plus-2026-11-23",
+        "similarityScore": 1.0,
+        "sourceCount": 1
+      },
+      {
+        "canonicalHeadline": "Natural Resources Canada announced nearly C$3 million for the Northwest Territories to digitize drill core for the Canadian Digital Core Library.",
+        "clusterID": "cluster-industrial-constraints-event-nrcan-cdcl-nwt-2026-11-23",
+        "dedupMethod": "url-canonical",
+        "memberRawIDs": [
+          "industrial-constraints-event-nrcan-cdcl-nwt-2026-11-23",
+          "industrial-signals-event-cdcl-nwt-core-funding-2026-11-23"
+        ],
+        "primaryRawID": "industrial-constraints-event-nrcan-cdcl-nwt-2026-11-23",
+        "similarityScore": 1.0,
+        "sourceCount": 2
+      }
+    ],
+    "coverageGaps": [
+      {
+        "affectsSignalIDs": [],
+        "description": "Project values and intended use come from the announcing partner. Commissioning, savings and actual capacity changes were outside the release.",
+        "gapID": "canada-clean-energy-gap-commissioning",
+        "gapKind": "bounded-scope",
+        "leafID": "canada-clean-energy",
+        "severity": "informational",
+        "sourceDomainID": "world.canada-clean-energy",
+        "sourceID": "world-canada-clean-energy-manifest"
+      },
+      {
+        "affectsSignalIDs": [],
+        "description": "The announcement funds planning and risk assessment. Implemented asset upgrades and measured risk reduction require subsequent records.",
+        "gapID": "canada-climate-readiness-gap-implementation",
+        "gapKind": "bounded-scope",
+        "leafID": "canada-climate-readiness",
+        "severity": "informational",
+        "sourceDomainID": "world.canada-climate-readiness",
+        "sourceID": "world-canada-climate-readiness-manifest"
+      },
+      {
+        "affectsSignalIDs": [],
+        "description": "This bounded review covered the manufacturer’s launch. Customer qualification, comparative test conditions and production yield remain open.",
+        "gapID": "engineering-signals-gap-qualification",
+        "gapKind": "bounded-scope",
+        "leafID": "engineering-signals",
+        "severity": "informational",
+        "sourceDomainID": "world.engineering-signals",
+        "sourceID": "world-engineering-signals-manifest"
+      },
+      {
+        "affectsSignalIDs": [
+          "sig-canada-clean-energy-event-ontario-electrified-grid-2026-11-24",
+          "sig-canada-clean-energy-event-ontario-local-flexibility-2026-11-24",
+          "sig-canada-climate-readiness-event-bruce-county-adaptation-planning-2026-11-26",
+          "sig-engineering-signals-event-schmid-quantumline-p-plus-2026-11-23",
+          "sig-industrial-constraints-event-nrcan-cdcl-nwt-2026-11-23"
+        ],
+        "description": "world.financial-signals has no admitted initial issuer universe or registered run yet; capital-structure corroboration is absent.",
+        "gapID": "gap-financial-signals-unregistered-universe",
+        "gapKind": "unregistered-universe",
+        "leafID": "financial-signals",
+        "severity": "material",
+        "sourceDomainID": "world.financial-signals",
+        "sourceID": "sedar-capital-filings"
+      },
+      {
+        "affectsSignalIDs": [],
+        "description": "The two government records cover a geoscience-data project. The remainder of the Canadian industrial source catalog was outside this bounded acquisition.",
+        "gapID": "industrial-constraints-gap-bounded-acquisition",
+        "gapKind": "bounded-scope",
+        "leafID": "industrial-constraints",
+        "severity": "informational",
+        "sourceDomainID": "world.industrial-constraints",
+        "sourceID": "world-industrial-constraints-manifest"
+      },
+      {
+        "affectsSignalIDs": [],
+        "description": "The release announces funding. The territorial recipient reports that scanning had already begun on September 14. Neither establishes an expenditure against the new announcement.",
+        "gapID": "industrial-signals-gap-cdcl-expenditure",
+        "gapKind": "follow-through-missing",
+        "leafID": "industrial-signals",
+        "severity": "informational",
+        "sourceDomainID": "world.industrial-signals",
+        "sourceID": "world-industrial-signals-manifest"
+      }
+    ],
+    "generatedAt": "2026-11-27T15:38:05Z",
+    "pipelineVersion": "0.1.0",
+    "runID": "20261127T153805Z",
+    "schemaVersion": "factory.nlp-extraction/v1",
+    "signals": [
+      {
+        "choke_points": [
+          "Manual diagnostics, field retrofit downtime, or unverified volume qualification"
+        ],
+        "clusterID": "cluster-engineering-signals-event-schmid-quantumline-p-plus-2026-11-23",
+        "coverageGapIDs": [
+          "gap-financial-signals-unregistered-universe"
+        ],
+        "disposition": "poc-candidate",
+        "engineering_mechanism": {
+          "admittedEvidenceBasis": "primary-technical-source",
+          "pilotStage": "research",
+          "summary": "Engineering mechanism: Bottom-up electrodeposition fills through-glass vias in glass-core substrates.",
+          "surface": "advanced-packaging",
+          "technicalStack": [
+            "through-glass vias (TGV)",
+            "bottom-up copper electrodeposition",
+            "glass-core substrates"
+          ]
+        },
+        "entities": [
+          {
+            "canonicalKey": "schmid-group",
+            "jurisdiction": "international",
+            "name": "SCHMID",
+            "role": "manufacturer-supplier"
+          }
+        ],
+        "evidence_spans": [
+          {
+            "charEnd": 6,
+            "charStart": 0,
+            "field": "entity",
+            "quote": "SCHMID",
+            "rawID": "engineering-signals-event-schmid-quantumline-p-plus-2026-11-23",
+            "sourceURL": "https://schmidgroup.gcs-web.com/news-releases/news-release-details/schmid-launches-quantumline-p-void-free-bottom-copper-filling"
+          },
+          {
+            "charEnd": 274,
+            "charStart": 173,
+            "field": "engineering_mechanism",
+            "quote": "Engineering mechanism: Bottom-up electrodeposition fills through-glass vias in glass-core substrates.",
+            "rawID": "engineering-signals-event-schmid-quantumline-p-plus-2026-11-23",
+            "sourceURL": "https://schmidgroup.gcs-web.com/news-releases/news-release-details/schmid-launches-quantumline-p-void-free-bottom-copper-filling"
+          },
+          {
+            "charEnd": 443,
+            "charStart": 375,
+            "field": "reality_constraint",
+            "quote": "Independent qualification and volume yield were outside this source.",
+            "rawID": "engineering-signals-event-schmid-quantumline-p-plus-2026-11-23",
+            "sourceURL": "https://schmidgroup.gcs-web.com/news-releases/news-release-details/schmid-launches-quantumline-p-void-free-bottom-copper-filling"
+          },
+          {
+            "charEnd": 417,
+            "charStart": 405,
+            "field": "choke_point",
+            "quote": "volume yield",
+            "rawID": "engineering-signals-event-schmid-quantumline-p-plus-2026-11-23",
+            "sourceURL": "https://schmidgroup.gcs-web.com/news-releases/news-release-details/schmid-launches-quantumline-p-void-free-bottom-copper-filling"
+          }
+        ],
+        "headline": "SCHMID announced QuantumLine P+ for panel-level copper filling of through-glass vias.",
+        "leafIDs": [
+          "engineering-signals"
+        ],
+        "priorityScore": 75.0,
+        "reality_constraints": [
+          {
+            "category": "deployment",
+            "chokePoint": "Manual diagnostics, field retrofit downtime, or unverified volume qualification",
+            "description": "Independent qualification and volume yield were outside this source.",
+            "epistemicState": "observed-bottleneck",
+            "severity": "moderate"
+          }
+        ],
+        "runID": "20261127T153805Z",
+        "signalID": "sig-engineering-signals-event-schmid-quantumline-p-plus-2026-11-23",
+        "themes": [
+          "advanced-packaging",
+          "r-and-d"
+        ]
+      },
+      {
+        "choke_points": [],
+        "clusterID": "cluster-canada-clean-energy-event-ontario-electrified-grid-2026-11-24",
+        "coverageGapIDs": [
+          "gap-financial-signals-unregistered-universe"
+        ],
+        "disposition": "investigate",
+        "engineering_mechanism": {
+          "admittedEvidenceBasis": "institutional-pilot-record",
+          "pilotStage": "research",
+          "summary": "DIGITAL announced a C$10.4 million grid-planning digital twin project led by Deloitte with Awesense and Milton Hydro.",
+          "surface": "grid-control",
+          "technicalStack": [
+            "grid-planning digital twin"
+          ]
+        },
+        "entities": [
+          {
+            "canonicalKey": "awesense",
+            "jurisdiction": "canada",
+            "name": "Awesense",
+            "role": "funded-company"
+          },
+          {
+            "canonicalKey": "deloitte",
+            "jurisdiction": "international",
+            "name": "Deloitte",
+            "role": "other"
+          },
+          {
+            "canonicalKey": "digital-canada",
+            "jurisdiction": "canada",
+            "name": "DIGITAL",
+            "role": "funding-program"
+          },
+          {
+            "canonicalKey": "milton-hydro",
+            "jurisdiction": "canada",
+            "name": "Milton Hydro",
+            "role": "utility-operator"
+          }
+        ],
+        "evidence_spans": [
+          {
+            "charEnd": 7,
+            "charStart": 0,
+            "field": "entity",
+            "quote": "DIGITAL",
+            "rawID": "canada-clean-energy-event-ontario-electrified-grid-2026-11-24",
+            "sourceURL": "https://digitalsupercluster.ca/digital-and-partners-launch-39-6m-in-projects-to-modernize-ontarios-energy-system/"
+          },
+          {
+            "charEnd": 117,
+            "charStart": 0,
+            "field": "engineering_mechanism",
+            "quote": "DIGITAL announced a C$10.4 million grid-planning digital twin project led by Deloitte with Awesense and Milton Hydro.",
+            "rawID": "canada-clean-energy-event-ontario-electrified-grid-2026-11-24",
+            "sourceURL": "https://digitalsupercluster.ca/digital-and-partners-launch-39-6m-in-projects-to-modernize-ontarios-energy-system/"
+          },
+          {
+            "charEnd": 34,
+            "charStart": 20,
+            "field": "funding",
+            "quote": "C$10.4 million",
+            "rawID": "canada-clean-energy-event-ontario-electrified-grid-2026-11-24",
+            "sourceURL": "https://digitalsupercluster.ca/digital-and-partners-launch-39-6m-in-projects-to-modernize-ontarios-energy-system/"
+          },
+          {
+            "charEnd": 85,
+            "charStart": 77,
+            "field": "entity",
+            "quote": "Deloitte",
+            "rawID": "canada-clean-energy-event-ontario-electrified-grid-2026-11-24",
+            "sourceURL": "https://digitalsupercluster.ca/digital-and-partners-launch-39-6m-in-projects-to-modernize-ontarios-energy-system/"
+          },
+          {
+            "charEnd": 99,
+            "charStart": 91,
+            "field": "entity",
+            "quote": "Awesense",
+            "rawID": "canada-clean-energy-event-ontario-electrified-grid-2026-11-24",
+            "sourceURL": "https://digitalsupercluster.ca/digital-and-partners-launch-39-6m-in-projects-to-modernize-ontarios-energy-system/"
+          },
+          {
+            "charEnd": 116,
+            "charStart": 104,
+            "field": "entity",
+            "quote": "Milton Hydro",
+            "rawID": "canada-clean-energy-event-ontario-electrified-grid-2026-11-24",
+            "sourceURL": "https://digitalsupercluster.ca/digital-and-partners-launch-39-6m-in-projects-to-modernize-ontarios-energy-system/"
+          }
+        ],
+        "funding_or_capital_signal": {
+          "amount": {
+            "currency": "CAD",
+            "value": 10400000.0
+          },
+          "announcedDate": "2026-11-24",
+          "followThroughStage": "announcement-only",
+          "instrument": "other-public-support",
+          "priorityWeightOnly": true
+        },
+        "headline": "DIGITAL announced a C$10.4 million grid-planning digital twin project led by Deloitte with Awesense and Milton Hydro.",
+        "leafIDs": [
+          "canada-clean-energy",
+          "industrial-signals"
+        ],
+        "priorityScore": 60.0,
+        "reality_constraints": [],
+        "runID": "20261127T153805Z",
+        "signalID": "sig-canada-clean-energy-event-ontario-electrified-grid-2026-11-24",
+        "themes": [
+          "ai"
+        ]
+      },
+      {
+        "choke_points": [],
+        "clusterID": "cluster-canada-clean-energy-event-ontario-local-flexibility-2026-11-24",
+        "coverageGapIDs": [
+          "gap-financial-signals-unregistered-universe"
+        ],
+        "disposition": "investigate",
+        "engineering_mechanism": {
+          "admittedEvidenceBasis": "institutional-pilot-record",
+          "pilotStage": "research",
+          "summary": "DIGITAL and partners announced a C$29.2 million Ontario distribution flexibility market project involving four utilities.",
+          "surface": "grid-control",
+          "technicalStack": [
+            "distribution flexibility control"
+          ]
+        },
+        "entities": [
+          {
+            "canonicalKey": "digital-canada",
+            "jurisdiction": "canada",
+            "name": "DIGITAL",
+            "role": "funding-program"
+          }
+        ],
+        "evidence_spans": [
+          {
+            "charEnd": 7,
+            "charStart": 0,
+            "field": "entity",
+            "quote": "DIGITAL",
+            "rawID": "canada-clean-energy-event-ontario-local-flexibility-2026-11-24",
+            "sourceURL": "https://digitalsupercluster.ca/digital-and-partners-launch-39-6m-in-projects-to-modernize-ontarios-energy-system/"
+          },
+          {
+            "charEnd": 121,
+            "charStart": 0,
+            "field": "engineering_mechanism",
+            "quote": "DIGITAL and partners announced a C$29.2 million Ontario distribution flexibility market project involving four utilities.",
+            "rawID": "canada-clean-energy-event-ontario-local-flexibility-2026-11-24",
+            "sourceURL": "https://digitalsupercluster.ca/digital-and-partners-launch-39-6m-in-projects-to-modernize-ontarios-energy-system/"
+          },
+          {
+            "charEnd": 47,
+            "charStart": 33,
+            "field": "funding",
+            "quote": "C$29.2 million",
+            "rawID": "canada-clean-energy-event-ontario-local-flexibility-2026-11-24",
+            "sourceURL": "https://digitalsupercluster.ca/digital-and-partners-launch-39-6m-in-projects-to-modernize-ontarios-energy-system/"
+          }
+        ],
+        "funding_or_capital_signal": {
+          "amount": {
+            "currency": "CAD",
+            "value": 29200000.0
+          },
+          "announcedDate": "2026-11-24",
+          "followThroughStage": "announcement-only",
+          "instrument": "partnership",
+          "priorityWeightOnly": true
+        },
+        "headline": "DIGITAL and partners announced a C$29.2 million Ontario distribution flexibility market project involving four utilities.",
+        "leafIDs": [
+          "canada-clean-energy",
+          "industrial-signals"
+        ],
+        "priorityScore": 60.0,
+        "reality_constraints": [],
+        "runID": "20261127T153805Z",
+        "signalID": "sig-canada-clean-energy-event-ontario-local-flexibility-2026-11-24",
+        "themes": [
+          "clean-energy"
+        ]
+      },
+      {
+        "choke_points": [],
+        "clusterID": "cluster-industrial-constraints-event-nrcan-cdcl-nwt-2026-11-23",
+        "coverageGapIDs": [
+          "gap-financial-signals-unregistered-universe"
+        ],
+        "disposition": "track",
+        "entities": [
+          {
+            "canonicalKey": "natural-resources-canada",
+            "jurisdiction": "canada",
+            "name": "Natural Resources Canada",
+            "role": "government-agency"
+          },
+          {
+            "canonicalKey": "northwest-territories",
+            "jurisdiction": "canada",
+            "name": "Northwest Territories",
+            "role": "government-agency"
+          }
+        ],
+        "evidence_spans": [
+          {
+            "charEnd": 24,
+            "charStart": 0,
+            "field": "entity",
+            "quote": "Natural Resources Canada",
+            "rawID": "industrial-constraints-event-nrcan-cdcl-nwt-2026-11-23",
+            "sourceURL": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/canada-invests-in-new-mineral-exploration-capabilities-through-the-canadian-digital-core-library.html"
+          },
+          {
+            "charEnd": 53,
+            "charStart": 35,
+            "field": "funding",
+            "quote": "nearly C$3 million",
+            "rawID": "industrial-constraints-event-nrcan-cdcl-nwt-2026-11-23",
+            "sourceURL": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/canada-invests-in-new-mineral-exploration-capabilities-through-the-canadian-digital-core-library.html"
+          },
+          {
+            "charEnd": 83,
+            "charStart": 62,
+            "field": "entity",
+            "quote": "Northwest Territories",
+            "rawID": "industrial-constraints-event-nrcan-cdcl-nwt-2026-11-23",
+            "sourceURL": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/canada-invests-in-new-mineral-exploration-capabilities-through-the-canadian-digital-core-library.html"
+          },
+          {
+            "charEnd": 24,
+            "charStart": 0,
+            "field": "entity",
+            "quote": "Natural Resources Canada",
+            "rawID": "industrial-signals-event-cdcl-nwt-core-funding-2026-11-23",
+            "sourceURL": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/canada-invests-in-new-mineral-exploration-capabilities-through-the-canadian-digital-core-library.html"
+          },
+          {
+            "charEnd": 83,
+            "charStart": 62,
+            "field": "entity",
+            "quote": "Northwest Territories",
+            "rawID": "industrial-signals-event-cdcl-nwt-core-funding-2026-11-23",
+            "sourceURL": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/canada-invests-in-new-mineral-exploration-capabilities-through-the-canadian-digital-core-library.html"
+          }
+        ],
+        "funding_or_capital_signal": {
+          "amount": {
+            "approximate": true,
+            "currency": "CAD",
+            "value": 3000000.0
+          },
+          "announcedDate": "2026-11-23",
+          "followThroughStage": "announcement-only",
+          "instrument": "other-public-support",
+          "priorityWeightOnly": true
+        },
+        "headline": "Natural Resources Canada announced nearly C$3 million for the Northwest Territories to digitize drill core for the Canadian Digital Core Library.",
+        "leafIDs": [
+          "industrial-signals",
+          "industrial-constraints"
+        ],
+        "priorityScore": 30.0,
+        "reality_constraints": [],
+        "runID": "20261127T153805Z",
+        "signalID": "sig-industrial-constraints-event-nrcan-cdcl-nwt-2026-11-23",
+        "themes": [
+          "critical-minerals"
+        ]
+      },
+      {
+        "choke_points": [],
+        "clusterID": "cluster-canada-climate-readiness-event-bruce-county-adaptation-planning-2026-11-26",
+        "coverageGapIDs": [
+          "gap-financial-signals-unregistered-universe"
+        ],
+        "disposition": "track",
+        "entities": [
+          {
+            "canonicalKey": "bruce-county",
+            "jurisdiction": "canada",
+            "name": "Bruce County",
+            "role": "government-agency"
+          },
+          {
+            "canonicalKey": "fcm",
+            "jurisdiction": "canada",
+            "name": "FCM",
+            "role": "government-agency"
+          }
+        ],
+        "evidence_spans": [
+          {
+            "charEnd": 12,
+            "charStart": 0,
+            "field": "entity",
+            "quote": "Bruce County",
+            "rawID": "canada-climate-readiness-event-bruce-county-adaptation-planning-2026-11-26",
+            "sourceURL": "https://www.brucecounty.on.ca/news/2026-nov-26/building-resilience-developing-climate-adaptation-plan-bruce-county-0"
+          },
+          {
+            "charEnd": 31,
+            "charStart": 22,
+            "field": "funding",
+            "quote": "C$105,000",
+            "rawID": "canada-climate-readiness-event-bruce-county-adaptation-planning-2026-11-26",
+            "sourceURL": "https://www.brucecounty.on.ca/news/2026-nov-26/building-resilience-developing-climate-adaptation-plan-bruce-county-0"
+          },
+          {
+            "charEnd": 115,
+            "charStart": 81,
+            "field": "funding",
+            "quote": "through FCM’s Green Municipal Fund",
+            "rawID": "canada-climate-readiness-event-bruce-county-adaptation-planning-2026-11-26",
+            "sourceURL": "https://www.brucecounty.on.ca/news/2026-nov-26/building-resilience-developing-climate-adaptation-plan-bruce-county-0"
+          },
+          {
+            "charEnd": 92,
+            "charStart": 89,
+            "field": "entity",
+            "quote": "FCM",
+            "rawID": "canada-climate-readiness-event-bruce-county-adaptation-planning-2026-11-26",
+            "sourceURL": "https://www.brucecounty.on.ca/news/2026-nov-26/building-resilience-developing-climate-adaptation-plan-bruce-county-0"
+          }
+        ],
+        "funding_or_capital_signal": {
+          "amount": {
+            "currency": "CAD",
+            "value": 105000.0
+          },
+          "announcedDate": "2026-11-26",
+          "followThroughStage": "announcement-only",
+          "instrument": "grant",
+          "priorityWeightOnly": true,
+          "program": "Green Municipal Fund"
+        },
+        "headline": "Bruce County reported C$105,000 to prepare a county-wide Climate Adaptation Plan through FCM’s Green Municipal Fund.",
+        "leafIDs": [
+          "canada-climate-readiness"
+        ],
+        "priorityScore": 20.0,
+        "reality_constraints": [],
+        "runID": "20261127T153805Z",
+        "signalID": "sig-canada-climate-readiness-event-bruce-county-adaptation-planning-2026-11-26",
+        "themes": [
+          "climate-readiness"
+        ]
+      }
+    ],
+    "summary": {
+      "clusterCount": 5,
+      "deduplicatedCount": 1,
+      "materialGapCount": 1,
+      "pocCandidateCount": 1,
+      "rawItemCount": 6,
+      "signalCount": 5
+    }
+  },
+  "generatedAt": "2026-11-27T15:38:05Z",
+  "handoffSummary": {
+    "candidateCount": 1,
+    "rejectedCount": 4,
+    "sourceExtractionSHA256": "7250689ef0a97ad9ba9fda4876d1df59548591e846d0487805ece0628ce6b753"
+  },
+  "ingestion": {
+    "attempts": [
+      {
+        "attemptedAt": "2026-11-27T15:38:05Z",
+        "channel": "regulatory-filing",
+        "connector": "json-feed",
+        "errorDetail": "world.financial-signals task is research-only awaiting initial issuer universe admission.",
+        "itemCount": 0,
+        "outcome": "unavailable",
+        "sourceID": "sedar-capital-filings"
+      },
+      {
+        "attemptedAt": "2026-11-27T15:38:05Z",
+        "channel": "retained-manifest",
+        "connector": "world-manifest",
+        "itemCount": 2,
+        "outcome": "acquired",
+        "sourceID": "world-canada-clean-energy-manifest"
+      },
+      {
+        "attemptedAt": "2026-11-27T15:38:05Z",
+        "channel": "retained-manifest",
+        "connector": "world-manifest",
+        "itemCount": 1,
+        "outcome": "acquired",
+        "sourceID": "world-canada-climate-readiness-manifest"
+      },
+      {
+        "attemptedAt": "2026-11-27T15:38:05Z",
+        "channel": "retained-manifest",
+        "connector": "world-manifest",
+        "itemCount": 1,
+        "outcome": "acquired",
+        "sourceID": "world-engineering-signals-manifest"
+      },
+      {
+        "attemptedAt": "2026-11-27T15:38:05Z",
+        "channel": "retained-manifest",
+        "connector": "world-manifest",
+        "itemCount": 1,
+        "outcome": "acquired",
+        "sourceID": "world-industrial-constraints-manifest"
+      },
+      {
+        "attemptedAt": "2026-11-27T15:38:05Z",
+        "channel": "retained-manifest",
+        "connector": "world-manifest",
+        "itemCount": 1,
+        "outcome": "acquired",
+        "sourceID": "world-industrial-signals-manifest"
+      }
+    ],
+    "capturedAt": "2026-11-27T15:38:05Z",
+    "coverageGaps": [
+      {
+        "affectsSignalIDs": [],
+        "description": "Project values and intended use come from the announcing partner. Commissioning, savings and actual capacity changes were outside the release.",
+        "gapID": "canada-clean-energy-gap-commissioning",
+        "gapKind": "bounded-scope",
+        "leafID": "canada-clean-energy",
+        "severity": "informational",
+        "sourceDomainID": "world.canada-clean-energy",
+        "sourceID": "world-canada-clean-energy-manifest"
+      },
+      {
+        "affectsSignalIDs": [],
+        "description": "The announcement funds planning and risk assessment. Implemented asset upgrades and measured risk reduction require subsequent records.",
+        "gapID": "canada-climate-readiness-gap-implementation",
+        "gapKind": "bounded-scope",
+        "leafID": "canada-climate-readiness",
+        "severity": "informational",
+        "sourceDomainID": "world.canada-climate-readiness",
+        "sourceID": "world-canada-climate-readiness-manifest"
+      },
+      {
+        "affectsSignalIDs": [],
+        "description": "This bounded review covered the manufacturer’s launch. Customer qualification, comparative test conditions and production yield remain open.",
+        "gapID": "engineering-signals-gap-qualification",
+        "gapKind": "bounded-scope",
+        "leafID": "engineering-signals",
+        "severity": "informational",
+        "sourceDomainID": "world.engineering-signals",
+        "sourceID": "world-engineering-signals-manifest"
+      },
+      {
+        "affectsSignalIDs": [],
+        "description": "world.financial-signals has no admitted initial issuer universe or registered run yet; capital-structure corroboration is absent.",
+        "gapID": "gap-financial-signals-unregistered-universe",
+        "gapKind": "unregistered-universe",
+        "leafID": "financial-signals",
+        "severity": "material",
+        "sourceDomainID": "world.financial-signals",
+        "sourceID": "sedar-capital-filings"
+      },
+      {
+        "affectsSignalIDs": [],
+        "description": "The two government records cover a geoscience-data project. The remainder of the Canadian industrial source catalog was outside this bounded acquisition.",
+        "gapID": "industrial-constraints-gap-bounded-acquisition",
+        "gapKind": "bounded-scope",
+        "leafID": "industrial-constraints",
+        "severity": "informational",
+        "sourceDomainID": "world.industrial-constraints",
+        "sourceID": "world-industrial-constraints-manifest"
+      },
+      {
+        "affectsSignalIDs": [],
+        "description": "The release announces funding. The territorial recipient reports that scanning had already begun on September 14. Neither establishes an expenditure against the new announcement.",
+        "gapID": "industrial-signals-gap-cdcl-expenditure",
+        "gapKind": "follow-through-missing",
+        "leafID": "industrial-signals",
+        "severity": "informational",
+        "sourceDomainID": "world.industrial-signals",
+        "sourceID": "world-industrial-signals-manifest"
+      }
+    ],
+    "items": [
+      {
+        "admissionRole": "asserted-event",
+        "body": "DIGITAL announced a C$10.4 million grid-planning digital twin project led by Deloitte with Awesense and Milton Hydro.",
+        "capturedAt": "2026-11-27T15:38:05Z",
+        "channel": "project-announcement",
+        "language": "en",
+        "metadata": {
+          "nativeEventID": "event.ontario.electrified-grid.2026-11-24",
+          "worldLeaf": "canada-clean-energy"
+        },
+        "publishedAt": "2026-11-24",
+        "publisher": "DIGITAL",
+        "rawID": "canada-clean-energy-event-ontario-electrified-grid-2026-11-24",
+        "rawSHA256": "3007412aba93bcd011bee6c94bdc67532fb8ef855f104e52a886e186b080102b",
+        "sourceCategory": "government-policy",
+        "sourceDomainID": "world.canada-clean-energy",
+        "sourceID": "world-canada-clean-energy-manifest",
+        "sourceURL": "https://digitalsupercluster.ca/digital-and-partners-launch-39-6m-in-projects-to-modernize-ontarios-energy-system/",
+        "title": "DIGITAL announced a C$10.4 million grid-planning digital twin project led by Deloitte with Awesense and Milton Hydro."
+      },
+      {
+        "admissionRole": "asserted-event",
+        "body": "DIGITAL and partners announced a C$29.2 million Ontario distribution flexibility market project involving four utilities.",
+        "capturedAt": "2026-11-27T15:38:05Z",
+        "channel": "project-announcement",
+        "language": "en",
+        "metadata": {
+          "nativeEventID": "event.ontario.local-flexibility.2026-11-24",
+          "worldLeaf": "canada-clean-energy"
+        },
+        "publishedAt": "2026-11-24",
+        "publisher": "DIGITAL",
+        "rawID": "canada-clean-energy-event-ontario-local-flexibility-2026-11-24",
+        "rawSHA256": "ab8d32b8b69e075f05379caa9f60092c624c36c6a9ccc1029bc91b940875e277",
+        "sourceCategory": "government-policy",
+        "sourceDomainID": "world.canada-clean-energy",
+        "sourceID": "world-canada-clean-energy-manifest",
+        "sourceURL": "https://digitalsupercluster.ca/digital-and-partners-launch-39-6m-in-projects-to-modernize-ontarios-energy-system/",
+        "title": "DIGITAL and partners announced a C$29.2 million Ontario distribution flexibility market project involving four utilities."
+      },
+      {
+        "admissionRole": "asserted-event",
+        "body": "Bruce County reported C$105,000 to prepare a county-wide Climate Adaptation Plan through FCM’s Green Municipal Fund.",
+        "capturedAt": "2026-11-27T15:38:05Z",
+        "channel": "municipal-news",
+        "language": "en",
+        "metadata": {
+          "nativeEventID": "event.bruce-county.adaptation-planning.2026-11-26",
+          "worldLeaf": "canada-climate-readiness"
+        },
+        "publishedAt": "2026-11-26",
+        "publisher": "Bruce County",
+        "rawID": "canada-climate-readiness-event-bruce-county-adaptation-planning-2026-11-26",
+        "rawSHA256": "dd729698b004499fa6686eb0e3a58a8dbfce4677799647d618f453354bfc2ab5",
+        "sourceCategory": "government-policy",
+        "sourceDomainID": "world.canada-climate-readiness",
+        "sourceID": "world-canada-climate-readiness-manifest",
+        "sourceURL": "https://www.brucecounty.on.ca/news/2026-nov-26/building-resilience-developing-climate-adaptation-plan-bruce-county-0",
+        "title": "Bruce County reported C$105,000 to prepare a county-wide Climate Adaptation Plan through FCM’s Green Municipal Fund."
+      },
+      {
+        "admissionRole": "primary-record",
+        "body": "SCHMID announced QuantumLine P+ for panel-level copper filling of through-glass vias. Engineering mechanism: Bottom-up electrodeposition fills through-glass vias in glass-core substrates. Claimed performance change: The manufacturer reports void-free filling at aspect ratios up to 50:1. Independent qualification and volume yield were outside this source.",
+        "capturedAt": "2026-11-27T15:38:05Z",
+        "channel": "issuer-news-release",
+        "language": "en",
+        "metadata": {
+          "nativeEventID": "event.schmid.quantumline-p-plus.2026-11-23",
+          "worldLeaf": "engineering-signals"
+        },
+        "publishedAt": "2026-11-23",
+        "publisher": "SCHMID Group",
+        "rawID": "engineering-signals-event-schmid-quantumline-p-plus-2026-11-23",
+        "rawSHA256": "c014e12335ff04ba0d3455d4bbca0db3c0121c40aa3d518993831ebde4741fe2",
+        "sourceCategory": "engineering-industrial",
+        "sourceDomainID": "world.engineering-signals",
+        "sourceID": "world-engineering-signals-manifest",
+        "sourceURL": "https://schmidgroup.gcs-web.com/news-releases/news-release-details/schmid-launches-quantumline-p-void-free-bottom-copper-filling",
+        "title": "SCHMID announced QuantumLine P+ for panel-level copper filling of through-glass vias."
+      },
+      {
+        "admissionRole": "primary-record",
+        "body": "Natural Resources Canada announced nearly C$3 million for the Northwest Territories to digitize drill core for the Canadian Digital Core Library. Observed actors: Natural Resources Canada, Northwest Territories. Industrial surfaces: critical-minerals.",
+        "capturedAt": "2026-11-27T15:38:05Z",
+        "channel": "official-publication",
+        "language": "en",
+        "metadata": {
+          "nativeEventID": "event.nrcan.cdcl-nwt.2026-11-23",
+          "worldLeaf": "industrial-constraints"
+        },
+        "publishedAt": "2026-11-23",
+        "publisher": "Natural Resources Canada",
+        "rawID": "industrial-constraints-event-nrcan-cdcl-nwt-2026-11-23",
+        "rawSHA256": "94faa320d8a705d6d0ff09ffe382cbfc66fe12df829b8639a7555c6540c48abf",
+        "sourceCategory": "engineering-industrial",
+        "sourceDomainID": "world.industrial-constraints",
+        "sourceID": "world-industrial-constraints-manifest",
+        "sourceURL": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/canada-invests-in-new-mineral-exploration-capabilities-through-the-canadian-digital-core-library.html",
+        "title": "Natural Resources Canada announced nearly C$3 million for the Northwest Territories to digitize drill core for the Canadian Digital Core Library."
+      },
+      {
+        "admissionRole": "primary-record",
+        "body": "Natural Resources Canada announced nearly C$3 million for the Northwest Territories to digitize drill core for the Canadian Digital Core Library. Program: Canadian Digital Core Library. Funding instrument: other-public-support.",
+        "capturedAt": "2026-11-27T15:38:05Z",
+        "channel": "nrcan",
+        "language": "en",
+        "metadata": {
+          "nativeEventID": "event.cdcl.nwt-core-funding.2026-11-23",
+          "worldLeaf": "industrial-signals"
+        },
+        "publishedAt": "2026-11-23",
+        "publisher": "Natural Resources Canada",
+        "rawID": "industrial-signals-event-cdcl-nwt-core-funding-2026-11-23",
+        "rawSHA256": "6abfca9bec8c61bb443e14f519e1451daa95b8fef7cc2293b49705c85884c71c",
+        "sourceCategory": "engineering-industrial",
+        "sourceDomainID": "world.industrial-signals",
+        "sourceID": "world-industrial-signals-manifest",
+        "sourceURL": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/canada-invests-in-new-mineral-exploration-capabilities-through-the-canadian-digital-core-library.html",
+        "title": "Natural Resources Canada announced nearly C$3 million for the Northwest Territories to digitize drill core for the Canadian Digital Core Library."
+      }
+    ],
+    "runID": "20261127T153805Z",
+    "schemaVersion": "factory.nlp-ingestion/v1"
+  },
+  "runID": "20261127T153805Z",
+  "schemaVersion": "factory.nlp-run-artifact/v1"
+}

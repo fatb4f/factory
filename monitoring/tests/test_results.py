@@ -284,6 +284,36 @@ class Results(unittest.TestCase):
         with self.assertRaises(ValueError):
             collections([a, a])
 
+    def test_published_wave1_watch_artifacts_verified(self):
+        for target in (TARGET, "canada-clean-energy", "canada-climate-readiness"):
+            with self.subTest(target=target):
+                target_dir = p.STORE / target
+                index = p.decode((target_dir / "index.json").read_bytes())
+                self.assertIn(NEW, index["runs"])
+                raw_json = (target_dir / f"{NEW}.json").read_bytes()
+                raw_md = (target_dir / f"{NEW}.md").read_bytes()
+                self.assertEqual(sha256(raw_json).hexdigest(), index["runs"][NEW]["json"])
+                self.assertEqual(sha256(raw_md).hexdigest(), index["runs"][NEW]["md"])
+                data = p.decode(raw_json)
+                p.check_run(data)
+                self.assertEqual(raw_json, p.encode(p.project(target, NEW)))
+                self.assertGreater(len(data["results"]), 0)
+
+    def test_published_results_desk_collections_offline(self):
+        from monitoring.tests.check_results_desk import verify_published_collections
+        verified = verify_published_collections()
+        self.assertEqual(
+            set(verified),
+            {
+                "engineering-signals",
+                "industrial-signals",
+                "industrial-constraints",
+                "canada-clean-energy",
+                "canada-climate-readiness",
+            },
+        )
+        self.assertTrue(all(count > 0 for count in verified.values()))
+
 
 if __name__ == "__main__":
     unittest.main()

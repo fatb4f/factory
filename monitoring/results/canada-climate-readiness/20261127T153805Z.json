@@ -1,0 +1,47 @@
+{
+  "artifact": {
+    "sha256": "0f81e50ac438d346623bbf75778295a018ee25fe603bceb2c48866d6d5698ff9",
+    "uri": "https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/canada-climate-readiness/runs/20261127T153805Z/manifest.json"
+  },
+  "coverage": "partial",
+  "gaps": [
+    "gap.implementation — The announcement funds planning and risk assessment. Implemented asset upgrades and measured risk reduction require subsequent records."
+  ],
+  "generatedAt": "2026-11-27T15:38:05Z",
+  "publication": "admitted",
+  "results": [
+    {
+      "assessment": "unassessed",
+      "evidence": [
+        {
+          "locator": "/events/0",
+          "role": "basis",
+          "uri": "https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/canada-climate-readiness/runs/20261127T153805Z/manifest.json"
+        }
+      ],
+      "itemID": "event.bruce-county.adaptation-planning.2026-11-26",
+      "kind": "observation",
+      "observedAt": "2026-11-27T15:38:05Z",
+      "runID": "20261127T153805Z",
+      "schemaVersion": "factory.monitoring-result/v1",
+      "source": {
+        "acquiredAt": "2026-11-27T15:38:05Z",
+        "channel": "municipal-news",
+        "publishedAt": "2026-11-26",
+        "publisher": "Bruce County",
+        "recordID": "https://www.brucecounty.on.ca/news/2026-nov-26/building-resilience-developing-climate-adaptation-plan-bruce-county-0",
+        "revision": "2026-11-26",
+        "uri": "https://www.brucecounty.on.ca/news/2026-nov-26/building-resilience-developing-climate-adaptation-plan-bruce-county-0"
+      },
+      "summary": "Bruce County reported C$105,000 to prepare a county-wide Climate Adaptation Plan through FCM’s Green Municipal Fund.",
+      "targetID": "canada-climate-readiness",
+      "taskID": "world.canada-climate-readiness.monitor",
+      "title": "Bruce County reported C$105,000 to prepare a county-wide Climate Adaptation Plan through FCM’s Green Municipal Fund."
+    }
+  ],
+  "runID": "20261127T153805Z",
+  "schemaVersion": "factory.monitoring-run/v1",
+  "targetID": "canada-climate-readiness",
+  "taskID": "world.canada-climate-readiness.monitor",
+  "upstreamOutcome": "events_observed"
+}

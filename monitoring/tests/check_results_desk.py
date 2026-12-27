@@ -1,14 +1,39 @@
 """Exercise public PR #364's actual Collections Browser with two retained runs."""
 
+import argparse
 import json
 from pathlib import Path
 import subprocess
 import tempfile
 
-from monitoring.results.project import ROOT, project
+from monitoring.results.project import ROOT, STORE, decode, project
 from monitoring.results.review import collections
 
 DESK = "7359030259e9d99854fc70b0f5de115f57dc77f4:personal/ivac/review-desk/"
+PUBLISHED_TARGETS = (
+    "engineering-signals",
+    "industrial-signals",
+    "industrial-constraints",
+    "canada-clean-energy",
+    "canada-climate-readiness",
+)
+
+
+def verify_published_collections():
+    """Verify published Wave-1 results produce valid non-empty review-desk/1 collections."""
+    verified = {}
+    for target in PUBLISHED_TARGETS:
+        target_dir = STORE / target
+        index = decode((target_dir / "index.json").read_bytes())
+        latest = index["latest"]
+        if not latest:
+            raise ValueError(f"empty published history for {target}")
+        run = decode((target_dir / f"{latest}.json").read_bytes())
+        pack = collections([run])
+        if pack["format"] != "review-desk/1" or not pack["sections"]["Records"]:
+            raise ValueError(f"published {target}/{latest} produced empty review-desk records")
+        verified[target] = len(pack["sections"]["Records"])
+    return verified
 
 
 def asset(name):
@@ -55,6 +80,17 @@ def trial_runs(target, run_ids, expected_gap):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--collections-only",
+        action="store_true",
+        help="verify published Wave-1 review-desk/1 collections offline without Chromium",
+    )
+    args = parser.parse_args()
+    verified = verify_published_collections()
+    print(f"Published Review Desk collections verified: {verified}")
+    if args.collections_only:
+        return
     trial_runs("engineering-signals", ("20260914T123200Z", "20261127T153805Z"), "gap.qualification")
     trial_runs("industrial-constraints", ("20260914T123204Z", "20261127T153805Z"), "gap.bounded-acquisition")
 
