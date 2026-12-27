@@ -162,6 +162,18 @@ class ConstraintsResults(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "retained source"):
                 collections([run])
 
+    def test_published_results_artifact_integrity(self):
+        from hashlib import sha256
+        target_dir = p.STORE / TARGET
+        index = p.decode((target_dir / "index.json").read_bytes())
+        self.assertIn(NOVEMBER, index["runs"])
+        raw_json = (target_dir / f"{NOVEMBER}.json").read_bytes()
+        raw_md = (target_dir / f"{NOVEMBER}.md").read_bytes()
+        self.assertEqual(sha256(raw_json).hexdigest(), index["runs"][NOVEMBER]["json"])
+        self.assertEqual(sha256(raw_md).hexdigest(), index["runs"][NOVEMBER]["md"])
+        self.assertEqual(raw_json, p.encode(p.project(TARGET, NOVEMBER)))
+        self.assertGreater(len(p.decode(raw_json)["results"]), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

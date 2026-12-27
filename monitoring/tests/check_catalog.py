@@ -2,7 +2,9 @@
 """Exercise catalog authority, coverage and lifecycle boundaries with CUE."""
 
 import copy
+from hashlib import sha256
 import json
+import re
 import subprocess
 import tempfile
 from pathlib import Path
@@ -10,6 +12,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CONTRACT = ROOT / "contracts/architecture/monitoring-catalog.cue"
 REFERENCE = "https://github.com/fatb4f/factory/issues/316"
+ACTIVE_WORLD_LEAVES = (
+    "engineering-signals",
+    "industrial-signals",
+    "industrial-constraints",
+    "canada-clean-energy",
+    "canada-climate-readiness",
+)
+BLOB_RE = re.compile(r"^https://github\.com/fatb4f/factory/blob/([0-9a-f]{40})/(.+)$")
 
 
 def vet(data):
@@ -47,6 +57,31 @@ def main():
     ))
     good = vet(catalog)
     assert good.returncode == 0, good.stderr
+
+    # Verify observed execution evidence resolves to real committed artifacts
+    # and active Wave-1 world leaves have verified non-empty published runs.
+    leaves_by_id = {leaf["id"]: leaf for leaf in catalog["leaves"]}
+    for leaf_id in ACTIVE_WORLD_LEAVES:
+        execution = leaves_by_id[leaf_id]["execution"]
+        assert execution["status"] == "observed", f"{leaf_id} should be observed"
+        for url in execution["evidence"]:
+            match = BLOB_RE.fullmatch(url)
+            assert match, f"unexpected observed evidence URL for {leaf_id}: {url}"
+            commit, rel_path = match.groups()
+            blob_check = subprocess.run(
+                ["git", "cat-file", "-e", f"{commit}:{rel_path}"],
+                cwd=ROOT, capture_output=True,
+            )
+            assert blob_check.returncode == 0, f"missing git evidence object {commit}:{rel_path}"
+        index_path = ROOT / "monitoring/results" / leaf_id / "index.json"
+        assert index_path.is_file(), f"missing published results index for {leaf_id}"
+        index = json.loads(index_path.read_text(encoding="utf-8"))
+        assert index["latest"] and index["runs"], f"empty execution history for {leaf_id}"
+        for run_id, digests in index["runs"].items():
+            for ext in ("json", "md"):
+                artifact = index_path.parent / f"{run_id}.{ext}"
+                assert artifact.is_file(), f"missing published artifact {artifact}"
+                assert sha256(artifact.read_bytes()).hexdigest() == digests[ext]
     # This only validates a synthetic declaration; it never performs an action.
     with_review = copy.deepcopy(catalog)
     with_review["dispositions"] = [disposition()]

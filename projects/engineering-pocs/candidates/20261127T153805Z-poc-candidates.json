@@ -1,0 +1,195 @@
+{
+  "candidates": [
+    {
+      "boundedTestDraft": {
+        "benchScope": "Offline bench instrumentation and fault-injection characterization prior to any field trial.",
+        "boundedDurationDays": 14,
+        "materialsOrStack": [
+          "through-glass vias (TGV)",
+          "bottom-up copper electrodeposition",
+          "glass-core substrates"
+        ],
+        "objective": "Bounded bench validation of through-glass vias (TGV), bottom-up copper electrodeposition, glass-core substrates targeting manual diagnostics, field retrofit downtime, or unverified volume qualification.",
+        "successMetrics": [
+          "Reproducible telemetry capture under controlled load and thermal sweep",
+          "Documented pass/fail margin against stated falsifiers"
+        ]
+      },
+      "candidateID": "poc-sig-engineering-signals-event-schmid-quantumline-p-plus-2026-11-23",
+      "coverageGaps": [
+        {
+          "description": "Project values and intended use come from the announcing partner. Commissioning, savings and actual capacity changes were outside the release.",
+          "gapID": "canada-clean-energy-gap-commissioning",
+          "invalidatesRationale": false,
+          "severity": "informational",
+          "sourceDomain": "world.canada-clean-energy"
+        },
+        {
+          "description": "The announcement funds planning and risk assessment. Implemented asset upgrades and measured risk reduction require subsequent records.",
+          "gapID": "canada-climate-readiness-gap-implementation",
+          "invalidatesRationale": false,
+          "severity": "informational",
+          "sourceDomain": "world.canada-climate-readiness"
+        },
+        {
+          "description": "This bounded review covered the manufacturer’s launch. Customer qualification, comparative test conditions and production yield remain open.",
+          "gapID": "engineering-signals-gap-qualification",
+          "invalidatesRationale": false,
+          "severity": "informational",
+          "sourceDomain": "world.engineering-signals"
+        },
+        {
+          "description": "world.financial-signals has no admitted initial issuer universe or registered run yet; capital-structure corroboration is absent.",
+          "gapID": "gap-financial-signals-unregistered-universe",
+          "invalidatesRationale": false,
+          "severity": "material",
+          "sourceDomain": "world.financial-signals"
+        },
+        {
+          "description": "The two government records cover a geoscience-data project. The remainder of the Canadian industrial source catalog was outside this bounded acquisition.",
+          "gapID": "industrial-constraints-gap-bounded-acquisition",
+          "invalidatesRationale": false,
+          "severity": "informational",
+          "sourceDomain": "world.industrial-constraints"
+        },
+        {
+          "description": "The release announces funding. The territorial recipient reports that scanning had already begun on September 14. Neither establishes an expenditure against the new announcement.",
+          "gapID": "industrial-signals-gap-cdcl-expenditure",
+          "invalidatesRationale": false,
+          "severity": "informational",
+          "sourceDomain": "world.industrial-signals"
+        }
+      ],
+      "engineeringMechanism": {
+        "admittedBasis": "primary-technical-source",
+        "evidenceQuotes": [
+          "Engineering mechanism: Bottom-up electrodeposition fills through-glass vias in glass-core substrates."
+        ],
+        "sourceURLs": [
+          "https://schmidgroup.gcs-web.com/news-releases/news-release-details/schmid-launches-quantumline-p-void-free-bottom-copper-filling"
+        ],
+        "summary": "Engineering mechanism: Bottom-up electrodeposition fills through-glass vias in glass-core substrates.",
+        "surface": "advanced-packaging",
+        "technicalStack": [
+          "through-glass vias (TGV)",
+          "bottom-up copper electrodeposition",
+          "glass-core substrates"
+        ]
+      },
+      "entryDisposition": "poc-candidate",
+      "generatedAt": "2026-11-27T15:38:05Z",
+      "hasMaterialCoverageGap": true,
+      "hypothesis": {
+        "engineeringPath": {
+          "domain": "world.engineering-signals",
+          "record": "sig-engineering-signals-event-schmid-quantumline-p-plus-2026-11-23",
+          "snapshot": "20261127T153805Z"
+        },
+        "expectedLearning": [
+          "Quantify technical feasibility of through-glass vias (TGV), bottom-up copper electrodeposition, glass-core substrates against manual diagnostics, field retrofit downtime, or unverified volume qualification.",
+          "Measure instrumentation accuracy, thermal/electrical safety margin, and integration complexity."
+        ],
+        "falsifiers": [
+          "Bench prototype fails to achieve measurable improvement against manual diagnostics, field retrofit downtime, or unverified volume qualification within bounded test envelope.",
+          "Required components, compliance constraints, or failure modes invalidate deployment practicality."
+        ],
+        "id": "hyp-sig-engineering-signals-event-schmid-quantumline-p-plus-2026-11-23",
+        "industrialProblem": {
+          "domain": "world.industrial-constraints",
+          "record": "sig-engineering-signals-event-schmid-quantumline-p-plus-2026-11-23:deployment",
+          "snapshot": "20261127T153805Z"
+        },
+        "mechanism": "manufacturing-simplification",
+        "proposition": "Test whether through-glass vias (TGV), bottom-up copper electrodeposition, glass-core substrates (advanced-packaging) can measurably mitigate manual diagnostics, field retrofit downtime, or unverified volume qualification under bounded bench validation.",
+        "state": "proposed"
+      },
+      "industrialProblemEvidence": {
+        "chokePoint": "Manual diagnostics, field retrofit downtime, or unverified volume qualification",
+        "constraintCategory": "deployment",
+        "epistemicState": "observed-bottleneck",
+        "evidenceQuotes": [
+          "Independent qualification and volume yield were outside this source.",
+          "volume yield"
+        ],
+        "sourceURLs": [
+          "https://schmidgroup.gcs-web.com/news-releases/news-release-details/schmid-launches-quantumline-p-void-free-bottom-copper-filling"
+        ]
+      },
+      "pocState": "proposed",
+      "priorityScore": 75.0,
+      "runID": "20261127T153805Z",
+      "schemaVersion": "factory.poc-candidate-handoff/v1",
+      "sourceSignalID": "sig-engineering-signals-event-schmid-quantumline-p-plus-2026-11-23"
+    }
+  ],
+  "coverageGaps": [
+    {
+      "description": "Project values and intended use come from the announcing partner. Commissioning, savings and actual capacity changes were outside the release.",
+      "gapID": "canada-clean-energy-gap-commissioning",
+      "invalidatesRationale": false,
+      "severity": "informational",
+      "sourceDomain": "world.canada-clean-energy"
+    },
+    {
+      "description": "The announcement funds planning and risk assessment. Implemented asset upgrades and measured risk reduction require subsequent records.",
+      "gapID": "canada-climate-readiness-gap-implementation",
+      "invalidatesRationale": false,
+      "severity": "informational",
+      "sourceDomain": "world.canada-climate-readiness"
+    },
+    {
+      "description": "This bounded review covered the manufacturer’s launch. Customer qualification, comparative test conditions and production yield remain open.",
+      "gapID": "engineering-signals-gap-qualification",
+      "invalidatesRationale": false,
+      "severity": "informational",
+      "sourceDomain": "world.engineering-signals"
+    },
+    {
+      "description": "world.financial-signals has no admitted initial issuer universe or registered run yet; capital-structure corroboration is absent.",
+      "gapID": "gap-financial-signals-unregistered-universe",
+      "invalidatesRationale": false,
+      "severity": "material",
+      "sourceDomain": "world.financial-signals"
+    },
+    {
+      "description": "The two government records cover a geoscience-data project. The remainder of the Canadian industrial source catalog was outside this bounded acquisition.",
+      "gapID": "industrial-constraints-gap-bounded-acquisition",
+      "invalidatesRationale": false,
+      "severity": "informational",
+      "sourceDomain": "world.industrial-constraints"
+    },
+    {
+      "description": "The release announces funding. The territorial recipient reports that scanning had already begun on September 14. Neither establishes an expenditure against the new announcement.",
+      "gapID": "industrial-signals-gap-cdcl-expenditure",
+      "invalidatesRationale": false,
+      "severity": "informational",
+      "sourceDomain": "world.industrial-signals"
+    }
+  ],
+  "generatedAt": "2026-11-27T15:38:05Z",
+  "rejectedForMissingMechanismOrProblem": [
+    {
+      "disposition": "investigate",
+      "reason": "Missing explicit industrial reality constraint and choke-point evidence.",
+      "signalID": "sig-canada-clean-energy-event-ontario-electrified-grid-2026-11-24"
+    },
+    {
+      "disposition": "investigate",
+      "reason": "Missing explicit industrial reality constraint and choke-point evidence.",
+      "signalID": "sig-canada-clean-energy-event-ontario-local-flexibility-2026-11-24"
+    },
+    {
+      "disposition": "track",
+      "reason": "Funding/capital demand signal present without an admitted engineering mechanism or explicit industrial problem evidence; funding raises priority only.",
+      "signalID": "sig-canada-climate-readiness-event-bruce-county-adaptation-planning-2026-11-26"
+    },
+    {
+      "disposition": "track",
+      "reason": "Funding/capital demand signal present without an admitted engineering mechanism or explicit industrial problem evidence; funding raises priority only.",
+      "signalID": "sig-industrial-constraints-event-nrcan-cdcl-nwt-2026-11-23"
+    }
+  ],
+  "runID": "20261127T153805Z",
+  "schemaVersion": "factory.poc-handoff-bundle/v1",
+  "sourceExtractionSHA256": "7250689ef0a97ad9ba9fda4876d1df59548591e846d0487805ece0628ce6b753"
+}

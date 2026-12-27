@@ -1,0 +1,52 @@
+{
+  "artifact": {
+    "sha256": "305f7143e1d79b28b9c1925de6e052cb339f2606e3a5b5c40ec45f956b2d2dd6",
+    "uri": "https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/industrial-constraints/runs/20261127T153805Z/manifest.json"
+  },
+  "coverage": "partial",
+  "gaps": [
+    "gap.bounded-acquisition — The two government records cover a geoscience-data project. The remainder of the Canadian industrial source catalog was outside this bounded acquisition."
+  ],
+  "generatedAt": "2026-11-27T15:38:05Z",
+  "publication": "admitted",
+  "results": [
+    {
+      "assessment": "unassessed",
+      "evidence": [
+        {
+          "locator": "/1",
+          "role": "basis",
+          "uri": "https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/industrial-constraints/runs/20261127T153805Z/evidence.json"
+        },
+        {
+          "locator": "/0",
+          "role": "basis",
+          "uri": "https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/industrial-constraints/runs/20261127T153805Z/evidence.json"
+        }
+      ],
+      "itemID": "event.nrcan.cdcl-nwt.2026-11-23",
+      "kind": "observation",
+      "observedAt": "2026-11-23",
+      "runID": "20261127T153805Z",
+      "schemaVersion": "factory.monitoring-result/v1",
+      "source": {
+        "acquiredAt": "2026-11-27T15:38:05Z",
+        "channel": "official-publication",
+        "family": "institutional-web",
+        "publisher": "Natural Resources Canada",
+        "recordID": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/canada-invests-in-new-mineral-exploration-capabilities-through-the-canadian-digital-core-library.html",
+        "revision": "2026-11-23",
+        "uri": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/canada-invests-in-new-mineral-exploration-capabilities-through-the-canadian-digital-core-library.html"
+      },
+      "summary": "Natural Resources Canada announced nearly C$3 million for the Northwest Territories to digitize drill core for the Canadian Digital Core Library.",
+      "targetID": "industrial-constraints",
+      "taskID": "world.industrial-constraints.monitor",
+      "title": "Natural Resources Canada announced nearly C$3 million for the Northwest Territories to digitize drill core for the Canadian Digital Core Library."
+    }
+  ],
+  "runID": "20261127T153805Z",
+  "schemaVersion": "factory.monitoring-run/v1",
+  "targetID": "industrial-constraints",
+  "taskID": "world.industrial-constraints.monitor",
+  "upstreamOutcome": "admit"
+}

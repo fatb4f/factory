@@ -1,0 +1,758 @@
+{
+  "extraction": {
+    "activeLeaves": [
+      "industrial-signals",
+      "industrial-constraints",
+      "engineering-signals",
+      "canada-clean-energy",
+      "canada-climate-readiness",
+      "financial-signals"
+    ],
+    "activeWave": "wave-1",
+    "clusters": [
+      {
+        "canonicalHeadline": "Federation of Canadian Municipalities awards C$185,000 through the Green Municipal Fund for Montérégie regional climate adaptation planning",
+        "clusterID": "cluster-raw-fcm-municipal-adaptation-grant",
+        "dedupMethod": "singleton",
+        "memberRawIDs": [
+          "raw-fcm-municipal-adaptation-grant"
+        ],
+        "primaryRawID": "raw-fcm-municipal-adaptation-grant",
+        "similarityScore": 1.0,
+        "sourceCount": 1
+      },
+      {
+        "canonicalHeadline": "Hydro-Québec and Natural Resources Canada launch C$4.8 million Montreal substation SiC inverter and thermal sensing pilot with Boreal Grid Technologies Inc.",
+        "clusterID": "cluster-raw-hq-substation-sic-pilot",
+        "dedupMethod": "token-jaccard-similarity",
+        "memberRawIDs": [
+          "raw-hq-substation-sic-pilot",
+          "raw-wire-hq-substation-syndicated"
+        ],
+        "primaryRawID": "raw-hq-substation-sic-pilot",
+        "similarityScore": 0.65,
+        "sourceCount": 2
+      },
+      {
+        "canonicalHeadline": "RECYC-QUÉBEC and NRC back C$650,000 VoltCycle Diagnostics Inc. pilot for automated power-module diagnostics on salvaged power electronics",
+        "clusterID": "cluster-raw-recyc-qc-power-module-diagnostics",
+        "dedupMethod": "singleton",
+        "memberRawIDs": [
+          "raw-recyc-qc-power-module-diagnostics"
+        ],
+        "primaryRawID": "raw-recyc-qc-power-module-diagnostics",
+        "similarityScore": 1.0,
+        "sourceCount": 1
+      },
+      {
+        "canonicalHeadline": "Trade wire mentions unconfirmed second-life battery BMS retrofit discussions amid supply-chain bottleneck",
+        "clusterID": "cluster-raw-wire-unverified-battery-rumor",
+        "dedupMethod": "singleton",
+        "memberRawIDs": [
+          "raw-wire-unverified-battery-rumor"
+        ],
+        "primaryRawID": "raw-wire-unverified-battery-rumor",
+        "similarityScore": 1.0,
+        "sourceCount": 1
+      }
+    ],
+    "coverageGaps": [
+      {
+        "affectsSignalIDs": [
+          "sig-raw-fcm-municipal-adaptation-grant",
+          "sig-raw-hq-substation-sic-pilot",
+          "sig-raw-recyc-qc-power-module-diagnostics",
+          "sig-raw-wire-unverified-battery-rumor"
+        ],
+        "description": "world.financial-signals remains research-only without an admitted initial issuer universe, leaving capital-structure and issuer filing corroboration absent.",
+        "gapID": "gap-financial-signals-unregistered-universe",
+        "gapKind": "unregistered-universe",
+        "leafID": "financial-signals",
+        "severity": "material",
+        "sourceDomainID": "world.financial-signals",
+        "sourceID": "sedar-capital-filings"
+      }
+    ],
+    "generatedAt": "2026-12-27T06:00:00Z",
+    "pipelineVersion": "0.1.0",
+    "runID": "20261227T060000Z",
+    "schemaVersion": "factory.nlp-extraction/v1",
+    "signals": [
+      {
+        "choke_points": [
+          "Distribution transformer and switchgear procurement lead-time bottleneck",
+          "Winter peak substation thermal overload and distribution feeder congestion"
+        ],
+        "clusterID": "cluster-raw-hq-substation-sic-pilot",
+        "coverageGapIDs": [
+          "gap-financial-signals-unregistered-universe"
+        ],
+        "disposition": "poc-candidate",
+        "engineering_mechanism": {
+          "admittedEvidenceBasis": "primary-technical-source",
+          "pilotStage": "pilot",
+          "summary": "The pilot integrates a SiC MOSFET grid-forming inverter with an STM32 edge telemetry node for harmonic sensing and distributed thermal sensing across urban distribution feeders.",
+          "surface": "power-electronics",
+          "technicalStack": [
+            "SiC MOSFET",
+            "grid-forming inverter",
+            "distributed thermal sensing",
+            "harmonic distortion sensing",
+            "edge telemetry node",
+            "STM32 MCU"
+          ]
+        },
+        "entities": [
+          {
+            "canonicalKey": "boreal-grid-technologies-inc",
+            "jurisdiction": "quebec",
+            "name": "Boreal Grid Technologies Inc.",
+            "role": "funded-company"
+          },
+          {
+            "canonicalKey": "hydro-quebec",
+            "jurisdiction": "quebec",
+            "name": "Hydro-Québec",
+            "role": "utility-operator"
+          },
+          {
+            "canonicalKey": "natural-resources-canada",
+            "jurisdiction": "canada",
+            "name": "Natural Resources Canada",
+            "role": "government-agency"
+          }
+        ],
+        "evidence_spans": [
+          {
+            "charEnd": 12,
+            "charStart": 0,
+            "field": "entity",
+            "quote": "Hydro-Québec",
+            "rawID": "raw-hq-substation-sic-pilot",
+            "sourceURL": "https://donnees.hydroquebec.com/notices/2026/montreal-substation-sic-thermal-pilot"
+          },
+          {
+            "charEnd": 41,
+            "charStart": 17,
+            "field": "entity",
+            "quote": "Natural Resources Canada",
+            "rawID": "raw-hq-substation-sic-pilot",
+            "sourceURL": "https://donnees.hydroquebec.com/notices/2026/montreal-substation-sic-thermal-pilot"
+          },
+          {
+            "charEnd": 62,
+            "charStart": 49,
+            "field": "funding",
+            "quote": "C$4.8 million",
+            "rawID": "raw-hq-substation-sic-pilot",
+            "sourceURL": "https://donnees.hydroquebec.com/notices/2026/montreal-substation-sic-thermal-pilot"
+          },
+          {
+            "charEnd": 156,
+            "charStart": 127,
+            "field": "entity",
+            "quote": "Boreal Grid Technologies Inc.",
+            "rawID": "raw-hq-substation-sic-pilot",
+            "sourceURL": "https://donnees.hydroquebec.com/notices/2026/montreal-substation-sic-thermal-pilot"
+          },
+          {
+            "charEnd": 267,
+            "charStart": 224,
+            "field": "funding",
+            "quote": "through the Clean Energy Innovation Program",
+            "rawID": "raw-hq-substation-sic-pilot",
+            "sourceURL": "https://donnees.hydroquebec.com/notices/2026/montreal-substation-sic-thermal-pilot"
+          },
+          {
+            "charEnd": 525,
+            "charStart": 348,
+            "field": "engineering_mechanism",
+            "quote": "The pilot integrates a SiC MOSFET grid-forming inverter with an STM32 edge telemetry node for harmonic sensing and distributed thermal sensing across urban distribution feeders.",
+            "rawID": "raw-hq-substation-sic-pilot",
+            "sourceURL": "https://donnees.hydroquebec.com/notices/2026/montreal-substation-sic-thermal-pilot"
+          },
+          {
+            "charEnd": 749,
+            "charStart": 526,
+            "field": "reality_constraint",
+            "quote": "Distribution planners face a 24-to-36 month distribution transformer shortage and lead time delay alongside winter peak thermal overload at constrained substations, creating an interconnection backlog for electrified loads.",
+            "rawID": "raw-hq-substation-sic-pilot",
+            "sourceURL": "https://donnees.hydroquebec.com/notices/2026/montreal-substation-sic-thermal-pilot"
+          },
+          {
+            "charEnd": 603,
+            "charStart": 583,
+            "field": "choke_point",
+            "quote": "transformer shortage",
+            "rawID": "raw-hq-substation-sic-pilot",
+            "sourceURL": "https://donnees.hydroquebec.com/notices/2026/montreal-substation-sic-thermal-pilot"
+          },
+          {
+            "charEnd": 662,
+            "charStart": 646,
+            "field": "choke_point",
+            "quote": "thermal overload",
+            "rawID": "raw-hq-substation-sic-pilot",
+            "sourceURL": "https://donnees.hydroquebec.com/notices/2026/montreal-substation-sic-thermal-pilot"
+          },
+          {
+            "charEnd": 33,
+            "charStart": 21,
+            "field": "entity",
+            "quote": "Hydro-Québec",
+            "rawID": "raw-wire-hq-substation-syndicated",
+            "sourceURL": "https://www.newswire.ca/news-releases/hydro-quebec-boreal-grid-4-8m-montreal-substation-pilot?utm_source=syndication&ref=feed"
+          },
+          {
+            "charEnd": 43,
+            "charStart": 38,
+            "field": "entity",
+            "quote": "NRCan",
+            "rawID": "raw-wire-hq-substation-syndicated",
+            "sourceURL": "https://www.newswire.ca/news-releases/hydro-quebec-boreal-grid-4-8m-montreal-substation-pilot?utm_source=syndication&ref=feed"
+          },
+          {
+            "charEnd": 158,
+            "charStart": 129,
+            "field": "entity",
+            "quote": "Boreal Grid Technologies Inc.",
+            "rawID": "raw-wire-hq-substation-syndicated",
+            "sourceURL": "https://www.newswire.ca/news-releases/hydro-quebec-boreal-grid-4-8m-montreal-substation-pilot?utm_source=syndication&ref=feed"
+          },
+          {
+            "charEnd": 222,
+            "charStart": 198,
+            "field": "entity",
+            "quote": "Natural Resources Canada",
+            "rawID": "raw-wire-hq-substation-syndicated",
+            "sourceURL": "https://www.newswire.ca/news-releases/hydro-quebec-boreal-grid-4-8m-montreal-substation-pilot?utm_source=syndication&ref=feed"
+          }
+        ],
+        "funding_or_capital_signal": {
+          "amount": {
+            "currency": "CAD",
+            "value": 4800000.0
+          },
+          "announcedDate": "2026-12-22",
+          "followThroughStage": "announcement-only",
+          "instrument": "other-public-support",
+          "priorityWeightOnly": true,
+          "program": "Clean Energy Innovation Program"
+        },
+        "headline": "Hydro-Québec and Natural Resources Canada launch C$4.8 million Montreal substation SiC inverter and thermal sensing pilot with Boreal Grid Technologies Inc.",
+        "leafIDs": [
+          "canada-clean-energy",
+          "engineering-signals",
+          "industrial-constraints",
+          "industrial-signals"
+        ],
+        "priorityScore": 100.0,
+        "reality_constraints": [
+          {
+            "category": "supply-chain",
+            "chokePoint": "Distribution transformer and switchgear procurement lead-time bottleneck",
+            "description": "Distribution planners face a 24-to-36 month distribution transformer shortage and lead time delay alongside winter peak thermal overload at constrained substations, creating an interconnection backlog for electrified loads.",
+            "epistemicState": "observed-bottleneck",
+            "severity": "high"
+          },
+          {
+            "category": "energy",
+            "chokePoint": "Winter peak substation thermal overload and distribution feeder congestion",
+            "description": "Distribution planners face a 24-to-36 month distribution transformer shortage and lead time delay alongside winter peak thermal overload at constrained substations, creating an interconnection backlog for electrified loads.",
+            "epistemicState": "observed-bottleneck",
+            "severity": "high"
+          }
+        ],
+        "runID": "20261227T060000Z",
+        "signalID": "sig-raw-hq-substation-sic-pilot",
+        "themes": [
+          "grid-power",
+          "r-and-d",
+          "clean-energy"
+        ]
+      },
+      {
+        "choke_points": [
+          "Safety certification and e-waste qualification testing bottleneck",
+          "Manual diagnostics, field retrofit downtime, or unverified volume qualification"
+        ],
+        "clusterID": "cluster-raw-recyc-qc-power-module-diagnostics",
+        "coverageGapIDs": [
+          "gap-financial-signals-unregistered-universe"
+        ],
+        "disposition": "poc-candidate",
+        "engineering_mechanism": {
+          "admittedEvidenceBasis": "institutional-pilot-record",
+          "pilotStage": "bench-prototype",
+          "summary": "The bench prototype builds an automated diagnostic jig using an ESP32 telemetry controller and CAN bus interface for modular power-module testing of salvaged power electronics and repurposed inverter stages.",
+          "surface": "electronics-repurposing",
+          "technicalStack": [
+            "repurposed inverter controller",
+            "salvaged power electronics",
+            "automated diagnostic jig",
+            "modular power-module diagnostics",
+            "power electronics",
+            "ESP32 telemetry MCU",
+            "CAN bus interface"
+          ]
+        },
+        "entities": [
+          {
+            "canonicalKey": "nrc",
+            "jurisdiction": "canada",
+            "name": "National Research Council Canada",
+            "role": "research-institution"
+          },
+          {
+            "canonicalKey": "recyc-quebec",
+            "jurisdiction": "quebec",
+            "name": "RECYC-QUÉBEC",
+            "role": "government-agency"
+          },
+          {
+            "canonicalKey": "voltcycle-diagnostics-inc",
+            "jurisdiction": "quebec",
+            "name": "VoltCycle Diagnostics Inc.",
+            "role": "funded-company"
+          }
+        ],
+        "evidence_spans": [
+          {
+            "charEnd": 12,
+            "charStart": 0,
+            "field": "entity",
+            "quote": "RECYC-QUÉBEC",
+            "rawID": "raw-recyc-qc-power-module-diagnostics",
+            "sourceURL": "https://www.recyc-quebec.gouv.qc.ca/pilotes/2026/voltcycle-power-module-diagnostics"
+          },
+          {
+            "charEnd": 20,
+            "charStart": 17,
+            "field": "entity",
+            "quote": "NRC",
+            "rawID": "raw-recyc-qc-power-module-diagnostics",
+            "sourceURL": "https://www.recyc-quebec.gouv.qc.ca/pilotes/2026/voltcycle-power-module-diagnostics"
+          },
+          {
+            "charEnd": 35,
+            "charStart": 26,
+            "field": "funding",
+            "quote": "C$650,000",
+            "rawID": "raw-recyc-qc-power-module-diagnostics",
+            "sourceURL": "https://www.recyc-quebec.gouv.qc.ca/pilotes/2026/voltcycle-power-module-diagnostics"
+          },
+          {
+            "charEnd": 62,
+            "charStart": 36,
+            "field": "entity",
+            "quote": "VoltCycle Diagnostics Inc.",
+            "rawID": "raw-recyc-qc-power-module-diagnostics",
+            "sourceURL": "https://www.recyc-quebec.gouv.qc.ca/pilotes/2026/voltcycle-power-module-diagnostics"
+          },
+          {
+            "charEnd": 188,
+            "charStart": 156,
+            "field": "entity",
+            "quote": "National Research Council Canada",
+            "rawID": "raw-recyc-qc-power-module-diagnostics",
+            "sourceURL": "https://www.recyc-quebec.gouv.qc.ca/pilotes/2026/voltcycle-power-module-diagnostics"
+          },
+          {
+            "charEnd": 261,
+            "charStart": 215,
+            "field": "funding",
+            "quote": "through the Circular Electronics Pilot Program",
+            "rawID": "raw-recyc-qc-power-module-diagnostics",
+            "sourceURL": "https://www.recyc-quebec.gouv.qc.ca/pilotes/2026/voltcycle-power-module-diagnostics"
+          },
+          {
+            "charEnd": 512,
+            "charStart": 305,
+            "field": "engineering_mechanism",
+            "quote": "The bench prototype builds an automated diagnostic jig using an ESP32 telemetry controller and CAN bus interface for modular power-module testing of salvaged power electronics and repurposed inverter stages.",
+            "rawID": "raw-recyc-qc-power-module-diagnostics",
+            "sourceURL": "https://www.recyc-quebec.gouv.qc.ca/pilotes/2026/voltcycle-power-module-diagnostics"
+          },
+          {
+            "charEnd": 665,
+            "charStart": 513,
+            "field": "reality_constraint",
+            "quote": "Electronics recovery operators report a manual teardown diagnostic bottleneck and CSA certification barrier that limit safe industrial reuse throughput.",
+            "rawID": "raw-recyc-qc-power-module-diagnostics",
+            "sourceURL": "https://www.recyc-quebec.gouv.qc.ca/pilotes/2026/voltcycle-power-module-diagnostics"
+          },
+          {
+            "charEnd": 568,
+            "charStart": 553,
+            "field": "choke_point",
+            "quote": "manual teardown",
+            "rawID": "raw-recyc-qc-power-module-diagnostics",
+            "sourceURL": "https://www.recyc-quebec.gouv.qc.ca/pilotes/2026/voltcycle-power-module-diagnostics"
+          },
+          {
+            "charEnd": 620,
+            "charStart": 599,
+            "field": "choke_point",
+            "quote": "certification barrier",
+            "rawID": "raw-recyc-qc-power-module-diagnostics",
+            "sourceURL": "https://www.recyc-quebec.gouv.qc.ca/pilotes/2026/voltcycle-power-module-diagnostics"
+          }
+        ],
+        "funding_or_capital_signal": {
+          "amount": {
+            "currency": "CAD",
+            "value": 650000.0
+          },
+          "announcedDate": "2026-12-23",
+          "followThroughStage": "award",
+          "instrument": "grant",
+          "priorityWeightOnly": true,
+          "program": "Circular Electronics Pilot Program"
+        },
+        "headline": "RECYC-QUÉBEC and NRC back C$650,000 VoltCycle Diagnostics Inc. pilot for automated power-module diagnostics on salvaged power electronics",
+        "leafIDs": [
+          "engineering-signals",
+          "industrial-constraints",
+          "industrial-signals"
+        ],
+        "priorityScore": 85.0,
+        "reality_constraints": [
+          {
+            "category": "regulatory",
+            "chokePoint": "Safety certification and e-waste qualification testing bottleneck",
+            "description": "Electronics recovery operators report a manual teardown diagnostic bottleneck and CSA certification barrier that limit safe industrial reuse throughput.",
+            "epistemicState": "reported-risk",
+            "severity": "moderate"
+          },
+          {
+            "category": "deployment",
+            "chokePoint": "Manual diagnostics, field retrofit downtime, or unverified volume qualification",
+            "description": "Electronics recovery operators report a manual teardown diagnostic bottleneck and CSA certification barrier that limit safe industrial reuse throughput.",
+            "epistemicState": "observed-bottleneck",
+            "severity": "moderate"
+          }
+        ],
+        "runID": "20261227T060000Z",
+        "signalID": "sig-raw-recyc-qc-power-module-diagnostics",
+        "themes": [
+          "electronics-repurposing",
+          "r-and-d",
+          "grid-power"
+        ]
+      },
+      {
+        "choke_points": [
+          "Component supply-chain and procurement lead-time bottleneck"
+        ],
+        "clusterID": "cluster-raw-wire-unverified-battery-rumor",
+        "coverageGapIDs": [
+          "gap-financial-signals-unregistered-universe"
+        ],
+        "disposition": "investigate",
+        "entities": [
+          {
+            "canonicalKey": "newswire-syndication",
+            "jurisdiction": "unknown",
+            "name": "Newswire Syndication",
+            "role": "other"
+          }
+        ],
+        "evidence_spans": [
+          {
+            "charEnd": 105,
+            "charStart": 0,
+            "field": "entity",
+            "quote": "Trade wire mentions unconfirmed second-life battery BMS retrofit discussions amid supply-chain bottleneck",
+            "rawID": "raw-wire-unverified-battery-rumor",
+            "sourceURL": "https://www.newswire.ca/news-releases/unverified-second-life-battery-rumor-2026"
+          },
+          {
+            "charEnd": 105,
+            "charStart": 0,
+            "field": "reality_constraint",
+            "quote": "Trade wire mentions unconfirmed second-life battery BMS retrofit discussions amid supply-chain bottleneck",
+            "rawID": "raw-wire-unverified-battery-rumor",
+            "sourceURL": "https://www.newswire.ca/news-releases/unverified-second-life-battery-rumor-2026"
+          },
+          {
+            "charEnd": 105,
+            "charStart": 82,
+            "field": "choke_point",
+            "quote": "supply-chain bottleneck",
+            "rawID": "raw-wire-unverified-battery-rumor",
+            "sourceURL": "https://www.newswire.ca/news-releases/unverified-second-life-battery-rumor-2026"
+          }
+        ],
+        "headline": "Trade wire mentions unconfirmed second-life battery BMS retrofit discussions amid supply-chain bottleneck",
+        "leafIDs": [
+          "industrial-constraints",
+          "industrial-signals"
+        ],
+        "priorityScore": 40.0,
+        "reality_constraints": [
+          {
+            "category": "supply-chain",
+            "chokePoint": "Component supply-chain and procurement lead-time bottleneck",
+            "description": "Trade wire mentions unconfirmed second-life battery BMS retrofit discussions amid supply-chain bottleneck",
+            "epistemicState": "observed-bottleneck",
+            "severity": "moderate"
+          }
+        ],
+        "runID": "20261227T060000Z",
+        "signalID": "sig-raw-wire-unverified-battery-rumor",
+        "themes": [
+          "electronics-repurposing"
+        ]
+      },
+      {
+        "choke_points": [
+          "Funding announcement lacks verified disbursement or physical deployment follow-through"
+        ],
+        "clusterID": "cluster-raw-fcm-municipal-adaptation-grant",
+        "coverageGapIDs": [
+          "gap-financial-signals-unregistered-universe"
+        ],
+        "disposition": "track",
+        "entities": [
+          {
+            "canonicalKey": "fcm",
+            "jurisdiction": "canada",
+            "name": "Federation of Canadian Municipalities",
+            "role": "government-agency"
+          }
+        ],
+        "evidence_spans": [
+          {
+            "charEnd": 37,
+            "charStart": 0,
+            "field": "entity",
+            "quote": "Federation of Canadian Municipalities",
+            "rawID": "raw-fcm-municipal-adaptation-grant",
+            "sourceURL": "https://greenmunicipalfund.ca/awards/2026/monteregie-climate-adaptation-plan"
+          },
+          {
+            "charEnd": 54,
+            "charStart": 45,
+            "field": "funding",
+            "quote": "C$185,000",
+            "rawID": "raw-fcm-municipal-adaptation-grant",
+            "sourceURL": "https://greenmunicipalfund.ca/awards/2026/monteregie-climate-adaptation-plan"
+          },
+          {
+            "charEnd": 87,
+            "charStart": 55,
+            "field": "funding",
+            "quote": "through the Green Municipal Fund",
+            "rawID": "raw-fcm-municipal-adaptation-grant",
+            "sourceURL": "https://greenmunicipalfund.ca/awards/2026/monteregie-climate-adaptation-plan"
+          },
+          {
+            "charEnd": 324,
+            "charStart": 141,
+            "field": "reality_constraint",
+            "quote": "The Federation of Canadian Municipalities announced a C$185,000 grant through the Green Municipal Fund for municipal climate adaptation planning and risk assessment across Montérégie.",
+            "rawID": "raw-fcm-municipal-adaptation-grant",
+            "sourceURL": "https://greenmunicipalfund.ca/awards/2026/monteregie-climate-adaptation-plan"
+          },
+          {
+            "charEnd": 305,
+            "charStart": 277,
+            "field": "choke_point",
+            "quote": "planning and risk assessment",
+            "rawID": "raw-fcm-municipal-adaptation-grant",
+            "sourceURL": "https://greenmunicipalfund.ca/awards/2026/monteregie-climate-adaptation-plan"
+          }
+        ],
+        "funding_or_capital_signal": {
+          "amount": {
+            "currency": "CAD",
+            "value": 185000.0
+          },
+          "announcedDate": "2026-12-24",
+          "followThroughStage": "award",
+          "instrument": "grant",
+          "priorityWeightOnly": true,
+          "program": "Green Municipal Fund"
+        },
+        "headline": "Federation of Canadian Municipalities awards C$185,000 through the Green Municipal Fund for Montérégie regional climate adaptation planning",
+        "leafIDs": [
+          "canada-climate-readiness",
+          "industrial-signals"
+        ],
+        "priorityScore": 20.0,
+        "reality_constraints": [
+          {
+            "category": "capital-follow-through",
+            "chokePoint": "Funding announcement lacks verified disbursement or physical deployment follow-through",
+            "description": "The Federation of Canadian Municipalities announced a C$185,000 grant through the Green Municipal Fund for municipal climate adaptation planning and risk assessment across Montérégie.",
+            "epistemicState": "follow-through-gap",
+            "severity": "low"
+          }
+        ],
+        "runID": "20261227T060000Z",
+        "signalID": "sig-raw-fcm-municipal-adaptation-grant",
+        "themes": [
+          "climate-readiness"
+        ]
+      }
+    ],
+    "summary": {
+      "clusterCount": 4,
+      "deduplicatedCount": 1,
+      "materialGapCount": 1,
+      "pocCandidateCount": 2,
+      "rawItemCount": 5,
+      "signalCount": 4
+    }
+  },
+  "generatedAt": "2026-12-27T06:00:00Z",
+  "handoffSummary": {
+    "candidateCount": 2,
+    "rejectedCount": 2,
+    "sourceExtractionSHA256": "111fc39a48c9d8db8aefbc27dcfee7a7158a5b5af8b46cb619e6574097e058fe"
+  },
+  "ingestion": {
+    "attempts": [
+      {
+        "attemptedAt": "2026-12-27T06:00:00Z",
+        "channel": "adaptation-awards",
+        "connector": "fixture-bundle",
+        "itemCount": 1,
+        "outcome": "acquired",
+        "sourceID": "fcm-climate-adaptation"
+      },
+      {
+        "attemptedAt": "2026-12-27T06:00:00Z",
+        "channel": "open-data",
+        "connector": "fixture-bundle",
+        "itemCount": 1,
+        "outcome": "acquired",
+        "sourceID": "hydro-quebec-grid-notices"
+      },
+      {
+        "attemptedAt": "2026-12-27T06:00:00Z",
+        "channel": "circular-pilots",
+        "connector": "fixture-bundle",
+        "itemCount": 1,
+        "outcome": "acquired",
+        "sourceID": "quebec-circular-electronics"
+      },
+      {
+        "attemptedAt": "2026-12-27T06:00:00Z",
+        "channel": "regulatory-filing",
+        "connector": "json-feed",
+        "errorDetail": "world.financial-signals has no admitted initial issuer universe; regulatory capital filings were not queried.",
+        "itemCount": 0,
+        "outcome": "unavailable",
+        "sourceID": "sedar-capital-filings"
+      },
+      {
+        "attemptedAt": "2026-12-27T06:00:00Z",
+        "channel": "syndicated-wire",
+        "connector": "fixture-bundle",
+        "itemCount": 2,
+        "outcome": "acquired",
+        "sourceID": "syndicated-news-wire"
+      }
+    ],
+    "capturedAt": "2026-12-27T06:00:00Z",
+    "coverageGaps": [
+      {
+        "affectsSignalIDs": [],
+        "description": "world.financial-signals remains research-only without an admitted initial issuer universe, leaving capital-structure and issuer filing corroboration absent.",
+        "gapID": "gap-financial-signals-unregistered-universe",
+        "gapKind": "unregistered-universe",
+        "leafID": "financial-signals",
+        "severity": "material",
+        "sourceDomainID": "world.financial-signals",
+        "sourceID": "sedar-capital-filings"
+      }
+    ],
+    "items": [
+      {
+        "admissionRole": "asserted-event",
+        "body": "The Federation of Canadian Municipalities announced a C$185,000 grant through the Green Municipal Fund for municipal climate adaptation planning and risk assessment across Montérégie. The announcement funds planning only; implemented asset upgrades and verified expenditure remain outside the release.",
+        "capturedAt": "2026-12-27T06:00:00Z",
+        "channel": "adaptation-awards",
+        "language": "en",
+        "publishedAt": "2026-12-24",
+        "publisher": "Federation of Canadian Municipalities",
+        "rawID": "raw-fcm-municipal-adaptation-grant",
+        "rawSHA256": "1c72161cf50a82f3eb70940098ae6c79fac9f2d27b9ebc2d0875d14cd63f16c1",
+        "sourceCategory": "government-policy",
+        "sourceDomainID": "world.canada-climate-readiness",
+        "sourceID": "fcm-climate-adaptation",
+        "sourceURL": "https://greenmunicipalfund.ca/awards/2026/monteregie-climate-adaptation-plan",
+        "title": "Federation of Canadian Municipalities awards C$185,000 through the Green Municipal Fund for Montérégie regional climate adaptation planning"
+      },
+      {
+        "admissionRole": "primary-record",
+        "body": "Hydro-Québec and Natural Resources Canada announced C$4.8 million through the Clean Energy Innovation Program with Boreal Grid Technologies Inc. to run a substation field trial in Montreal. The pilot integrates a SiC MOSFET grid-forming inverter with an STM32 edge telemetry node for harmonic sensing and distributed thermal sensing across urban distribution feeders. Distribution planners face a 24-to-36 month distribution transformer shortage and lead time delay alongside winter peak thermal overload at constrained substations, creating an interconnection backlog for electrified loads.",
+        "capturedAt": "2026-12-27T06:00:00Z",
+        "channel": "open-data",
+        "language": "en",
+        "publishedAt": "2026-12-22",
+        "publisher": "Hydro-Québec",
+        "rawID": "raw-hq-substation-sic-pilot",
+        "rawSHA256": "cf13d428b01910e530e44034bf6c5bf9a7f2c6d08215520bbbdbda5c267e0d3d",
+        "sourceCategory": "engineering-industrial",
+        "sourceDomainID": "world.canada-clean-energy",
+        "sourceID": "hydro-quebec-grid-notices",
+        "sourceURL": "https://donnees.hydroquebec.com/notices/2026/montreal-substation-sic-thermal-pilot",
+        "title": "Hydro-Québec and Natural Resources Canada launch C$4.8 million Montreal substation SiC inverter and thermal sensing pilot with Boreal Grid Technologies Inc."
+      },
+      {
+        "admissionRole": "primary-record",
+        "body": "RECYC-QUÉBEC and National Research Council Canada awarded a C$650,000 grant through the Circular Electronics Pilot Program to VoltCycle Diagnostics Inc. in Montreal. The bench prototype builds an automated diagnostic jig using an ESP32 telemetry controller and CAN bus interface for modular power-module testing of salvaged power electronics and repurposed inverter stages. Electronics recovery operators report a manual teardown diagnostic bottleneck and CSA certification barrier that limit safe industrial reuse throughput.",
+        "capturedAt": "2026-12-27T06:00:00Z",
+        "channel": "circular-pilots",
+        "language": "en",
+        "publishedAt": "2026-12-23",
+        "publisher": "RECYC-QUÉBEC",
+        "rawID": "raw-recyc-qc-power-module-diagnostics",
+        "rawSHA256": "c6f5644883ec9829c2189e6871142554404860a78fe24f9121c6acc0767d8ab3",
+        "sourceCategory": "government-policy",
+        "sourceDomainID": "world.engineering-signals",
+        "sourceID": "quebec-circular-electronics",
+        "sourceURL": "https://www.recyc-quebec.gouv.qc.ca/pilotes/2026/voltcycle-power-module-diagnostics",
+        "title": "RECYC-QUÉBEC and NRC back C$650,000 VoltCycle Diagnostics Inc. pilot for automated power-module diagnostics on salvaged power electronics"
+      },
+      {
+        "admissionRole": "discovery-only",
+        "body": "MONTREAL, QC /CNW/ — Hydro-Québec and Natural Resources Canada announced C$4.8 million under the Clean Energy Innovation Program with Boreal Grid Technologies Inc. to run a substation field trial in Montreal. The pilot deploys a SiC MOSFET grid-forming inverter paired with STM32 harmonic sensing and thermal sensing edge telemetry on urban feeders facing distribution transformer lead time delays and winter peak thermal overload.",
+        "capturedAt": "2026-12-27T06:00:00Z",
+        "channel": "syndicated-wire",
+        "language": "en",
+        "publishedAt": "2026-12-22",
+        "publisher": "Newswire Syndication",
+        "rawID": "raw-wire-hq-substation-syndicated",
+        "rawSHA256": "5339c1b8be7ba1f4ebad755e586031e46d7ee92afc61f27a88247e732d15bb17",
+        "sourceCategory": "financial-business",
+        "sourceDomainID": "world.industrial-signals",
+        "sourceID": "syndicated-news-wire",
+        "sourceURL": "https://www.newswire.ca/news-releases/hydro-quebec-boreal-grid-4-8m-montreal-substation-pilot?utm_source=syndication&ref=feed",
+        "title": "MONTREAL, QC /CNW/ — Hydro-Québec and NRCan launch C$4.8 million Montreal substation SiC inverter and thermal sensing pilot with Boreal Grid Technologies Inc."
+      },
+      {
+        "admissionRole": "discovery-only",
+        "body": "An unattributed syndicated trade brief cites anonymous discussions around a second-life battery BMS module facing a supply-chain bottleneck, without an official issuer or primary technical record.",
+        "capturedAt": "2026-12-27T06:00:00Z",
+        "channel": "syndicated-wire",
+        "language": "en",
+        "publishedAt": "2026-12-25",
+        "publisher": "Newswire Syndication",
+        "rawID": "raw-wire-unverified-battery-rumor",
+        "rawSHA256": "7b800cb040f8f452680c7bbfc1b7ff8ab13457e63a0480876e5ff7ad7810a908",
+        "sourceCategory": "financial-business",
+        "sourceDomainID": "world.industrial-signals",
+        "sourceID": "syndicated-news-wire",
+        "sourceURL": "https://www.newswire.ca/news-releases/unverified-second-life-battery-rumor-2026",
+        "title": "Trade wire mentions unconfirmed second-life battery BMS retrofit discussions amid supply-chain bottleneck"
+      }
+    ],
+    "runID": "20261227T060000Z",
+    "schemaVersion": "factory.nlp-ingestion/v1"
+  },
+  "runID": "20261227T060000Z",
+  "schemaVersion": "factory.nlp-run-artifact/v1"
+}

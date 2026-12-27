@@ -1,0 +1,93 @@
+{
+  "runID": "20261227T060000Z",
+  "capturedAt": "2026-12-27T06:00:00Z",
+  "description": "Deterministic Wave-1 end-to-end vertical slice across Quebec/Canada clean energy, industrial constraints, engineering pilots, circular electronics repurposing, funding-only gating, discovery-only gating, and financial-signals coverage gaps.",
+  "items": [
+    {
+      "rawID": "raw-hq-substation-sic-pilot",
+      "sourceID": "hydro-quebec-grid-notices",
+      "sourceDomainID": "world.canada-clean-energy",
+      "sourceCategory": "engineering-industrial",
+      "publisher": "Hydro-Québec",
+      "channel": "open-data",
+      "sourceURL": "https://donnees.hydroquebec.com/notices/2026/montreal-substation-sic-thermal-pilot",
+      "publishedAt": "2026-12-22",
+      "capturedAt": "2026-12-27T06:00:00Z",
+      "language": "en",
+      "admissionRole": "primary-record",
+      "title": "Hydro-Québec and Natural Resources Canada launch C$4.8 million Montreal substation SiC inverter and thermal sensing pilot with Boreal Grid Technologies Inc.",
+      "body": "Hydro-Québec and Natural Resources Canada announced C$4.8 million through the Clean Energy Innovation Program with Boreal Grid Technologies Inc. to run a substation field trial in Montreal. The pilot integrates a SiC MOSFET grid-forming inverter with an STM32 edge telemetry node for harmonic sensing and distributed thermal sensing across urban distribution feeders. Distribution planners face a 24-to-36 month distribution transformer shortage and lead time delay alongside winter peak thermal overload at constrained substations, creating an interconnection backlog for electrified loads."
+    },
+    {
+      "rawID": "raw-wire-hq-substation-syndicated",
+      "sourceID": "syndicated-news-wire",
+      "sourceDomainID": "world.industrial-signals",
+      "sourceCategory": "financial-business",
+      "publisher": "Newswire Syndication",
+      "channel": "syndicated-wire",
+      "sourceURL": "https://www.newswire.ca/news-releases/hydro-quebec-boreal-grid-4-8m-montreal-substation-pilot?utm_source=syndication&ref=feed",
+      "publishedAt": "2026-12-22",
+      "capturedAt": "2026-12-27T06:00:00Z",
+      "language": "en",
+      "admissionRole": "discovery-only",
+      "title": "MONTREAL, QC /CNW/ — Hydro-Québec and NRCan launch C$4.8 million Montreal substation SiC inverter and thermal sensing pilot with Boreal Grid Technologies Inc.",
+      "body": "MONTREAL, QC /CNW/ — Hydro-Québec and Natural Resources Canada announced C$4.8 million under the Clean Energy Innovation Program with Boreal Grid Technologies Inc. to run a substation field trial in Montreal. The pilot deploys a SiC MOSFET grid-forming inverter paired with STM32 harmonic sensing and thermal sensing edge telemetry on urban feeders facing distribution transformer lead time delays and winter peak thermal overload."
+    },
+    {
+      "rawID": "raw-recyc-qc-power-module-diagnostics",
+      "sourceID": "quebec-circular-electronics",
+      "sourceDomainID": "world.engineering-signals",
+      "sourceCategory": "government-policy",
+      "publisher": "RECYC-QUÉBEC",
+      "channel": "circular-pilots",
+      "sourceURL": "https://www.recyc-quebec.gouv.qc.ca/pilotes/2026/voltcycle-power-module-diagnostics",
+      "publishedAt": "2026-12-23",
+      "capturedAt": "2026-12-27T06:00:00Z",
+      "language": "en",
+      "admissionRole": "primary-record",
+      "title": "RECYC-QUÉBEC and NRC back C$650,000 VoltCycle Diagnostics Inc. pilot for automated power-module diagnostics on salvaged power electronics",
+      "body": "RECYC-QUÉBEC and National Research Council Canada awarded a C$650,000 grant through the Circular Electronics Pilot Program to VoltCycle Diagnostics Inc. in Montreal. The bench prototype builds an automated diagnostic jig using an ESP32 telemetry controller and CAN bus interface for modular power-module testing of salvaged power electronics and repurposed inverter stages. Electronics recovery operators report a manual teardown diagnostic bottleneck and CSA certification barrier that limit safe industrial reuse throughput."
+    },
+    {
+      "rawID": "raw-fcm-municipal-adaptation-grant",
+      "sourceID": "fcm-climate-adaptation",
+      "sourceDomainID": "world.canada-climate-readiness",
+      "sourceCategory": "government-policy",
+      "publisher": "Federation of Canadian Municipalities",
+      "channel": "adaptation-awards",
+      "sourceURL": "https://greenmunicipalfund.ca/awards/2026/monteregie-climate-adaptation-plan",
+      "publishedAt": "2026-12-24",
+      "capturedAt": "2026-12-27T06:00:00Z",
+      "language": "en",
+      "admissionRole": "asserted-event",
+      "title": "Federation of Canadian Municipalities awards C$185,000 through the Green Municipal Fund for Montérégie regional climate adaptation planning",
+      "body": "The Federation of Canadian Municipalities announced a C$185,000 grant through the Green Municipal Fund for municipal climate adaptation planning and risk assessment across Montérégie. The announcement funds planning only; implemented asset upgrades and verified expenditure remain outside the release."
+    },
+    {
+      "rawID": "raw-wire-unverified-battery-rumor",
+      "sourceID": "syndicated-news-wire",
+      "sourceDomainID": "world.industrial-signals",
+      "sourceCategory": "financial-business",
+      "publisher": "Newswire Syndication",
+      "channel": "syndicated-wire",
+      "sourceURL": "https://www.newswire.ca/news-releases/unverified-second-life-battery-rumor-2026",
+      "publishedAt": "2026-12-25",
+      "capturedAt": "2026-12-27T06:00:00Z",
+      "language": "en",
+      "admissionRole": "discovery-only",
+      "title": "Trade wire mentions unconfirmed second-life battery BMS retrofit discussions amid supply-chain bottleneck",
+      "body": "An unattributed syndicated trade brief cites anonymous discussions around a second-life battery BMS module facing a supply-chain bottleneck, without an official issuer or primary technical record."
+    }
+  ],
+  "sourceStatuses": [
+    {
+      "sourceID": "sedar-capital-filings",
+      "outcome": "unavailable",
+      "gapID": "gap-financial-signals-unregistered-universe",
+      "gapKind": "unregistered-universe",
+      "severity": "material",
+      "errorDetail": "world.financial-signals has no admitted initial issuer universe; regulatory capital filings were not queried.",
+      "gapDescription": "world.financial-signals remains research-only without an admitted initial issuer universe, leaving capital-structure and issuer filing corroboration absent."
+    }
+  ]
+}

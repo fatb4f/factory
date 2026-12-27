@@ -30,3 +30,10 @@ profile](worktree.cue) and [local validation
 procedure](montreal-maker-resources/AGENTS.md#local-development). The sparse
 profile is qualified for this leaf and not for the cross-domain catalog
 projector. Use a full checkout for catalog, registry, shared contracts or CI.
+
+For the Wave-1 custom NLP signal and engineering monitoring pipeline
+(`monitoring/nlp/` -> `monitoring/results/nlp-pipeline/` ->
+`projects/engineering-pocs/candidates/`), read [monitoring/nlp/AGENTS.md](nlp/AGENTS.md)
+and `contracts/architecture/nlp-monitoring.cue`. Validate with
+`cue vet -c ./monitoring/nlp`, `python3 python-stack/project_to_toml.py check monitoring/nlp`,
+and `python3 -m unittest monitoring.tests.test_nlp_pipeline`.

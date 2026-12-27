@@ -142,6 +142,18 @@ class IndustrialSignals(unittest.TestCase):
         self.manifest.update(events=[], outcome="no_material_events", coverageGaps=[])
         self.assertEqual(self.project()["coverage"], "complete")
 
+    def test_published_results_artifact_integrity(self):
+        from hashlib import sha256
+        target_dir = p.STORE / TARGET
+        index = p.decode((target_dir / "index.json").read_bytes())
+        self.assertIn(RUN, index["runs"])
+        raw_json = (target_dir / f"{RUN}.json").read_bytes()
+        raw_md = (target_dir / f"{RUN}.md").read_bytes()
+        self.assertEqual(sha256(raw_json).hexdigest(), index["runs"][RUN]["json"])
+        self.assertEqual(sha256(raw_md).hexdigest(), index["runs"][RUN]["md"])
+        self.assertEqual(raw_json, p.encode(p.project(TARGET, RUN)))
+        self.assertGreater(len(p.decode(raw_json)["results"]), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

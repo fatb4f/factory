@@ -1,0 +1,47 @@
+{
+  "artifact": {
+    "sha256": "b28541c8a9d2092b6052e8b9a1b281ab43c7896c5f6338f81474026d7263e07e",
+    "uri": "https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/engineering-signals/runs/20261127T153805Z/manifest.json"
+  },
+  "coverage": "partial",
+  "gaps": [
+    "gap.qualification — This bounded review covered the manufacturer’s launch. Customer qualification, comparative test conditions and production yield remain open."
+  ],
+  "generatedAt": "2026-11-27T15:38:05Z",
+  "publication": "admitted",
+  "results": [
+    {
+      "assessment": "unassessed",
+      "evidence": [
+        {
+          "locator": "/events/0",
+          "role": "basis",
+          "uri": "https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/engineering-signals/runs/20261127T153805Z/manifest.json"
+        }
+      ],
+      "itemID": "event.schmid.quantumline-p-plus.2026-11-23",
+      "kind": "observation",
+      "observedAt": "2026-11-27T15:38:05Z",
+      "runID": "20261127T153805Z",
+      "schemaVersion": "factory.monitoring-result/v1",
+      "source": {
+        "acquiredAt": "2026-11-27T15:38:05Z",
+        "channel": "issuer-news-release",
+        "publishedAt": "2026-11-23",
+        "publisher": "SCHMID Group",
+        "recordID": "https://schmidgroup.gcs-web.com/news-releases/news-release-details/schmid-launches-quantumline-p-void-free-bottom-copper-filling",
+        "revision": "2026-11-23",
+        "uri": "https://schmidgroup.gcs-web.com/news-releases/news-release-details/schmid-launches-quantumline-p-void-free-bottom-copper-filling"
+      },
+      "summary": "The manufacturer reports void-free filling at aspect ratios up to 50:1. Independent qualification and volume yield were outside this source.",
+      "targetID": "engineering-signals",
+      "taskID": "world.engineering-signals.monitor",
+      "title": "SCHMID announced QuantumLine P+ for panel-level copper filling of through-glass vias."
+    }
+  ],
+  "runID": "20261127T153805Z",
+  "schemaVersion": "factory.monitoring-run/v1",
+  "targetID": "engineering-signals",
+  "taskID": "world.engineering-signals.monitor",
+  "upstreamOutcome": "events_observed"
+}

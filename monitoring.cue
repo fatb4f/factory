@@ -149,7 +149,11 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			procedures: ["world/engineering-signals/.agents/AGENTS.md"]
 			content: ["world/engineering-signals"]
 			tracking: []
-			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
+			execution: {
+				status:     "observed"
+				observedAt: "2026-11-27T15:38:05Z"
+				evidence: ["https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/engineering-signals/runs/20261127T153805Z/manifest.json"]
+			}
 		},
 		{
 			id:           "industrial-signals"
@@ -162,7 +166,11 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			procedures: ["world/industrial-signals/.agents/AGENTS.md"]
 			content: ["world/industrial-signals"]
 			tracking: []
-			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
+			execution: {
+				status:     "observed"
+				observedAt: "2026-11-27T15:38:05Z"
+				evidence: ["https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/industrial-signals/runs/20261127T153805Z/manifest.json"]
+			}
 		},
 		{
 			id:           "industrial-constraints"
@@ -175,7 +183,11 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			procedures: ["world/industrial-constraints/.agents/AGENTS.md"]
 			content: ["world/industrial-constraints"]
 			tracking: []
-			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
+			execution: {
+				status:     "observed"
+				observedAt: "2026-11-27T15:38:05Z"
+				evidence: ["https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/industrial-constraints/runs/20261127T153805Z/manifest.json"]
+			}
 		},
 		{
 			id:           "canada-clean-energy"
@@ -188,7 +200,11 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			procedures: ["world/canada-clean-energy/.agents/AGENTS.md"]
 			content: ["world/canada-clean-energy"]
 			tracking: []
-			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
+			execution: {
+				status:     "observed"
+				observedAt: "2026-11-27T15:38:05Z"
+				evidence: ["https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/canada-clean-energy/runs/20261127T153805Z/manifest.json"]
+			}
 		},
 		{
 			id:           "canada-climate-readiness"
@@ -201,7 +217,11 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			procedures: ["world/canada-climate-readiness/.agents/AGENTS.md"]
 			content: ["world/canada-climate-readiness"]
 			tracking: []
-			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
+			execution: {
+				status:     "observed"
+				observedAt: "2026-11-27T15:38:05Z"
+				evidence: ["https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/canada-climate-readiness/runs/20261127T153805Z/manifest.json"]
+			}
 		},
 		{
 			id:           "financial-signals"
@@ -214,7 +234,7 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			procedures: ["world/financial-signals/.agents/AGENTS.md"]
 			content: ["world/financial-signals"]
 			tracking: []
-			execution: {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
+			execution: {status: "not-observed", reason: "Wave-1 research-only target; NLP source contract defined, awaiting initial issuer universe and first run."}
 		},
 	]
 	excludedTasks: []

@@ -1,0 +1,77 @@
+{
+  "artifact": {
+    "sha256": "353a1cee151905944e13260a426990200775131677827e4ace6867ccebde5bae",
+    "uri": "https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/industrial-signals/runs/20261127T153805Z/manifest.json"
+  },
+  "coverage": "partial",
+  "gaps": [
+    "gap.cdcl-expenditure — The release announces funding. The territorial recipient reports that scanning had already begun on September 14. Neither establishes an expenditure against the new announcement."
+  ],
+  "generatedAt": "2026-11-27T15:38:05Z",
+  "industrial": {
+    "acquisition": [
+      {
+        "acquiredAt": "2026-11-27T15:38:05Z",
+        "channel": "nrcan",
+        "mode": "browser",
+        "observedSurface": "critical-minerals",
+        "outcome": "record-acquired",
+        "recordID": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/canada-invests-in-new-mineral-exploration-capabilities-through-the-canadian-digital-core-library.html",
+        "revision": "2026-11-23",
+        "source": "institutional-web"
+      }
+    ],
+    "coverageGaps": [
+      {
+        "channel": "nrcan",
+        "description": "The release announces funding. The territorial recipient reports that scanning had already begun on September 14. Neither establishes an expenditure against the new announcement.",
+        "followThroughStage": "expenditure",
+        "gapKind": "follow-through-missing",
+        "id": "gap.cdcl-expenditure",
+        "source": "institutional-web"
+      }
+    ],
+    "providers": {}
+  },
+  "publication": "admitted",
+  "results": [
+    {
+      "assessment": "unassessed",
+      "evidence": [
+        {
+          "locator": "/events/0",
+          "role": "basis",
+          "uri": "https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/industrial-signals/runs/20261127T153805Z/manifest.json"
+        }
+      ],
+      "industrialDetail": {
+        "instrument": "other-public-support",
+        "kind": "funding-award",
+        "program": "Canadian Digital Core Library"
+      },
+      "itemID": "event.cdcl.nwt-core-funding.2026-11-23",
+      "kind": "observation",
+      "observedAt": "2026-11-23",
+      "runID": "20261127T153805Z",
+      "schemaVersion": "factory.monitoring-result/v1",
+      "source": {
+        "acquiredAt": "2026-11-27T15:38:05Z",
+        "channel": "nrcan",
+        "family": "institutional-web",
+        "publisher": "Natural Resources Canada",
+        "recordID": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/canada-invests-in-new-mineral-exploration-capabilities-through-the-canadian-digital-core-library.html",
+        "revision": "2026-11-23",
+        "uri": "https://www.canada.ca/en/natural-resources-canada/news/2026/11/canada-invests-in-new-mineral-exploration-capabilities-through-the-canadian-digital-core-library.html"
+      },
+      "summary": "Natural Resources Canada announced nearly C$3 million for the Northwest Territories to digitize drill core for the Canadian Digital Core Library.",
+      "targetID": "industrial-signals",
+      "taskID": "world.industrial-signals.monitor",
+      "title": "Natural Resources Canada announced nearly C$3 million for the Northwest Territories to digitize drill core for the Canadian Digital Core Library."
+    }
+  ],
+  "runID": "20261127T153805Z",
+  "schemaVersion": "factory.monitoring-run/v1",
+  "targetID": "industrial-signals",
+  "taskID": "world.industrial-signals.monitor",
+  "upstreamOutcome": "events_observed"
+}
